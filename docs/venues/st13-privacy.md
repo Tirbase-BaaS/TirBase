@@ -32,14 +32,13 @@ It is deliberately narrower than a general surveillance platform:
 | Pilot sign-off | [`venue-pilot-privacy-signoff.md`](../compliance/venue-pilot-privacy-signoff.md) |
 | Runtime | `tirbase-venue-privacy` (`venue-privacy` binary) |
 | Field register | [`data/venue-privacy-register.csv`](../../data/venue-privacy-register.csv) |
-| Commercial kit | [`commercial/venue-compliance-kit/`](../../commercial/venue-compliance-kit/README.md) |
+| Commercial kit | `tirbase-commercial-venue/venue-compliance-kit/` in the private `Tirbase-BaaS/tirbase-commercial-venue` repository (customer-completion templates and review records; not part of this repository) |
 
 ## Verification
 
 ```bash
 cargo test -p tirbase-venue-privacy
 python3 scripts/check-venue-privacy.py
-python3 scripts/check-venue-compliance-kit.py
 ```
 
 `cargo test` proves the enforcement (retention, hold, access, subject rights,

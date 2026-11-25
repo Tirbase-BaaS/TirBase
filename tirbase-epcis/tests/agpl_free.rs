@@ -20,11 +20,23 @@ use std::path::{Path, PathBuf};
 const AGPL_WORKSPACE_CRATES: &[&str] = &[
     "tirbase-admin",
     "tirbase-core",
-    "tirbase-demo",
     "tirbase-drivers",
     "tirbase-gateway",
     "tirbase-guard",
+    "tirbase-pos",
     "tirbase-sim",
+    "tirbase-venue",
+    "tirbase-venue-access",
+    "tirbase-venue-admission",
+    "tirbase-venue-capacity",
+    "tirbase-venue-command-center",
+    "tirbase-venue-gate",
+    "tirbase-venue-gateway",
+    "tirbase-venue-hil",
+    "tirbase-venue-lockdown",
+    "tirbase-venue-privacy",
+    "tirbase-venue-scenario-runner",
+    "tirbase-venue-ticket",
 ];
 
 fn workspace_root() -> PathBuf {

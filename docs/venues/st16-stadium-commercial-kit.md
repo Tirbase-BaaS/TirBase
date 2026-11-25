@@ -4,11 +4,14 @@
 **Licence:** commercial / proprietary. **Repo:** closed. **Depends on:** ST-12
 gate HIL, ST-13 privacy, ST-14 ticketing connectors, ST-15 venue operations.
 
-ST-16 packages the stadium deliverables as a documents-only kit in
-[`commercial/stadium-kit/`](../../commercial/stadium-kit/README.md). It contains
+ST-16 packages the stadium deliverables as a documents-only kit in the private
+`Tirbase-BaaS/tirbase-commercial-venue` repository (`stadium-kit/`). It contains
 no source, no credential and no customer data, and is usable by an accredited
-integrator without repository access. The release gate is closed: both external
-reviews are pending and no archive may be released.
+integrator without repository access. The kit is not part of this repository:
+this repository carries only the open ST-12/ST-13 runtime, the ST-14/ST-15
+connector *interfaces* and the documentation of what the kit must contain. The
+release gate is closed: both external reviews are pending and no archive may be
+released.
 
 ## What the kit contains
 
@@ -38,11 +41,20 @@ reviews are pending and no archive may be released.
 
 ## Verification
 
+In this repository:
+
 ```bash
-python3 scripts/check-stadium-kit.py            # draft gate
-python3 scripts/check-stadium-kit.py --release  # fails while a review is pending
-python3 scripts/package-stadium-kit.py          # watermarked draft archive
-python3 scripts/package-stadium-kit.py --release  # refuses without both approvals
+python3 scripts/check-commercial-boundary.py   # the kit is not here
+```
+
+In the private `Tirbase-BaaS/tirbase-commercial-venue` repository
+(`stadium-kit/`, with `TIRBASE_OPEN_REPO` pointing at this checkout):
+
+```bash
+python3 gates/check-stadium-kit.py            # draft gate
+python3 gates/check-stadium-kit.py --release  # fails while a review is pending
+python3 gates/package-stadium-kit.py          # watermarked draft archive
+python3 gates/package-stadium-kit.py --release  # refuses without both approvals
 ```
 
 The gate checks required files, purity (no code, binary, media, executable bit,

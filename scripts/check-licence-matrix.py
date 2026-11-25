@@ -34,6 +34,11 @@ PRUNE_DIRS = {
     ".kiro",
     # Negative fixtures intentionally contain deliberately wrong manifests.
     "licence-fixtures",
+    # Proprietary trees live in private sibling repositories. If one is checked
+    # out inside this repo, it is not first-party open content and its
+    # `LicenseRef-Proprietary` manifests are not governed by this matrix.
+    "closed",
+    "commercial",
 }
 BACKTICK_RE = re.compile(r"`([^`]+)`")
 
@@ -63,6 +68,22 @@ def parse_matrix(licensing: Path) -> list[tuple[str, str, str]]:
     return rows
 
 
+def normalise_licence(value: object) -> str:
+    """A single SPDX identifier, or ``""`` when the manifest does not carry one.
+
+    Cargo permits a string or a table. A workspace-inherited licence resolves
+    through the workspace root, which this gate does not model, so it is
+    reported as missing rather than silently accepted.
+    """
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        text = value.get("text")
+        if isinstance(text, str):
+            return text.strip()
+    return ""
+
+
 def discover_crates(root: Path) -> dict[str, tuple[str, str]]:
     """Map crate directory (posix, relative) -> (package name, licence)."""
     crates: dict[str, tuple[str, str]] = {}
@@ -77,8 +98,8 @@ def discover_crates(root: Path) -> dict[str, tuple[str, str]]:
             # Virtual workspace manifest; members are checked individually.
             continue
         relative = manifest.parent.relative_to(root).as_posix()
-        licence = package.get("license")
-        crates[relative] = (package.get("name", relative), licence or "")
+        licence = normalise_licence(package.get("license"))
+        crates[relative] = (package.get("name", relative), licence)
     return crates
 
 

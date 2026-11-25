@@ -42,8 +42,20 @@ SPDX_RE = re.compile(r"SPDX-License-Identifier:\s*(\S+)")
 HEADER_WINDOW = 6
 
 
-def normalise_licence(value: str | None) -> str | None:
+def normalise_licence(value: object) -> str | None:
+    """Return a single SPDX identifier from a manifest ``license`` value.
+
+    Cargo allows either a string or a table (``{ workspace = true }`` /
+    ``{ file = "..." }``). A workspace-inherited value is resolved from the
+    workspace root by the caller; anything else that is not a plain string is
+    reported as ``None`` so the gate fails loudly instead of crashing.
+    """
     if value is None:
+        return None
+    if isinstance(value, dict):
+        text = value.get("text")
+        return text.strip() if isinstance(text, str) and text.strip() else None
+    if not isinstance(value, str):
         return None
     value = value.strip()
     # A manifest may use an SPDX expression; this gate's component matrix is

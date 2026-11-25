@@ -6,8 +6,8 @@ connector framework, ST-00 integrator and safety-case gate.
 
 ST-14 is delivered as **two separately sold connectors**, not open runtime code.
 Neither the source nor the product documentation is part of this repository: they
-live in the git-ignored `closed/venue-ticketing/` tree and ship from the private
-repository of the selling entity under
+live in the private `Tirbase-BaaS/tirbase-commercial-venue` repository
+(`venue-ticketing/`) and ship from the selling entity under
 [`LICENSING.md`](../../LICENSING.md).
 
 ## What the product does
@@ -35,16 +35,26 @@ closed Ticketmaster / Eventim connector (proprietary, sold per product)
                               AGPL-3.0-only venue/runtime crates
 ```
 
-`scripts/check-venue-ticketing.py` reads the closed `Cargo.lock` and fails on any
-first-party crate outside that Apache-2.0 surface, and on any `tirbase-venue*`
-runtime crate.
+`gates/check-venue-ticketing.py` in the private
+`Tirbase-BaaS/tirbase-commercial-venue` repository reads the closed `Cargo.lock`
+and fails on any first-party crate outside that Apache-2.0 surface, and on any
+`tirbase-venue*` runtime crate.
 
 ## Verification
 
+In this repository:
+
 ```bash
-python3 scripts/check-venue-ticketing.py            # repository gate
-python3 scripts/check-venue-ticketing.py --test     # + closed suite and both certifications
-python3 scripts/package-venue-ticketing.py          # refuses to package unless the gate passes
+python3 scripts/check-commercial-boundary.py        # no connector source here
+```
+
+In the private `Tirbase-BaaS/tirbase-commercial-venue` repository
+(`venue-ticketing/`, with `TIRBASE_OPEN_REPO` pointing at this checkout):
+
+```bash
+python3 gates/check-venue-ticketing.py            # repository gate
+python3 gates/check-venue-ticketing.py --test     # + closed suite and both certifications
+python3 gates/package-venue-ticketing.py          # refuses to package unless the gate passes
 ```
 
 On this development machine the closed suite reports 20 tests passing and two

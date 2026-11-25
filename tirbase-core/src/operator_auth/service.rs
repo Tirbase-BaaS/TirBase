@@ -9,6 +9,8 @@
 
 use std::sync::{Arc, Mutex};
 
+use zeroize::{Zeroize, ZeroizeOnDrop};
+
 use serde::{Deserialize, Serialize};
 use tirbase_types::identity::{
     AuthMethod, CapabilityScope, OperatorCapability, OperatorPermission, OperatorRole, PrincipalId,
@@ -187,6 +189,22 @@ impl std::fmt::Debug for OperatorAuthService {
             .finish_non_exhaustive()
     }
 }
+
+
+impl Zeroize for OperatorAuthService {
+    fn zeroize(&mut self) {
+        self.authority_private_key.zeroize();
+        self.authority_public_key.zeroize();
+    }
+}
+
+impl Drop for OperatorAuthService {
+    fn drop(&mut self) {
+        self.zeroize();
+    }
+}
+
+impl ZeroizeOnDrop for OperatorAuthService {}
 
 impl OperatorAuthService {
     /// Create a service over an existing store.

@@ -50,8 +50,10 @@ __pycache__/
 # Local planning documents (not published)
 docs/vertical-expansion-plan.local.md
 
-# Commercial/closed proprietary staging (never publish)
-closed/
+# NOTE: proprietary content is NOT staged in this repository and is NOT ignored
+# here. It lives in the private sibling repositories
+# (Tirbase-BaaS/tirbase-commercial-*), and scripts/check-commercial-boundary.py
+# fails CI if a `closed/` or `commercial/` directory reappears.
 
 # Build/package outputs
 dist/

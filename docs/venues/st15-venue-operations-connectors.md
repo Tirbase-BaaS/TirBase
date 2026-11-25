@@ -5,9 +5,9 @@
 connector framework, ST-00 integrator and safety-case gate.
 
 ST-15 is delivered as **seven separately sold connectors**. Neither the source nor
-the product documentation is part of this repository: they live in the git-ignored
-`closed/venue-operations/` tree and ship from the private repository of the
-selling entity under [`LICENSING.md`](../../LICENSING.md).
+the product documentation is part of this repository: they live in the private
+`Tirbase-BaaS/tirbase-commercial-venue` repository (`venue-operations/`) and ship
+from the selling entity under [`LICENSING.md`](../../LICENSING.md).
 
 | Product | Domain | Crate |
 |---|---|---|
@@ -59,10 +59,19 @@ closed access / BMS / CCTV / PA connector (proprietary, sold per product)
 
 ## Verification
 
+In this repository:
+
 ```bash
-python3 scripts/check-venue-operations.py            # repository gate
-python3 scripts/check-venue-operations.py --test     # + closed suite, seven certifications
-python3 scripts/package-venue-operations.py          # refuses to package unless the gate passes
+python3 scripts/check-commercial-boundary.py        # no connector source here
+```
+
+In the private `Tirbase-BaaS/tirbase-commercial-venue` repository
+(`venue-operations/`, with `TIRBASE_OPEN_REPO` pointing at this checkout):
+
+```bash
+python3 gates/check-venue-operations.py            # repository gate
+python3 gates/check-venue-operations.py --test     # + closed suite, seven certifications
+python3 gates/package-venue-operations.py          # refuses to package unless the gate passes
 ```
 
 On this development machine the closed suite reports 26 tests passing, one ignored

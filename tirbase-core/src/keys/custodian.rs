@@ -17,6 +17,8 @@
 use std::collections::BTreeMap;
 use std::sync::Mutex;
 
+use zeroize::{Zeroize, ZeroizeOnDrop};
+
 use ed25519_dalek::Signer;
 use secrecy::{ExposeSecret, Secret};
 use tirbase_types::DeviceSignature;
@@ -68,13 +70,22 @@ pub trait KeyCustodian: Send + Sync + std::fmt::Debug {
     fn zeroize(&self, key_id: &str, now: i64) -> Result<ZeroizeReceipt, KeyError>;
 }
 
-struct CustodialKey {
+pub(crate) struct CustodialKey {
     domain: KeyDomain,
     version: u32,
     public_key: [u8; 32],
     /// `None` once zeroized. `Secret` zeroizes the seed when dropped.
     seed: Option<Secret<[u8; 32]>>,
 }
+
+impl Zeroize for CustodialKey {
+    fn zeroize(&mut self) {
+        drop(self.seed.take());
+        self.public_key.zeroize();
+    }
+}
+
+impl ZeroizeOnDrop for CustodialKey {}
 
 /// Software custodian (HSM test double / development ceremony host).
 ///

@@ -31,6 +31,7 @@ pub mod cloud_queue;
 pub mod quorum;
 pub mod receipt;
 pub mod spatial;
+pub mod sync_backend;
 
 #[cfg(all(test, feature = "native"))]
 mod integration_tests;

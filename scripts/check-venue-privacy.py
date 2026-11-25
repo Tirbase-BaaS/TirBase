@@ -18,7 +18,6 @@ implemented, not just documented:
 from __future__ import annotations
 
 import csv
-import subprocess
 import sys
 from pathlib import Path
 
@@ -27,7 +26,6 @@ REGISTER = ROOT / "data" / "venue-privacy-register.csv"
 SCHEDULE = ROOT / "data" / "venue-retention-schedule.csv"
 RUNTIME = ROOT / "tirbase-venue-privacy" / "src" / "store.rs"
 TESTS = ROOT / "tirbase-venue-privacy" / "tests" / "st13_privacy.rs"
-KIT_CHECK = ROOT / "scripts" / "check-venue-compliance-kit.py"
 
 DOMAINS = {"ticket", "credential", "cctv", "access"}
 REGISTER_HEADER = [
@@ -199,18 +197,18 @@ def check_documents(errors: list[str]) -> None:
 
 
 def check_kit(errors: list[str]) -> None:
-    if not KIT_CHECK.is_file():
-        errors.append("missing scripts/check-venue-compliance-kit.py")
-        return
-    result = subprocess.run(
-        [sys.executable, str(KIT_CHECK)],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip().replace("\n", " | ")
-        errors.append(f"venue compliance kit failed: {detail}")
+    """The customer compliance kit is proprietary and lives in a private repo.
+
+    This repository carries only the runtime, the field register, the retention
+    schedule and the DPIA pack. If a kit tree reappears here the licence
+    boundary has been broken, so the gate fails.
+    """
+    for name in ("commercial", "closed"):
+        if (ROOT / name).exists():
+            errors.append(
+                f"{name}/ exists in the open repository; the customer compliance kit "
+                "belongs in Tirbase-BaaS/tirbase-commercial-venue"
+            )
 
 
 def main() -> int:
@@ -228,7 +226,8 @@ def main() -> int:
     print(
         "OK: venue privacy pack is complete "
         f"({len(rows)} fields, 4 DPIAs, sign-off recorded, "
-        "CCTV retention enforced by the runtime, kit validated)"
+        "CCTV retention enforced by the runtime, commercial kit delivered from "
+        "the private repository)"
     )
     return 0
 

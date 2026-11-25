@@ -387,6 +387,8 @@ mod zeroize_registry_tests {
 
     use super::did::StoredIdentity;
     use super::file_key_provider::{FileKeyProvider, InMemoryKeyProvider};
+    use crate::keys::custodian::CustodialKey;
+    use crate::operator_auth::service::OperatorAuthService;
     use crate::crdt::CrdtEngine;
     use crate::transport::MeshTransport;
 
@@ -394,9 +396,11 @@ mod zeroize_registry_tests {
     /// bytes, by type name.
     pub static ZEROIZE_ON_DROP_REGISTRY: &[&str] = &[
         "CrdtEngine",
+        "CustodialKey",
         "FileKeyProvider",
         "InMemoryKeyProvider",
         "MeshTransport",
+        "OperatorAuthService",
         "StoredIdentity",
         "EnrollmentService",
     ];
@@ -408,15 +412,19 @@ mod zeroize_registry_tests {
         // One assertion per registry entry. Adding an entry without an
         // assertion here fails `registry_entries_have_type_assertions`.
         assert_zeroize_on_drop::<CrdtEngine>();
+        assert_zeroize_on_drop::<CustodialKey>();
         assert_zeroize_on_drop::<FileKeyProvider>();
         assert_zeroize_on_drop::<InMemoryKeyProvider>();
         assert_zeroize_on_drop::<MeshTransport>();
+        assert_zeroize_on_drop::<OperatorAuthService>();
         assert_zeroize_on_drop::<StoredIdentity>();
 
         assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"CrdtEngine"));
+        assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"CustodialKey"));
         assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"MeshTransport"));
         assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"FileKeyProvider"));
         assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"InMemoryKeyProvider"));
+        assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"OperatorAuthService"));
         assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"StoredIdentity"));
     }
 
@@ -426,7 +434,7 @@ mod zeroize_registry_tests {
     fn registry_entries_have_type_assertions() {
         // Core types have compile-time assertions above; EnrollmentService lives
         // in tirbase-guard (cross-crate) and is asserted there.
-        assert_eq!(ZEROIZE_ON_DROP_REGISTRY.len(), 6);
+        assert_eq!(ZEROIZE_ON_DROP_REGISTRY.len(), 8);
         assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"EnrollmentService"));
     }
 
