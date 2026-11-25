@@ -223,7 +223,7 @@ proptest! {
         if envelope_amount <= 0 {
             prop_assert_eq!(
                 outcome.unwrap_err().envelope_code(),
-                Some(EnvelopeCode::InvalidAmount)
+                Some(EnvelopeCode::InvalidTotal)
             );
         } else if envelope_amount != intent_amount {
             prop_assert_eq!(
