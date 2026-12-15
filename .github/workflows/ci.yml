@@ -277,6 +277,13 @@ jobs:
         # or freshness scenario disappears.
         run: bash scripts/check-docs-claims.sh
 
+      - name: North Star doctrine and positioning gate (CLAIM-3.13)
+        # Verifies docs/northstar.md retains its doctrine sections, AGENTS.md and
+        # the PR template reference it, public docs do not reintroduce BaaS /
+        # generic sync-engine framing, and core crates carry no customer-stack
+        # dependencies (PostgreSQL, Supabase, Kafka, Redis).
+        run: bash scripts/check-northstar.sh
+
       - name: Venue privacy gate (ST-13)
         # Verifies the open field register, retention schedule, DPIA pack and
         # sign-off; cargo tests separately prove CCTV retention enforcement. The

@@ -1,6 +1,6 @@
 # Logistics Node Register Map (CLAIM-48.3)
 
-This pack is a **CRDT BaaS demo** (no Modbus actuation). The logistics node
+This pack is an **offline delta reconciliation demo** (no Modbus actuation). The logistics node
 exercises offline-first CRDT convergence and revocation handling rather than a
 physical actuator bus.
 

@@ -1,8 +1,11 @@
 # TirBase Documentation
 
-TirBase is an offline-first, local-first edge runtime and BaaS core designed to
-make critical edge nodes **safe to command, safe to update, and able to run
-autonomously**.
+TirBase is distributed trust and execution infrastructure for organizations
+operating across disconnected, intermittently connected, and independently
+administered environments. It is designed to make critical edge nodes
+**safe to command, safe to update, and able to run autonomously** — without
+requiring customers to replace their existing databases, applications, or
+infrastructure.
 
 This mdBook site (CLAIM-50.1, PV-17.2) provides:
 

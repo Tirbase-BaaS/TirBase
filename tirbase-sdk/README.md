@@ -1,6 +1,6 @@
 # @tirbase/sdk
 
-TypeScript SDK wrapping the WASM-compiled `tirbase-core` — offline-first, local-first BaaS with P2P mesh sync.
+TypeScript SDK wrapping the WASM-compiled `tirbase-core` — offline-capable local execution and P2P mesh sync for TirBase integrators.
 
 ## Installation
 

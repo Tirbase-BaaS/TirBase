@@ -5,6 +5,11 @@ contribution workflow, the Contributor Licence Agreement (CLA), the Developer
 Certificate of Origin (DCO) sign-off requirement, and the project's code-review
 process.
 
+Product and architecture doctrine lives in [`docs/northstar.md`](docs/northstar.md) —
+read it before proposing changes to scope, public interfaces, licensing, or positioning.
+Agent/contributor guidance and the pre-PR checklist are in [`AGENTS.md`](AGENTS.md) and
+[`.github/pull_request_template.md`](.github/pull_request_template.md).
+
 ---
 
 ## Table of Contents

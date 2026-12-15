@@ -1,6 +1,6 @@
-# Logistics Node Demo Pack (CRDT BaaS)
+# Logistics Node Demo Pack (Offline Delta Reconciliation)
 
-Demonstrates TirBase as an offline-first CRDT BaaS for a logistics node:
+Demonstrates TirBase offline delta reconciliation for a logistics node:
 revoked-author rejection and partition/rejoin convergence (CLAIM-48.3, PV-16.2).
 
 Pack source: `tirbase-demo/logistics-node/`.
