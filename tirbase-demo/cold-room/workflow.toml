@@ -1,7 +1,7 @@
 # Cold-room excursion workflow configuration (schema version 1, CC-13).
 #
 # Data only: editing a value here changes the workflow after a restart, without
-# rebuilding the gateway. Units follow docs/unit-registry.md (1 = degC); every
+# rebuilding the gateway. Units follow docs/architecture/unit-registry.md (1 = degC); every
 # temperature is expressed in 0.1 °C (exponent -1). Secrets never belong in this
 # file — the gateway refuses configs that name a password, token, or key.
 schema_version = 1

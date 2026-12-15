@@ -152,7 +152,7 @@ impl CommandRole {
 
 // ── Unit identifier ────────────────────────────────────────────────────────────
 
-/// Unit identifier — integer from docs/unit-registry.md, not a free string.
+/// Unit identifier — integer from docs/architecture/unit-registry.md, not a free string.
 /// `UnitId(0)` is reserved as unknown/dimensionless; the guard rejects it at Stage 10.
 pub type UnitId = u16;
 
@@ -350,7 +350,7 @@ impl DeviceSignature {
 // preserved for backward compatibility.
 
 /// Static [`UnitDescriptor`] constants for every unit defined in
-/// `docs/unit-registry.md` (initial set, IDs 1–12).
+/// `docs/architecture/unit-registry.md` (initial set, IDs 1–12).
 ///
 /// Unit IDs are **append-only**; never renumber or reuse an existing ID.
 /// The next available ID is **13**.

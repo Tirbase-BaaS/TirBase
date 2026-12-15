@@ -2,7 +2,7 @@
 
 ## Read first: the North Star
 
-[`docs/northstar.md`](docs/northstar.md) is the top-level product, architecture, and
+[`docs/programs/northstar.md`](docs/programs/northstar.md) is the top-level product, architecture, and
 engineering doctrine for this repository. Read it before proposing or implementing any
 change to product scope, architecture, public interfaces, positioning documentation,
 licensing, or the workspace layout.
@@ -35,7 +35,7 @@ Short version of the non-negotiables:
 ## Evaluate changes against the North Star
 
 Every major feature or architectural change should answer the ten questions in
-`docs/northstar.md` §10:
+`docs/programs/northstar.md` §10:
 
 1. Does it strengthen distributed trust, execution, continuity, or verifiability?
 2. Does it preserve compatibility with existing customer infrastructure?
@@ -53,8 +53,9 @@ explicitly (or choose the integration path instead). The pull request template c
 this checklist.
 
 Code and architecture work still needed for full alignment is tracked in
-[`docs/northstar-program.md`](docs/northstar-program.md). Check it before touching
+[`docs/programs/northstar-program.md`](docs/programs/northstar-program.md). Check it before touching
 workspace members, gateway routes, integration adapters, or SDK public surfaces.
+For the documentation folder layout, see [`docs/README.md`](docs/README.md).
 
 ## How enforcement works in this repository
 
@@ -68,4 +69,4 @@ workspace members, gateway routes, integration adapters, or SDK public surfaces.
   - `python3 scripts/check-commercial-boundary.py`
 - Local/private planning documents use the `*.local.md` suffix and are gitignored (for
   example `docs/vertical-expansion-plan.local.md`). Shared doctrine such as
-  `docs/northstar.md` stays tracked so every contributor and agent sees it.
+  `docs/programs/northstar.md` stays tracked so every contributor and agent sees it.

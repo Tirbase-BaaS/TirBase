@@ -6,7 +6,7 @@
 # missing field, an expired entry, or drift between this register and the
 # `[[licenses.exceptions]]` table in deny.toml.
 #
-# Process documentation: docs/licensing-exceptions.md
+# Process documentation: docs/compliance/licensing-exceptions.md
 
 [[exception]]
 id = "r-efi-lgpl-2.1"

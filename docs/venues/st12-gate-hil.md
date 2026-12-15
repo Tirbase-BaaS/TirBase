@@ -98,7 +98,7 @@ the committed digest no longer matches the code.
 
 The physical campaign uses the same six power stages, brownout points, fire
 input, watchdog and long-run cases on the bench in
-`docs/hil-lab-checklist.md`; capture PDU timestamps, boot/reconciliation logs,
+`docs/engineering/hil-lab-checklist.md`; capture PDU timestamps, boot/reconciliation logs,
 physical positions, and audit/event exports. See the evidence README for the
 step-by-step lab procedure. The bench approximates no physical quantities:
 actuator force, spring return, PSU hold-up, reader RF/OSDP interoperability and

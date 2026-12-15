@@ -17,7 +17,7 @@ fn required_env(name: &str) -> String {
     match env::var(name) {
         Ok(v) if !v.trim().is_empty() => v,
         _ => panic!(
-            "HIL hardware not configured: set {name} on a provisioned lab runner (see docs/hil-test-procedure.md). \
+            "HIL hardware not configured: set {name} on a provisioned lab runner (see docs/engineering/hil-test-procedure.md). \
              This test must not run on public CI or without real hardware."
         ),
     }

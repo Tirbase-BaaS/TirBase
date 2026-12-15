@@ -48,7 +48,7 @@ pub const MKT_TOLERANCE_C: f64 = 0.02;
 /// Exponent of the returned `FixedPointValue` (milli-degrees Celsius).
 pub const MKT_EXPONENT: i8 = -3;
 
-/// Unit id for degC (`docs/unit-registry.md`).
+/// Unit id for degC (`docs/architecture/unit-registry.md`).
 pub const MKT_UNIT_ID: u16 = 1;
 
 /// Lowest accepted sample temperature, in °C.

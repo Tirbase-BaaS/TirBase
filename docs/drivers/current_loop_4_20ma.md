@@ -26,7 +26,7 @@ I/O and no clock in the conversion path.
   every current within `0..=24_000` µA.
 - **Engineering span** maps 4 mA to `eng_min` and 20 mA to `eng_max`, expressed
   as mantissas at an exponent in `-9..=9` for a unit ID from the existing
-  registry (`docs/unit-registry.md`). Descending spans are allowed. Values
+  registry (`docs/architecture/unit-registry.md`). Descending spans are allowed. Values
   outside the 4–20 mA span clamp to the engineering endpoints.
 - Counts outside the calibration table extrapolate along the nearest segment
   first, then clamp to `0..=MAX_LOOP_UA` (24 mA). This keeps a disconnected

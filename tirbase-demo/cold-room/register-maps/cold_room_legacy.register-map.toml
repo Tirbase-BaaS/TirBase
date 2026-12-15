@@ -4,7 +4,7 @@
 # with a 32-bit temperature reading. Demonstrates that the pack's units and
 # parameter names are controller-independent: the profile binds to names and
 # unit ids, not to register numbers.
-#   1 = degC, 7 = boolean (docs/unit-registry.md).
+#   1 = degC, 7 = boolean (docs/architecture/unit-registry.md).
 device_class = "cold_room"
 
 [[register]]

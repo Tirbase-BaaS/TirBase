@@ -5,7 +5,7 @@ name: Remove-the-caller reverse proofs (CLAIM-3.1, F-02)
 # each entry builds and runs parts of the workspace three times.
 #
 # Sources of truth:
-#   docs/security-critical-callers.toml — claim, production snippet, mutation, test
+#   docs/security/security-critical-callers.toml — claim, production snippet, mutation, test
 #   scripts/reverse-proof.py           — baseline pass -> mutate -> expect fail -> restore
 #
 # A proof that still passes with the caller removed fails this workflow: that

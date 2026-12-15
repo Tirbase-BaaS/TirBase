@@ -24,7 +24,7 @@ A feature is **wired** only when **all five** conditions hold:
    disabled) and passes after the change. "It compiles" and "the code exists" are not evidence.
 4. **Runs in CI.** The test runs in a mandatory CI job with no `continue-on-error`, no `|| true`,
    and no `#[ignore]`.
-5. **Docs follow proof.** `README.md`, `CLAIMS.md`, `docs/traceability-matrix.md`,
+5. **Docs follow proof.** `README.md`, `CLAIMS.md`, `docs/architecture/traceability-matrix.md`,
    `tirbase-core/tests/README.md` and `properties.rs` annotations are updated only after the test
    proves the behaviour. A stale marker is a defect of its own.
 

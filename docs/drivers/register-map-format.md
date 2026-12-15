@@ -88,7 +88,7 @@ scale_exponent = -1
 offset_mantissa = 0
 offset_exponent = 0
 word_order = "big_endian"
-unit_id = 1 # docs/unit-registry.md (1 = degC)
+unit_id = 1 # docs/architecture/unit-registry.md (1 = degC)
 writable = false
 quantity = 1 # number of 16-bit registers
 ```

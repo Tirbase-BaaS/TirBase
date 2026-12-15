@@ -18,7 +18,7 @@
 //! Anything else is reported in [`MappedBundle::unsupported`] and left out of
 //! the document, so an unknown event never becomes a half-filled EPCIS event.
 //! Identifiers, times and the unsupported fields are documented in
-//! `docs/epcis-adapter.md`.
+//! `docs/connectors/epcis-adapter.md`.
 
 use serde_json::Value;
 

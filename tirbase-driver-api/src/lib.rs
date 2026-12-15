@@ -46,7 +46,7 @@
 //! ```
 //!
 //! Run the [`conformance`] harness from an integration test before submitting
-//! the driver. See `docs/driver-api.md` for the licence boundary, semver policy,
+//! the driver. See `docs/drivers/driver-api.md` for the licence boundary, semver policy,
 //! and submission process.
 
 #![deny(unsafe_code)]

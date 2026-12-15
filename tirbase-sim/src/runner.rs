@@ -38,7 +38,7 @@ const MAX_SEEDS_PER_SPEC: u64 = 4_096;
 pub struct ScenarioSpec {
     /// Catalog identifier, `S1`..`S35`.
     pub id: String,
-    /// Human-readable title (matches `docs/adversary-scenarios.md`).
+    /// Human-readable title (matches `docs/security/adversary-scenarios.md`).
     pub title: String,
     /// Number of seeds to execute for this scenario in one full run.
     pub seeds: u64,

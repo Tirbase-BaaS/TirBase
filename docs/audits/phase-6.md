@@ -19,7 +19,7 @@ Every row was traced against the repository; nothing was accepted on assertion. 
  definition site (`file:line`);
 2. resolves test identifiers in this order: a claim-named test (`claim_<task>`), a test
  named in the task entry, the closest test in a test file named in the task entry, then
- the test location committed in `docs/traceability-matrix.md` for the task's PV
+ the test location committed in `docs/architecture/traceability-matrix.md` for the task's PV
  requirement;
 3. records tasks with an open checkbox as `NOT IMPLEMENTED` or `BLOCKED` — never as verified.
 
@@ -49,10 +49,10 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 | 30.4 | Implement expand-then-contract rule: verify schema diff in shadow run — Expand adds ≥1 field and removes 0; Co… | PV-8.5a | `tirbase-core/src/migration/shadow.rs:17` | — | TRACED-CALLER |
 | 30.5 | Implement mid-execution cancellation at fuel-check boundaries; record QuarantineLog entry for in-progress tran… | PV-8.6 | `tirbase-core/src/migration/ (directory cited; no distinct call site named)` | — | TRACED-ARTIFACT |
 | 30.6 | Implement post-execution revocation check before committing shadow to primary: if transform author DID is revo… | PV-8.7 | `tirbase-core/src/migration/author_revocation.rs:10` | — | TRACED-CALLER |
-| 30.7 | Produce docs/RFC-tuf.md evaluating TUF adoption (RD-6 recorded: TUF metadata semantics adopted); include threat model,… | PV-8.8 | `docs/RFC-tuf.md:1` | — | TRACED-ARTIFACT |
+| 30.7 | Produce docs/adr/RFC-tuf.md evaluating TUF adoption (RD-6 recorded: TUF metadata semantics adopted); include threat model,… | PV-8.8 | `docs/adr/RFC-tuf.md:1` | — | TRACED-ARTIFACT |
 | 30.8 | Implement staged-rollout primitives for migrations and firmware: canary ring assignment (ring size 1–100 devic… | PV-8.9 | `tirbase-admin/src/cmd/rollout.rs:13` | — | TRACED-CALLER |
 | 30.9 | Implement gateway self-update and config rollback (RD-6 recorded; admin endpoint wired) | PV-11.6 | `tirbase-gateway/src/admin.rs` (`dispatch_self_update`)<br>`tirbase-gateway/src/main.rs` (controller wiring) | `tirbase-gateway/tests/self_update_admin.rs` (4 tests) | DONE |
-| 30.10 | Run TUF crate spike: evaluate tough or rust-tuf crate requiring injected TimeSource and gossip transport; veri… | PV-8.8, RD-6 | `docs/RFC-tuf.md:24`<br>`tirbase-core/src/traits.rs:50` (`TimeSource`) | — | TRACED-CALLER |
+| 30.10 | Run TUF crate spike: evaluate tough or rust-tuf crate requiring injected TimeSource and gossip transport; veri… | PV-8.8, RD-6 | `docs/adr/RFC-tuf.md:24`<br>`tirbase-core/src/traits.rs:50` (`TimeSource`) | — | TRACED-CALLER |
 | 30.11 | Scenarios S8 (malicious migration) and S36 (postcondition failure / shadow discard preserves pre-execution sta… | PV-12.5 | `tirbase-sim/src/scenarios/s8_malicious_migration.rs:10` | — | TRACED-CALLER |
 
 ## Gaps and open items

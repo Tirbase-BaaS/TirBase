@@ -73,7 +73,7 @@ def render(metadata: dict, project: str, version: str) -> str:
         "Apache-2.0. See LICENSING.md and LICENSE for the authoritative terms.",
         "",
         "Licence exceptions are recorded in licence-exceptions.toml and",
-        "documented in docs/licensing-exceptions.md.",
+        "documented in docs/compliance/licensing-exceptions.md.",
         "",
         "First-party components",
         "----------------------",

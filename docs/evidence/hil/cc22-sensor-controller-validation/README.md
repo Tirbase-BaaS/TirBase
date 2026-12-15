@@ -87,7 +87,7 @@ calibration count, the ledger entry count and the recomputed hash chain:
 
 This is the CC-22 acceptance condition “a power cut during a write does not corrupt
 calibration or ledger state”, exercised at the storage durability boundary, plus the
-physical PDU runs in `docs/hil-test-procedure.md` §3 at the device boundary.
+physical PDU runs in `docs/engineering/hil-test-procedure.md` §3 at the device boundary.
 
 ## 6. Long-run stability and fault injection
 
@@ -96,15 +96,15 @@ reads and Modbus RTU framing. Every 97th cycle injects a fault in rotation (bad 
 open loop, BLE link drop, corrupted RTU frame); a fault must be classified, a clean
 cycle must be in tolerance, and `clean + classified == cycles`. The case reports the
 worst DS18B20 error and a loop checksum so a drift or a silent value change is
-visible. Long-duration soak stays in `docs/soak-test-procedure.md`.
+visible. Long-duration soak stays in `docs/engineering/soak-test-procedure.md`.
 
 ## 7. Physical lab counterpart
 
-Run the same case list on the bench described in `docs/reference-hardware.md`,
+Run the same case list on the bench described in `docs/engineering/reference-hardware.md`,
 recording per case: instrument serial and certificate id, ambient temperature and
 humidity, vibration profile, PDU event timestamps, bus/PCAP traces, and the gateway
 commit SHA with config/profile hashes. Store the artifacts under
-`docs/evidence/hil/<YYYY-MM-DD>-<campaign-id>/` per `docs/hil-lab-checklist.md` §7
+`docs/evidence/hil/<YYYY-MM-DD>-<campaign-id>/` per `docs/engineering/hil-lab-checklist.md` §7
 and link the summary from `CLAIMS.md` CLAIM-52.6. Physical execution is commercial;
 the software bench above is the reproducible part of the same procedure.
 

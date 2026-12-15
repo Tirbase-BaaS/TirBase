@@ -160,7 +160,7 @@ pub struct PackManifest {
     pub workflow: Option<String>,
 }
 
-/// Adversary class the scenario belongs to (docs/adversary-scenarios.md).
+/// Adversary class the scenario belongs to (docs/security/adversary-scenarios.md).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum AdversaryClass {
     /// Out-of-envelope command.

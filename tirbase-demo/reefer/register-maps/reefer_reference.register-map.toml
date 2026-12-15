@@ -1,7 +1,7 @@
 # Reference reefer controller register map (pack format v1).
 #
 # Units are pinned per register and must match profiles/reefer.toml:
-#   1 = degC, 7 = boolean (docs/unit-registry.md).
+#   1 = degC, 7 = boolean (docs/architecture/unit-registry.md).
 # Scaling: engineering_value = (raw * scale_mantissa * 10^scale_exponent)
 #          + (offset_mantissa * 10^offset_exponent)
 #

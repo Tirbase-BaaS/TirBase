@@ -87,8 +87,8 @@ The committed report contains:
 ## 5. Physical lab execution
 
 The software bench is the reproducible part. A physical campaign uses the same
-case list on the bench in `docs/reference-hardware.md` and
-`docs/hil-lab-checklist.md`:
+case list on the bench in `docs/engineering/reference-hardware.md` and
+`docs/engineering/hil-lab-checklist.md`:
 
 1. Record controller, reader, turnstile and PDU model/serial/firmware; record the
    configuration and fail mode of every lane.

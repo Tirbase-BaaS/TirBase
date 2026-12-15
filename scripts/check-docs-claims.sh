@@ -38,39 +38,39 @@ require_heading() {
 }
 
 # CLAIM-3.4 — threat model sections.
-require_heading "docs/THREAT_MODEL.md" \
+require_heading "docs/security/THREAT_MODEL.md" \
   "asset" "actor" "trust boundar" "failure mode" "non-goal" \
   "residual risk" "out.of.scope" "non-goal" "owner.decision"
 
 # CLAIM-3.8 — system invariant catalogue INV-1 .. INV-16.
-require_file "docs/system-invariants.md"
-if [[ -f docs/system-invariants.md ]]; then
+require_file "docs/architecture/system-invariants.md"
+if [[ -f docs/architecture/system-invariants.md ]]; then
   for n in $(seq 1 16); do
-    grep -q "INV-$n\b" docs/system-invariants.md \
-      || fail "docs/system-invariants.md does not define INV-$n"
+    grep -q "INV-$n\b" docs/architecture/system-invariants.md \
+      || fail "docs/architecture/system-invariants.md does not define INV-$n"
   done
 fi
 
 # CLAIM-3.9 — every SecurityEvent category and reason code is catalogued.
-require_file "docs/security-event-catalog.md"
-if [[ -f docs/security-event-catalog.md ]]; then
-  grep -q "ReasonCode" docs/security-event-catalog.md \
-    || fail "docs/security-event-catalog.md does not enumerate reason codes"
-  grep -qiE "categor" docs/security-event-catalog.md \
-    || fail "docs/security-event-catalog.md does not enumerate event categories"
+require_file "docs/security/security-event-catalog.md"
+if [[ -f docs/security/security-event-catalog.md ]]; then
+  grep -q "ReasonCode" docs/security/security-event-catalog.md \
+    || fail "docs/security/security-event-catalog.md does not enumerate reason codes"
+  grep -qiE "categor" docs/security/security-event-catalog.md \
+    || fail "docs/security/security-event-catalog.md does not enumerate event categories"
 fi
 
 # CLAIM-3.10 — initial unit registry rows.
-require_file "docs/unit-registry.md"
-if [[ -f docs/unit-registry.md ]]; then
+require_file "docs/architecture/unit-registry.md"
+if [[ -f docs/architecture/unit-registry.md ]]; then
   for unit in degC Pa rpm bar kW percent boolean kPa m3h V A Hz; do
-    grep -q "\\b${unit}\\b" docs/unit-registry.md \
-      || fail "docs/unit-registry.md does not define unit '$unit'"
+    grep -q "\\b${unit}\\b" docs/architecture/unit-registry.md \
+      || fail "docs/architecture/unit-registry.md does not define unit '$unit'"
   done
 fi
 
 # CLAIM-3.12 — freshness policy documented and exercised in tirbase-sim.
-require_file "docs/freshness-policy.md"
+require_file "docs/architecture/freshness-policy.md"
 require_file "tirbase-sim/src/scenarios/s19_s23_s31_time.rs"
 if [[ -f tirbase-sim/src/scenarios/s19_s23_s31_time.rs ]]; then
   grep -q "FreshnessState::Unverified" tirbase-sim/src/scenarios/s19_s23_s31_time.rs \

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# check-northstar.sh — keep the repository aligned with docs/northstar.md (CLAIM-3.13).
+# check-northstar.sh — keep the repository aligned with docs/programs/northstar.md (CLAIM-3.13).
 #
 # Enforces:
-#   1. docs/northstar.md exists and still contains its core doctrine sections.
+#   1. docs/programs/northstar.md exists and still contains its core doctrine sections.
 #   2. AGENTS.md and the pull-request template exist and point at the North Star.
 #   3. Public positioning docs do not reintroduce BaaS / generic sync-engine framing.
 #   4. Core crates (tirbase-core, tirbase-guard) carry no customer-stack dependencies
@@ -28,15 +28,15 @@ require_file() {
 }
 
 # 1. North Star doctrine document and its required anchors.
-require_file "docs/northstar.md"
-if [[ -f "docs/northstar.md" ]]; then
+require_file "docs/programs/northstar.md"
+if [[ -f "docs/programs/northstar.md" ]]; then
   for heading in "Our Mission" "The Fundamental Product Principle" "What TirBase Must Not Become" "Final Principle"; do
-    if ! grep -qiE "^#{1,4}[[:space:]]+.*${heading}" docs/northstar.md; then
-      fail "docs/northstar.md is missing the '$heading' section"
+    if ! grep -qiE "^#{1,4}[[:space:]]+.*${heading}" docs/programs/northstar.md; then
+      fail "docs/programs/northstar.md is missing the '$heading' section"
     fi
   done
-  if ! grep -qF "Integrate, don't replace" docs/northstar.md; then
-    fail "docs/northstar.md is missing the 'Integrate, don't replace' principle"
+  if ! grep -qF "Integrate, don't replace" docs/programs/northstar.md; then
+    fail "docs/programs/northstar.md is missing the 'Integrate, don't replace' principle"
   fi
 fi
 
@@ -44,7 +44,7 @@ fi
 for f in "AGENTS.md" ".github/pull_request_template.md"; do
   require_file "$f"
   if [[ -f "$f" ]] && ! grep -q "northstar.md" "$f"; then
-    fail "$f does not reference docs/northstar.md"
+    fail "$f does not reference docs/programs/northstar.md"
   fi
 done
 

@@ -262,5 +262,5 @@ distribution boundaries before signing OEM contracts.
 Any departure from this matrix or the deny allowlist requires an entry in the
 machine-checked [`licence-exceptions.toml`](licence-exceptions.toml) with a
 named owner, reason, scope, and expiry. The process is documented in
-[`docs/licensing-exceptions.md`](docs/licensing-exceptions.md); the blocking
+[`docs/compliance/licensing-exceptions.md`](docs/compliance/licensing-exceptions.md); the blocking
 `Licence boundary (F-01)` workflow fails on an expired or incomplete entry.

@@ -49,8 +49,8 @@ No test was skipped, weakened, or `#[ignore]`d; no proptest case count changed.
 
 Source annotations scanned: all 35 `[Status: …]` markers in `README.md`, the `PARTIAL` statuses in
 `tirbase-core/tests/README.md`, the documented gaps in `tirbase-core/src/tests/properties.rs`,
-`CLAIMS.md` `Planned` rows, `docs/traceability-matrix.md`, and `docs/audits/*.md`.
-`docs/traceability-matrix.md` contains no `PARTIAL`/gap rows (it uses `VERIFIED-BY-TRACE` /
+`CLAIMS.md` `Planned` rows, `docs/architecture/traceability-matrix.md`, and `docs/audits/*.md`.
+`docs/architecture/traceability-matrix.md` contains no `PARTIAL`/gap rows (it uses `VERIFIED-BY-TRACE` /
 `TRACED-*`), so it contributes no inventory items; its audit annotations are covered in
 INV-45…INV-49.
 
@@ -129,7 +129,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 | ID | Claim | Current state | Evidence | WS |
 |----|-------|---------------|----------|----|
 | INV-48 | CLAIM-2.5 nightly `cargo-mutants` job | `wired` (claim row flipped to Proven) | `.github/workflows/nightly-mutants.yml` — job `cargo-mutants-nightly` (`cargo-mutants (guard, ledger, CRDT-validation)`), cron `0 2 * * *`, steps `Run cargo-mutants on tirbase-guard (CLAIM-2.5)` (`--package tirbase-guard`, incl. the Applied Effects Ledger) and `Run cargo-mutants on tirbase-core (CRDT modules) (CLAIM-2.5)` (`--file tirbase-core/src/crdt/`), each failing on surviving mutants and uploading the `mutants.out/` report as a 30-day artifact. `CLAIMS.md` CLAIM-2.5 now records this gate and `check-claims.sh` passes at 374 Proven rows. | 8 | WS8 |
-| INV-49 | CLAIM-3.4/3.8/3.9/3.10/3.12 (threat model, invariants, event catalog, unit registry, freshness) | `stale-docs` | the files and their CI checks exist (`docs/THREAT_MODEL.md`, `system-invariants.md`, `security-event-catalog.md`, `unit-registry.md`, `freshness-policy.md`); status not updated | 8 |
+| INV-49 | CLAIM-3.4/3.8/3.9/3.10/3.12 (threat model, invariants, event catalog, unit registry, freshness) | `stale-docs` | the files and their CI checks exist (`docs/security/THREAT_MODEL.md`, `system-invariants.md`, `security-event-catalog.md`, `unit-registry.md`, `freshness-policy.md`); status not updated | 8 |
 | INV-50 | CLAIM-4.2/4.5 `FixedPointValue` implementation + property tests | `stale-docs` | `tirbase-types/src/fixed_point.rs` + its property suite exist and run | 8 |
 | INV-51 | CLAIM-32.4 WAL checkpoint cadence untested | `under-proven` | constants + `spawn_wal_checkpoint_loop` exist; no cadence test | 4 |
 | INV-52 | CLAIM-52.1/52.2/52.3 HIL hardware claims | `hardware-blocked` | `hil_*.rs` tests are `#[ignore]` by design; RD-7 pending | — (external) |

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # check-security-event-catalog.sh — Security event catalog completeness check (CLAIM-3.9, PV-7.11)
 #
-# Parses docs/security-event-catalog.md to build the allowed set of
+# Parses docs/security/security-event-catalog.md to build the allowed set of
 # SecurityEventCategory variants and ReasonCode variants, then scans production
 # Rust source files for any `SecurityEventCategory::Variant` or
 # `ReasonCode::Variant` references not present in the catalog.
@@ -21,7 +21,7 @@
 
 set -euo pipefail
 
-CATALOG="${1:-docs/security-event-catalog.md}"
+CATALOG="${1:-docs/security/security-event-catalog.md}"
 
 # ---------------------------------------------------------------------------
 # Locate workspace root (the directory that contains the workspace Cargo.toml)

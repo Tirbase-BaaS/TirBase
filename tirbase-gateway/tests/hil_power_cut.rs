@@ -16,7 +16,7 @@ fn required_env(name: &str) -> String {
     match env::var(name) {
         Ok(v) if !v.trim().is_empty() => v,
         _ => panic!(
-            "HIL power-cut hardware not configured: set {name} (see docs/hil-test-procedure.md). \
+            "HIL power-cut hardware not configured: set {name} (see docs/engineering/hil-test-procedure.md). \
              Requires smart PDU and provisioned lab hardware; not for public CI."
         ),
     }

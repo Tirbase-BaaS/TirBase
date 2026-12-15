@@ -19,7 +19,7 @@ Every row was traced against the repository; nothing was accepted on assertion. 
  definition site (`file:line`);
 2. resolves test identifiers in this order: a claim-named test (`claim_<task>`), a test
  named in the task entry, the closest test in a test file named in the task entry, then
- the test location committed in `docs/traceability-matrix.md` for the task's PV
+ the test location committed in `docs/architecture/traceability-matrix.md` for the task's PV
  requirement;
 3. records tasks with an open checkbox as `NOT IMPLEMENTED` or `BLOCKED` — never as verified.
 
@@ -37,7 +37,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
 |---|---|---|---|---|---|
-| 41.1 | Create docs/RFC-verifier.md with all six required sections: Motivation, Scope and Exclusions, Trusted-Core Int… | PV-13 | `docs/RFC-verifier.md:8` | — | TRACED-ARTIFACT |
+| 41.1 | Create docs/adr/RFC-verifier.md with all six required sections: Motivation, Scope and Exclusions, Trusted-Core Int… | PV-13 | `docs/adr/RFC-verifier.md:8` | — | TRACED-ARTIFACT |
 
 ## Gaps and open items
 

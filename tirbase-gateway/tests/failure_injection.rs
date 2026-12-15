@@ -105,7 +105,7 @@ fn ioerr_maps_to_restricted_and_emits_storage_error() {
 
 #[test]
 fn torn_write_logical_dump_equivalence_procedure_is_automated_via_failpoints() {
-    // dm-flakey is a lab procedure (docs/failure-injection-catalog.md).
+    // dm-flakey is a lab procedure (docs/engineering/failure-injection-catalog.md).
     // Automated torn-write/crash consistency evidence: kill-at-step failpoints and
     // logical-dump equivalence checks in power_loss_restore.rs.
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/power_loss_restore.rs");

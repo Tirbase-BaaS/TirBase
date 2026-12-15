@@ -40,7 +40,7 @@
  tirbase-admin inspect-identities --identity /var/lib/tirbase/device-key.json --identity /var/lib/tirbase/device-key.json.bak
  ```
  Re-enroll/re-mint scoped tokens only after trust root/role registries and epoch posture are correct (`tirbase-admin enroll`, `tirbase-admin mint` within TTL limits).
-5. **If root/trust material or epoch integrity is impacted:** follow `docs/runbooks/restore.md` (epoch bump + LOCKDOWN re-entry) and `docs/root-ceremony.md` processes; do not silently rewind counters.
+5. **If root/trust material or epoch integrity is impacted:** follow `docs/runbooks/restore.md` (epoch bump + LOCKDOWN re-entry) and `docs/security/root-ceremony.md` processes; do not silently rewind counters.
 
 ## Post-revocation verification
 

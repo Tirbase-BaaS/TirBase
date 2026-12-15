@@ -1,4 +1,4 @@
-# Versioned pack manifest (pack format v1, docs/packaging.md).
+# Versioned pack manifest (pack format v1, docs/engineering/packaging.md).
 # A pack is data only: no executable code other than run.sh is permitted.
 schema_version = 1
 id = "cold-room"

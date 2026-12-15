@@ -17,7 +17,7 @@
 //! is implemented in ; it subscribes as a [`SecurityEventSink`].
 //!
 //! The allowed category and reason-code names are governed by
-//! `docs/security-event-catalog.md`; `scripts/check-security-event-catalog.sh`
+//! `docs/security/security-event-catalog.md`; `scripts/check-security-event-catalog.sh`
 //! fails CI if production code references a variant that is not catalogued.
 
 use std::sync::{Arc, RwLock};
@@ -90,7 +90,7 @@ impl std::str::FromStr for TimeSourceFlag {
 // ─── Category ────────────────────────────────────────────────────────────────
 
 /// Category of a [`SecurityEvent`] — matches the headings in
-/// `docs/security-event-catalog.md`.
+/// `docs/security/security-event-catalog.md`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub enum SecurityEventCategory {
     /// Command Guard accept/reject decisions (Stage 17).

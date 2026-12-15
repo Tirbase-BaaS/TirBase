@@ -2,9 +2,9 @@
 
 <!-- What changed and why? Link issues/specs. -->
 
-## North Star check (`docs/northstar.md` §10)
+## North Star check (`docs/programs/northstar.md` §10)
 
-- [ ] I read `docs/northstar.md` and this change is consistent with it.
+- [ ] I read `docs/programs/northstar.md` and this change is consistent with it.
 - [ ] This strengthens distributed trust, execution, continuity, or verifiability.
 - [ ] This preserves compatibility with existing customer infrastructure.
 - [ ] This does **not** require customers to replace an existing database, application, or system.

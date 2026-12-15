@@ -3,7 +3,7 @@
 #
 # Detects `pub` API items in the TirBase workspace that have no non-test
 # callers outside their own crate, then cross-references against the
-# allowlist in docs/orphan-api-allowlist.md.
+# allowlist in docs/architecture/orphan-api-allowlist.md.
 #
 # Usage:
 # bash scripts/check-orphan-api.sh
@@ -24,7 +24,7 @@
 # tirbase-gateway/tirbase-admin) for qualified paths, `use` imports and
 # parent-type references. Items never referenced by another crate are
 # orphan candidates.
-# 3. Cross-reference orphan candidates against docs/orphan-api-allowlist.md.
+# 3. Cross-reference orphan candidates against docs/architecture/orphan-api-allowlist.md.
 # Allowlisted items are approved orphans (skipped); others fail CI.
 # 4. Scan the allowlist for expired entries: if an entry's Expiry version
 # is <= the current workspace version, CI fails.
@@ -45,7 +45,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ALLOWLIST="${REPO_ROOT}/docs/orphan-api-allowlist.md"
+ALLOWLIST="${REPO_ROOT}/docs/architecture/orphan-api-allowlist.md"
 DOC_DIR="${REPO_ROOT}/target/doc"
 
 # Library crates with a public API manifest. These are the only crates whose
@@ -384,7 +384,7 @@ expired = [(f, e["expiry"]) for f, e in allowlist.items()
 
 # ── classify ──────────────────────────────────────────────────────────────────
 # An allowlist entry covers its exact FQN and every path nested under it (the
-# documented subtree semantics in docs/orphan-api-allowlist.md).
+# documented subtree semantics in docs/architecture/orphan-api-allowlist.md).
 def matching_entry(fqn):
     if fqn in allowlist:
         return fqn
@@ -421,12 +421,12 @@ if approved:
 if unapproved:
     print("\nFAIL [CLAIM-2.7]: Unapproved orphan pub items found.")
     print("  These items have no non-test callers outside their own crate and")
-    print("  are not listed in docs/orphan-api-allowlist.md.\n")
+    print("  are not listed in docs/architecture/orphan-api-allowlist.md.\n")
     for item in unapproved:
         print(f"  ORPHAN: {item}")
     print("\nResolve by:")
     print("  1. Adding a non-test caller in another crate, or")
-    print("  2. Adding the item to docs/orphan-api-allowlist.md with owner,")
+    print("  2. Adding the item to docs/architecture/orphan-api-allowlist.md with owner,")
     print("     justification, and a future expiry version.")
     FAIL = 1
 

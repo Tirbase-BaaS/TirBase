@@ -27,7 +27,7 @@
     {
       "type": "text",
       "title": "TirBase verticals",
-      "description": "One dashboard for the operator console and F-08 vertical API. SLOs are documented in docs/observability.md.",
+      "description": "One dashboard for the operator console and F-08 vertical API. SLOs are documented in docs/operations/observability.md.",
       "gridPos": { "h": 4, "w": 24, "x": 0, "y": 0 },
       "id": 1,
       "options": { "mode": "markdown", "content": "### Cold chain · POS · Venues\n\nMetrics are bounded by `vertical` and `kind`; no tenant, object id, PAN or location is ever a label. Logs are redacted before they reach stderr, and traces are exported when `TIRBASE_TRACE_EXPORT_PATH` is set." }

@@ -67,7 +67,7 @@ pub struct FixedPointValue {
     pub mantissa: i64,
     /// Power-of-ten exponent: value = `mantissa × 10^exponent`.
     pub exponent: i8,
-    /// Unit identifier (from `docs/unit-registry.md`).
+    /// Unit identifier (from `docs/architecture/unit-registry.md`).
     pub unit_id: UnitId,
 }
 
@@ -284,7 +284,7 @@ fn scale_to_i128(mantissa: i64, src_exp: i8, dst_exp: i8) -> Result<i128, FixedP
         .ok_or(FixedPointError::OverflowOnConversion)
 }
 
-// ── Unit ID constants (docs/unit-registry.md) ────────────────────────────────
+// ── Unit ID constants (docs/architecture/unit-registry.md) ────────────────────────────────
 
 /// Reserved — unknown / dimensionless. MUST NOT be used for physical quantities.
 /// Any command with `unit_id == UNIT_UNKNOWN` for a typed parameter is rejected at Stage 10.
@@ -339,7 +339,7 @@ pub struct UnitDescriptor {
     pub dimension: &'static str,
 }
 
-/// Static table of all registered unit descriptors (mirrors `docs/unit-registry.md`).
+/// Static table of all registered unit descriptors (mirrors `docs/architecture/unit-registry.md`).
 pub const UNIT_DESCRIPTORS: &[UnitDescriptor] = &[
     UnitDescriptor {
         id: UNIT_UNKNOWN,

@@ -253,7 +253,7 @@ jobs:
       - name: Run orphan pub-API check (CLAIM-2.7)
         # Generates rustdoc JSON for each library crate using nightly, then
         # identifies `pub` items with no non-test callers outside their own crate.
-        # Items in docs/orphan-api-allowlist.md are approved orphans (skipped).
+        # Items in docs/architecture/orphan-api-allowlist.md are approved orphans (skipped).
         # Any item past its expiry version in the allowlist also fails CI.
         run: bash scripts/check-orphan-api.sh
 
@@ -278,7 +278,7 @@ jobs:
         run: bash scripts/check-docs-claims.sh
 
       - name: North Star doctrine and positioning gate (CLAIM-3.13)
-        # Verifies docs/northstar.md retains its doctrine sections, AGENTS.md and
+        # Verifies docs/programs/northstar.md retains its doctrine sections, AGENTS.md and
         # the PR template reference it, public docs do not reintroduce BaaS /
         # generic sync-engine framing, and core crates carry no customer-stack
         # dependencies (PostgreSQL, Supabase, Kafka, Redis).
@@ -329,7 +329,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Check security event catalog completeness (CLAIM-3.9)
-        # scripts/check-security-event-catalog.sh parses docs/security-event-catalog.md
+        # scripts/check-security-event-catalog.sh parses docs/security/security-event-catalog.md
         # to extract all known (SecurityEventCategory, ReasonCode) pairs, then scans
         # production Rust source under tirbase-core/src/, tirbase-guard/src/,
         # tirbase-gateway/src/, tirbase-drivers/src/, and tirbase-admin/src/ for any
@@ -353,10 +353,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Check system invariants catalog and InvariantChecker wiring (PV-23.1/PV-23.2)
-        # Fails if docs/system-invariants.md is missing any INV-1..INV-16 row or
+        # Fails if docs/architecture/system-invariants.md is missing any INV-1..INV-16 row or
         # if tirbase-sim/src/invariants.rs (InvariantChecker) is missing or does
         # not reference every INV. Removing any INV-N entry must fail CI (17.1-17.8).
-        run: bash scripts/check-system-invariants.sh docs/system-invariants.md
+        run: bash scripts/check-system-invariants.sh docs/architecture/system-invariants.md
 
   clippy-no-direct-clock:
     name: clippy — no direct clock calls (CLAIM-5.5, CLAIM-5.6)

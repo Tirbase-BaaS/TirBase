@@ -1,7 +1,7 @@
 # Reference GDP room controller register map (pack format v1, CC-10).
 #
 # Units are pinned per register and must match the profiles:
-#   1 = degC, 6 = percent, 7 = boolean (docs/unit-registry.md).
+#   1 = degC, 6 = percent, 7 = boolean (docs/architecture/unit-registry.md).
 # Scaling: engineering_value = (raw * scale_mantissa * 10^scale_exponent)
 #          + (offset_mantissa * 10^offset_exponent)
 #

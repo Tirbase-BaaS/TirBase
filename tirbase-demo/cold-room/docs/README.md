@@ -32,7 +32,7 @@ single launcher `run.sh`; `scripts/check-pack-purity.py` enforces that, and
   committed with a test-fixture signature and must be re-signed by an offline
   PolicyAuthority key before production use.
 
-Parameters (units per `docs/unit-registry.md`):
+Parameters (units per `docs/architecture/unit-registry.md`):
 
 | Parameter | Unit | Envelope |
 | --- | --- | --- |

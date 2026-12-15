@@ -22,7 +22,7 @@ dispatched to sandboxed driver processes over guard-owned channels.
 
 ## Evidence and traceability
 
-- Security/behavior claims: [`CLAIMS.md`](../../CLAIMS.md)
-- Adversary scenarios: [`docs/adversary-scenarios.md`](../../adversary-scenarios.md)
-- System invariants: [`docs/system-invariants.md`](../../system-invariants.md)
-- Threat model: [`docs/THREAT_MODEL.md`](../../THREAT_MODEL.md)
+- Security/behavior claims: [`CLAIMS.md`](../../../CLAIMS.md)
+- Adversary scenarios: [`docs/security/adversary-scenarios.md`](../../security/adversary-scenarios.md)
+- System invariants: [`docs/architecture/system-invariants.md`](../../architecture/system-invariants.md)
+- Threat model: [`docs/security/THREAT_MODEL.md`](../../security/THREAT_MODEL.md)

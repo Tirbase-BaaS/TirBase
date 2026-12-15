@@ -5,7 +5,7 @@ contribution workflow, the Contributor Licence Agreement (CLA), the Developer
 Certificate of Origin (DCO) sign-off requirement, and the project's code-review
 process.
 
-Product and architecture doctrine lives in [`docs/northstar.md`](docs/northstar.md) —
+Product and architecture doctrine lives in [`docs/programs/northstar.md`](docs/programs/northstar.md) —
 read it before proposing changes to scope, public interfaces, licensing, or positioning.
 Agent/contributor guidance and the pre-PR checklist are in [`AGENTS.md`](AGENTS.md) and
 [`.github/pull_request_template.md`](.github/pull_request_template.md).
@@ -153,7 +153,7 @@ git rebase --signoff HEAD~<N>
 
 5. **Write tests.** New behaviour must be covered by at least one integration test
    (two real `CoreHandle` instances, the gateway binary, or the SDK). See
-   `docs/RFC-workspace.md` for the crate responsibilities and test-level guidance.
+   `docs/adr/RFC-workspace.md` for the crate responsibilities and test-level guidance.
 
 6. **Sign the CLA and sign off all commits.** Sign the [CLA](CLA.md) on your
    first pull request, and use `git commit -s` for every commit (see the DCO

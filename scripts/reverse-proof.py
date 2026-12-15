@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Remove-the-caller negative proofs for security-critical claims.
 
-Reads `docs/security-critical-callers.toml`. For each proof:
+Reads `docs/security/security-critical-callers.toml`. For each proof:
 
 1. runs the cited test on the unmodified tree and requires it to PASS;
 2. replaces the production wiring snippet with the proof's mutation and

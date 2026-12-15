@@ -35,5 +35,5 @@ jobs:
         with:
           name: soak-nightly-${{ github.run_id }}
           path: |
-            docs/soak-test-procedure.md
+            docs/engineering/soak-test-procedure.md
           if-no-files-found: warn

@@ -2,7 +2,7 @@
 
 //! Adversarial scenario implementations (39.4, PV-12.4, PV-12.8).
 //!
-//! Every scenario in `docs/adversary-scenarios.md` (S1–S35) is registered here
+//! Every scenario in `docs/security/adversary-scenarios.md` (S1–S35) is registered here
 //! and executed by [`crate::runner::ScenarioRunner`] from
 //! `tirbase-sim/scenarios/S*.toml`.
 //!

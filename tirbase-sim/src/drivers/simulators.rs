@@ -5,7 +5,7 @@
 //! These types are lightweight in-repo stand-ins used by `tirbase-sim` scenarios and
 //! documentation. Full protocol fidelity (BACnet stack, BLE GATT peripheral, real ESC/POS
 //! binary streams, etc.) may live in external lab harnesses; record the harness ID in
-//! `docs/hil-lab-checklist.md` evidence manifests.
+//! `docs/engineering/hil-lab-checklist.md` evidence manifests.
 //!
 //! | Kind | Intended use |
 //! |------|----------------|

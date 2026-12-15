@@ -4,7 +4,7 @@
 This replaces the old STATE-INVENTORY marker check: instead of trusting
 hand-written markers, the gate derives the list from the source itself.  Every
 named-field `struct` in production code must have a row in
-`docs/state-inventory.md` that names both the struct and its file.
+`docs/architecture/state-inventory.md` that names both the struct and its file.
 
 Usage:
     python3 scripts/state_inventory_scan.py --check [INVENTORY_PATH]
@@ -300,14 +300,14 @@ def write(inventory_path: Path, structs: list[StatefulStruct]) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--check", nargs="?", const="docs/state-inventory.md", metavar="PATH")
-    mode.add_argument("--write", nargs="?", const="docs/state-inventory.md", metavar="PATH")
+    mode.add_argument("--check", nargs="?", const="docs/architecture/state-inventory.md", metavar="PATH")
+    mode.add_argument("--write", nargs="?", const="docs/architecture/state-inventory.md", metavar="PATH")
     mode.add_argument("--list", action="store_true")
     parser.add_argument(
         "inventory",
         nargs="?",
-        default="docs/state-inventory.md",
-        help="inventory document path (default: docs/state-inventory.md)",
+        default="docs/architecture/state-inventory.md",
+        help="inventory document path (default: docs/architecture/state-inventory.md)",
     )
     args = parser.parse_args()
 

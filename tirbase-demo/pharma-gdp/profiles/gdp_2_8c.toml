@@ -6,7 +6,7 @@
 # what lets the pack tell a transient excursion (accepted, held) apart from
 # cumulative drift (refused by the drift window, rejected).
 #
-# Units follow docs/unit-registry.md: 1 = degC, 6 = percent, 7 = boolean.
+# Units follow docs/architecture/unit-registry.md: 1 = degC, 6 = percent, 7 = boolean.
 # Committed test-fixture signature (PolicyAuthority seed [0x47; 32],
 # did:key:z6Mkuhai1adkd5vSGvB99B2ezAUuZtfCf3zoYRN1ZM3XU2kQ); production deployments
 # must replace it with an offline-ceremony PA-signed profile.

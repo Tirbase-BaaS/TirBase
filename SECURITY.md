@@ -129,7 +129,7 @@ We ask reporters to:
 
 ## Security Architecture References
 
-- `docs/THREAT_MODEL.md` — full threat model including assets, actors, failure modes, and
+- `docs/security/THREAT_MODEL.md` — full threat model including assets, actors, failure modes, and
  non-goals.
 - `CLAIMS.md` — machine-readable registry of security and correctness claims, each linked to a
  passing integration test.
@@ -138,6 +138,6 @@ We ask reporters to:
 ---
 
 *This policy follows the [coordinated vulnerability disclosure](https://vuls.cert.org/confluence/display/CVD/Executive+Summary) model recommended by CERT/CC.*
-- `docs/SECURITY_PROGRAM.md` — F-12 security programme (vertical threat models, STRIDE/LINDDUN analysis, fuzz coverage, secure update/SBOM/CVE/advisory process, secrets/supply-chain review).
-- `docs/pentest-scope.md` — penetration test scope (failure modes 1/2/5) and expectations.
-- `docs/security-findings.md` — remediation tracker (external crypto review / pentest findings).
+- `docs/security/SECURITY_PROGRAM.md` — F-12 security programme (vertical threat models, STRIDE/LINDDUN analysis, fuzz coverage, secure update/SBOM/CVE/advisory process, secrets/supply-chain review).
+- `docs/security/pentest-scope.md` — penetration test scope (failure modes 1/2/5) and expectations.
+- `docs/security/security-findings.md` — remediation tracker (external crypto review / pentest findings).

@@ -41,7 +41,7 @@ Not re-run in this pass: `cargo test -p tirbase-core --features native`, the rea
 - **Removed the per-receiver RGA override in `crdt/verify.rs`** (WS8, `ec509f4`). The override rewrote a receiving peer's list order to put the incoming element first whenever the incoming Delta had the higher Lamport clock. That rule is applied only on the receiving side, so after both peers had merged each had applied it in a different direction and the lists could never converge. `verify` now records the prediction mismatch (`report.divergences += 1`) and logs `[CRDT] RGA DIVERGENCE … preserving Automerge-convergent order (no override)`, letting the Automerge merge result stand. The new convergence test `api::real_mesh_tests::two_devices_concurrent_list_insertions_preserved_over_real_mesh` covers the concurrent-insert case that this override used to break.
 - Per-table Automerge documents and table-scoped compaction landed in **WS7**, commit `19bcca0` (same content as the pre-rewrite `cb9ed1b`) — not in WS8. WS8's `crdt/mod.rs` change builds on them (list storage and `parity_state_bytes` per table).
 - Added `tests::properties::prop_20_sequence_covers_renewal_and_termination_events` and reconciled the `properties.rs` gap annotations for Properties 1, 2/3/4, 5/14 and 20.
-- Reconciled `README.md`, `CLAIMS.md` (CLAIM-G1.11 plus CLAIM-59.1–59.7), `docs/traceability-matrix.md` and `tirbase-core/tests/README.md` to the now-proven status.
+- Reconciled `README.md`, `CLAIMS.md` (CLAIM-G1.11 plus CLAIM-59.1–59.7), `docs/architecture/traceability-matrix.md` and `tirbase-core/tests/README.md` to the now-proven status.
 
 ## Reverse-proof matrix
 

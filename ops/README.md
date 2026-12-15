@@ -27,5 +27,5 @@ permissively licensed artifact.
 5. Where available, run `promtool check rules ops/prometheus/rules/*.yml` and
    `amtool check-config ops/alertmanager/alertmanager.yml` before rollout.
 
-See [`docs/observability.md`](../docs/observability.md) for the SLO table,
+See [`docs/operations/observability.md`](../docs/operations/observability.md) for the SLO table,
 metric/log/trace contract, redaction rules and canary guarantees.

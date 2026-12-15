@@ -5,7 +5,7 @@
 //! The ledger stores authenticated-time estimates as Unix seconds. EPCIS wants
 //! RFC 3339 date-times with a zone offset. The adapter renders every timestamp
 //! in UTC (`+00:00`) because the ledger does not record a local offset; see
-//! `docs/epcis-adapter.md`, "Time and timezone".
+//! `docs/connectors/epcis-adapter.md`, "Time and timezone".
 
 /// Render Unix seconds as `YYYY-MM-DDTHH:MM:SS.000Z`.
 pub fn rfc3339_utc(epoch_seconds: i64) -> String {

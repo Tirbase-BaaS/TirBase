@@ -19,7 +19,7 @@ Every row was traced against the repository; nothing was accepted on assertion. 
  definition site (`file:line`);
 2. resolves test identifiers in this order: a claim-named test (`claim_<task>`), a test
  named in the task entry, the closest test in a test file named in the task entry, then
- the test location committed in `docs/traceability-matrix.md` for the task's PV
+ the test location committed in `docs/architecture/traceability-matrix.md` for the task's PV
  requirement;
 3. records tasks with an open checkbox as `NOT IMPLEMENTED` or `BLOCKED` — never as verified.
 
@@ -62,7 +62,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 | 21.5 | Create single_writer_leases table in primary.db via the migration framework ; release all leases at… | PV-5.8 | `tirbase-gateway/src/main.rs:62` | `tirbase-gateway/tests/lease_ops.rs:126` (`claim_21_5_release_all_at_boot`) | VERIFIED-BY-TRACE |
 | 21.6 | Add SingleWriterLease property test (P9): at most one issuer holds the lease for any given target at any point… | PV-5.8 | `tirbase-guard/tests/time_ratchet_property.rs:1` | — | TRACED-CALLER |
 | 21.7 | Create drift_rate_history table via the migration framework  for dwell and min-off-time enforcement… | PV-4.7 | `tirbase-guard/src/guard.rs:249` (`admit`) | — | TRACED-CALLER |
-| 21.8 | Create docs/EFFECT_SEMANTICS.md: at-least-once delivery with idempotent declarative effects, Unknown entry sem… | PV-5.10, PV-5.12 | `docs/EFFECT_SEMANTICS.md:1` | — | TRACED-ARTIFACT |
+| 21.8 | Create docs/architecture/EFFECT_SEMANTICS.md: at-least-once delivery with idempotent declarative effects, Unknown entry sem… | PV-5.10, PV-5.12 | `docs/architecture/EFFECT_SEMANTICS.md:1` | — | TRACED-ARTIFACT |
 | 21.9 | Implement Unknown-entry blocking: when the Applied_Effects_Ledger contains an Unknown entry for a target, reje… | PV-5.11 | `tirbase-guard/src/guard.rs:249` (`admit`) | `tirbase-gateway/tests/runtime_wiring.rs:159` (`claim_21_9_unknown_target_blocks_then_operator_clear_unblocks_runtime`) | VERIFIED-BY-TRACE |
 | 21.10 | Implement dwell and min-off interlock enforcement in Stage 13: before accepting a ParameterKind::Range command… | PV-4.7 | `tirbase-guard/src/guard.rs:249` (`admit`) | `tirbase-gateway/tests/single_writer.rs:269` (`claim_21_10_stage13_dwell_interlock_rejects`) | VERIFIED-BY-TRACE |
 | 21.11 | Implement ParameterKind::Enum and ParameterKind::Bool enforcement in Stage 10: for Enum parameters, verify cmd… | PV-4.5 | `tirbase-guard/src/guard.rs:249` (`admit`) | `tirbase-gateway/tests/single_writer.rs:174` (`claim_21_11_stage10_enum_and_bool_reject_value_invalid`) | VERIFIED-BY-TRACE |

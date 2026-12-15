@@ -2,7 +2,7 @@
 # check-system-invariants.sh — System invariants catalog completeness check
 # (CLAIM-17.1..CLAIM-17.8, PV-23.1, PV-23.2).
 #
-# Fails if docs/system-invariants.md is missing any INV-1 through INV-16
+# Fails if docs/architecture/system-invariants.md is missing any INV-1 through INV-16
 # registration row, or if the tirbase-sim InvariantChecker production caller
 # is missing. This is the CI catalog check referenced by wiring
 # mutation checks: removing any INV-N entry from system-invariants.md must
@@ -11,7 +11,7 @@
 # Usage: bash scripts/check-system-invariants.sh [CATALOG_PATH]
 set -euo pipefail
 
-CATALOG="${1:-docs/system-invariants.md}"
+CATALOG="${1:-docs/architecture/system-invariants.md}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${WORKSPACE_ROOT}"
@@ -54,4 +54,4 @@ if [[ "$fail" -ne 0 ]]; then
   exit 1
 fi
 
-echo "OK: docs/system-invariants.md registers INV-1..INV-16 and tirbase-sim InvariantChecker references each check."
+echo "OK: docs/architecture/system-invariants.md registers INV-1..INV-16 and tirbase-sim InvariantChecker references each check."

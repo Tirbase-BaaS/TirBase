@@ -15,7 +15,7 @@ signature_hex = "a9bde1636964509576e4e9d726c71444e13a0532d40b2e7403c823aa4e703ee
 
 [[parameters]]
 name = "temperature_setpoint_c"
-unit_id = 1          # degC (docs/unit-registry.md)
+unit_id = 1          # degC (docs/architecture/unit-registry.md)
 canonical_exponent = -1
 max_rate_per_sec = { mantissa = 5, exponent = -1, unit_id = 1 } # 0.5 °C/s rate-of-change limit
 dwell_secs = 30

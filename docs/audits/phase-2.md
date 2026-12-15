@@ -19,7 +19,7 @@ Every row was traced against the repository; nothing was accepted on assertion. 
  definition site (`file:line`);
 2. resolves test identifiers in this order: a claim-named test (`claim_<task>`), a test
  named in the task entry, the closest test in a test file named in the task entry, then
- the test location committed in `docs/traceability-matrix.md` for the task's PV
+ the test location committed in `docs/architecture/traceability-matrix.md` for the task's PV
  requirement;
 3. records tasks with an open checkbox as `NOT IMPLEMENTED` or `BLOCKED` — never as verified.
 
@@ -94,14 +94,14 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 | 16.2 | Create challenge_nonces table in primary.db | PV-22.3 | `tirbase-gateway/src/db/challenge_nonces.rs:14` | `tirbase-gateway/tests/challenge_nonce.rs:326` (`claim_16_2_sqlite_store_persists_and_bootstraps_required_fields`) | VERIFIED-BY-TRACE |
 | 16.3 | Add GET /admin/challenge/{target}/{param} endpoint: issues nonce when FreshnessState::Unverified and param has… | PV-22.3 | `tirbase-gateway/src/admin.rs:27` | `tirbase-gateway/tests/challenge_nonce.rs:176` (`claim_16_3_admin_challenge_issues_only_for_unverified_critical_param`) | VERIFIED-BY-TRACE |
 | 16.4 | Add per-device nonce rate limit; implement adversary scenario S32 (challenge-nonce flooding attack) | PV-22.3 | `tirbase-gateway/src/admin.rs:27` | `tirbase-gateway/tests/challenge_nonce.rs:235` (`claim_16_4_s32_challenge_nonce_flood_rate_limited`) | VERIFIED-BY-TRACE |
-| 17.1 | Register INV-1 in docs/system-invariants.md with test ID pointing at the tirbase-sim tick check; verify tirbas… | PV-23.2 | `docs/system-invariants.md:74`<br>`tirbase-sim/src/invariants.rs:247` (`InvariantChecker`) | — | TRACED-CALLER |
-| 17.2 | Register INV-2 in docs/system-invariants.md with test ID; verify tirbase-sim calls the INV-2 check | PV-23.2 | `docs/system-invariants.md:16` | — | TRACED-ARTIFACT |
-| 17.3 | Register INV-3 in docs/system-invariants.md with test ID; verify tirbase-sim calls the INV-3 check | PV-23.2 | `docs/system-invariants.md:16` | — | TRACED-ARTIFACT |
-| 17.4 | Register INV-4 in docs/system-invariants.md with test ID; verify tirbase-sim calls the INV-4 check | PV-23.2 | `docs/system-invariants.md:16` | — | TRACED-ARTIFACT |
-| 17.5 | Register INV-5 in docs/system-invariants.md with test ID; verify tirbase-sim calls the INV-5 check | PV-23.2 | `docs/system-invariants.md:16` | — | TRACED-ARTIFACT |
-| 17.6 | Register INV-6 in docs/system-invariants.md with test ID; verify tirbase-sim calls the INV-6 check | PV-23.2 | `docs/system-invariants.md:56` | — | TRACED-ARTIFACT |
-| 17.7 | Register INV-7 in docs/system-invariants.md with test ID; verify tirbase-sim calls the INV-7 check | PV-23.2 | `docs/system-invariants.md:16` | — | TRACED-ARTIFACT |
-| 17.8 | Register INV-8 through INV-16 in docs/system-invariants.md with test IDs; verify tirbase-sim calls each check;… | PV-23.2 | `docs/system-invariants.md:24`<br>`tirbase-sim/src/invariants.rs:247` (`InvariantChecker`) | — | TRACED-CALLER |
+| 17.1 | Register INV-1 in docs/architecture/system-invariants.md with test ID pointing at the tirbase-sim tick check; verify tirbas… | PV-23.2 | `docs/architecture/system-invariants.md:74`<br>`tirbase-sim/src/invariants.rs:247` (`InvariantChecker`) | — | TRACED-CALLER |
+| 17.2 | Register INV-2 in docs/architecture/system-invariants.md with test ID; verify tirbase-sim calls the INV-2 check | PV-23.2 | `docs/architecture/system-invariants.md:16` | — | TRACED-ARTIFACT |
+| 17.3 | Register INV-3 in docs/architecture/system-invariants.md with test ID; verify tirbase-sim calls the INV-3 check | PV-23.2 | `docs/architecture/system-invariants.md:16` | — | TRACED-ARTIFACT |
+| 17.4 | Register INV-4 in docs/architecture/system-invariants.md with test ID; verify tirbase-sim calls the INV-4 check | PV-23.2 | `docs/architecture/system-invariants.md:16` | — | TRACED-ARTIFACT |
+| 17.5 | Register INV-5 in docs/architecture/system-invariants.md with test ID; verify tirbase-sim calls the INV-5 check | PV-23.2 | `docs/architecture/system-invariants.md:16` | — | TRACED-ARTIFACT |
+| 17.6 | Register INV-6 in docs/architecture/system-invariants.md with test ID; verify tirbase-sim calls the INV-6 check | PV-23.2 | `docs/architecture/system-invariants.md:56` | — | TRACED-ARTIFACT |
+| 17.7 | Register INV-7 in docs/architecture/system-invariants.md with test ID; verify tirbase-sim calls the INV-7 check | PV-23.2 | `docs/architecture/system-invariants.md:16` | — | TRACED-ARTIFACT |
+| 17.8 | Register INV-8 through INV-16 in docs/architecture/system-invariants.md with test IDs; verify tirbase-sim calls each check;… | PV-23.2 | `docs/architecture/system-invariants.md:24`<br>`tirbase-sim/src/invariants.rs:247` (`InvariantChecker`) | — | TRACED-CALLER |
 
 ## Gaps and open items
 

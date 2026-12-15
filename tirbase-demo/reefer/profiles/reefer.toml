@@ -9,7 +9,7 @@
 #   - defrost_mode:           dwell and min-off (defrost cycle interlocks)
 #   - compressor_on:          min-off (compressor short-cycle protection)
 #
-# Units follow docs/unit-registry.md: 1 = degC, 7 = boolean.
+# Units follow docs/architecture/unit-registry.md: 1 = degC, 7 = boolean.
 # Committed test-fixture signature (PolicyAuthority seed [0x52; 32],
 # did:key:z6MkgcTiPMbTofzVghWywkKDM7SeNYnG4jPbFxerG2rVnV8A); production deployments
 # must replace it with an offline-ceremony PA-signed profile.

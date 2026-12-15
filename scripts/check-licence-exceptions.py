@@ -147,7 +147,7 @@ def main() -> int:
             print(f"ERROR: {error}", file=sys.stderr)
         print(
             f"\nFAIL: {len(errors)} licence-exception register problem(s). "
-            f"See docs/licensing-exceptions.md.",
+            f"See docs/compliance/licensing-exceptions.md.",
             file=sys.stderr,
         )
         return 1

@@ -9,7 +9,7 @@
 //! The crate is Apache-2.0 and depends on nothing from the AGPL half of the
 //! repository: it reads the bundle's *JSON* and never links the ledger crate.
 //! See `tests/licence.rs` for the dependency-graph proof and
-//! `docs/epcis-adapter.md` for the field mappings and the fields the adapter
+//! `docs/connectors/epcis-adapter.md` for the field mappings and the fields the adapter
 //! deliberately does not emit.
 //!
 //! ```

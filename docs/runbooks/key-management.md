@@ -2,7 +2,7 @@
 
 > **Status:** Implemented. F-05. This runbook covers operational key
 > management for the six key domains. Root CA generation, trust-root signing,
-> and installation remain governed by [`docs/root-ceremony.md`](../root-ceremony.md);
+> and installation remain governed by [`docs/security/root-ceremony.md`](../security/root-ceremony.md);
 > nothing here replaces or loosens that ceremony.
 
 ---
@@ -101,7 +101,7 @@ Use when a custodian share, HSM, or ceremony medium is lost.
 2. Collect the quorum and call `KeyRegistry::disaster_rekey_root`.
 3. The call returns a `BridgeWindow`: the old root keeps verifying only until
    `not_after`, giving the fleet a bounded transition window.
-4. Publish the new trust root per [`docs/root-ceremony.md`](../root-ceremony.md)
+4. Publish the new trust root per [`docs/security/root-ceremony.md`](../security/root-ceremony.md)
    §8, with a strictly greater version.
 5. After the bridge closes, the old root verifies nothing. Destroy it per §6.
 
@@ -132,7 +132,7 @@ Rules:
 ## 6. Ceremony alignment
 
 Root key generation, k-of-n signing, version rollback protection, and
-installation are documented in [`docs/root-ceremony.md`](../root-ceremony.md)
+installation are documented in [`docs/security/root-ceremony.md`](../security/root-ceremony.md)
 and are authoritative for the `root-ca` domain:
 
 | Root ceremony step | This runbook |
@@ -160,4 +160,4 @@ advances.
 - Quorum approvals, including custodian ids and share commitments (never
   shares or seeds).
 - Zeroization receipts and compromise evidence references.
-- Ceremony transcript per `docs/root-ceremony.md` §10.
+- Ceremony transcript per `docs/security/root-ceremony.md` §10.

@@ -13,7 +13,7 @@
 - Install and maintain signed `EnvelopeProfile` documents; the guard denies commands until a
  valid profile is installed.
 - Protect root/role keys using appropriate `KeyProvider` backends (file for dev, HSM/TPM options
- where available) and follow root ceremony guidance in `docs/root-ceremony.md`.
+ where available) and follow root ceremony guidance in `docs/security/root-ceremony.md`.
 - Use M-of-N for loosening/critical operations; treat single-signer configurations as reduced-assurance.
 
 ## Persistence and integrity

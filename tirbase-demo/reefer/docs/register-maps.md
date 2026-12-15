@@ -11,7 +11,7 @@ engineering_value = (raw * scale_mantissa * 10^scale_exponent)
                   + (offset_mantissa * 10^offset_exponent)
 ```
 
-Units follow `docs/unit-registry.md`: `1 = degC`, `7 = boolean`. Boolean
+Units follow `docs/architecture/unit-registry.md`: `1 = degC`, `7 = boolean`. Boolean
 registers accept `data_type = "bool"` (any non-zero raw value reads as 1) or a
 `u16`/`i16` carrying 0/1.
 

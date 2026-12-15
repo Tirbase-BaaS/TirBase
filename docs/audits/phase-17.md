@@ -19,7 +19,7 @@ Every row was traced against the repository; nothing was accepted on assertion. 
  definition site (`file:line`);
 2. resolves test identifiers in this order: a claim-named test (`claim_<task>`), a test
  named in the task entry, the closest test in a test file named in the task entry, then
- the test location committed in `docs/traceability-matrix.md` for the task's PV
+ the test location committed in `docs/architecture/traceability-matrix.md` for the task's PV
  requirement;
 3. records tasks with an open checkbox as `NOT IMPLEMENTED` or `BLOCKED` — never as verified.
 
@@ -37,10 +37,10 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
 |---|---|---|---|---|---|
-| 52.1 | Provision lab hardware per docs/reference-hardware.md: Modbus RTU device, reference gateway hardware, smart PD… | PV-27.1, RD-7 | `docs/reference-hardware.md:1`<br>`tirbase-gateway/src/hw_counter_binding.rs:155` (`hardware`) | — | BLOCKED |
+| 52.1 | Provision lab hardware per docs/engineering/reference-hardware.md: Modbus RTU device, reference gateway hardware, smart PD… | PV-27.1, RD-7 | `docs/engineering/reference-hardware.md:1`<br>`tirbase-gateway/src/hw_counter_binding.rs:155` (`hardware`) | — | BLOCKED |
 | 52.2 | Create tests/hil/ HIL test suite: Modbus FC 03/04/06/16 round-trips, envelope rejection with real out-of-range… | PV-27.2 | `tests/hil/ (directory cited; no distinct call site named)` | — | TRACED-ARTIFACT |
 | 52.3 | Add power-cut-at-intent and power-cut-at-actuating HIL failpoint tests | PV-27.2 | `tests/hil/ (directory cited; no distinct call site named)` | — | TRACED-ARTIFACT |
-| 52.4 | Create docs/hil-test-procedure.md with lab setup and execution instructions; BLOCKED: lab hardware acquisition | PV-27.3 | `docs/hil-test-procedure.md:13` | — | TRACED-ARTIFACT |
+| 52.4 | Create docs/engineering/hil-test-procedure.md with lab setup and execution instructions; BLOCKED: lab hardware acquisition | PV-27.3 | `docs/engineering/hil-test-procedure.md:13` | — | TRACED-ARTIFACT |
 | 52.5 | Add maintainer-triggered GitHub Actions HIL workflow (must not run on public PRs); BLOCKED: lab hardware acqui… | PV-27.3 | `.github/workflows/hil.yml:28` | — | TRACED-ARTIFACT |
 
 ## Gaps and open items

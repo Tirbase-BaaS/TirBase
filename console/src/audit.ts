@@ -2,7 +2,7 @@
 
 // Typed client for the gateway's reporting audit surface. It talks through the
 // generated Apache-2.0 SDK's documented HTTP methods only; no server code is
-// imported. Endpoint contracts are in docs/reporting.md.
+// imported. Endpoint contracts are in docs/operations/reporting.md.
 
 import { GatewayAdminClient } from '@tirbase/gateway-admin-sdk';
 import type { ConsoleConfig } from './config';

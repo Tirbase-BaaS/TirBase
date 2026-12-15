@@ -7,7 +7,7 @@
 #   - defrost_termination_c:  range and rate-of-change
 #   - compressor_on:          min-off (compressor short-cycle protection)
 #
-# Units follow docs/unit-registry.md: 1 = degC, 7 = boolean.
+# Units follow docs/architecture/unit-registry.md: 1 = degC, 7 = boolean.
 # Committed test-fixture signature (PolicyAuthority seed [0x43; 32],
 # did:key:z6MkgopvLwZuxuvDkrEogYLLHQACmcQeX344dnMcPJb6VHQH); production
 # deployments must replace it with an offline-ceremony PA-signed profile.

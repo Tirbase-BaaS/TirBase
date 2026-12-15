@@ -30,7 +30,7 @@
 //!   transport resolves it at delivery time and only a redacted reference ever
 //!   reaches the database or the audit trail.
 //!
-//! See `docs/alerting.md` for the routing model, the config surface and the
+//! See `docs/operations/alerting.md` for the routing model, the config surface and the
 //! acknowledgement workflow.
 
 use std::collections::BTreeMap;

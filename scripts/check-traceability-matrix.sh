@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# check-traceability-matrix.sh — Verify named test/file paths in docs/traceability-matrix.md exist (PV-1.7, CLAIM-56.2)
+# check-traceability-matrix.sh — Verify named test/file paths in docs/architecture/traceability-matrix.md exist (PV-1.7, CLAIM-56.2)
 set -euo pipefail
 
-MATRIX_FILE="${1:-docs/traceability-matrix.md}"
+MATRIX_FILE="${1:-docs/architecture/traceability-matrix.md}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "$WORKSPACE_ROOT"
@@ -29,10 +29,10 @@ done < <(
 
 # Always require the matrix itself and key artifacts referenced by -56.
 required=(
-  "docs/traceability-matrix.md"
-  "docs/crypto-review-scope.md"
-  "docs/pentest-scope.md"
-  "docs/security-findings.md"
+  "docs/architecture/traceability-matrix.md"
+  "docs/security/crypto-review-scope.md"
+  "docs/security/pentest-scope.md"
+  "docs/security/security-findings.md"
   "docs/runbooks/lockdown.md"
   "docs/runbooks/tamper.md"
   "docs/runbooks/restore.md"

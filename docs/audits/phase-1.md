@@ -19,7 +19,7 @@ Every row was traced against the repository; nothing was accepted on assertion. 
  definition site (`file:line`);
 2. resolves test identifiers in this order: a claim-named test (`claim_<task>`), a test
  named in the task entry, the closest test in a test file named in the task entry, then
- the test location committed in `docs/traceability-matrix.md` for the task's PV
+ the test location committed in `docs/architecture/traceability-matrix.md` for the task's PV
  requirement;
 3. records tasks with an open checkbox as `NOT IMPLEMENTED` or `BLOCKED` — never as verified.
 
@@ -76,8 +76,8 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 | 8.1 | Implement RootCaRegistry supporting multiple simultaneous root CA public keys; k-of-n threshold rotation (k ≥ … | PV-3.4 | `tirbase-gateway/src/main.rs:62` | `tirbase-guard/tests/trust_root.rs:107` (`k_of_n_root_rotation_revokes_old_keys_and_rejects_rollback`) — via PV-3.4 | TRACED-CALLER |
 | 8.2 | Implement root revocation and rollback protection on trust-root version numbers using MonotonicCounterTrait | PV-3.4 | `tirbase-gateway/src/main.rs:62` | `tirbase-guard/tests/trust_root.rs:107` (`k_of_n_root_rotation_revokes_old_keys_and_rejects_rollback`) — via PV-3.4 | TRACED-CALLER |
 | 8.3 | Implement TrustRootRecord: root CA keys, per-role thresholds, device_class_floors (tightening floors per devic… | PV-3.4 | `tirbase-gateway/src/main.rs:62` | `tirbase-guard/tests/trust_root.rs:219` (`trust_root_record_carries_role_thresholds_floors_and_expiry`) — via PV-3.4 | TRACED-CALLER |
-| 8.3a | Implement role registry: for each role in CommandRole, the TrustRootRecord holds the list of authorized DID pu… | PV-3.2, PV-3.3 | `docs/unit-registry.md:1` | `tirbase-guard/tests/auth_matrix.rs:15` (`authorization_matrix_has_expected_shape`) — via PV-3.3 | TRACED-TEST |
-| 8.4 | Create docs/root-ceremony.md describing the offline procedure for generating and rotating root CA keys | PV-3.5 | `docs/root-ceremony.md:1` | — | TRACED-ARTIFACT |
+| 8.3a | Implement role registry: for each role in CommandRole, the TrustRootRecord holds the list of authorized DID pu… | PV-3.2, PV-3.3 | `docs/architecture/unit-registry.md:1` | `tirbase-guard/tests/auth_matrix.rs:15` (`authorization_matrix_has_expected_shape`) — via PV-3.3 | TRACED-TEST |
+| 8.4 | Create docs/security/root-ceremony.md describing the offline procedure for generating and rotating root CA keys | PV-3.5 | `docs/security/root-ceremony.md:1` | — | TRACED-ARTIFACT |
 | 8.5 | Implement enrollment nonce store: bounded retention (default 72h, configurable); background purge of expired n… | PV-3.13 | `tirbase-gateway/src/admin.rs:27` | — | TRACED-CALLER |
 | 8.6 | Implement device enrollment flow: first-boot identity generation, scoped token issuance, replay-safe bootstrap… | PV-3.11 | `tirbase-gateway/src/admin.rs:27` | — | TRACED-CALLER |
 | 8.7 | Implement device-epoch store: device_epoch table in primary.db with device_id, epoch, bumped_at_est, co_sig_pa… | PV-5.5, PV-9.8 | `tirbase-guard/src/guard.rs:249` (`admit`) | `tirbase-guard/tests/epoch.rs:82` (`epoch_starts_at_zero_and_prior_epoch_commands_are_rejected_after_bump`) — via PV-9.8 | TRACED-CALLER |
@@ -87,7 +87,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 | 9.3 | Implement mint subcommand (scoped token minting, maximum lifetime 86400s); integration test | PV-3.10 | `tirbase-admin/src/cmd/mint.rs:11` | — | TRACED-CALLER |
 | 9.4 | Implement rotate subcommand for key rotation; integration test | PV-3.10 | `tirbase-admin/src/cmd/rotate.rs:17` | — | TRACED-CALLER |
 | 9.5 | Implement inspect-identities subcommand; integration test | PV-3.10 | `tirbase-admin/src/cmd/inspect_identities.rs:13` | — | TRACED-CALLER |
-| 9.6 | Add cross-role rejection tests: for every — cell in the Authorization Matrix, verify that presenting the wrong… | PV-3.2, PV-3.3 | `docs/traceability-matrix.md:1` | `tirbase-guard/tests/auth_matrix.rs:109` (`p19_every_denied_cell_rejects_wrong_role_with_typed_error`) — via PV-3.3 | BLOCKED |
+| 9.6 | Add cross-role rejection tests: for every — cell in the Authorization Matrix, verify that presenting the wrong… | PV-3.2, PV-3.3 | `docs/architecture/traceability-matrix.md:1` | `tirbase-guard/tests/auth_matrix.rs:109` (`p19_every_denied_cell_rejects_wrong_role_with_typed_error`) — via PV-3.3 | BLOCKED |
 
 ## Gaps and open items
 

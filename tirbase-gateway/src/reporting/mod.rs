@@ -28,7 +28,7 @@
 //! `prune_export_bodies` drops export payloads older than a cut-off but keeps
 //! their digests, manifests and signatures; the audit chain is never touched. A
 //! `snapshot_to` copy restores the audit trail, generations and signatures
-//! intact. See `docs/reporting.md`.
+//! intact. See `docs/operations/reporting.md`.
 
 pub mod gather;
 pub mod render;

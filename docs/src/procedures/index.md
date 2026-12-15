@@ -7,7 +7,7 @@ follow it as the authoritative step-by-step source.
 
 - Device enrollment and bootstrap (nonce/replay-safe)
 - Token minting, rotation, and identity inspection (`tirbase-admin`)
-- Root ceremony: [`docs/root-ceremony.md`](../../root-ceremony.md)
+- Root ceremony: [`docs/security/root-ceremony.md`](../../security/root-ceremony.md)
 
 ## Policy and command operations
 
@@ -32,7 +32,7 @@ follow it as the authoritative step-by-step source.
 
 ## Observability and on-call
 
-- SLOs, alerts and routing: [`docs/observability.md`](../../observability.md)
+- SLOs, alerts and routing: [`docs/operations/observability.md`](../../operations/observability.md)
 - Availability, ledger append, alarm delivery, gate latency and payment
   completion runbooks: [`docs/runbooks/`](../../runbooks/)
 - Synthetic vertical canaries: `ops/canary/`

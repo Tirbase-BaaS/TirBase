@@ -8,7 +8,7 @@
 //! last-good config. `PolicyAuthority`-signed config rollback is verified and
 //! applied the same way.
 //!
-//! **Owner decision still open (RD-6):** `docs/RFC-tuf.md` proposes a TUF-style
+//! **Owner decision still open (RD-6):** `docs/adr/RFC-tuf.md` proposes a TUF-style
 //! manifest/trust-root format. This module deliberately implements the update
 //! and rollback *semantics* without committing to that wire format, so the
 //! format decision does not have to be re-litigated in code. The module is not

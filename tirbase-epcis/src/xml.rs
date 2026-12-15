@@ -7,7 +7,7 @@
 //! type-specific body, then the business fields), one element per line, so the
 //! same bundle always produces byte-identical XML.
 //!
-//! Only the fields this adapter maps are written; see `docs/epcis-adapter.md`
+//! Only the fields this adapter maps are written; see `docs/connectors/epcis-adapter.md`
 //! for the unsupported list. XML is not schema-validated in CI — only the JSON
 //! form is — because validating XML would need the XSD and an XSD validator.
 

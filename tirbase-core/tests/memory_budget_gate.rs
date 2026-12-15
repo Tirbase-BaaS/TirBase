@@ -5,7 +5,7 @@
 //! The CI job `memory-budget-check` runs this ignored test. Unlike a static
 //! arithmetic check, it *loads* every configured cache up to its documented cap
 //! and measures the process's peak resident set size, so the gate fails if the
-//! ledger in `docs/memory-budget.md` stops describing what the process actually
+//! ledger in `docs/architecture/memory-budget.md` stops describing what the process actually
 //! allocates or if the budget is exceeded.
 //!
 //! Run manually with:

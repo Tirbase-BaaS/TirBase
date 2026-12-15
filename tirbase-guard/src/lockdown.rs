@@ -505,7 +505,7 @@ pub fn apply_crash_decision(
 // Option (a): proactively program controller fallback/watchdog registers while
 // the guard is healthy so the controller self-reverts on loss of command.
 // ExecStopPost= cannot drive safe defaults because driver children die with the
-// guard. See docs/safe-default-guard-death.md.
+// guard. See docs/architecture/safe-default-guard-death.md.
 
 pub trait SafeDefaultBinding: Send + Sync + fmt::Debug {
     fn controller_id(&self) -> &str;

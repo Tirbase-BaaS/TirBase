@@ -6,7 +6,7 @@
 
 - For each vertical deployment, copy the relevant section into a project DPIA record and complete all fields.
 - **Data-flow maps** below are descriptive; attach architecture diagrams and network diagrams in the project record.
-- Cross-reference: `docs/compliance/data-protection-procedures.md`, `docs/THREAT_MODEL.md`, `SECURITY.md`.
+- Cross-reference: `docs/compliance/data-protection-procedures.md`, `docs/security/THREAT_MODEL.md`, `SECURITY.md`.
 
 ## 2. Shared platform (all verticals)
 

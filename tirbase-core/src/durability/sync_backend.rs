@@ -33,7 +33,7 @@
 //! - The trait is **synchronous** because the sync engine is synchronous
 //!   (mutex-guarded state, no async runtime on the hot path). A Redis
 //!   implementation uses a blocking client; the async variant is a future
-//!   evolution tracked in `docs/sync-engine-redis-kv.md`.
+//!   evolution tracked in `docs/architecture/sync-engine-redis-kv.md`.
 //! - Every method takes `&self`; implementations use interior mutability.
 //! - All keys are namespaced by a `tenant` + `scope` so one backend instance
 //!   can serve many tenants without key collisions.

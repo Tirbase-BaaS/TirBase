@@ -5,7 +5,7 @@
 //! Only the fields this adapter can derive from a ledger event are modelled.
 //! Everything else in EPCIS 2.0 (quantity lists, sensor elements, ILMD, business
 //! transactions, source/destination lists, persistent disposition) is listed as
-//! unsupported in `docs/epcis-adapter.md`.
+//! unsupported in `docs/connectors/epcis-adapter.md`.
 
 use crate::time;
 

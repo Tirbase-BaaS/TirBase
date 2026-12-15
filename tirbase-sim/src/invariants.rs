@@ -9,7 +9,7 @@
 //! carries the seed, invariant ID, and triggering state.
 //!
 //! This module is the production caller registered in
-//! `docs/system-invariants.md` for INV-1..INV-16.
+//! `docs/architecture/system-invariants.md` for INV-1..INV-16.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;

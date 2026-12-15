@@ -1,7 +1,7 @@
 # Threat Model
 
 The authoritative threat model is maintained in
-[`docs/THREAT_MODEL.md`](../../THREAT_MODEL.md) (assets, actors, trust
+[`docs/security/THREAT_MODEL.md`](../../security/THREAT_MODEL.md) (assets, actors, trust
 boundaries, five failure modes, non-goals, residual risks, and out-of-scope
 exclusions).
 
@@ -23,4 +23,4 @@ exclusions).
  monotonic ratchets, not trusted wall clock.
 
 See also the adversary catalog in
-[`docs/adversary-scenarios.md`](../../adversary-scenarios.md).
+[`docs/security/adversary-scenarios.md`](../../security/adversary-scenarios.md).

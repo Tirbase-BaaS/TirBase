@@ -19,7 +19,7 @@ Every row was traced against the repository; nothing was accepted on assertion. 
  definition site (`file:line`);
 2. resolves test identifiers in this order: a claim-named test (`claim_<task>`), a test
  named in the task entry, the closest test in a test file named in the task entry, then
- the test location committed in `docs/traceability-matrix.md` for the task's PV
+ the test location committed in `docs/architecture/traceability-matrix.md` for the task's PV
  requirement;
 3. records tasks with an open checkbox as `NOT IMPLEMENTED` or `BLOCKED` — never as verified.
 
@@ -37,15 +37,15 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
 |---|---|---|---|---|---|
-| 44.1 | Create docs/reference-hardware.md: (a) RPi 4B 1 GB RAM for aarch64/armv7 baseline; (b) second gateway with TPM… | PV-15.1, RD-2, RD-7 | `docs/reference-hardware.md:10`<br>`tirbase-gateway/src/hw_counter_binding.rs:155` (`hardware`) | — | TRACED-CALLER |
-| 44.2 | Run measure-first benchmarks on reference hardware; record baselines in docs/perf-baseline.md; set all numeric… | PV-15.2 | `docs/perf-baseline.md:1` | — | TRACED-ARTIFACT |
+| 44.1 | Create docs/engineering/reference-hardware.md: (a) RPi 4B 1 GB RAM for aarch64/armv7 baseline; (b) second gateway with TPM… | PV-15.1, RD-2, RD-7 | `docs/engineering/reference-hardware.md:10`<br>`tirbase-gateway/src/hw_counter_binding.rs:155` (`hardware`) | — | TRACED-CALLER |
+| 44.2 | Run measure-first benchmarks on reference hardware; record baselines in docs/engineering/perf-baseline.md; set all numeric… | PV-15.2 | `docs/engineering/perf-baseline.md:1` | — | TRACED-ARTIFACT |
 | 44.3 | Implement Criterion benchmarks: guard decision latency, Ed25519 signature verification latency, effects-ledger… | PV-15.3 | `tirbase-sim/tests/runbook_fault_verification.rs:1` | — | TRACED-CALLER |
 | 44.4 | Wire iai-callgrind instruction-count gating on all Criterion benchmarks | PV-15.3 | `.github/workflows/ci.yml:647` | — | TRACED-ARTIFACT |
 | 44.5 | Implement flash-write budget tracking at the Linux block layer (not SQLite level); default 100 MB/day configur… | PV-15.4 | `tirbase-gateway/src/flash_budget.rs:25` | — | TRACED-CALLER |
 | 44.6 | Implement flash-wear throttle: when projected daily writes exceed budget, throttle non-critical writes by incr… | PV-15.4 | `tirbase-gateway/src/flash_budget.rs:25` | — | TRACED-CALLER |
-| 44.7 | Implement failure-injection tests: (a) ENOSPC via small tmpfs → SQLITE_FULL → High SecurityEvent; (b) fsync fa… | PV-9.5 | `docs/failure-injection-catalog.md:1`<br>`tirbase-core/src/events.rs:558` (`SecurityEvent`)<br>`tirbase-drivers/src/driver_trait.rs:20` (`TimeoutError`) | — | TRACED-CALLER |
+| 44.7 | Implement failure-injection tests: (a) ENOSPC via small tmpfs → SQLITE_FULL → High SecurityEvent; (b) fsync fa… | PV-9.5 | `docs/engineering/failure-injection-catalog.md:1`<br>`tirbase-core/src/events.rs:558` (`SecurityEvent`)<br>`tirbase-drivers/src/driver_trait.rs:20` (`TimeoutError`) | — | TRACED-CALLER |
 | 45.1 | Implement virtual-time soak: 72h simulated via tirbase-sim accelerated clock with fault injection; must fit wi… | PV-15.5 | `tirbase-sim/src/soak.rs:18` | `tirbase-sim/tests/soak.rs:28` (`virtual_time_soak_runs_72h_with_fault_injection_within_budget`) — via PV-15.5 | TRACED-CALLER |
-| 45.2 | Create docs/soak-test-procedure.md for real 72h lab soak (per-release, maintainer-triggered); document heap gr… | PV-15.6 | `docs/soak-test-procedure.md:1` | — | TRACED-ARTIFACT |
+| 45.2 | Create docs/engineering/soak-test-procedure.md for real 72h lab soak (per-release, maintainer-triggered); document heap gr… | PV-15.6 | `docs/engineering/soak-test-procedure.md:1` | — | TRACED-ARTIFACT |
 
 ## Gaps and open items
 
