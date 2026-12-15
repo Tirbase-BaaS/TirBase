@@ -52,6 +52,10 @@ If a feature requires customers to abandon working infrastructure, stop and just
 explicitly (or choose the integration path instead). The pull request template carries
 this checklist.
 
+Code and architecture work still needed for full alignment is tracked in
+[`docs/northstar-program.md`](docs/northstar-program.md). Check it before touching
+workspace members, gateway routes, integration adapters, or SDK public surfaces.
+
 ## How enforcement works in this repository
 
 - `CLAIMS.md` is the machine-readable registry of verification claims. Update it whenever
