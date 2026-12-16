@@ -49,7 +49,7 @@ updated to reference it.
 |---|---|---|---|---|---|---|---|---|
 | D-1 | Decide vertical-stack relocation target (venue/POS repos or private workspace; keep `tirbase-en16931`/`tirbase-epcis` public adapters) | NS-1 decision | §6, §7, §8 | P1 | Unassigned | — | M2 | Todo |
 | D-2 | Decide SDK language coverage: implement Go/Kotlin or revise §5.2 into a status-marked roadmap | NS-6 decision | §5.2 | P2 | Unassigned | — | M4 | Todo |
-| D-3 | Decide offline authorization and revocation policy: max credential lease TTL (incl. critical commands), stale-trust threshold, degraded operation set | NS-10 / P2-8 | §5.6, §5.5 | P0 | Unassigned | — | M1 | Todo |
+| D-3 | Decide offline authorization and revocation policy: max credential lease TTL (incl. critical commands), stale-trust threshold, degraded operation set | NS-10 / P2-8 | §5.6, §5.5 | P0 | Unassigned | — | M1 | Done |
 
 ### Code and documentation tickets
 
@@ -143,8 +143,8 @@ connectivity.
 **Decision required:** define (a) bounded credential leases / shorter TTL for critical
 commands, (b) offline authorization scope when trust info is stale, (c) operations that
 become unavailable past a staleness threshold.
-**Artifact:** policy document (e.g. `docs/offline-authorization-policy.md`) with
-defaults/config and enforcement points; update northstar honesty statements if needed.
+**Artifact:** `docs/design-notes/offline-authorization-policy.md` (owner, date, rationale,
+defaults/config knobs, enforcement points). North Star §5.6 honesty wording updated in the same change.
 **Blocks:** NS-10.3.
 
 ---
@@ -560,7 +560,7 @@ clock attacks; define explicit policy for offline/revocation scenarios.
 
 ### NS-10.3 (P2-8) — Implement offline authorization/revocation policy
 
-- **Priority / deps / milestone:** P0 · depends on D-3 · M1
+- **Priority / deps / milestone:** P0 · depends on D-3 (satisfied: `docs/design-notes/offline-authorization-policy.md`) · M1
 - **Location / anchors:** `revocation.rs:110-123` (`DeviceRevocationStatus` stale by
   design); `tirbase-core/src/api/mod.rs:6242` (`biscuit_ttl_secs` default 3600s).
 - **Required fix:** this is a policy decision (D-3), not a code-only fix. Once D-3

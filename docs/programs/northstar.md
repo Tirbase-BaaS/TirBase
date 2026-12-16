@@ -217,6 +217,10 @@ Connectivity should improve coordination, not be a prerequisite for every valid 
 
 Offline authorization must have explicit validity, revocation, and risk policies.
 
+Offline authorization is bounded by a configured credential lease (Biscuit token TTL). When trust
+information is stale, authorization degrades to the documented operation set, and a device reports
+its last-known trust state as possibly stale rather than as proof of non-revocation.
+
 We must not promise instantaneous revocation across a network partition when a disconnected node cannot receive new information.
 
 ### 5.7 Security by Construction
