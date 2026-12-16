@@ -128,6 +128,20 @@ impl ChangesetDag {
     ///
     /// The `tags_json` column stores an empty JSON array initially.
     pub fn insert(&mut self, node: DagNode) -> Result<(), TirBaseError> {
+        // NS-11.4: reject cycles (self-loops and back-edges) before writing.
+        for parent_id in &node.parent_ids {
+            if *parent_id == node.delta_id {
+                return Err(TirBaseError::LocalStoreWriteFailed {
+                    reason: "DAG self-loop rejected at insert".to_string(),
+                });
+            }
+            if self.reachable(&node.delta_id, parent_id)? {
+                return Err(TirBaseError::LocalStoreWriteFailed {
+                    reason: "DAG cycle rejected at insert".to_string(),
+                });
+            }
+        }
+
         let conn = self
             .conn
             .lock()
@@ -192,6 +206,31 @@ impl ChangesetDag {
             })?;
 
         Ok(())
+    }
+
+    /// Reachability check used by cycle rejection (NS-11.4).
+    fn reachable(&self, from: &DeltaId, to: &DeltaId) -> Result<bool, TirBaseError> {
+        use std::collections::{HashSet, VecDeque};
+        if from == to {
+            return Ok(true);
+        }
+        let mut visited: HashSet<DeltaId> = HashSet::new();
+        let mut queue: VecDeque<DeltaId> = VecDeque::new();
+        queue.push_back(*from);
+        while let Some(cur) = queue.pop_front() {
+            if cur == *to {
+                return Ok(true);
+            }
+            if !visited.insert(cur) {
+                continue;
+            }
+            for child in self.children(&cur)? {
+                if !visited.contains(&child) {
+                    queue.push_back(child);
+                }
+            }
+        }
+        Ok(false)
     }
 
     /// Return all child Delta IDs of the given parent.
@@ -475,6 +514,13 @@ impl ChangesetDag {
             }
         }
 
+        // NS-11.4: incomplete ordering means a cycle exists.
+        if sorted.len() != all_ids.len() {
+            return Err(TirBaseError::LocalStoreWriteFailed {
+                reason: "DAG topological sort incomplete (cycle detected)".to_string(),
+            });
+        }
+
         Ok(sorted)
     }
 
@@ -625,6 +671,20 @@ impl ChangesetDag {
     }
 
     pub fn insert(&mut self, node: DagNode) -> Result<(), TirBaseError> {
+        // NS-11.4: reject cycles (self-loops and back-edges) before writing.
+        for parent_id in &node.parent_ids {
+            if *parent_id == node.delta_id {
+                return Err(TirBaseError::LocalStoreWriteFailed {
+                    reason: "DAG self-loop rejected at insert".to_string(),
+                });
+            }
+            // reachable from node to parent?
+            if self.reachable_wasm(&node.delta_id, parent_id) {
+                return Err(TirBaseError::LocalStoreWriteFailed {
+                    reason: "DAG cycle rejected at insert".to_string(),
+                });
+            }
+        }
         // Register parent → child edges.
         for parent_id in &node.parent_ids {
             self.children_map
@@ -636,6 +696,32 @@ impl ChangesetDag {
         self.children_map.entry(node.delta_id).or_default();
         self.nodes.insert(node.delta_id, node);
         Ok(())
+    }
+
+    fn reachable_wasm(&self, from: &DeltaId, to: &DeltaId) -> bool {
+        use std::collections::{HashSet, VecDeque};
+        if from == to {
+            return true;
+        }
+        let mut visited: HashSet<DeltaId> = HashSet::new();
+        let mut queue: VecDeque<DeltaId> = VecDeque::new();
+        queue.push_back(*from);
+        while let Some(cur) = queue.pop_front() {
+            if cur == *to {
+                return true;
+            }
+            if !visited.insert(cur) {
+                continue;
+            }
+            if let Some(children) = self.children_map.get(&cur) {
+                for &child in children {
+                    if !visited.contains(&child) {
+                        queue.push_back(child);
+                    }
+                }
+            }
+        }
+        false
     }
 
     pub fn children(&self, parent_id: &DeltaId) -> Result<Vec<DeltaId>, TirBaseError> {
@@ -748,6 +834,12 @@ impl ChangesetDag {
                     }
                 }
             }
+        }
+        // NS-11.4: incomplete ordering means a cycle exists.
+        if sorted.len() != all_ids.len() {
+            return Err(TirBaseError::LocalStoreWriteFailed {
+                reason: "DAG topological sort incomplete (cycle detected)".to_string(),
+            });
         }
         Ok(sorted)
     }
