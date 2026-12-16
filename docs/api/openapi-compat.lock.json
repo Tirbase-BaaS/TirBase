@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "algorithm": "sha256",
   "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
   "paths": {
@@ -59,45 +59,6 @@
     },
     "/admin/rollout-status": {
       "get": "rolloutStatus"
-    },
-    "/admin/cold-chain/sites": {
-      "get": "listColdChainSites",
-      "post": "createColdChainSite"
-    },
-    "/admin/cold-chain/sites/{id}": {
-      "get": "getColdChainSite",
-      "patch": "patchColdChainSite",
-      "delete": "deleteColdChainSite"
-    },
-    "/admin/cold-chain/sites/{id}/readings": {
-      "get": "listColdChainReadings",
-      "post": "createColdChainReading"
-    },
-    "/admin/pos/orders": {
-      "get": "listPosOrders",
-      "post": "createPosOrder"
-    },
-    "/admin/pos/orders/{id}": {
-      "get": "getPosOrder",
-      "patch": "patchPosOrder",
-      "delete": "deletePosOrder"
-    },
-    "/admin/pos/orders/{id}/lines": {
-      "get": "listPosLines",
-      "post": "createPosLine"
-    },
-    "/admin/venues": {
-      "get": "listVenues",
-      "post": "createVenue"
-    },
-    "/admin/venues/{id}": {
-      "get": "getVenue",
-      "patch": "patchVenue",
-      "delete": "deleteVenue"
-    },
-    "/admin/venues/{id}/gates": {
-      "get": "listVenueGates",
-      "post": "createVenueGate"
     }
   }
 }

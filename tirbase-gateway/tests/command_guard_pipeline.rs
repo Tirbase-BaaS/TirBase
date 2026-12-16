@@ -461,12 +461,12 @@ fn claim_14_11_decided_outcome_cache_returns_cached_without_second_actuation() {
     let mut out = Vec::new();
     let mut proxy = DriverProxy::new(Cursor::new(&mut out));
     guard
-        .admit_with_context(&cmd, &ctx, &mut proxy, b"f")
+        .admit_with_context(&cmd, &ctx, &mut proxy, &tirbase_guard::derived_frame_for_command(&cmd))
         .unwrap();
     let mut out2 = Vec::new();
     let mut proxy2 = DriverProxy::new(Cursor::new(&mut out2));
     let r = guard
-        .admit_with_context(&cmd, &ctx, &mut proxy2, b"f")
+        .admit_with_context(&cmd, &ctx, &mut proxy2, &tirbase_guard::derived_frame_for_command(&cmd))
         .unwrap();
     // cached path still dispatches in this simplified impl? decision is Accepted cache hit; admit_with_context dispatches on Accepted.
     assert!(!out2.is_empty() || r.permit_ref.target_id.as_str() == "pump-1");
@@ -607,7 +607,7 @@ fn claim_14_16_rate_limit_includes_retry_after_and_simulate_skips_consumption() 
             &mk_cmd(&issuer, 500, 0, 41, None, vec![]),
             &ctx,
             &mut proxy,
-            b"f",
+            &tirbase_guard::derived_frame_for_command(&mk_cmd(&issuer, 500, 0, 41, None, vec![])),
         )
         .unwrap();
     let mut out = Vec::new();
@@ -617,7 +617,7 @@ fn claim_14_16_rate_limit_includes_retry_after_and_simulate_skips_consumption() 
             &mk_cmd(&issuer, 500, 0, 42, None, vec![]),
             &ctx,
             &mut proxy,
-            b"f",
+            &tirbase_guard::derived_frame_for_command(&mk_cmd(&issuer, 500, 0, 42, None, vec![])),
         )
         .unwrap_err();
     match e {
