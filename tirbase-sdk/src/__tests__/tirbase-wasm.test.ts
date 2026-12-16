@@ -21,7 +21,8 @@
 
 import { TirBase } from '../tirbase';
 import { TirBaseInitError, TirBaseNotInitializedError } from '../types';
-import type { WasmCore, InitConfig } from '../index';
+import type { WasmCore } from '../wasm-bridge';
+import type { InitConfig } from '../types';
 import { execFileSync } from 'child_process';
 import * as path from 'path';
 import * as fs from 'fs';

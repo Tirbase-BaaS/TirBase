@@ -120,6 +120,29 @@ export interface AuditEntry {
  * Aggregated record grouping all Deltas and rows involved in a single
  * contamination incident (Req 10.7).
  */
+/**
+ * Stable public alias for the contamination-incident record (NS-5).
+ *
+ * `IncidentContextObject` is the legacy, Rust-mirroring name and is kept as the
+ * implementation type. New consumers should use `ContaminationIncident`.
+ */
+export type ContaminationIncident = IncidentContextObject;
+
+/**
+ * Stable public alias for a taint source (NS-5).
+ */
+export type ContaminationSource = TaintSource;
+
+/**
+ * Stable public alias for an affected row/record (NS-5).
+ */
+export type AffectedRecord = AffectedRow;
+
+/**
+ * Stable public alias for a manager co-signature (NS-5).
+ */
+export type ManagerSignature = SaturateManagerSignature;
+
 export interface IncidentContextObject {
   /** UUID v7 string. */
   id: string;
@@ -293,7 +316,7 @@ export interface TirBaseEvents {
   'unverified-warning': (warning: UnverifiedWarning) => void;
   'trust-level-changed': (event: TrustLevelChangedEvent) => void;
   'durability-tier-changed': (event: DurabilityTierChangedEvent) => void;
-  'incident-created': (ico: IncidentContextObject) => void;
-  'incident-updated': (ico: IncidentContextObject) => void;
-  'incident-closed': (ico: IncidentContextObject) => void;
+  'incident-created': (ico: ContaminationIncident) => void;
+  'incident-updated': (ico: ContaminationIncident) => void;
+  'incident-closed': (ico: ContaminationIncident) => void;
 }

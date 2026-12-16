@@ -3,8 +3,12 @@
 /**
  * @tirbase/sdk — public package entry point.
  *
- * Re-exports the `TirBase` class and all public types so that consumers
- * can import everything they need from a single location:
+ * Re-exports the `TirBase` class and a curated set of stable, customer-facing
+ * types. Internal bridge types and Rust-mirroring mechanism types
+ * (contamination, taint, affected-row, incident, saturate-signature, raw
+ * revocation internals) are intentionally NOT exported here; they remain
+ * implementation details behind the adapter layer (NS-5).
+ * See `docs/design-notes/ts-sdk-public-surface.md`.
  *
  *   import { TirBase, TrustLevel, WriteResult } from '@tirbase/sdk';
  */
@@ -23,19 +27,18 @@ export type {
   WriteResult,
   QueryResult,
 
-  // Contamination / Incident types
-  TaintSource,
-  AffectedRow,
+  // Contamination / incident types (stable names)
+  ContaminationSource,
+  AffectedRecord,
   AuditEntry,
-  IncidentContextObject,
+  ContaminationIncident,
 
   // Event payload types
   DurabilityTierChangedEvent,
   TrustLevelChangedEvent,
 
-  // Manager types
+  // Manager / revocation types
   RevocationStatus,
-  SaturateManagerSignature,
 
   // Config types
   InitConfig,
@@ -47,7 +50,3 @@ export type {
 
 // ─── Error classes (need value export, not just type) ─────────────────────────
 export { TirBaseInitError, TirBaseNotInitializedError } from './types';
-
-// ─── WASM bridge interface (for advanced users / testing) ─────────────────────
-export type { WasmCore } from './wasm-bridge';
-export { MockWasmCore } from './wasm-bridge';
