@@ -157,11 +157,27 @@ We should prioritize:
 - Language-neutral APIs.
 - Stable protocol contracts.
 - Versioned interfaces.
-- TypeScript and Go SDKs.
-- Kotlin support where justified by customer demand.
 - Rust libraries for native integrations.
 - Documented event formats.
 - Clear operational and failure semantics.
+
+SDK availability is tracked honestly per language (decision record
+`docs/design-notes/sdk-language-coverage.md`, D-2). Statuses: **Available** = shipped
+and tested in this repository; **Planned** = committed but not yet shipped;
+**Not planned** = not committed, delivered only on demonstrated customer demand.
+
+| Language / surface | Status | Notes |
+|---|---|---|
+| Rust libraries (core/gateway crates) | Available | Native integration surface; customer stacks stay behind adapters. |
+| TypeScript — `@tirbase/sdk` (core WASM wrapper) | Available (unstable surface) | Redesign to stable customer concepts tracked under NS-5. |
+| TypeScript — gateway admin client | Available | Generated from `docs/api/gateway-admin-openapi.yaml` (CLAIM-49.1/49.2); admin surface only. |
+| Python — gateway admin client | Available | Generated from the same OpenAPI document; standard library only; admin surface only. |
+| Go | Planned | Not shipped; requires a language-neutral application HTTP API. Tracked under NS-6. |
+| Kotlin | Not planned | Considered only on demonstrated customer demand. |
+
+No SDK may be described as shipped until it exists in the repository with tests in CI
+(§4, §8 honesty rule). TypeScript and Go SDKs are not both available today: only
+TypeScript is shipped; Go remains planned. Kotlin remains demand-driven.
 
 SDKs should expose stable concepts rather than leaking internal Rust types or requiring customers to understand the internal architecture.
 

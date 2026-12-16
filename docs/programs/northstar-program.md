@@ -48,7 +48,7 @@ updated to reference it.
 | ID | Ticket | Source | North Star | Priority | Owner | Depends on | Milestone | Status |
 |---|---|---|---|---|---|---|---|---|
 | D-1 | Decide vertical-stack relocation target (venue/POS repos or private workspace; keep `tirbase-en16931`/`tirbase-epcis` public adapters) | NS-1 decision | §6, §7, §8 | P1 | Unassigned | — | M2 | Done | ADR: `docs/design-notes/vertical-stack-relocation.md` |
-| D-2 | Decide SDK language coverage: implement Go/Kotlin or revise §5.2 into a status-marked roadmap | NS-6 decision | §5.2 | P2 | Unassigned | — | M4 | Todo |
+| D-2 | Decide SDK language coverage: implement Go/Kotlin or revise §5.2 into a status-marked roadmap | NS-6 decision | §5.2 | P2 | Unassigned | — | M4 | Done | ADR: `docs/design-notes/sdk-language-coverage.md` (roadmap-revision path) |
 | D-3 | Decide offline authorization and revocation policy: max credential lease TTL (incl. critical commands), stale-trust threshold, degraded operation set | NS-10 / P2-8 | §5.6, §5.5 | P0 | Unassigned | — | M1 | Done |
 
 ### Code and documentation tickets
@@ -74,7 +74,7 @@ updated to reference it.
 | NS-4 | Production OIDC verifier/adapter | NS-4 | §3, §5.3 | P2 | Unassigned | NS-3 | M3 | Done | Local mock IdP e2e; explicit offline failure behavior |
 | NS-8 | Explicit source-of-truth ownership contract for adapters | NS-8 | §5.4 | P3 | Unassigned | NS-3 | M3 | Done | Both ownership modes tested in reference adapter |
 | NS-5 | Redesign public `@tirbase/sdk` surface | NS-5 | §5.2 | P2 | Unassigned | — | M4 | Todo | Export snapshot test; no WASM/internal mechanism exports |
-| NS-6 | Implement SDK language coverage decision | NS-6 | §5.2 | P2 | Unassigned | D-2 | M4 | Todo | If Go: `sdk/go` tests in CI; if roadmap: §5.2 status + ADR |
+| NS-6 | Implement SDK language coverage decision | NS-6 | §5.2 | P2 | Unassigned | D-2 | M4 | Done | Roadmap revision: §5.2 status-marked table + ADR `docs/design-notes/sdk-language-coverage.md` (no Go/Kotlin SDK shipped) |
 | NS-7b | Post-removal boundary gates (integration caller, SDK exports) | NS-7 (stage 2) | §5.1, §6, §8 | P2 | Unassigned | NS-3, NS-5 | M4 | Todo | Gate fails on synthetic regression for each new rule |
 
 ### Release gates (must all pass before expansion work)
@@ -129,8 +129,10 @@ integration API for arbitrary languages.
 **Decision required:** either commit to delivering a Go SDK (and define Python support
 scope), or revise §5.2 to a status-marked roadmap distinguishing available vs planned
 languages (consistent with §4/§8 honesty rule).
-**Artifact:** ADR or updated `docs/programs/northstar.md` §5.2 status.
-**Blocks:** NS-6.
+**Decision:** roadmap-revision path (no Go/Kotlin SDK shipped). ADR:
+`docs/design-notes/sdk-language-coverage.md`. §5.2 updated to a status-marked table.
+**Status:** Done.
+**Blocks:** NS-6 (satisfied by this record).
 
 ### D-3 — Offline authorization and revocation policy (blocks NS-10.3)
 
@@ -408,10 +410,10 @@ generation checks.
 table (available / planned / not planned) consistent with §4/§8 honesty.
 
 **Acceptance criteria**
-- [ ] Decision recorded and linked from this program.
+- [x] Decision recorded and linked from this program (`docs/design-notes/sdk-language-coverage.md`).
 - [ ] If Go SDK shipped: `sdk/go` exists with tests in CI and documented usage, and the
-      admin-only vs application-facing API boundary is documented.
-- [ ] If roadmap revised: §5.2 distinguishes supported/planned languages honestly.
+      admin-only vs application-facing API boundary is documented. (Not selected; N/A.)
+- [x] If roadmap revised: §5.2 distinguishes supported/planned languages honestly.
 
 ---
 
