@@ -67,7 +67,7 @@ updated to reference it.
 | NS-11.2 | Externally anchored security-log checkpoints | P2-3 | §5.7 | P0 | Unassigned | — | M1 | Done | Anchor/HSM checkpoint verification test |
 | NS-11.3 | Fail-closed CCE contamination tag writes | P2-5 | §5.7 | P0 | Unassigned | — | M1 | Done | Injected tag-write failure returns `Err`; no partial tag state |
 | NS-11.4 | DAG rejects cycles at insert and incomplete topological sort | P2-6 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Cyclic-graph adversarial tests fail closed |
-| NS-11.5 | Explicit quorum degradation + trusted location attestation | P2-7 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Flat-K fallback alert; beacon-mode policy documented/tested |
+| NS-11.5 | Explicit quorum degradation + trusted location attestation | P2-7 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Flat-K fallback alert; beacon-mode policy documented/tested |
 | NS-2 | Remove vertical admin API from core gateway + regenerate SDKs | NS-2 | §6, §8 | P1 | Unassigned | NS-7a | M2 | Todo | No `/admin/{venues,cold-chain,pos}` in source/OpenAPI/SDKs; generation + compat checks pass |
 | NS-1 | Move venue crates and POS out of AGPL core workspace | NS-1 | §6, §7, §8 | P1 | Unassigned | NS-7a, NS-2, D-1 | M2 | Todo | `cargo check --workspace`, licence matrix pass; no vertical members |
 | NS-3 | Wire integration framework into gateway + one reference adapter | NS-3 | §3, §5.3, §6C | P1 | Unassigned | NS-7a, NS-1 | M3 | Todo | Gateway delivery/outbox e2e + restart test; reverse-proof |
@@ -646,10 +646,10 @@ behavior predictable; no silent data loss or partial state.
   location attestations (hardware-backed) for geographic guarantees; document Req 14.5
   fallback behavior.
 - **Acceptance criteria**
-  - [ ] Quorum tracker emits explicit alert on flat-K fallback.
-  - [ ] Beacon mode required for production (or fallback explicitly documented and
+  - [x] Quorum tracker emits explicit alert on flat-K fallback.
+  - [x] Beacon mode required for production (or fallback explicitly documented and
         operator-visible).
-  - [ ] Tests for degradation alarm and attestation requirement.
+  - [x] Tests for degradation alarm and attestation requirement.
 
 ---
 

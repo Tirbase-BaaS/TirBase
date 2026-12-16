@@ -214,6 +214,16 @@ impl Tier1QuorumTracker {
         &self.spatial
     }
 
+    /// NS-11.5: whether a flat-K degradation has occurred.
+    pub fn is_degraded(&self) -> bool {
+        self.spatial.is_degraded()
+    }
+
+    /// NS-11.5: explicit operator-visible degradation entries.
+    pub fn degradation_log(&self) -> &[String] {
+        self.spatial.degradation_log()
+    }
+
     /// The effective minimum-distinct-tag requirement for the receipts
     /// collected so far (Req 14.3).
     ///
