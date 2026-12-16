@@ -1,0 +1,5 @@
+schema_version = 1
+connector = "pg-outbox"
+pg_schema = "public"
+table = "tirbase_outbox"
+authoritative_source = "external"

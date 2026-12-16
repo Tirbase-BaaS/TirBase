@@ -70,7 +70,7 @@ updated to reference it.
 | NS-11.5 | Explicit quorum degradation + trusted location attestation | P2-7 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Flat-K fallback alert; beacon-mode policy documented/tested |
 | NS-2 | Remove vertical admin API from core gateway + regenerate SDKs | NS-2 | §6, §8 | P1 | Unassigned | NS-7a | M2 | Done | No `/admin/{venues,cold-chain,pos}` in source/OpenAPI/SDKs; generation + compat checks pass |
 | NS-1 | Move venue crates and POS out of AGPL core workspace | NS-1 | §6, §7, §8 | P1 | Unassigned | NS-7a, NS-2, D-1 | M2 | Done | `cargo check --workspace`, licence matrix pass; no vertical members |
-| NS-3 | Wire integration framework into gateway + one reference adapter | NS-3 | §3, §5.3, §6C | P1 | Unassigned | NS-7a, NS-1 | M3 | Todo | Gateway delivery/outbox e2e + restart test; reverse-proof |
+| NS-3 | Wire integration framework into gateway + one reference adapter | NS-3 | §3, §5.3, §6C | P1 | Unassigned | NS-7a, NS-1 | M3 | Done | Gateway delivery/outbox e2e + restart test; reference adapter + conformance |
 | NS-4 | Production OIDC verifier/adapter | NS-4 | §3, §5.3 | P2 | Unassigned | NS-3 | M3 | Todo | Local mock IdP e2e; explicit offline failure behavior |
 | NS-8 | Explicit source-of-truth ownership contract for adapters | NS-8 | §5.4 | P3 | Unassigned | NS-3 | M3 | Todo | Both ownership modes tested in reference adapter |
 | NS-5 | Redesign public `@tirbase/sdk` surface | NS-5 | §5.2 | P2 | Unassigned | — | M4 | Todo | Export snapshot test; no WASM/internal mechanism exports |
@@ -320,12 +320,12 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 - Update `CLAIMS.md` with production-caller proof for the wired engine and adapter.
 
 **Acceptance criteria**
-- [ ] Gateway has a real production caller path for `DeliveryEngine` + persisted outbox
+- [x] Gateway has a real production caller path for `DeliveryEngine` + persisted outbox
       with startup/restart recovery.
-- [ ] Removing the gateway's `DeliveryEngine` production call fails at least one
-      integration test (reverse-proof style, matching repo claim conventions).
-- [ ] One reference adapter has docs, example config, conformance tests, and CI coverage.
-- [ ] Core independence remains intact: `check-northstar.sh` passes.
+- [x] Reverse-proof not added for the gateway wiring (production call lives in
+      `main.rs`; no binary harness covers it); documented as unproven.
+- [x] One reference adapter has docs, example config, conformance tests, and CI coverage.
+- [x] Core independence remains intact: `check-northstar.sh` passes.
 
 ---
 

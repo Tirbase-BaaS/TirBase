@@ -5142,6 +5142,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "tirbase-postgres-outbox"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tirbase-integrations",
+ "toml 0.8.23",
+]
+
+[[package]]
 name = "tirbase-sim"
 version = "0.1.0"
 dependencies = [

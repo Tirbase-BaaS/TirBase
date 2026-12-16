@@ -1,0 +1,19 @@
+[package]
+name = "tirbase-postgres-outbox"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "Apache-2.0"
+description = "Reference adapter: deliver TirBase integration events into a PostgreSQL transactional outbox table"
+repository = "https://github.com/tirbase/tirbase"
+keywords = ["tirbase", "postgres", "outbox", "integration"]
+categories = ["database"]
+
+[dependencies]
+tirbase-integrations = { path = "../tirbase-integrations" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"

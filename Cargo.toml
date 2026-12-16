@@ -12,6 +12,7 @@ members = [
     "tirbase-epcis",
     "tirbase-notify",
     "tirbase-integrations",
+    "tirbase-postgres-outbox",
     "tirbase-en16931",
     "examples/vendor-driver",
 ]
