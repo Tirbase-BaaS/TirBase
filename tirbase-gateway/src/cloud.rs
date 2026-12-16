@@ -143,7 +143,21 @@ pub struct CloudResult {
     #[serde(rename = "type")]
     pub kind: String,
     pub id: String,
+    /// Legacy aggregate field. Kept for compatibility; it now tracks confirmed
+    /// actuation (device_confirmed), not mere admission.
     pub accepted: bool,
+    /// Command passed guard admission.
+    #[serde(default)]
+    pub admitted: bool,
+    /// Stage 16 durable commit succeeded.
+    #[serde(default)]
+    pub durably_recorded: bool,
+    /// Dispatch to the driver succeeded.
+    #[serde(default)]
+    pub dispatched: bool,
+    /// Device confirmed successful actuation.
+    #[serde(default)]
+    pub device_confirmed: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -562,6 +576,10 @@ impl CloudClient {
                         kind: "result".into(),
                         id: message.id,
                         accepted: false,
+                        admitted: false,
+                        durably_recorded: false,
+                        dispatched: false,
+                        device_confirmed: false,
                         code: Some("FRAME_MISMATCH".to_string()),
                         detail: Some(
                             "frame_hex does not match permit-derived frame".to_string(),
@@ -573,6 +591,10 @@ impl CloudClient {
                         kind: "result".into(),
                         id: message.id,
                         accepted: false,
+                        admitted: false,
+                        durably_recorded: false,
+                        dispatched: false,
+                        device_confirmed: false,
                         code: Some("BAD_REQUEST".to_string()),
                         detail: Some(format!("frame_hex: {error}")),
                     };
@@ -642,7 +664,28 @@ impl CloudClient {
             .get("status")
             .and_then(|v| v.as_str())
             .unwrap_or("rejected");
-        let accepted = status == "accepted" || status == "complete" || status == "completed";
+        let admitted = decision
+            .get("admitted")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(status == "accepted" || status == "complete" || status == "completed");
+        let durably_recorded = decision
+            .get("durably_recorded")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(admitted);
+        let dispatched = decision
+            .get("dispatched")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+        let terminal_state = decision
+            .get("terminal_state")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let device_confirmed = decision
+            .get("device_confirmed")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(terminal_state == "Complete" || status == "complete" || status == "completed");
+        // `accepted` tracks confirmed actuation, not mere admission.
+        let accepted = device_confirmed;
         let code = decision
             .get("code")
             .and_then(|v| v.as_str())
@@ -662,6 +705,10 @@ impl CloudClient {
             kind: "result".into(),
             id: message.id,
             accepted,
+            admitted,
+            durably_recorded,
+            dispatched,
+            device_confirmed,
             code,
             detail,
         }

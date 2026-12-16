@@ -312,19 +312,32 @@ where
                 false,
             );
             v["code"] = serde_json::json!(CoarseRejection::LeaseHeld.as_str());
+            v["admitted"] = serde_json::json!(true);
+            v["durably_recorded"] = serde_json::json!(false);
+            v["dispatched"] = serde_json::json!(false);
+            v["device_confirmed"] = serde_json::json!(false);
             v
         }
         Err(Stage16Error::AntiReplay) => {
             let mut v =
                 stage17_rejection(cmd, AdmitRejection::CommitConflict, "anti-replay", false);
             v["code"] = serde_json::json!(CoarseRejection::AntiReplay.as_str());
+            v["admitted"] = serde_json::json!(true);
+            v["durably_recorded"] = serde_json::json!(false);
+            v["dispatched"] = serde_json::json!(false);
+            v["device_confirmed"] = serde_json::json!(false);
             v
         }
         Err(Stage16Error::IdempotencyHit { original_result }) => {
-            serde_json::json!({"status":"accepted","idempotency_cache_hit":true,"original_result":original_result})
+            serde_json::json!({"status":"accepted","idempotency_cache_hit":true,"original_result":original_result,"admitted":true,"durably_recorded":true,"dispatched":false,"device_confirmed":false})
         }
         Err(Stage16Error::Store(e)) => {
-            stage17_rejection(cmd, AdmitRejection::Unsupported, &e, false)
+            let mut v = stage17_rejection(cmd, AdmitRejection::Unsupported, &e, false);
+            v["admitted"] = serde_json::json!(true);
+            v["durably_recorded"] = serde_json::json!(false);
+            v["dispatched"] = serde_json::json!(false);
+            v["device_confirmed"] = serde_json::json!(false);
+            v
         }
         Ok(()) => {
             stage17_acceptance(cmd, &ctx.entry_id);
@@ -341,7 +354,8 @@ where
                 driver_reader,
             ) {
                 Ok(state) => {
-                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":state.as_str()})
+                    let device_confirmed = state == EffectTerminalState::Complete;
+                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":state.as_str(),"admitted":true,"durably_recorded":true,"dispatched":true,"device_confirmed":device_confirmed})
                 }
                 Err(e) => {
                     let _ = store.finalize_terminal(
@@ -352,7 +366,7 @@ where
                         ctx.completion_ts,
                         None,
                     );
-                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":"Unknown","dispatch_error":e})
+                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":"Unknown","dispatch_error":e,"admitted":true,"durably_recorded":true,"dispatched":false,"device_confirmed":false})
                 }
             }
         }
@@ -386,18 +400,31 @@ where
         Err(Stage16Error::LeaseHeld { holder }) => {
             let mut v = stage17_rejection(cmd, AdmitRejection::TargetBusy, &format!("lease held by {holder}"), false);
             v["code"] = serde_json::json!(CoarseRejection::LeaseHeld.as_str());
+            v["admitted"] = serde_json::json!(true);
+            v["durably_recorded"] = serde_json::json!(false);
+            v["dispatched"] = serde_json::json!(false);
+            v["device_confirmed"] = serde_json::json!(false);
             v
         }
         Err(Stage16Error::AntiReplay) => {
             let mut v = stage17_rejection(cmd, AdmitRejection::CommitConflict, "anti-replay", false);
             v["code"] = serde_json::json!(CoarseRejection::AntiReplay.as_str());
+            v["admitted"] = serde_json::json!(true);
+            v["durably_recorded"] = serde_json::json!(false);
+            v["dispatched"] = serde_json::json!(false);
+            v["device_confirmed"] = serde_json::json!(false);
             v
         }
         Err(Stage16Error::IdempotencyHit { original_result }) => {
-            serde_json::json!({"status":"accepted","idempotency_cache_hit":true,"original_result":original_result})
+            serde_json::json!({"status":"accepted","idempotency_cache_hit":true,"original_result":original_result,"admitted":true,"durably_recorded":true,"dispatched":false,"device_confirmed":false})
         }
         Err(Stage16Error::Store(e)) => {
-            stage17_rejection(cmd, AdmitRejection::Unsupported, &e, false)
+            let mut v = stage17_rejection(cmd, AdmitRejection::Unsupported, &e, false);
+            v["admitted"] = serde_json::json!(true);
+            v["durably_recorded"] = serde_json::json!(false);
+            v["dispatched"] = serde_json::json!(false);
+            v["device_confirmed"] = serde_json::json!(false);
+            v
         }
         Ok(()) => {
             stage17_acceptance(cmd, &ctx.entry_id);
@@ -432,7 +459,7 @@ where
                         ctx.completion_ts,
                         driver_response,
                     );
-                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":terminal.as_str()})
+                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":terminal.as_str(),"admitted":true,"durably_recorded":true,"dispatched":true,"device_confirmed":(terminal == EffectTerminalState::Complete)})
                 }
                 Err(e) => {
                     let _ = store.finalize_terminal(
@@ -443,7 +470,7 @@ where
                         ctx.completion_ts,
                         None,
                     );
-                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":"Unknown","dispatch_error":e.to_string()})
+                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":"Unknown","dispatch_error":e.to_string(),"admitted":true,"durably_recorded":true,"dispatched":false,"device_confirmed":false})
                 }
             }
         }

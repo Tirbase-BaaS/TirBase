@@ -216,6 +216,7 @@ fn claim_15_4_15_5_stage18_dispatch_after_commit_stage19_finalize_releases_lease
     let entry_id = [9u8; 16];
     let mut wire = Vec::new();
     let mut proxy = DriverProxy::new(&mut wire);
+    let frame = tirbase_guard::derived_frame_for_command(&cmd);
     let mut driver = Cursor::new(b"OK COMPLETE".to_vec());
     let v = commit_dispatch_finalize(
         &store,
@@ -228,7 +229,7 @@ fn claim_15_4_15_5_stage18_dispatch_after_commit_stage19_finalize_releases_lease
             completion_ts: 101,
         },
         &mut proxy,
-        b"ACT",
+        &frame,
         &mut driver,
     );
     assert_eq!(v["status"], "accepted");
@@ -252,6 +253,7 @@ fn claim_15_5_driver_timeout_results_in_unknown() {
     let entry_id = [8u8; 16];
     let mut wire = Vec::new();
     let mut proxy = DriverProxy::new(&mut wire);
+    let frame = tirbase_guard::derived_frame_for_command(&cmd);
     let mut driver = Cursor::new(Vec::<u8>::new()); // no response => Unknown
     let v = commit_dispatch_finalize(
         &store,
@@ -264,10 +266,16 @@ fn claim_15_5_driver_timeout_results_in_unknown() {
             completion_ts: 101,
         },
         &mut proxy,
-        b"ACT",
+        &frame,
         &mut driver,
     );
     assert_eq!(v["terminal_state"], "Unknown");
+    assert_eq!(v["admitted"], true);
+    assert_eq!(v["durably_recorded"], true);
+    assert_eq!(v["dispatched"], true);
+    assert_eq!(v["device_confirmed"], false);
+    // Unknown physical outcome must never be reported as confirmed actuation.
+    assert_ne!(v["status"], "complete");
     assert_eq!(
         store.effect_state(&entry_id).unwrap().as_deref(),
         Some("Unknown")
@@ -397,4 +405,38 @@ fn claim_15_7_simulate_returns_rejection_without_actuation() {
         "{detail}"
     );
     let _ = (d1, d2);
+}
+
+#[test]
+fn ns94_dispatch_error_is_not_reported_as_confirmed() {
+    let issuer = InMemoryKeyProvider::generate().unwrap();
+    let db = tmpdb("ns94-dispatch-error");
+    let store = SqliteStage16Store::open(&db).unwrap();
+    let cmd = mk_cmd(&issuer, 3, 3, 500);
+    let entry_id = [10u8; 16];
+    let mut wire = Vec::new();
+    let mut proxy = DriverProxy::new(&mut wire);
+    let mut driver = Cursor::new(b"OK".to_vec());
+    // Mismatched frame forces dispatch to fail (NS-9.3 frame check).
+    let v = commit_dispatch_finalize(
+        &store,
+        &cmd,
+        FinalizeContext {
+            entry_id,
+            actuating_ts: 100,
+            now_est: 1000,
+            now_mono_secs: 100,
+            completion_ts: 101,
+        },
+        &mut proxy,
+        b"NOT-THE-DERIVED-FRAME",
+        &mut driver,
+    );
+    assert_eq!(v["status"], "accepted");
+    assert_eq!(v["terminal_state"], "Unknown");
+    assert_eq!(v["admitted"], true);
+    assert_eq!(v["durably_recorded"], true);
+    assert_eq!(v["dispatched"], false);
+    assert_eq!(v["device_confirmed"], false);
+    let _ = std::fs::remove_dir_all(db.parent().unwrap());
 }

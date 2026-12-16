@@ -59,7 +59,7 @@ updated to reference it.
 | NS-9.1 | Mesh authorization token propagation | P1-1 | §5.5, §5.7 | P0 | Unassigned | — | M1 | In progress | Real-mesh test with attached Biscuit token admitted + dispatched |
 | NS-9.2 | Wire supervised driver through all ingress paths | P1-2 | §5.5, §5.7 | P0 | Unassigned | NS-9.3 | M1 | Done | End-to-end ingress → supervised driver → confirmation test |
 | NS-9.3 | Permit-derived or cryptographically bound physical frame (HARD GATE) | P1-4 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Mismatched `frame_hex` rejected; frame derived from `ActuationPermit` |
-| NS-9.4 | Stage-distinct response fields (admitted/durable/dispatched/confirmed) | P2-1 | §5.5 | P0 | Unassigned | — | M1 | Todo | `Unknown` physical outcome never reported as successful actuation |
+| NS-9.4 | Stage-distinct response fields (admitted/durable/dispatched/confirmed) | P2-1 | §5.5 | P0 | Unassigned | — | M1 | Done | `Unknown` physical outcome never reported as successful actuation |
 | NS-10.1 | Local-admin trusted time + `SO_PEERCRED` auth | P1-3 | §5.6, §5.7 | P0 | Unassigned | — | M1 | Done | `now_est_secs` rejected/ignored; peer-credential denial test |
 | NS-10.2 | Versioned authorized-manager revocation roster | P2-4 | §5.7 | P0 | Unassigned | — | M1 | Todo | Unauthorized manager signature rejected at all boundaries |
 | NS-10.3 | Implement offline authorization/revocation policy | P2-8 | §5.6, §5.5 | P0 | Unassigned | D-3 | M1 | Todo | Policy doc + enforcement tests for lease TTL / stale trust |
@@ -514,10 +514,10 @@ permit.
   `device_confirmed`; cloud must never interpret `Unknown` physical outcome as successful
   actuation.
 - **Acceptance criteria**
-  - [ ] `commit_dispatch_finalize` returns distinct status fields for each pipeline stage.
-  - [ ] `Unknown` outcome response has `accepted`/admitted semantics not conflated with
+  - [x] `commit_dispatch_finalize` returns distinct status fields for each pipeline stage.
+  - [x] `Unknown` outcome response has `accepted`/admitted semantics not conflated with
         confirmed actuation.
-  - [ ] Negative tests for dispatch error and empty confirmation channel.
+  - [x] Negative tests for dispatch error and empty confirmation channel.
 
 ---
 
