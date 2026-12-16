@@ -4,5 +4,5 @@
 // DO NOT EDIT MANUALLY. Regenerate with: node scripts/generate-gateway-sdk.mjs
 
 export { GatewayAdminClient } from './client.js';
-export type { AdminError, AdminResult, ClientOptions, Json, Query, AdminPath, OperationId, VersionSkewError } from './types.js';
+export type { AdminError, AdminResult, ClientOptions, Json, Query, AdminPath, OperationId } from './types.js';
 export { ADMIN_PATHS, OPERATION_IDS } from './types.js';

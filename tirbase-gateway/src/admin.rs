@@ -86,8 +86,6 @@ pub struct AdminState {
     pub provisioning: Option<Arc<ProvisioningService>>,
     /// F-04: authority public key accepted for signed provisioning payloads.
     pub provisioning_authority_public_key: Option<[u8; 32]>,
-    /// F-08: tenant-scoped cold-chain, POS and venue resource API.
-    pub vertical_api: Option<Arc<crate::vertical_api::VerticalApi>>,
     /// CC-21: report generation, exports, e-signatures and the audit chain.
     ///
     /// `None` when no report signing seed is configured; `/admin/reporting`
@@ -119,7 +117,6 @@ impl fmt::Debug for AdminState {
             .field("has_key_rotator", &self.key_rotator.is_some())
             .field("has_self_update", &self.self_update.is_some())
             .field("has_provisioning", &self.provisioning.is_some())
-            .field("has_vertical_api", &self.vertical_api.is_some())
             .field("has_reporting", &self.reporting.is_some())
             .field("has_ota", &self.ota_slots.is_some())
             .finish()
@@ -154,7 +151,6 @@ impl Default for AdminState {
             self_update: None,
             provisioning: None,
             provisioning_authority_public_key: None,
-            vertical_api: None,
             reporting: None,
             ota_slots: None,
             ota_signer_public_key: None,
@@ -196,7 +192,6 @@ impl AdminState {
             self_update: None,
             provisioning: None,
             provisioning_authority_public_key: None,
-            vertical_api: None,
             reporting: None,
             ota_slots: None,
             ota_signer_public_key: None,
@@ -298,44 +293,6 @@ pub fn dispatch_http_request(
     caller: &AdminCaller,
 ) -> (u16, String) {
     let (path_only, query) = path.split_once('?').unwrap_or((path, ""));
-    // F-08 vertical resources share the same auth model but have their own
-    // tenant-scoped store. Remote reads still require a valid credential;
-    // mutations additionally require Auditor/PolicyAuthority.
-    if path_only == "/admin/venues"
-        || ["/admin/cold-chain/", "/admin/pos/", "/admin/venues/"]
-            .iter()
-            .any(|prefix| path_only.starts_with(prefix))
-    {
-        let Some(api) = state.and_then(|s| s.vertical_api.as_ref()) else {
-            return (
-                503,
-                serde_json::json!({
-                    "status": 503,
-                    "code": "ADMIN_STATE_UNCONFIGURED",
-                    "error": "vertical resource store is not configured in this process"
-                })
-                .to_string(),
-            );
-        };
-        if let Err(error) = caller_claims(state, "{}", caller, now_est) {
-            return (
-                401,
-                deny(401, "ADMIN_CREDENTIAL_REQUIRED", &error, "vertical"),
-            );
-        }
-        if !method.eq_ignore_ascii_case("GET") {
-            if let Err(response) = require_privileged(state, "{}", caller, now_est, "vertical") {
-                let status = serde_json::from_str::<serde_json::Value>(&response)
-                    .ok()
-                    .and_then(|v| v.get("status").and_then(|s| s.as_u64()))
-                    .unwrap_or(403) as u16;
-                return (status, response);
-            }
-        }
-        // Keep the query string: tenant, pagination and replay scoping are
-        // query parameters on GETs.
-        return api.dispatch(method, path, body, now_est);
-    }
     if path_only == "/admin/reporting" || path_only.starts_with("/admin/reporting/") {
         return dispatch_reporting_http(method, path_only, query, state, now_est, caller);
     }

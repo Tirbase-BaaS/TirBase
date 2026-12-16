@@ -14,9 +14,6 @@ from typing import Any, Optional
 CLIENT_PATHS = [
   "/admin/chain-recovery",
   "/admin/challenge",
-  "/admin/cold-chain/sites",
-  "/admin/cold-chain/sites/{id}",
-  "/admin/cold-chain/sites/{id}/readings",
   "/admin/enroll",
   "/admin/epoch-bump",
   "/admin/events",
@@ -25,9 +22,6 @@ CLIENT_PATHS = [
   "/admin/mint",
   "/admin/mode",
   "/admin/policy",
-  "/admin/pos/orders",
-  "/admin/pos/orders/{id}",
-  "/admin/pos/orders/{id}/lines",
   "/admin/quarantine-replay",
   "/admin/restore",
   "/admin/rollout-status",
@@ -36,44 +30,20 @@ CLIENT_PATHS = [
   "/admin/simulate",
   "/admin/status/{issuer_did}",
   "/admin/time-reset",
-  "/admin/unknown-clear",
-  "/admin/venues",
-  "/admin/venues/{id}",
-  "/admin/venues/{id}/gates"
+  "/admin/unknown-clear"
 ]
 OPERATION_IDS = [
   "chainRecovery",
   "challengeNonce",
   "clearUnknown",
-  "createColdChainReading",
-  "createColdChainSite",
-  "createPosLine",
-  "createPosOrder",
-  "createVenue",
-  "createVenueGate",
-  "deleteColdChainSite",
-  "deletePosOrder",
-  "deleteVenue",
   "enrollDevice",
   "epochBump",
   "exitLockdown",
-  "getColdChainSite",
   "getMode",
-  "getPosOrder",
-  "getVenue",
   "issuerStatus",
   "leasePreempt",
-  "listColdChainReadings",
-  "listColdChainSites",
   "listEvents",
-  "listPosLines",
-  "listPosOrders",
-  "listVenueGates",
-  "listVenues",
   "mintToken",
-  "patchColdChainSite",
-  "patchPosOrder",
-  "patchVenue",
   "pushPolicy",
   "quarantineReplay",
   "restoreDevice",
@@ -139,33 +109,6 @@ class GatewayAdminClient:
     def unknown_clear(self, body, query=None):
         return self._request("POST", "/admin/unknown-clear", body=body, query=query)
 
-    def create_cold_chain_reading(self, id, body, query=None):
-        return self._request("POST", f"/admin/cold-chain/sites/{_q(id)}/readings", body=body, query=query)
-
-    def create_cold_chain_site(self, body, query=None):
-        return self._request("POST", "/admin/cold-chain/sites", body=body, query=query)
-
-    def create_pos_line(self, id, body, query=None):
-        return self._request("POST", f"/admin/pos/orders/{_q(id)}/lines", body=body, query=query)
-
-    def create_pos_order(self, body, query=None):
-        return self._request("POST", "/admin/pos/orders", body=body, query=query)
-
-    def create_venue(self, body, query=None):
-        return self._request("POST", "/admin/venues", body=body, query=query)
-
-    def create_venue_gate(self, id, body, query=None):
-        return self._request("POST", f"/admin/venues/{_q(id)}/gates", body=body, query=query)
-
-    def delete_cold_chain_site(self, id, query=None):
-        return self._request("DELETE", f"/admin/cold-chain/sites/{_q(id)}", query=query)
-
-    def delete_pos_order(self, id, query=None):
-        return self._request("DELETE", f"/admin/pos/orders/{_q(id)}", query=query)
-
-    def delete_venue(self, id, query=None):
-        return self._request("DELETE", f"/admin/venues/{_q(id)}", query=query)
-
     def enroll(self, body, query=None):
         return self._request("POST", "/admin/enroll", body=body, query=query)
 
@@ -175,17 +118,8 @@ class GatewayAdminClient:
     def lockdown_exit(self, body, query=None):
         return self._request("POST", "/admin/lockdown-exit", body=body, query=query)
 
-    def get_cold_chain_site(self, id, query=None):
-        return self._request("GET", f"/admin/cold-chain/sites/{_q(id)}", query=query)
-
     def mode(self, query=None):
         return self._request("GET", "/admin/mode", query=query)
-
-    def get_pos_order(self, id, query=None):
-        return self._request("GET", f"/admin/pos/orders/{_q(id)}", query=query)
-
-    def get_venue(self, id, query=None):
-        return self._request("GET", f"/admin/venues/{_q(id)}", query=query)
 
     def status(self, issuer_did, query=None):
         return self._request("GET", f"/admin/status/{_q(issuer_did)}", query=query)
@@ -193,38 +127,11 @@ class GatewayAdminClient:
     def lease_preempt(self, body, query=None):
         return self._request("POST", "/admin/lease-preempt", body=body, query=query)
 
-    def list_cold_chain_readings(self, id, query=None):
-        return self._request("GET", f"/admin/cold-chain/sites/{_q(id)}/readings", query=query)
-
-    def list_cold_chain_sites(self, query=None):
-        return self._request("GET", "/admin/cold-chain/sites", query=query)
-
     def events(self, query=None):
         return self._request("GET", "/admin/events", query=query)
 
-    def list_pos_lines(self, id, query=None):
-        return self._request("GET", f"/admin/pos/orders/{_q(id)}/lines", query=query)
-
-    def list_pos_orders(self, query=None):
-        return self._request("GET", "/admin/pos/orders", query=query)
-
-    def list_venue_gates(self, id, query=None):
-        return self._request("GET", f"/admin/venues/{_q(id)}/gates", query=query)
-
-    def list_venues(self, query=None):
-        return self._request("GET", "/admin/venues", query=query)
-
     def mint(self, body, query=None):
         return self._request("POST", "/admin/mint", body=body, query=query)
-
-    def patch_cold_chain_site(self, id, body, query=None):
-        return self._request("PATCH", f"/admin/cold-chain/sites/{_q(id)}", body=body, query=query)
-
-    def patch_pos_order(self, id, body, query=None):
-        return self._request("PATCH", f"/admin/pos/orders/{_q(id)}", body=body, query=query)
-
-    def patch_venue(self, id, body, query=None):
-        return self._request("PATCH", f"/admin/venues/{_q(id)}", body=body, query=query)
 
     def policy(self, body, query=None):
         return self._request("POST", "/admin/policy", body=body, query=query)

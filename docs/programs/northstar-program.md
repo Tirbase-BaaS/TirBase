@@ -68,7 +68,7 @@ updated to reference it.
 | NS-11.3 | Fail-closed CCE contamination tag writes | P2-5 | §5.7 | P0 | Unassigned | — | M1 | Done | Injected tag-write failure returns `Err`; no partial tag state |
 | NS-11.4 | DAG rejects cycles at insert and incomplete topological sort | P2-6 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Cyclic-graph adversarial tests fail closed |
 | NS-11.5 | Explicit quorum degradation + trusted location attestation | P2-7 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Flat-K fallback alert; beacon-mode policy documented/tested |
-| NS-2 | Remove vertical admin API from core gateway + regenerate SDKs | NS-2 | §6, §8 | P1 | Unassigned | NS-7a | M2 | Todo | No `/admin/{venues,cold-chain,pos}` in source/OpenAPI/SDKs; generation + compat checks pass |
+| NS-2 | Remove vertical admin API from core gateway + regenerate SDKs | NS-2 | §6, §8 | P1 | Unassigned | NS-7a | M2 | Done | No `/admin/{venues,cold-chain,pos}` in source/OpenAPI/SDKs; generation + compat checks pass |
 | NS-1 | Move venue crates and POS out of AGPL core workspace | NS-1 | §6, §7, §8 | P1 | Unassigned | NS-7a, NS-2, D-1 | M2 | Todo | `cargo check --workspace`, licence matrix pass; no vertical members |
 | NS-3 | Wire integration framework into gateway + one reference adapter | NS-3 | §3, §5.3, §6C | P1 | Unassigned | NS-7a, NS-1 | M3 | Todo | Gateway delivery/outbox e2e + restart test; reverse-proof |
 | NS-4 | Production OIDC verifier/adapter | NS-4 | §3, §5.3 | P2 | Unassigned | NS-3 | M3 | Todo | Local mock IdP e2e; explicit offline failure behavior |
@@ -277,12 +277,12 @@ the core are a non-goal).
 - Update CLAIMS rows for gateway admin SDK / OpenAPI (search `CLAIM-49*` and F-08 rows).
 
 **Acceptance criteria**
-- [ ] No `/admin/cold-chain`, `/admin/pos`, or `/admin/venues` path exists in gateway
+  - [x] No `/admin/cold-chain`, `/admin/pos`, or `/admin/venues` path exists in gateway
       source, OpenAPI, or generated SDKs.
-- [ ] Generated SDK check (`scripts/check-gateway-sdk-generated.sh` or CI equivalent) and
+  - [x] Generated SDK check (`scripts/check-gateway-sdk-generated.sh` or CI equivalent) and
       OpenAPI compat check pass.
-- [ ] `scripts/check-northstar.sh` rejects reintroduction of vertical admin routes.
-- [ ] Gateway tests updated and passing; CLAIMS/README updated.
+  - [x] `scripts/check-northstar.sh` rejects reintroduction of vertical admin routes.
+  - [x] Gateway tests updated and passing; CLAIMS/README updated.
 
 ---
 

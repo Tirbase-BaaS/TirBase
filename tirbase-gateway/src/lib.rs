@@ -54,5 +54,4 @@ pub mod telemetry;
 pub mod time_anchor;
 pub mod time_beacon;
 pub mod time_source;
-pub mod vertical_api;
 pub mod webhooks;

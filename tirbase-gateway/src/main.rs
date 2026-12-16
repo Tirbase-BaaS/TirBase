@@ -973,19 +973,6 @@ async fn main() -> Result<()> {
     } else {
         (None, None)
     };
-    let vertical_api = match tirbase_gateway::vertical_api::VerticalApi::open(&primary_db_path)
-        .and_then(|api| {
-            let dispatcher = std::sync::Arc::new(
-                tirbase_gateway::webhooks::WebhookDispatcher::open(&primary_db_path)?,
-            );
-            Ok(api.with_webhooks(dispatcher))
-        }) {
-        Ok(api) => Some(std::sync::Arc::new(api)),
-        Err(error) => {
-            tracing::warn!(%error, "vertical resource API unavailable at boot");
-            None
-        }
-    };
     // F-11 OTA: A/B slots, release channels, staged rollout, offline path.
     let ota_slots: Option<Arc<crate::ota::AbSlotManager>> = config.ota_state_dir.as_ref().map(|dir| {
         let slots = crate::ota::AbSlotManager::new(dir.join("boot.json"), dir.join("slots"));
@@ -1061,7 +1048,6 @@ async fn main() -> Result<()> {
     };
 
     let admin_state = admin::AdminState {
-        vertical_api,
         reporting,
         ota_slots: ota_slots.clone(),
         ota_signer_public_key,

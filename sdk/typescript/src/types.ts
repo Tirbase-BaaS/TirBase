@@ -31,22 +31,9 @@ export interface ClientOptions {
 export type Json = Record<string, unknown>;
 export type Query = Record<string, string | number | boolean | undefined>;
 
-
-/** F-11 OTA: typed version-skew payload returned by admin check_skew. */
-export interface VersionSkewError {
-  code: 'BELOW_MINIMUM' | 'ABOVE_MAXIMUM' | 'MISSING_VERSION' | 'INVALID_VERSION';
-  component: string;
-  required?: string;
-  actual?: string;
-  message: string;
-}
-
 export const ADMIN_PATHS = [
   "/admin/chain-recovery",
   "/admin/challenge",
-  "/admin/cold-chain/sites",
-  "/admin/cold-chain/sites/{id}",
-  "/admin/cold-chain/sites/{id}/readings",
   "/admin/enroll",
   "/admin/epoch-bump",
   "/admin/events",
@@ -55,9 +42,6 @@ export const ADMIN_PATHS = [
   "/admin/mint",
   "/admin/mode",
   "/admin/policy",
-  "/admin/pos/orders",
-  "/admin/pos/orders/{id}",
-  "/admin/pos/orders/{id}/lines",
   "/admin/quarantine-replay",
   "/admin/restore",
   "/admin/rollout-status",
@@ -66,10 +50,7 @@ export const ADMIN_PATHS = [
   "/admin/simulate",
   "/admin/status/{issuer_did}",
   "/admin/time-reset",
-  "/admin/unknown-clear",
-  "/admin/venues",
-  "/admin/venues/{id}",
-  "/admin/venues/{id}/gates"
+  "/admin/unknown-clear"
 ] as const;
 export type AdminPath = typeof ADMIN_PATHS[number];
 
@@ -77,35 +58,14 @@ export const OPERATION_IDS = [
   "chainRecovery",
   "challengeNonce",
   "clearUnknown",
-  "createColdChainReading",
-  "createColdChainSite",
-  "createPosLine",
-  "createPosOrder",
-  "createVenue",
-  "createVenueGate",
-  "deleteColdChainSite",
-  "deletePosOrder",
-  "deleteVenue",
   "enrollDevice",
   "epochBump",
   "exitLockdown",
-  "getColdChainSite",
   "getMode",
-  "getPosOrder",
-  "getVenue",
   "issuerStatus",
   "leasePreempt",
-  "listColdChainReadings",
-  "listColdChainSites",
   "listEvents",
-  "listPosLines",
-  "listPosOrders",
-  "listVenueGates",
-  "listVenues",
   "mintToken",
-  "patchColdChainSite",
-  "patchPosOrder",
-  "patchVenue",
   "pushPolicy",
   "quarantineReplay",
   "restoreDevice",

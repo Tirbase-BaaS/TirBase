@@ -49,35 +49,14 @@ export class GatewayAdminClient {
   chainRecovery(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/chain-recovery", query), body); }
   challenge(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/challenge", query), body); }
   unknownClear(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/unknown-clear", query), body); }
-  createColdChainReading(id: string, body: Json, query?: Query) { return this.request('POST', this.withQuery(`/admin/cold-chain/sites/${encodeURIComponent(id)}/readings`, query), body); }
-  createColdChainSite(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/cold-chain/sites", query), body); }
-  createPosLine(id: string, body: Json, query?: Query) { return this.request('POST', this.withQuery(`/admin/pos/orders/${encodeURIComponent(id)}/lines`, query), body); }
-  createPosOrder(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/pos/orders", query), body); }
-  createVenue(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/venues", query), body); }
-  createVenueGate(id: string, body: Json, query?: Query) { return this.request('POST', this.withQuery(`/admin/venues/${encodeURIComponent(id)}/gates`, query), body); }
-  deleteColdChainSite(id: string, query?: Query) { return this.request('DELETE', this.withQuery(`/admin/cold-chain/sites/${encodeURIComponent(id)}`, query)); }
-  deletePosOrder(id: string, query?: Query) { return this.request('DELETE', this.withQuery(`/admin/pos/orders/${encodeURIComponent(id)}`, query)); }
-  deleteVenue(id: string, query?: Query) { return this.request('DELETE', this.withQuery(`/admin/venues/${encodeURIComponent(id)}`, query)); }
   enroll(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/enroll", query), body); }
   epochBump(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/epoch-bump", query), body); }
   lockdownExit(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/lockdown-exit", query), body); }
-  getColdChainSite(id: string, query?: Query) { return this.request('GET', this.withQuery(`/admin/cold-chain/sites/${encodeURIComponent(id)}`, query)); }
   mode(query?: Query) { return this.request('GET', this.withQuery("/admin/mode", query)); }
-  getPosOrder(id: string, query?: Query) { return this.request('GET', this.withQuery(`/admin/pos/orders/${encodeURIComponent(id)}`, query)); }
-  getVenue(id: string, query?: Query) { return this.request('GET', this.withQuery(`/admin/venues/${encodeURIComponent(id)}`, query)); }
   status(issuerDid: string, query?: Query) { return this.request('GET', this.withQuery(`/admin/status/${encodeURIComponent(issuerDid)}`, query)); }
   leasePreempt(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/lease-preempt", query), body); }
-  listColdChainReadings(id: string, query?: Query) { return this.request('GET', this.withQuery(`/admin/cold-chain/sites/${encodeURIComponent(id)}/readings`, query)); }
-  listColdChainSites(query?: Query) { return this.request('GET', this.withQuery("/admin/cold-chain/sites", query)); }
   events(query?: Query) { return this.request('GET', this.withQuery("/admin/events", query)); }
-  listPosLines(id: string, query?: Query) { return this.request('GET', this.withQuery(`/admin/pos/orders/${encodeURIComponent(id)}/lines`, query)); }
-  listPosOrders(query?: Query) { return this.request('GET', this.withQuery("/admin/pos/orders", query)); }
-  listVenueGates(id: string, query?: Query) { return this.request('GET', this.withQuery(`/admin/venues/${encodeURIComponent(id)}/gates`, query)); }
-  listVenues(query?: Query) { return this.request('GET', this.withQuery("/admin/venues", query)); }
   mint(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/mint", query), body); }
-  patchColdChainSite(id: string, body: Json, query?: Query) { return this.request('PATCH', this.withQuery(`/admin/cold-chain/sites/${encodeURIComponent(id)}`, query), body); }
-  patchPosOrder(id: string, body: Json, query?: Query) { return this.request('PATCH', this.withQuery(`/admin/pos/orders/${encodeURIComponent(id)}`, query), body); }
-  patchVenue(id: string, body: Json, query?: Query) { return this.request('PATCH', this.withQuery(`/admin/venues/${encodeURIComponent(id)}`, query), body); }
   policy(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/policy", query), body); }
   quarantineReplay(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/quarantine-replay", query), body); }
   restore(body: Json, query?: Query) { return this.request('POST', this.withQuery("/admin/restore", query), body); }

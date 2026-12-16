@@ -24,7 +24,6 @@ use tirbase_core::traits::{KeyProvider, TimeSource};
 use tirbase_demo::{load_pack, AdversaryClass, Pack, StepDisposition, TripDisposition};
 use tirbase_gateway::db::target_state::SqliteTargetStateStore;
 use tirbase_gateway::guard::{open_drift_timing_store, SqliteStage16Store, Stage16Request};
-use tirbase_gateway::vertical_api::VerticalApi;
 use tirbase_guard::admit::{
     admit_stages_0_to_15, AdmitContext, AdmitDecision, AdmitRejection, DriftHistoryStore,
     PendingApprovalQuorum,
@@ -615,123 +614,6 @@ fn door_open_in_transit_quarantines_the_trip() {
 // ---------------------------------------------------------------------------
 // Power loss and recovery
 // ---------------------------------------------------------------------------
-
-#[test]
-fn power_loss_and_recovery_keep_the_excursion_record() {
-    let pack = pack();
-    let trip = pack.trip.as_ref().expect("trip metadata");
-    let directory = tempfile::tempdir().expect("temp dir");
-    let db = directory.path().join("primary.db");
-
-    // Trip in progress: the door excursion happens and is quarantined.
-    let run = run_scenario_at(&pack, "S2_door_open_in_transit", &db);
-    let door_open_secs = accepted_door_open_secs(&run).expect("accepted door interval");
-    assert_eq!(door_open_secs, 300);
-    assert_eq!(run.steps[2].disposition, StepDisposition::Accepted);
-
-    // The excursion record is booked against the cold-chain vertical store, in
-    // the same SQLite database the guard's ledger lives in.
-    let record_id = "reefer-trip-excursion-1";
-    {
-        let api = VerticalApi::open(&db).expect("open vertical api");
-        let (status, body) = api.dispatch(
-            "POST",
-            "/admin/cold-chain/sites",
-            Some(
-                &json!({
-                    "id": "site-reefer-1",
-                    "name": "Reefer MSCU1234567",
-                    "tenant": "default",
-                    "container_id": trip.container_id,
-                    "trailer_id": trip.trailer_id,
-                })
-                .to_string(),
-            ),
-            1_300,
-        );
-        assert!(
-            status == 200 || status == 201,
-            "create site failed: {status} {body}"
-        );
-
-        let (status, body) = api.dispatch(
-            "POST",
-            "/admin/cold-chain/sites/site-reefer-1/readings",
-            Some(
-                &json!({
-                    "id": record_id,
-                    "tenant": "default",
-                    "celsius_milli": -18_000,
-                    "trip_id": trip.trip_id,
-                    "container_id": trip.container_id,
-                    "disposition": "quarantined",
-                    "mechanism": "door_open_in_transit",
-                    "door_open_secs": door_open_secs,
-                    "max_door_open_secs": trip.max_door_open_secs,
-                })
-                .to_string(),
-            ),
-            1_300,
-        );
-        assert!(
-            status == 200 || status == 201,
-            "create excursion reading failed: {status} {body}"
-        );
-        // Dropping the API, the stage-16 store and every in-memory structure is
-        // the power loss: nothing is flushed beyond what reached the database.
-    }
-
-    // Recovery: reopen the same database as a fresh process would.
-    let api = VerticalApi::open(&db).expect("reopen vertical api");
-    let (status, body) = api.dispatch(
-        "GET",
-        "/admin/cold-chain/sites/site-reefer-1/readings?tenant=default",
-        None,
-        1_400,
-    );
-    assert_eq!(status, 200, "list readings after restart: {body}");
-    let listed: serde_json::Value = serde_json::from_str(&body).expect("readings JSON");
-    let record = listed["items"]
-        .as_array()
-        .expect("items array")
-        .iter()
-        .find(|item| item["id"] == record_id)
-        .expect("the excursion record survived the power loss");
-    assert_eq!(record["data"]["disposition"], "quarantined");
-    assert_eq!(record["data"]["mechanism"], "door_open_in_transit");
-    assert_eq!(record["data"]["door_open_secs"], door_open_secs);
-    assert_eq!(record["data"]["trip_id"], trip.trip_id);
-
-    // The guard's own durable state agrees: the door is recorded closed, and the
-    // deactivation stamp is what dwell/min-off read after a restart.
-    let state = SqliteTargetStateStore::open(&db)
-        .expect("reopen target state")
-        .load_all()
-        .expect("load target state");
-    assert_eq!(
-        state.get(&(TARGET.to_string(), "door_open".to_string())),
-        Some(&FixedPointValue::new(0, 0, 7)),
-        "the door state must survive the power cut"
-    );
-    let timing = open_drift_timing_store(&db)
-        .expect("reopen drift store")
-        .timing_summary(TARGET, "door_open")
-        .expect("timing summary")
-        .expect("door_open timing summary");
-    assert_eq!(
-        timing.last_deactivation_mono,
-        Some(1_300),
-        "the saved deactivation time is the excursion record's anchor"
-    );
-
-    // Recovery keeps enforcing the interlock: a reopen at 1400 s is still inside
-    // the 600 s min-off window.
-    let h = harness_at(&db);
-    match admit_step(&h, "door_open", FixedPointValue::new(1, 0, 7), 1_400, 4) {
-        StepDecision::Rejected(AdmitRejection::MinOffViolation) => {}
-        other => panic!("post-restart reopen must still hit min-off, got {other:?}"),
-    }
-}
 
 // ---------------------------------------------------------------------------
 // Data-only

@@ -184,10 +184,7 @@ NORTHSTAR_ALLOWED_VERTICAL_MEMBERS="${NORTHSTAR_ALLOWED_VERTICAL_MEMBERS-$NORTHS
 #    Core gateway source and the admin OpenAPI must not expose /admin/venues,
 #    /admin/cold-chain, or /admin/pos routes beyond this explicit baseline allowlist.
 #    NS-2 removes these routes and shrinks the allowlist to empty.
-NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES_DEFAULT='docs/api/gateway-admin-openapi.yaml
-sdk/typescript/openapi.yaml
-tirbase-gateway/src/admin.rs
-tirbase-gateway/src/vertical_api.rs'
+NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES_DEFAULT=''
 NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES="${NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES-$NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES_DEFAULT}"
 
 NORTHSTAR_ROOT_MANIFEST="$NORTHSTAR_ROOT_MANIFEST" \
