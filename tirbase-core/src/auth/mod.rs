@@ -13,7 +13,7 @@ pub mod root_ca;
 pub mod trust;
 
 pub use revocation::{
-    DeviceRevocationStatus, ManagerSignature, PendingRevocationStore, RevocationDelta,
+    DeviceRevocationStatus, ManagerRoster, ManagerSignature, PendingRevocationStore, RevocationDelta,
     RevocationStatus, RevocationSubsystem,
 };
 

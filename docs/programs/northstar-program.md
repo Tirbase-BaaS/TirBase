@@ -61,7 +61,7 @@ updated to reference it.
 | NS-9.3 | Permit-derived or cryptographically bound physical frame (HARD GATE) | P1-4 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Mismatched `frame_hex` rejected; frame derived from `ActuationPermit` |
 | NS-9.4 | Stage-distinct response fields (admitted/durable/dispatched/confirmed) | P2-1 | §5.5 | P0 | Unassigned | — | M1 | Done | `Unknown` physical outcome never reported as successful actuation |
 | NS-10.1 | Local-admin trusted time + `SO_PEERCRED` auth | P1-3 | §5.6, §5.7 | P0 | Unassigned | — | M1 | Done | `now_est_secs` rejected/ignored; peer-credential denial test |
-| NS-10.2 | Versioned authorized-manager revocation roster | P2-4 | §5.7 | P0 | Unassigned | — | M1 | Todo | Unauthorized manager signature rejected at all boundaries |
+| NS-10.2 | Versioned authorized-manager revocation roster | P2-4 | §5.7 | P0 | Unassigned | — | M1 | Done | Unauthorized manager signature rejected at all boundaries |
 | NS-10.3 | Implement offline authorization/revocation policy | P2-8 | §5.6, §5.5 | P0 | Unassigned | D-3 | M1 | Todo | Policy doc + enforcement tests for lease TTL / stale trust |
 | NS-11.1 | Durable SQLite `CloudOutbox` with overflow policy | P2-2 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Restart preserves unacknowledged results; overflow behavior tested |
 | NS-11.2 | Externally anchored security-log checkpoints | P2-3 | §5.7 | P0 | Unassigned | — | M1 | Todo | Anchor/HSM checkpoint verification test |
@@ -554,9 +554,9 @@ clock attacks; define explicit policy for offline/revocation scenarios.
   and revocation boundary; check manager role/DID against a signed roster before
   accepting signatures.
 - **Acceptance criteria**
-  - [ ] Revocation `add_signature` rejects managers not in the versioned roster.
-  - [ ] Same roster check is applied at every ingress/revocation boundary (no bypass).
-  - [ ] Tests cover unauthorized manager rejection and roster version rollover.
+  - [x] Revocation `add_signature` rejects managers not in the versioned roster.
+  - [x] Same roster check is applied at every ingress/revocation boundary (no bypass).
+  - [x] Tests cover unauthorized manager rejection and roster version rollover.
 
 ### NS-10.3 (P2-8) — Implement offline authorization/revocation policy
 

@@ -43,6 +43,20 @@ use crate::identity::{did as did_mod, keypair};
 
 // ─── Core data types ──────────────────────────────────────────────────────────
 
+/// A versioned registry of DIDs authorized to act as revocation Managers.
+///
+/// Manager signatures are checked against this roster before being accepted
+/// (NS-10.2). The `version` field supports monotonic rollover: a roster with a
+/// higher version replaces an older one; an older or equal version is rejected
+/// to prevent rollback.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize, PartialEq, Eq)]
+pub struct ManagerRoster {
+    /// Monotonic version number of this roster.
+    pub version: u64,
+    /// DIDs authorized to contribute revocation signatures.
+    pub managers: Vec<Did>,
+}
+
 /// A Manager DID signature contribution toward a RevocationDelta.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ManagerSignature {
@@ -136,6 +150,9 @@ pub struct DeviceRevocationStatus {
 #[derive(Debug, Default)]
 pub struct PendingRevocationStore {
     pending: BTreeMap<Did, PendingRevocation>,
+    /// Versioned authorized-manager roster (NS-10.2). When `Some`, only DIDs
+    /// listed in `roster.managers` may contribute signatures.
+    manager_roster: Option<ManagerRoster>,
 }
 
 impl PendingRevocationStore {
@@ -160,6 +177,21 @@ impl PendingRevocationStore {
         threshold_n: usize,
         revoked_dids: &[Did],
     ) -> Result<RevocationStatus, TirBaseError> {
+        // NS-10.2 — check the manager against the versioned authorized roster.
+        // When a roster is configured, only DIDs listed in it may contribute.
+        // (When no roster is configured we retain the legacy DID-key-resolution
+        // behaviour for backward compatibility with un-rostered deployments.)
+        if let Some(roster) = &self.manager_roster {
+            if !roster.managers.contains(&sig.manager_did) {
+                return Err(TirBaseError::AuthorisationFailed {
+                    reason: format!(
+                        "manager DID '{}' is not in the authorized-manager roster (version {})",
+                        sig.manager_did, roster.version
+                    ),
+                });
+            }
+        }
+
         // Req 9.4 — reject if the signing Manager's key is itself REVOKED.
         if revoked_dids.contains(&sig.manager_did) {
             return Err(TirBaseError::AuthorisationFailed {
@@ -218,6 +250,35 @@ impl PendingRevocationStore {
                 required: threshold_m,
             })
         }
+    }
+
+    /// Install/rollover the versioned authorized-manager roster (NS-10.2).
+    ///
+    /// A roster with a version greater than the currently installed one replaces
+    /// it. An equal or lower version is rejected to prevent rollback.
+    pub fn set_manager_roster(&mut self, roster: ManagerRoster) -> Result<(), TirBaseError> {
+        if let Some(current) = &self.manager_roster {
+            if roster.version <= current.version {
+                return Err(TirBaseError::AuthorisationFailed {
+                    reason: format!(
+                        "roster version {} does not advance beyond current version {}",
+                        roster.version, current.version
+                    ),
+                });
+            }
+        }
+        self.manager_roster = Some(roster);
+        Ok(())
+    }
+
+    /// Return the currently installed authorized-manager roster, if any.
+    pub fn manager_roster(&self) -> Option<&ManagerRoster> {
+        self.manager_roster.as_ref()
+    }
+
+    /// Return the version of the currently installed roster, if any.
+    pub fn manager_roster_version(&self) -> Option<u64> {
+        self.manager_roster.as_ref().map(|r| r.version)
     }
 
     /// Check the current accumulation state for a target DID without adding a signature.
@@ -490,6 +551,13 @@ impl RevocationSubsystem {
                 continue;
             }
 
+            // NS-10.2 — roster check (only count authorized managers).
+            if let Some(roster) = self.store.manager_roster() {
+                if !roster.managers.contains(&sig.manager_did) {
+                    continue;
+                }
+            }
+
             // Skip duplicates.
             if !seen_dids.insert(sig.manager_did.as_str()) {
                 continue;
@@ -548,6 +616,21 @@ impl RevocationSubsystem {
     /// Return all DIDs currently known to be REVOKED.
     pub fn revoked_dids(&self) -> &[Did] {
         &self.revoked_dids
+    }
+
+    /// Install/rollover the versioned authorized-manager roster (NS-10.2).
+    pub fn set_manager_roster(&mut self, roster: ManagerRoster) -> Result<(), TirBaseError> {
+        self.store.set_manager_roster(roster)
+    }
+
+    /// Return the currently installed authorized-manager roster, if any.
+    pub fn manager_roster(&self) -> Option<&ManagerRoster> {
+        self.store.manager_roster()
+    }
+
+    /// Return the version of the currently installed roster, if any.
+    pub fn manager_roster_version(&self) -> Option<u64> {
+        self.store.manager_roster_version()
     }
 
     /// : check whether a DID has completed revocation.
@@ -798,6 +881,12 @@ impl RevocationSubsystem {
             if self.revoked_dids.contains(&sig.manager_did) {
                 continue;
             }
+            // NS-10.2 — roster check.
+            if let Some(roster) = self.store.manager_roster() {
+                if !roster.managers.contains(&sig.manager_did) {
+                    continue;
+                }
+            }
             if !seen_dids.insert(sig.manager_did.as_str()) {
                 continue;
             }
@@ -843,6 +932,21 @@ impl RevocationSubsystem {
 
     pub fn revoked_dids(&self) -> &[Did] {
         &self.revoked_dids
+    }
+
+    /// Install/rollover the versioned authorized-manager roster (NS-10.2).
+    pub fn set_manager_roster(&mut self, roster: ManagerRoster) -> Result<(), TirBaseError> {
+        self.store.set_manager_roster(roster)
+    }
+
+    /// Return the currently installed authorized-manager roster, if any.
+    pub fn manager_roster(&self) -> Option<&ManagerRoster> {
+        self.store.manager_roster()
+    }
+
+    /// Return the version of the currently installed roster, if any.
+    pub fn manager_roster_version(&self) -> Option<u64> {
+        self.store.manager_roster_version()
     }
 
     /// : check whether a DID has completed revocation.
@@ -1472,6 +1576,159 @@ mod tests {
             result.is_err(),
             "signature over wrong payload should be rejected"
         );
+    }
+
+    // ─── NS-10.2: Versioned authorized-manager roster ─────────────────────────
+
+    #[test]
+    fn test_unauthorized_manager_rejected() {
+        let mut store = PendingRevocationStore::default();
+        let (auth_did, auth_sk) = make_manager();
+        let (unauth_did, unauth_sk) = make_manager();
+        let target = "did:key:z6MkRosterTarget1".to_string();
+
+        // Roster authorizes only `auth_did`.
+        store
+            .set_manager_roster(ManagerRoster {
+                version: 1,
+                managers: vec![auth_did.clone()],
+            })
+            .expect("set roster");
+
+        let payload = RevocationDelta::signing_payload(&target);
+        let sig = keypair::sign(&unauth_sk, &payload).expect("sign");
+        let ms = ManagerSignature {
+            manager_did: unauth_did.clone(),
+            signature: sig,
+        };
+
+        let result = store.add_signature(target.clone(), ms, 1, 1, &[]);
+        assert!(
+            matches!(result, Err(TirBaseError::AuthorisationFailed { .. })),
+            "unauthorized manager must be rejected, got: {result:?}"
+        );
+    }
+
+    #[test]
+    fn test_authorized_manager_accepted() {
+        let mut store = PendingRevocationStore::default();
+        let (auth_did, auth_sk) = make_manager();
+        let target = "did:key:z6MkRosterTarget2".to_string();
+
+        store
+            .set_manager_roster(ManagerRoster {
+                version: 1,
+                managers: vec![auth_did.clone()],
+            })
+            .expect("set roster");
+
+        let payload = RevocationDelta::signing_payload(&target);
+        let sig = keypair::sign(&auth_sk, &payload).expect("sign");
+        let ms = ManagerSignature {
+            manager_did: auth_did.clone(),
+            signature: sig,
+        };
+
+        let result = store.add_signature(target.clone(), ms, 1, 1, &[]);
+        assert!(
+            result.is_ok(),
+            "authorized manager must be accepted, got: {result:?}"
+        );
+    }
+
+    #[test]
+    fn test_roster_version_rollover() {
+        let mut store = PendingRevocationStore::default();
+        let (mgr_a, _) = make_manager();
+        let (mgr_b, _) = make_manager();
+
+        // Version 1 authorizes mgr_a only.
+        store
+            .set_manager_roster(ManagerRoster {
+                version: 1,
+                managers: vec![mgr_a.clone()],
+            })
+            .expect("set roster v1");
+        assert_eq!(store.manager_roster_version(), Some(1));
+
+        // Rollover to version 2 authorizes mgr_b only.
+        store
+            .set_manager_roster(ManagerRoster {
+                version: 2,
+                managers: vec![mgr_b.clone()],
+            })
+            .expect("rollover to v2");
+        assert_eq!(store.manager_roster_version(), Some(2));
+
+        let roster = store.manager_roster().unwrap();
+        assert!(roster.managers.contains(&mgr_b));
+        assert!(!roster.managers.contains(&mgr_a));
+
+        // Older version is rejected (rollback protection).
+        let res = store.set_manager_roster(ManagerRoster {
+            version: 1,
+            managers: vec![mgr_a.clone()],
+        });
+        assert!(
+            matches!(res, Err(TirBaseError::AuthorisationFailed { .. })),
+            "older roster version must be rejected, got: {res:?}"
+        );
+    }
+
+    // ─── NS-10.2 subsystem-level roster test ──────────────────────────────────
+
+    #[test]
+    fn test_subsystem_roster_rejects_unauthorized_manager() {
+        let mut sys = make_subsystem(1, 1);
+        let (auth_did, _) = make_manager();
+        let (unauth_did, unauth_sk) = make_manager();
+        let target = "did:key:z6MkSubRoster".to_string();
+
+        sys.set_manager_roster(ManagerRoster {
+            version: 1,
+            managers: vec![auth_did.clone()],
+        })
+        .expect("set roster");
+
+        // Build a delta signed by the unauthorized manager.
+        let payload = RevocationDelta::signing_payload(&target);
+        let sig = keypair::sign(&unauth_sk, &payload).expect("sign");
+        let delta = RevocationDelta {
+            target_did: target.clone(),
+            signatures: vec![ManagerSignature {
+                manager_did: unauth_did.clone(),
+                signature: sig,
+            }],
+            created_at: current_timestamp_micros(),
+        };
+
+        let result = sys.process_incoming_delta(&delta, &mut noop_gossip, &mut noop_cce);
+        assert!(
+            matches!(result, Err(TirBaseError::ThresholdNotMet { .. })),
+            "unauthorized manager must not count, got: {result:?}"
+        );
+    }
+
+    #[test]
+    fn test_subsystem_roster_accepts_authorized_manager() {
+        let mut sys = make_subsystem(1, 1);
+        let (auth_did, auth_sk) = make_manager();
+        let target = "did:key:z6MkSubRoster2".to_string();
+
+        sys.set_manager_roster(ManagerRoster {
+            version: 1,
+            managers: vec![auth_did.clone()],
+        })
+        .expect("set roster");
+
+        let delta = sys
+            .produce_partial_delta(target.clone(), auth_did.clone(), &auth_sk)
+            .expect("produce");
+
+        let status = sys
+            .process_incoming_delta(&delta, &mut noop_gossip, &mut noop_cce)
+            .expect("authorized manager must be accepted");
+        assert_eq!(status, RevocationStatus::Applied);
     }
 
     // ─── Test 14: Produce and verify full round-trip ──────────────────────────

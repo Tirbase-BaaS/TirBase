@@ -2661,6 +2661,20 @@ impl CoreHandle {
         let manager_did = self.identity.did().to_string();
         let signing_key = self.identity.signing_key_bytes();
 
+        // NS-10.2 — authorized-manager roster check (when configured).
+        if let Ok(rev) = self.revocation.lock() {
+            if let Some(roster) = rev.manager_roster() {
+                if !roster.managers.contains(&manager_did) {
+                    return Err(TirBaseError::AuthorisationFailed {
+                        reason: format!(
+                            "manager DID '{}' is not in the authorized-manager roster (version {})",
+                            manager_did, roster.version
+                        ),
+                    });
+                }
+            }
+        }
+
         let revocation_arc = self.revocation.clone();
         let transport_arc = self.transport.clone();
         let crdt_arc = self.crdt.clone();
