@@ -339,7 +339,8 @@ mod tests {
             storage_path: ":memory:".to_string(),
             listen_addr: "/ip4/0.0.0.0/tcp/0".to_string(),
             deployment: DeploymentConfig {
-                biscuit_ttl_secs: 24 * 3600 + 1, // one second over 24h
+                biscuit_ttl_secs: 24 * 3600 + 1,
+            critical_command_lease_ttl_secs: 0, // one second over 24h
                 ..Default::default()
             },
         };
@@ -356,7 +357,8 @@ mod tests {
             storage_path: ":memory:".to_string(),
             listen_addr: "/ip4/0.0.0.0/tcp/0".to_string(),
             deployment: DeploymentConfig {
-                biscuit_ttl_secs: 24 * 3600, // exactly 24h — not extended
+                biscuit_ttl_secs: 24 * 3600,
+            critical_command_lease_ttl_secs: 0, // exactly 24h — not extended
                 ..Default::default()
             },
         };
@@ -373,7 +375,8 @@ mod tests {
             storage_path: ":memory:".to_string(),
             listen_addr: "/ip4/0.0.0.0/tcp/0".to_string(),
             deployment: DeploymentConfig {
-                biscuit_ttl_secs: 3600, // 1h
+                biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0, // 1h
                 ..Default::default()
             },
         };
@@ -391,6 +394,7 @@ mod tests {
             listen_addr: "/ip4/0.0.0.0/tcp/0".to_string(),
             deployment: DeploymentConfig {
                 biscuit_ttl_secs: 48 * 3600,
+            critical_command_lease_ttl_secs: 0,
                 ..Default::default()
             },
         };
@@ -410,6 +414,7 @@ mod tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 48 * 3600,
+            critical_command_lease_ttl_secs: 0,
                 anchor_attested_location: false,
                 ..Default::default()
             },
@@ -471,6 +476,7 @@ mod tests {
                 revocation_m: 2,
                 revocation_n: 3,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 ..Default::default()
             },
         };

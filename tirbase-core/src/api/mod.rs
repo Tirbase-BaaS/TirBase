@@ -544,6 +544,26 @@ impl CoreHandle {
         };
         let identity = Arc::new(identity);
 
+        // ── D-3 / NS-10.3: critical-command lease TTL validation ─────────────
+        let critical_ttl = config.deployment.critical_command_lease_ttl_secs;
+        if critical_ttl > 0 {
+            let standard = config.deployment.biscuit_ttl_secs;
+            let cap = if standard == 0 {
+                crate::auth::biscuit::CRITICAL_COMMAND_LEASE_TTL_MAX_SECS
+            } else {
+                standard.min(crate::auth::biscuit::CRITICAL_COMMAND_LEASE_TTL_MAX_SECS)
+            };
+            if critical_ttl > cap {
+                return Err(TirBaseError::AuthorisationFailed {
+                    reason: format!(
+                        "critical_command_lease_ttl_secs ({critical_ttl}) exceeds \
+                         min(biscuit_ttl_secs, {}) ({cap})",
+                        crate::auth::biscuit::CRITICAL_COMMAND_LEASE_TTL_MAX_SECS
+                    ),
+                });
+            }
+        }
+
         // ── Capability Manager ────────────────────────────────────────────────
         // Root CA keys come from deployment config; an empty vec is the explicit
         // unconfigured state (verification fails until keys are registered).
@@ -6254,6 +6274,11 @@ pub struct DeploymentConfig {
     pub revocation_n: usize,
     /// Biscuit token TTL in seconds (1h–24h; or extended with accepted-risk doc).
     pub biscuit_ttl_secs: u64,
+    /// Critical-command credential lease TTL in seconds (D-3 / NS-10.3).
+    ///
+    /// Hard cap [`crate::auth::biscuit::CRITICAL_COMMAND_LEASE_TTL_MAX_SECS`]
+    /// (4 h); must not exceed `min(biscuit_ttl_secs, 14400)` when both are set.
+    pub critical_command_lease_ttl_secs: u64,
     /// Whether the deployment has explicitly accepted the >24h TTL risk.
     ///
     /// This flag is the runtime mirror of the `EXTENDED_TTL` diagnostic
@@ -6402,6 +6427,7 @@ impl Default for DeploymentConfig {
             revocation_m: 0,
             revocation_n: 0,
             biscuit_ttl_secs: 0,
+            critical_command_lease_ttl_secs: 0,
             extended_ttl_accepted_risk: false,
             root_ca_keys: vec![],
             migration_ca_public_key: None,
@@ -6439,6 +6465,7 @@ mod tests {
                 revocation_m: 2,
                 revocation_n: 3,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -6793,6 +6820,7 @@ mod tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -6899,6 +6927,7 @@ mod tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -7150,6 +7179,7 @@ mod tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![root_ca],
                 migration_ca_public_key: None,
@@ -7242,6 +7272,7 @@ mod tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![root_ca],
                 migration_ca_public_key: None,
@@ -7319,6 +7350,7 @@ mod tests {
                 revocation_m: 2,
                 revocation_n: 2,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![root_ca],
                 migration_ca_public_key: None,
@@ -7464,6 +7496,7 @@ mod tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![root_ca],
                 migration_ca_public_key: None,
@@ -7532,6 +7565,7 @@ mod tests {
                 revocation_m: 2,
                 revocation_n: 2,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![root_ca],
                 migration_ca_public_key: None,
@@ -9663,6 +9697,7 @@ mod inbound_tests {
                 revocation_m: 2,
                 revocation_n: 3,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -10749,6 +10784,7 @@ mod inbound_tests {
                 revocation_m: 2,
                 revocation_n: 2,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -10854,6 +10890,7 @@ mod inbound_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -10973,6 +11010,7 @@ mod inbound_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -11346,6 +11384,7 @@ mod convergence_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -14529,6 +14568,7 @@ mod cloud_sync_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -14922,6 +14962,7 @@ mod tier2_ack_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -15125,6 +15166,7 @@ mod tier2_ack_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -15393,6 +15435,7 @@ mod diversity_config_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -15722,6 +15765,7 @@ mod composite_incident_tests {
                 revocation_m: 2,
                 revocation_n: 3,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -16139,6 +16183,7 @@ mod quarantine_sidecar_wiring_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: Some(ca_public),
@@ -16167,6 +16212,7 @@ mod quarantine_sidecar_wiring_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -16678,6 +16724,7 @@ mod cloud_sync_wiring_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -17075,6 +17122,7 @@ mod migration_mid_flight_revocation_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: Some(ca_public),
@@ -17324,6 +17372,7 @@ mod inbound_hardening_pv6_tests {
                 revocation_m: 1,
                 revocation_n: 1,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,
@@ -17754,6 +17803,7 @@ mod inbound_hardening_wiring_tests {
                 revocation_m: 2,
                 revocation_n: 3,
                 biscuit_ttl_secs: 3600,
+            critical_command_lease_ttl_secs: 0,
                 extended_ttl_accepted_risk: false,
                 root_ca_keys: vec![],
                 migration_ca_public_key: None,

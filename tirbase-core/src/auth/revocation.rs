@@ -136,6 +136,19 @@ pub struct DeviceRevocationStatus {
     pub last_revocation_delta_received_at: Option<i64>,
 }
 
+impl DeviceRevocationStatus {
+    /// Whether trust information is stale relative to `threshold_secs` (D-3 / NS-10.3).
+    ///
+    /// `now_micros` is the current wall-clock time in microseconds. A missing
+    /// receipt timestamp is always stale.
+    pub fn is_stale(&self, threshold_secs: i64, now_micros: i64) -> bool {
+        match self.last_revocation_delta_received_at {
+            None => true,
+            Some(ts) => now_micros.saturating_sub(ts) > threshold_secs.saturating_mul(1_000_000),
+        }
+    }
+}
+
 // ─── PendingRevocationStore ───────────────────────────────────────────────────
 
 /// Accumulates partial `RevocationDelta` signatures from mesh gossip until M
@@ -1388,6 +1401,26 @@ mod tests {
             matches!(result, Err(TirBaseError::DeltaMalformed { .. })),
             "empty target_did must return DeltaMalformed"
         );
+    }
+
+    #[test]
+    fn test_device_revocation_status_stale() {
+        let st = DeviceRevocationStatus {
+            device_did: "did:key:z6MkX".to_string(),
+            last_known_trust_level: TrustLevel::Verified,
+            last_revocation_delta_received_at: Some(1_000_000),
+        };
+        // 1 second threshold (1_000_000 micros): 2s later is stale.
+        assert!(st.is_stale(1, 3_000_000));
+        // Within threshold: not stale.
+        assert!(!st.is_stale(10, 2_000_000));
+        // Missing receipt: always stale.
+        let st2 = DeviceRevocationStatus {
+            device_did: "did:key:z6MkY".to_string(),
+            last_known_trust_level: TrustLevel::Verified,
+            last_revocation_delta_received_at: None,
+        };
+        assert!(st2.is_stale(10, 2_000_000));
     }
 
     // ─── Test 10: device_status returns None before any receipt ───────────────

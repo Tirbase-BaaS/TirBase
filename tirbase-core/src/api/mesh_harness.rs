@@ -56,6 +56,7 @@ pub(crate) fn mesh_deployment() -> DeploymentConfig {
         revocation_m: 1,
         revocation_n: 1,
         biscuit_ttl_secs: 3600,
+        critical_command_lease_ttl_secs: 0,
         extended_ttl_accepted_risk: false,
         root_ca_keys: vec![],
         migration_ca_public_key: None,

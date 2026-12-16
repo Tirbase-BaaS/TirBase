@@ -19,6 +19,12 @@ pub const TTL_MAX_SECS: u64 = 86400;
 /// valid token access before the next forced re-authentication.
 pub const TTL_OVERRIDE_CEILING_SECS: u64 = 7 * 24 * 3600;
 
+/// Hard cap on a critical-command credential lease (D-3 / NS-10.3).
+///
+/// Critical commands never use the extended-TTL accepted-risk path, so their
+/// lease is bounded by this constant regardless of the standard lease.
+pub const CRITICAL_COMMAND_LEASE_TTL_MAX_SECS: u64 = 14400;
+
 /// Claims extracted from a verified Biscuit token.
 #[derive(Debug, Clone)]
 pub struct BiscuitClaims {
@@ -104,6 +110,34 @@ pub fn create_token(
         now,
         issued_secs,
     )
+}
+
+/// Create a Biscuit token for a **critical** command (D-3 / NS-10.3).
+///
+/// Critical commands use a bounded lease that may never exceed
+/// [`CRITICAL_COMMAND_LEASE_TTL_MAX_SECS`] (4 h) and never use the
+/// extended-TTL accepted-risk override. Standard TTL bounds (1 h minimum)
+/// still apply.
+pub fn create_critical_command_token(
+    did: &str,
+    role: &str,
+    ttl_secs: u64,
+    root_ca_private_key: &[u8],
+) -> Result<Vec<u8>, TirBaseError> {
+    if ttl_secs < TTL_MIN_SECS {
+        return Err(TirBaseError::AuthorisationFailed {
+            reason: format!("TTL {ttl_secs}s is below minimum of {TTL_MIN_SECS}s (1 hour)"),
+        });
+    }
+    if ttl_secs > CRITICAL_COMMAND_LEASE_TTL_MAX_SECS {
+        return Err(TirBaseError::AuthorisationFailed {
+            reason: format!(
+                "critical command TTL {ttl_secs}s exceeds hard cap of \
+                 {CRITICAL_COMMAND_LEASE_TTL_MAX_SECS}s (4 hours)"
+            ),
+        });
+    }
+    create_token(did, role, ttl_secs, root_ca_private_key, false)
 }
 
 /// Shared token builder: facts (`did`, `role`, `issued_at`) plus optional extra
@@ -673,6 +707,20 @@ mod tests {
             verify_token(&token_bytes, &pub_key, now_secs()).expect("verify_token should succeed");
         assert_eq!(claims.did, "did:key:z6MkTest");
         assert_eq!(claims.role, "admin");
+    }
+
+    #[test]
+    fn test_critical_command_lease_ttl_cap() {
+        let (priv_key, _) = make_ca_keys();
+        // At the cap: accepted.
+        let ok = create_critical_command_token("did:key:z6MkCrit", "admin", 14400, &priv_key);
+        assert!(ok.is_ok(), "critical lease at cap should be accepted");
+        // Above the cap: rejected.
+        let bad = create_critical_command_token("did:key:z6MkCrit", "admin", 14401, &priv_key);
+        assert!(bad.is_err(), "critical lease above cap should be rejected");
+        // Below min: rejected.
+        let short = create_critical_command_token("did:key:z6MkCrit", "admin", 3599, &priv_key);
+        assert!(short.is_err(), "critical lease below min should be rejected");
     }
 
     #[test]
