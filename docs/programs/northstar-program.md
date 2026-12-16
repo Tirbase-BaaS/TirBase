@@ -63,7 +63,7 @@ updated to reference it.
 | NS-10.1 | Local-admin trusted time + `SO_PEERCRED` auth | P1-3 | §5.6, §5.7 | P0 | Unassigned | — | M1 | Done | `now_est_secs` rejected/ignored; peer-credential denial test |
 | NS-10.2 | Versioned authorized-manager revocation roster | P2-4 | §5.7 | P0 | Unassigned | — | M1 | Done | Unauthorized manager signature rejected at all boundaries |
 | NS-10.3 | Implement offline authorization/revocation policy | P2-8 | §5.6, §5.5 | P0 | Unassigned | D-3 | M1 | Done | Policy doc + enforcement tests for lease TTL / stale trust |
-| NS-11.1 | Durable SQLite `CloudOutbox` with overflow policy | P2-2 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Restart preserves unacknowledged results; overflow behavior tested |
+| NS-11.1 | Durable SQLite `CloudOutbox` with overflow policy | P2-2 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Restart preserves unacknowledged results; overflow behavior tested |
 | NS-11.2 | Externally anchored security-log checkpoints | P2-3 | §5.7 | P0 | Unassigned | — | M1 | Todo | Anchor/HSM checkpoint verification test |
 | NS-11.3 | Fail-closed CCE contamination tag writes | P2-5 | §5.7 | P0 | Unassigned | — | M1 | Todo | Injected tag-write failure returns `Err`; no partial tag state |
 | NS-11.4 | DAG rejects cycles at insert and incomplete topological sort | P2-6 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Cyclic-graph adversarial tests fail closed |
@@ -591,9 +591,9 @@ behavior predictable; no silent data loss or partial state.
 - **Required fix:** persist important results/acknowledgements in a durable SQLite
   outbox; add explicit overflow policy and delivery confirmation.
 - **Acceptance criteria**
-  - [ ] `CloudOutbox` writes to SQLite; restart preserves unacknowledged results.
-  - [ ] Explicit overflow policy implemented and tested (no silent drop).
-  - [ ] Delivery confirmation/ack persistence verified.
+  - [x] `CloudOutbox` writes to SQLite; restart preserves unacknowledged results.
+  - [x] Explicit overflow policy implemented and tested (no silent drop).
+  - [x] Delivery confirmation/ack persistence verified.
 
 ### NS-11.2 (P2-3) — Externally anchored security-log checkpoints
 

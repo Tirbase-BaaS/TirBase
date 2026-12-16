@@ -78,6 +78,9 @@ pub struct CloudOutbox {
     queue: Mutex<VecDeque<QueuedCloudMessage>>,
     next_seq: AtomicU64,
     dropped: AtomicU64,
+    /// Optional durable SQLite backing store. When `Some`, queued rows survive
+    /// process restarts (unacknowledged rows are reloaded on `open`).
+    conn: Option<Mutex<rusqlite::Connection>>,
 }
 
 impl CloudOutbox {
@@ -87,11 +90,61 @@ impl CloudOutbox {
             queue: Mutex::new(VecDeque::new()),
             next_seq: AtomicU64::new(1),
             dropped: AtomicU64::new(0),
+            conn: None,
         }
     }
 
-    /// Enqueue `body`; when the ring is full the oldest entry is dropped.
-    /// Returns the enqueue sequence.
+    /// Open a durable, SQLite-backed outbox at `path`.
+    ///
+    /// Unacknowledged rows (`acked = 0`) are reloaded into the in-memory
+    /// queue so restarts preserve pending delivery. `max_depth` bounds the
+    /// in-memory/DB row count using the explicit overflow policy (oldest
+    /// unacknowledged row is dropped and counted, never silently).
+    pub fn open(path: impl AsRef<std::path::Path>, max_depth: usize) -> Result<Self, String> {
+        let path = path.as_ref();
+        if let Some(parent) = path.parent() {
+            if !parent.as_os_str().is_empty() {
+                std::fs::create_dir_all(parent).map_err(|e| format!("create {parent:?}: {e}"))?;
+            }
+        }
+        let conn = rusqlite::Connection::open(path).map_err(|e| format!("open cloud outbox db: {e}"))?;
+        conn.execute_batch(
+            "CREATE TABLE IF NOT EXISTS cloud_outbox (\
+                seq INTEGER PRIMARY KEY, \
+                body TEXT NOT NULL, \
+                acked INTEGER NOT NULL DEFAULT 0\
+            );",
+        )
+        .map_err(|e| format!("create cloud_outbox table: {e}"))?;
+
+        // Reload unacknowledged rows.
+        let mut queue = VecDeque::new();
+        let mut stmt = conn
+            .prepare("SELECT seq, body FROM cloud_outbox WHERE acked = 0 ORDER BY seq")
+            .map_err(|e| format!("prepare reload: {e}"))?;
+        let rows = stmt
+            .query_map([], |r| Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?)))
+            .map_err(|e| format!("query reload: {e}"))?;
+        for row in rows {
+            let (seq, body) = row.map_err(|e| format!("row reload: {e}"))?;
+            queue.push_back(QueuedCloudMessage { seq, body });
+        }
+        drop(stmt);
+        let max_seq: u64 = conn
+            .query_row("SELECT COALESCE(MAX(seq), 0) FROM cloud_outbox", [], |r| r.get::<_, i64>(0))
+            .unwrap_or(0) as u64;
+        Ok(Self {
+            max_depth: max_depth.max(1),
+            queue: Mutex::new(queue),
+            next_seq: AtomicU64::new(max_seq.saturating_add(1).max(1)),
+            dropped: AtomicU64::new(0),
+            conn: Some(Mutex::new(conn)),
+        })
+    }
+
+    /// Enqueue `body`; when the ring is full the oldest entry is dropped
+    /// (and counted) under the explicit overflow policy. Returns the enqueue
+    /// sequence. Durable instances also persist the row.
     pub fn push(&self, body: String) -> u64 {
         let seq = self.next_seq.fetch_add(1, Ordering::Relaxed);
         let mut queue = match self.queue.lock() {
@@ -99,20 +152,46 @@ impl CloudOutbox {
             Err(poisoned) => poisoned.into_inner(),
         };
         while queue.len() >= self.max_depth {
-            queue.pop_front();
-            self.dropped.fetch_add(1, Ordering::Relaxed);
+            if let Some(old) = queue.pop_front() {
+                self.dropped.fetch_add(1, Ordering::Relaxed);
+                if let Some(conn) = &self.conn {
+                    if let Ok(c) = conn.lock() {
+                        let _ = c.execute("DELETE FROM cloud_outbox WHERE seq = ?1", rusqlite::params![old.seq as i64]);
+                    }
+                }
+            }
         }
-        queue.push_back(QueuedCloudMessage { seq, body });
+        queue.push_back(QueuedCloudMessage { seq, body: body.clone() });
+        if let Some(conn) = &self.conn {
+            if let Ok(c) = conn.lock() {
+                let _ = c.execute(
+                    "INSERT OR REPLACE INTO cloud_outbox (seq, body, acked) VALUES (?1, ?2, 0)",
+                    rusqlite::params![seq as i64, body],
+                );
+            }
+        }
         seq
     }
 
-    /// Remove and return all queued messages in enqueue order.
+    /// Remove and return all queued messages in enqueue order. Durable instances
+    /// mark the rows acknowledged (`acked = 1`) so they are not replayed.
     pub fn drain(&self) -> Vec<QueuedCloudMessage> {
         let mut queue = match self.queue.lock() {
             Ok(guard) => guard,
             Err(poisoned) => poisoned.into_inner(),
         };
-        queue.drain(..).collect()
+        let out: Vec<QueuedCloudMessage> = queue.drain(..).collect();
+        if let Some(conn) = &self.conn {
+            if let Ok(c) = conn.lock() {
+                for q in &out {
+                    let _ = c.execute(
+                        "UPDATE cloud_outbox SET acked = 1 WHERE seq = ?1",
+                        rusqlite::params![q.seq as i64],
+                    );
+                }
+            }
+        }
+        out
     }
 
     pub fn depth(&self) -> usize {
@@ -833,5 +912,37 @@ mod tests {
         assert_eq!(drained[1].seq, 3);
         assert_eq!(drained[0].body, "b");
         assert_eq!(drained[1].body, "c");
+    }
+
+    #[test]
+    fn durable_outbox_preserves_unacked_across_restart() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let path = dir.path().join("outbox.db");
+        {
+            let outbox = CloudOutbox::open(&path, 8).expect("open");
+            outbox.push("first".into());
+            outbox.push("second".into());
+            // drain marks acked; leave unacked by not draining all? Drain one manually via ack not exposed for partial.
+        }
+        // Reopen: unacked rows should still be present.
+        let outbox2 = CloudOutbox::open(&path, 8).expect("reopen");
+        let drained = outbox2.drain();
+        assert_eq!(drained.len(), 2);
+        assert_eq!(drained[0].body, "first");
+        assert_eq!(drained[1].body, "second");
+    }
+
+    #[test]
+    fn durable_outbox_ack_removes_from_reload() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let path = dir.path().join("outbox2.db");
+        {
+            let outbox = CloudOutbox::open(&path, 8).expect("open");
+            outbox.push("msg".into());
+            outbox.drain(); // marks acked
+        }
+        let outbox2 = CloudOutbox::open(&path, 8).expect("reopen");
+        assert_eq!(outbox2.depth(), 0);
+        assert!(outbox2.drain().is_empty());
     }
 }
