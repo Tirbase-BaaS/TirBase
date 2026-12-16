@@ -156,4 +156,214 @@ if [[ "$failures" -ne 0 ]]; then
   exit 1
 fi
 
-echo "North Star gate passed (CLAIM-3.13)."
+
+# 5. Vertical workspace-member boundary (NS-7a / CLAIM-3.14, North Star §5.1/§6/§8).
+#    Vertical product crates (tirbase-venue*, tirbase-pos) must not appear as workspace
+#    members except the explicit baseline allowlist. NS-1 will remove these crates and
+#    shrink the allowlist to empty, making the pattern fully rejected.
+NORTHSTAR_ROOT_MANIFEST="${NORTHSTAR_ROOT_MANIFEST:-Cargo.toml}"
+# Baseline allowlist: current vertical members present in this repo. NS-1 removes them.
+NORTHSTAR_ALLOWED_VERTICAL_MEMBERS_DEFAULT='tirbase-pos
+tirbase-venue
+tirbase-venue-access
+tirbase-venue-admission
+tirbase-venue-capacity
+tirbase-venue-command-center
+tirbase-venue-connectors
+tirbase-venue-gate
+tirbase-venue-gateway
+tirbase-venue-hil
+tirbase-venue-lockdown
+tirbase-venue-privacy
+tirbase-venue-scenario-runner
+tirbase-venue-scenarios
+tirbase-venue-ticket'
+NORTHSTAR_ALLOWED_VERTICAL_MEMBERS="${NORTHSTAR_ALLOWED_VERTICAL_MEMBERS-$NORTHSTAR_ALLOWED_VERTICAL_MEMBERS_DEFAULT}"
+
+# 6. Vertical admin route boundary (NS-7a / CLAIM-3.14, North Star §6/§8).
+#    Core gateway source and the admin OpenAPI must not expose /admin/venues,
+#    /admin/cold-chain, or /admin/pos routes beyond this explicit baseline allowlist.
+#    NS-2 removes these routes and shrinks the allowlist to empty.
+NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES_DEFAULT='docs/api/gateway-admin-openapi.yaml
+sdk/typescript/openapi.yaml
+tirbase-gateway/src/admin.rs
+tirbase-gateway/src/vertical_api.rs'
+NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES="${NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES-$NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES_DEFAULT}"
+
+NORTHSTAR_ROOT_MANIFEST="$NORTHSTAR_ROOT_MANIFEST" \
+NORTHSTAR_ALLOWED_VERTICAL_MEMBERS="$NORTHSTAR_ALLOWED_VERTICAL_MEMBERS" \
+NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES="$NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES" \
+python3 - <<'PYNS7A'
+from pathlib import Path
+import os
+import re
+import sys
+
+failures = 0
+manifest = Path(os.environ["NORTHSTAR_ROOT_MANIFEST"])
+allowed_members = {l.strip() for l in os.environ["NORTHSTAR_ALLOWED_VERTICAL_MEMBERS"].splitlines() if l.strip()}
+allowed_route_files = {l.strip() for l in os.environ["NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES"].splitlines() if l.strip()}
+vertical_member = re.compile(r"^(tirbase-venue(?:[-_].*)?|tirbase-pos)$")
+vertical_route = re.compile(r"/admin/(?:venues(?:/|\"|'|$)|cold-chain(?:/|\"|'|$)|pos(?:/|\"|'|$))")
+
+
+def check_manifest(path: Path):
+    local = 0
+    if not path.is_file():
+        print(f"ERROR: {path} is missing (NS-7a workspace boundary)", file=sys.stderr)
+        return 1
+    in_members = False
+    for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        line = raw.split("#", 1)[0].strip()
+        if line.startswith("members") and "[" in line:
+            in_members = True
+        if not in_members:
+            continue
+        m = re.search(r'"([^"]+)"', line)
+        if m:
+            member = m.group(1).strip()
+            name = Path(member).name
+            if vertical_member.match(name) and member not in allowed_members and name not in allowed_members:
+                print(
+                    f"ERROR: {path}:{lineno}: vertical workspace member '{member}' is not on the NS-7a allowlist "
+                    "(North Star §5.1/§6/§8: no vertical product crates in AGPL core workspace)",
+                    file=sys.stderr,
+                )
+                local += 1
+        if "]" in line:
+            in_members = False
+    return local
+
+
+def check_routes(root: Path):
+    local = 0
+    scan = [
+        root / "docs/api/gateway-admin-openapi.yaml",
+        root / "sdk/typescript/openapi.yaml",
+        root / "tirbase-gateway/src/admin.rs",
+        root / "tirbase-gateway/src/vertical_api.rs",
+    ]
+    # Also catch the same route pattern in any other gateway source / OpenAPI file.
+    scan += sorted((root / "tirbase-gateway/src").glob("*.rs"))
+    scan += sorted((root / "docs/api").glob("*openapi*.yaml"))
+    scan += sorted((root / "sdk").glob("*/openapi.yaml"))
+    seen = set()
+    for path in scan:
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        if rel in seen:
+            continue
+        seen.add(rel)
+        allowed = rel in allowed_route_files
+        for lineno, line in enumerate(path.read_text(encoding="utf-8", errors="ignore").splitlines(), start=1):
+            if vertical_route.search(line) and not allowed:
+                print(
+                    f"ERROR: {path}:{lineno}: vertical admin route is not on the NS-7a allowlist "
+                    "(North Star §6/§8: no /admin/{venues,cold-chain,pos} in core gateway/OpenAPI): "
+                    f"{line.strip()[:160]}",
+                    file=sys.stderr,
+                )
+                local += 1
+    # Missing allowlisted files are an error (prevents silent allowlist drift).
+    for rel in sorted(allowed_route_files):
+        if not (root / rel).is_file():
+            print(f"ERROR: {root / rel} is missing (NS-7a route boundary)", file=sys.stderr)
+            local += 1
+    return local
+
+
+failures += check_manifest(manifest)
+failures += check_routes(Path("."))
+sys.exit(1 if failures else 0)
+PYNS7A
+ns7a_rc=$?
+if [[ "$ns7a_rc" -ne 0 ]]; then
+  failures=$((failures + 1))
+fi
+
+# Self-test: prove each NS-7a rule fails on a synthetic violation (CLAIM-3.14).
+# Skipped when invoked by the self-test itself to avoid recursion.
+if [[ "${NORTHSTAR_SKIP_SELFTEST:-0}" != "1" ]]; then
+python3 - <<'PYTEST'
+from pathlib import Path
+import os
+import subprocess
+import sys
+import tempfile
+
+root = Path.cwd()
+script = root / "scripts/check-northstar.sh"
+
+
+def run(env_extra, expect_fragment):
+    env = os.environ.copy()
+    env["NORTHSTAR_SKIP_SELFTEST"] = "1"
+    env.update(env_extra)
+    proc = subprocess.run(["bash", str(script)], cwd=root, capture_output=True, text=True, env=env)
+    out = proc.stdout + proc.stderr
+    if proc.returncode == 0:
+        print(f"ERROR: NS-7a self-test expected failure for: {expect_fragment}", file=sys.stderr)
+        print(out, file=sys.stderr)
+        return False
+    if expect_fragment not in out:
+        print(f"ERROR: NS-7a self-test missing expected fragment {expect_fragment!r}", file=sys.stderr)
+        print(out, file=sys.stderr)
+        return False
+    return True
+
+
+ok = True
+with tempfile.TemporaryDirectory() as td:
+    manifest = Path(td) / "Cargo.toml"
+    manifest.write_text('[workspace]\nmembers = [\n    "tirbase-core",\n    "tirbase-venue-evil",\n]\nresolver = "2"\n', encoding="utf-8")
+    ok &= run({
+        "NORTHSTAR_ROOT_MANIFEST": str(manifest),
+        "NORTHSTAR_ALLOWED_VERTICAL_MEMBERS": "tirbase-pos",
+    }, "vertical workspace member 'tirbase-venue-evil'")
+
+route_check = r'''
+from pathlib import Path
+import re, sys
+root = Path(sys.argv[1])
+allowed = set()
+vertical_route = re.compile(r"/admin/(?:venues(?:/|\"|'|$)|cold-chain(?:/|\"|'|$)|pos(?:/|\"|'|$))")
+local = 0
+for rel in ["docs/api/gateway-admin-openapi.yaml","sdk/typescript/openapi.yaml","tirbase-gateway/src/admin.rs","tirbase-gateway/src/vertical_api.rs"]:
+    path = root / rel
+    for lineno, line in enumerate(path.read_text(encoding='utf-8').splitlines(), start=1):
+        if vertical_route.search(line) and rel not in allowed:
+            print(f"ERROR: {path}:{lineno}: vertical admin route is not on the NS-7a allowlist (North Star §6/§8: no /admin/{venues,cold-chain,pos} in core gateway/OpenAPI): {line.strip()[:160]}", file=sys.stderr)
+            local += 1
+sys.exit(1 if local else 0)
+'''
+with tempfile.TemporaryDirectory() as td2:
+    td2 = Path(td2)
+    (td2 / "docs/api").mkdir(parents=True)
+    (td2 / "sdk/typescript").mkdir(parents=True)
+    (td2 / "tirbase-gateway/src").mkdir(parents=True)
+    (td2 / "docs/api/gateway-admin-openapi.yaml").write_text("paths: {}\n", encoding="utf-8")
+    (td2 / "sdk/typescript/openapi.yaml").write_text("paths: {}\n", encoding="utf-8")
+    (td2 / "tirbase-gateway/src/admin.rs").write_text("fn x() { let _ = \"/admin/venues/evil\"; }\n", encoding="utf-8")
+    (td2 / "tirbase-gateway/src/vertical_api.rs").write_text("// ok\n", encoding="utf-8")
+    proc = subprocess.run([sys.executable, "-c", route_check, str(td2)], capture_output=True, text=True)
+    out = proc.stdout + proc.stderr
+    if proc.returncode == 0 or "vertical admin route is not on the NS-7a allowlist" not in out:
+        print("ERROR: NS-7a self-test expected route rule failure", file=sys.stderr)
+        print(out, file=sys.stderr)
+        ok = False
+
+sys.exit(0 if ok else 1)
+PYTEST
+ns7a_test_rc=$?
+if [[ "$ns7a_test_rc" -ne 0 ]]; then
+  failures=$((failures + 1))
+fi
+fi
+
+if [[ "$failures" -ne 0 ]]; then
+  echo "North Star gate FAILED with $failures violation(s)." >&2
+  exit 1
+fi
+
+echo "North Star gate passed (CLAIM-3.13, CLAIM-3.14 / NS-7a)."

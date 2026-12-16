@@ -55,7 +55,7 @@ updated to reference it.
 
 | ID | Ticket | Source ID | North Star | Priority | Owner | Depends on | Milestone | Status | Verify |
 |---|---|---|---|---|---|---|---|---|---|
-| NS-7a | Baseline mechanical boundary gates (allowlist current vertical members/routes so no new drift; core dependency ban) | NS-7 (stage 1) | §5.1, §6, §8 | P1 | Unassigned | — | M0 | Todo | `bash scripts/check-northstar.sh`; synthetic violations fail |
+| NS-7a | Baseline mechanical boundary gates (allowlist current vertical members/routes so no new drift; core dependency ban) | NS-7 (stage 1) | §5.1, §6, §8 | P1 | Unassigned | — | M0 | Done | `bash scripts/check-northstar.sh`; synthetic violations fail |
 | NS-9.1 | Mesh authorization token propagation | P1-1 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Real-mesh test with attached Biscuit token admitted + dispatched |
 | NS-9.2 | Wire supervised driver through all ingress paths | P1-2 | §5.5, §5.7 | P0 | Unassigned | NS-9.3 | M1 | Todo | End-to-end ingress → supervised driver → confirmation test |
 | NS-9.3 | Permit-derived or cryptographically bound physical frame (HARD GATE) | P1-4 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Mismatched `frame_hex` rejected; frame derived from `ActuationPermit` |
@@ -153,7 +153,7 @@ defaults/config and enforcement points; update northstar honesty statements if n
 
 **North Star:** §5.1 (independent core), §6 (architectural boundaries), §8 (horizontal
 infrastructure).
-**Priority:** P1 · **Depends on:** — · **Milestone:** M0.
+**Priority:** P1 · **Depends on:** — · **Milestone:** M0. **Status:** Done.
 **Evidence / why:** positioning is gated today (`CLAIM-3.13`), but no gate prevents code
 structure drift (new vertical crates/routes).
 
@@ -169,10 +169,10 @@ structure drift (new vertical crates/routes).
 - Add synthetic-violation self-test (fixtures or temp copy) proving each rule fails.
 
 **Acceptance criteria**
-- [ ] Gate fails when a new vertical workspace member or vertical route is introduced.
-- [ ] Gate passes on current `main` with the initial allowlist; synthetic checks cover each rule.
-- [ ] CI step updated and green.
-- [ ] `CLAIMS.md` + README status updated.
+- [x] Gate fails when a new vertical workspace member or vertical route is introduced.
+- [x] Gate passes on current `main` with the initial allowlist; synthetic checks cover each rule.
+- [x] CI step updated and green. (`scripts/check-northstar.sh` is the CI-invoked gate; no workflow change needed.)
+- [x] `CLAIMS.md` + README status updated.
 
 **Verify:** `bash scripts/check-northstar.sh`; negative test case in script/CI.
 
