@@ -1047,7 +1047,15 @@ async fn main() -> Result<()> {
         None => None,
     };
 
+    let integrations = Some(std::sync::Arc::new(
+        crate::integrations::IntegrationService::new(
+            crate::integrations::noop_connector(),
+            primary_db_path.clone(),
+        ),
+    ));
+
     let admin_state = admin::AdminState {
+        integrations,
         reporting,
         ota_slots: ota_slots.clone(),
         ota_signer_public_key,

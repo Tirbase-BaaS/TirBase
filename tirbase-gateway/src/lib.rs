@@ -28,6 +28,7 @@ pub mod excursion;
 pub mod flash_budget;
 pub mod fleet;
 pub mod guard;
+pub mod integrations;
 pub mod health;
 pub mod hw_counter_binding;
 pub mod key_provider;

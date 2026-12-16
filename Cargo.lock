@@ -5073,6 +5073,7 @@ dependencies = [
  "tirbase-driver-api",
  "tirbase-drivers",
  "tirbase-guard",
+ "tirbase-integrations",
  "tirbase-notify",
  "tirbase-sim",
  "tirbase-types",

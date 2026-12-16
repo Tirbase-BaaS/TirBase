@@ -86,6 +86,8 @@ pub struct AdminState {
     pub provisioning: Option<Arc<ProvisioningService>>,
     /// F-04: authority public key accepted for signed provisioning payloads.
     pub provisioning_authority_public_key: Option<[u8; 32]>,
+    /// NS-3: generic integration delivery engine.
+    pub integrations: Option<Arc<crate::integrations::IntegrationService>>,
     /// CC-21: report generation, exports, e-signatures and the audit chain.
     ///
     /// `None` when no report signing seed is configured; `/admin/reporting`
@@ -117,6 +119,7 @@ impl fmt::Debug for AdminState {
             .field("has_key_rotator", &self.key_rotator.is_some())
             .field("has_self_update", &self.self_update.is_some())
             .field("has_provisioning", &self.provisioning.is_some())
+            .field("has_integrations", &self.integrations.is_some())
             .field("has_reporting", &self.reporting.is_some())
             .field("has_ota", &self.ota_slots.is_some())
             .finish()
@@ -151,6 +154,7 @@ impl Default for AdminState {
             self_update: None,
             provisioning: None,
             provisioning_authority_public_key: None,
+            integrations: None,
             reporting: None,
             ota_slots: None,
             ota_signer_public_key: None,
@@ -192,6 +196,7 @@ impl AdminState {
             self_update: None,
             provisioning: None,
             provisioning_authority_public_key: None,
+            integrations: None,
             reporting: None,
             ota_slots: None,
             ota_signer_public_key: None,
@@ -293,6 +298,27 @@ pub fn dispatch_http_request(
     caller: &AdminCaller,
 ) -> (u16, String) {
     let (path_only, query) = path.split_once('?').unwrap_or((path, ""));
+    if path_only == "/admin/integrations" || path_only.starts_with("/admin/integrations/") {
+        let Some(svc) = state.and_then(|s| s.integrations.as_ref()) else {
+            return (
+                503,
+                serde_json::json!({"status":503,"code":"ADMIN_STATE_UNCONFIGURED","error":"integrations not configured"}).to_string(),
+            );
+        };
+        if path_only == "/admin/integrations/status" && method.eq_ignore_ascii_case("GET") {
+            return (
+                200,
+                serde_json::json!({"status":200,"outbox":svc.outbox_count(),"dead_letters":svc.dead_letter_count()}).to_string(),
+            );
+        }
+        if path_only == "/admin/integrations/flush" && method.eq_ignore_ascii_case("POST") {
+            match svc.flush(now_est) {
+                Ok(r) => return (200, serde_json::json!({"status":200,"attempted":r.attempted,"delivered":r.delivered,"retried":r.retried,"dead_lettered":r.dead_lettered}).to_string()),
+                Err(e) => return (500, serde_json::json!({"status":500,"error":e}).to_string()),
+            }
+        }
+        return (404, serde_json::json!({"status":404,"code":"NOT_FOUND"}).to_string());
+    }
     if path_only == "/admin/reporting" || path_only.starts_with("/admin/reporting/") {
         return dispatch_reporting_http(method, path_only, query, state, now_est, caller);
     }

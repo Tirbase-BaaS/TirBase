@@ -130,6 +130,8 @@ arc-swap = "1"
 fail = { workspace = true }
 
 
+tirbase-integrations = { workspace = true }
+
 [dev-dependencies]
 biscuit-auth = "6.0.0"
 # HTTP client for health endpoint integration test

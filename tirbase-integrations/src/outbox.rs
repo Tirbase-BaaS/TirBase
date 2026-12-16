@@ -203,6 +203,24 @@ impl Outbox {
         }
     }
 
+    /// Restore an outbox from persisted state (NS-3).
+    pub fn restore(
+        records: Vec<OutboxRecord>,
+        dead_letters: Vec<DeadLetter>,
+        next_seq: u64,
+        max_pending: usize,
+        max_dead_letters: usize,
+    ) -> Self {
+        let next_seq = next_seq.max(1);
+        Self {
+            records,
+            dead_letters,
+            next_seq,
+            max_pending: max_pending.max(1),
+            max_dead_letters: max_dead_letters.max(1),
+        }
+    }
+
     /// All records, in submission order.
     pub fn records(&self) -> &[OutboxRecord] {
         &self.records
