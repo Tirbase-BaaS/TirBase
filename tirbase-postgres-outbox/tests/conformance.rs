@@ -61,3 +61,100 @@ fn sql_helpers() {
     assert!(create.contains("CREATE TABLE"));
     assert!(insert.contains("ON CONFLICT"));
 }
+
+#[test]
+fn conflicting_update_external_authority_keeps_external() {
+    let config = PostgresOutboxConfig::from_toml(
+        r#"
+schema_version = 1
+connector = "pg-outbox"
+pg_schema = "public"
+table = "tirbase_outbox"
+authoritative_source = "external"
+"#,
+    )
+    .unwrap();
+    let connector = PostgresOutboxConnector::in_memory(config);
+    let sink = connector.sink();
+    let first = tirbase_postgres_outbox::sink::OutboxRow {
+        event_id: "e-1".into(),
+        event_type: "reading.recorded".into(),
+        tenant: "acme".into(),
+        occurred_est: 1,
+        idempotency_key: "key-1".into(),
+        payload: serde_json::json!({"v": 1}),
+    };
+    sink.insert(&first).unwrap();
+    let conflicting = tirbase_postgres_outbox::sink::OutboxRow {
+        event_id: "e-1b".into(),
+        event_type: "reading.recorded".into(),
+        tenant: "acme".into(),
+        occurred_est: 2,
+        idempotency_key: "key-1".into(),
+        payload: serde_json::json!({"v": 2}),
+    };
+    let outcome = connector.apply_update(&conflicting).unwrap();
+    assert_eq!(outcome, tirbase_postgres_outbox::ConflictOutcome::Ignored);
+    assert_eq!(sink.get("key-1").unwrap().payload, serde_json::json!({"v": 1}));
+}
+
+#[test]
+fn conflicting_update_tirbase_authority_overwrites() {
+    let config = PostgresOutboxConfig::from_toml(
+        r#"
+schema_version = 1
+connector = "pg-outbox"
+pg_schema = "public"
+table = "tirbase_outbox"
+authoritative_source = "tirbase"
+"#,
+    )
+    .unwrap();
+    let connector = PostgresOutboxConnector::in_memory(config);
+    let sink = connector.sink();
+    let first = tirbase_postgres_outbox::sink::OutboxRow {
+        event_id: "e-1".into(),
+        event_type: "reading.recorded".into(),
+        tenant: "acme".into(),
+        occurred_est: 1,
+        idempotency_key: "key-2".into(),
+        payload: serde_json::json!({"v": 1}),
+    };
+    sink.insert(&first).unwrap();
+    let conflicting = tirbase_postgres_outbox::sink::OutboxRow {
+        event_id: "e-1b".into(),
+        event_type: "reading.recorded".into(),
+        tenant: "acme".into(),
+        occurred_est: 2,
+        idempotency_key: "key-2".into(),
+        payload: serde_json::json!({"v": 2}),
+    };
+    let outcome = connector.apply_update(&conflicting).unwrap();
+    assert_eq!(outcome, tirbase_postgres_outbox::ConflictOutcome::Applied);
+    assert_eq!(sink.get("key-2").unwrap().payload, serde_json::json!({"v": 2}));
+}
+
+#[test]
+fn ownership_contract_validates() {
+    let bad = PostgresOutboxConfig::from_toml(
+        r#"
+schema_version = 1
+connector = "pg-outbox"
+pg_schema = "public"
+table = "tirbase_outbox"
+authoritative_source = "nope"
+"#,
+    );
+    assert!(bad.is_err());
+    let contradictory = PostgresOutboxConfig::from_toml(
+        r#"
+schema_version = 1
+connector = "pg-outbox"
+pg_schema = "public"
+table = "tirbase_outbox"
+authoritative_source = "external"
+conflict_resolution = "keep_tirbase"
+"#,
+    );
+    assert!(contradictory.is_err());
+}

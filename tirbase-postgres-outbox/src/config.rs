@@ -6,6 +6,83 @@ use serde::{Deserialize, Serialize};
 
 use crate::sink::SinkError;
 
+/// Source of truth for the exchanged data.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AuthoritativeSource {
+    /// The customer database remains authoritative (TirBase stores only trust/execution records).
+    External,
+    /// TirBase is explicitly designated authoritative for the exchanged field.
+    Tirbase,
+}
+
+impl Default for AuthoritativeSource {
+    fn default() -> Self {
+        AuthoritativeSource::External
+    }
+}
+
+impl AuthoritativeSource {
+    /// Parse a wire name.
+    pub fn parse(value: &str) -> Option<Self> {
+        match value.to_ascii_lowercase().as_str() {
+            "external" => Some(AuthoritativeSource::External),
+            "tirbase" => Some(AuthoritativeSource::Tirbase),
+            _ => None,
+        }
+    }
+
+    /// Stable wire name.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            AuthoritativeSource::External => "external",
+            AuthoritativeSource::Tirbase => "tirbase",
+        }
+    }
+}
+
+/// How a conflict between TirBase and the external system is resolved.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConflictResolution {
+    /// Defer to the declared authoritative source.
+    KeepAuthoritative,
+    /// Keep the external system's value.
+    KeepExternal,
+    /// Keep TirBase's value.
+    KeepTirbase,
+    /// The incoming update wins.
+    LastWriteWins,
+    /// Reject the conflicting update.
+    Reject,
+    /// Merge the two values (shallow object merge).
+    Merge,
+}
+
+impl Default for ConflictResolution {
+    fn default() -> Self {
+        ConflictResolution::KeepAuthoritative
+    }
+}
+
+/// Direction in which data is synchronised.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SyncDirection {
+    /// TirBase -> external system.
+    TirbaseToExternal,
+    /// External system -> TirBase.
+    ExternalToTirbase,
+    /// Both directions.
+    Bidirectional,
+}
+
+impl Default for SyncDirection {
+    fn default() -> Self {
+        SyncDirection::TirbaseToExternal
+    }
+}
+
 /// Configuration document schema version.
 pub const CONFIG_SCHEMA_VERSION: u32 = 1;
 
@@ -29,6 +106,12 @@ pub struct PostgresOutboxConfig {
     /// Source-of-truth ownership: "external" means the customer database stays authoritative.
     #[serde(default = "default_authority")]
     pub authoritative_source: String,
+    /// How a conflict between TirBase and the external system is resolved.
+    #[serde(default, alias = "merge_rule", alias = "conflict_policy", alias = "conflict_rule")]
+    pub conflict_resolution: ConflictResolution,
+    /// Direction in which data is synchronised.
+    #[serde(default, alias = "direction", alias = "sync")]
+    pub sync_direction: SyncDirection,
 }
 
 fn default_schema() -> String {
@@ -116,7 +199,44 @@ impl PostgresOutboxConfig {
                 "must be 'external' or 'tirbase'",
             ));
         }
+        // A declared conflict rule must not contradict the declared authority when it
+        // names a specific side.
+        match (self.authoritative(), self.conflict_resolution) {
+            (AuthoritativeSource::External, ConflictResolution::KeepTirbase)
+            | (AuthoritativeSource::Tirbase, ConflictResolution::KeepExternal) => {
+                return Err(ConfigError::new(
+                    "conflict_resolution",
+                    "conflict_resolution contradicts authoritative_source",
+                ))
+            }
+            _ => {}
+        }
         Ok(())
+    }
+
+    /// Typed view of `authoritative_source`.
+    pub fn authoritative(&self) -> AuthoritativeSource {
+        AuthoritativeSource::parse(&self.authoritative_source).unwrap_or_default()
+    }
+
+    /// Alias for [`Self::authoritative`].
+    pub fn authority(&self) -> AuthoritativeSource {
+        self.authoritative()
+    }
+
+    /// Alias for [`Self::authoritative`].
+    pub fn authoritative_source_enum(&self) -> AuthoritativeSource {
+        self.authoritative()
+    }
+
+    /// Alias for the `conflict_resolution` field.
+    pub fn merge_rule(&self) -> ConflictResolution {
+        self.conflict_resolution
+    }
+
+    /// Alias for the `sync_direction` field.
+    pub fn direction(&self) -> SyncDirection {
+        self.sync_direction
     }
 }
 

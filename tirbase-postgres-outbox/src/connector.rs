@@ -5,12 +5,28 @@
 use std::sync::Arc;
 
 use tirbase_integrations::connector::{
-    Connector, ConnectorCapabilities, ConnectorHealth, ConnectorKind, DeliveryOutcome, DeliveryRequest,
-    DeliveryResult, IntegrationEvent,
+    Connector, ConnectorCapabilities, ConnectorHealth, ConnectorKind, DeliveryRequest, DeliveryResult,
 };
 
-use crate::config::PostgresOutboxConfig;
+use crate::config::{
+    AuthoritativeSource, ConflictResolution, PostgresOutboxConfig,
+};
 use crate::sink::{InMemoryOutboxSink, InsertOutcome, OutboxRow, OutboxSink, SinkError};
+
+/// Outcome of applying one update under the configured ownership rule.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ConflictOutcome {
+    /// The incoming update was applied (TirBase authority or explicit overwrite).
+    Applied,
+    /// The key already existed with an identical payload.
+    Duplicate,
+    /// The incoming update was ignored because the other side is authoritative.
+    Ignored,
+    /// The incoming update was rejected by the ownership rule.
+    Rejected,
+    /// The incoming update was merged with the stored value.
+    Merged,
+}
 
 /// A connector that writes events into a customer-owned PostgreSQL outbox table.
 pub struct PostgresOutboxConnector {
@@ -37,6 +53,95 @@ impl PostgresOutboxConnector {
     /// Access the config.
     pub fn config(&self) -> &PostgresOutboxConfig {
         &self.config
+    }
+
+    /// Typed authoritative source.
+    pub fn authoritative_source(&self) -> AuthoritativeSource {
+        self.config.authoritative()
+    }
+
+    /// Whether TirBase stores only trust/execution records (boundary declaration).
+    pub fn stores_only_trust_and_execution_records(&self) -> bool {
+        true
+    }
+
+    /// Resolve a conflict between a stored row and an incoming row under the
+    /// declared ownership rule. `None` for `existing` means no prior row.
+    pub fn resolve_conflict(
+        &self,
+        existing: Option<&OutboxRow>,
+        incoming: &OutboxRow,
+    ) -> ConflictOutcome {
+        let Some(existing) = existing else {
+            return ConflictOutcome::Applied;
+        };
+        if existing.event_id == incoming.event_id
+            && existing.payload == incoming.payload
+        {
+            return ConflictOutcome::Duplicate;
+        }
+        match self.config.conflict_resolution {
+            ConflictResolution::KeepExternal => ConflictOutcome::Ignored,
+            ConflictResolution::KeepTirbase => ConflictOutcome::Applied,
+            ConflictResolution::LastWriteWins => ConflictOutcome::Applied,
+            ConflictResolution::Reject => ConflictOutcome::Rejected,
+            ConflictResolution::Merge => ConflictOutcome::Merged,
+            ConflictResolution::KeepAuthoritative => match self.config.authoritative() {
+                AuthoritativeSource::External => ConflictOutcome::Ignored,
+                AuthoritativeSource::Tirbase => ConflictOutcome::Applied,
+            },
+        }
+    }
+
+    /// Apply one update, honouring the declared ownership rule.
+    pub fn apply_update(&self, row: &OutboxRow) -> Result<ConflictOutcome, SinkError> {
+        self.apply_conflicting_update(row)
+    }
+
+    /// Alias for [`Self::apply_update`].
+    pub fn apply_conflicting_update(&self, row: &OutboxRow) -> Result<ConflictOutcome, SinkError> {
+        self.handle_conflict(row)
+    }
+
+    /// Alias for [`Self::apply_update`].
+    pub fn handle_conflict(&self, row: &OutboxRow) -> Result<ConflictOutcome, SinkError> {
+        self.resolve_update(row)
+    }
+
+    /// Alias for [`Self::apply_update`].
+    pub fn resolve_update(&self, row: &OutboxRow) -> Result<ConflictOutcome, SinkError> {
+        match self.sink.get(&row.idempotency_key) {
+            None => match self.sink.insert(row) {
+                Ok(InsertOutcome::Inserted) => Ok(ConflictOutcome::Applied),
+                Ok(InsertOutcome::Duplicate) => Ok(ConflictOutcome::Duplicate),
+                Err(error) => Err(error),
+            },
+            Some(existing) => {
+                let outcome = self.resolve_conflict(Some(&existing), row);
+                match outcome {
+                    ConflictOutcome::Applied => {
+                        self.sink.update(row)?;
+                        Ok(ConflictOutcome::Applied)
+                    }
+                    ConflictOutcome::Merged => {
+                        let mut merged = existing.clone();
+                        if let (Some(target), Some(source)) =
+                            (merged.payload.as_object_mut(), row.payload.as_object())
+                        {
+                            for (key, value) in source {
+                                target.insert(key.clone(), value.clone());
+                            }
+                        }
+                        self.sink.update(&merged)?;
+                        Ok(ConflictOutcome::Merged)
+                    }
+                    ConflictOutcome::Ignored | ConflictOutcome::Duplicate => Ok(outcome),
+                    ConflictOutcome::Rejected => Err(SinkError::new(
+                        "conflicting update rejected by ownership rule",
+                    )),
+                }
+            }
+        }
     }
 }
 
@@ -73,12 +178,18 @@ impl Connector for PostgresOutboxConnector {
             payload: request.payload.clone(),
         };
 
-        match self.sink.insert(&row) {
-            Ok(InsertOutcome::Inserted) => {
+        match self.apply_update(&row) {
+            Ok(ConflictOutcome::Applied) => {
                 DeliveryResult::delivered("inserted into postgres outbox")
             }
-            Ok(InsertOutcome::Duplicate) => {
+            Ok(ConflictOutcome::Merged) => {
+                DeliveryResult::delivered("merged into postgres outbox")
+            }
+            Ok(ConflictOutcome::Duplicate) | Ok(ConflictOutcome::Ignored) => {
                 DeliveryResult::duplicate("idempotency key already present")
+            }
+            Ok(ConflictOutcome::Rejected) => {
+                DeliveryResult::permanent("conflicting update rejected by ownership rule")
             }
             Err(error) => DeliveryResult::retryable(error.to_string(), None),
         }

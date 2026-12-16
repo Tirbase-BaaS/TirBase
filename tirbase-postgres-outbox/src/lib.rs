@@ -21,9 +21,11 @@ pub mod connector;
 pub mod sink;
 pub mod sql;
 
-pub use config::{ConfigError, PostgresOutboxConfig};
-pub use connector::PostgresOutboxConnector;
-pub use sink::{InMemoryOutboxSink, InsertOutcome, OutboxRow, OutboxSink, SinkError};
+pub use config::{
+    AuthoritativeSource, ConflictResolution, ConfigError, PostgresOutboxConfig, SyncDirection,
+};
+pub use connector::{ConflictOutcome, PostgresOutboxConnector};
+pub use sink::{InMemoryOutboxSink, InsertOutcome, OutboxRow, OutboxSink, SinkError, UpdateOutcome};
 
 /// Crate version from the manifest.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

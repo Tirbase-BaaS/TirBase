@@ -72,7 +72,7 @@ updated to reference it.
 | NS-1 | Move venue crates and POS out of AGPL core workspace | NS-1 | §6, §7, §8 | P1 | Unassigned | NS-7a, NS-2, D-1 | M2 | Done | `cargo check --workspace`, licence matrix pass; no vertical members |
 | NS-3 | Wire integration framework into gateway + one reference adapter | NS-3 | §3, §5.3, §6C | P1 | Unassigned | NS-7a, NS-1 | M3 | Done | Gateway delivery/outbox e2e + restart test; reference adapter + conformance |
 | NS-4 | Production OIDC verifier/adapter | NS-4 | §3, §5.3 | P2 | Unassigned | NS-3 | M3 | Done | Local mock IdP e2e; explicit offline failure behavior |
-| NS-8 | Explicit source-of-truth ownership contract for adapters | NS-8 | §5.4 | P3 | Unassigned | NS-3 | M3 | Todo | Both ownership modes tested in reference adapter |
+| NS-8 | Explicit source-of-truth ownership contract for adapters | NS-8 | §5.4 | P3 | Unassigned | NS-3 | M3 | Done | Both ownership modes tested in reference adapter |
 | NS-5 | Redesign public `@tirbase/sdk` surface | NS-5 | §5.2 | P2 | Unassigned | — | M4 | Todo | Export snapshot test; no WASM/internal mechanism exports |
 | NS-6 | Implement SDK language coverage decision | NS-6 | §5.2 | P2 | Unassigned | D-2 | M4 | Todo | If Go: `sdk/go` tests in CI; if roadmap: §5.2 status + ADR |
 | NS-7b | Post-removal boundary gates (integration caller, SDK exports) | NS-7 (stage 2) | §5.1, §6, §8 | P2 | Unassigned | NS-3, NS-5 | M4 | Todo | Gate fails on synthetic regression for each new rule |
@@ -437,8 +437,8 @@ must be explicit where information is exchanged).
 - Add tests proving conflicting updates follow the declared ownership rule.
 
 **Acceptance criteria**
-- [ ] Every first-party adapter declares ownership/consistency semantics in config and docs.
-- [ ] Tests cover both authoritative-TirBase and authoritative-external-system modes.
+- [x] Every first-party adapter declares ownership/consistency semantics in config and docs.
+- [x] Tests cover both authoritative-TirBase and authoritative-external-system modes.
 
 ---
 

@@ -16,6 +16,16 @@ authoritative; TirBase stores only trust and execution records. Set
 `"tirbase"` only when the customer explicitly designates TirBase as
 authoritative for the exchanged field.
 
+The contract also carries `conflict_resolution` (alias `merge_rule`) and
+`sync_direction`. `conflict_resolution = "keep_authoritative"` defers to the
+declared authority; `keep_external`, `keep_tirbase`, `last_write_wins`,
+`reject`, and `merge` are also available. `sync_direction` is one of
+`tirbase_to_external`, `external_to_tirbase`, or `bidirectional`.
+
+Conflicting updates are never resolved silently: under an external authority
+an incoming TirBase update is ignored and the external row is preserved;
+under a TirBase authority the incoming update overwrites the stored row.
+
 ## SQL
 
 Run `create_table_sql` once, then use `insert_sql` for each delivery. The

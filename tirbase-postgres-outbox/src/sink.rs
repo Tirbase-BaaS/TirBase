@@ -31,6 +31,15 @@ pub enum InsertOutcome {
     Duplicate,
 }
 
+/// Outcome of an update attempt against an existing row.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UpdateOutcome {
+    /// An existing row was updated.
+    Updated,
+    /// No row carried that idempotency key.
+    Missing,
+}
+
 /// Sink error.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SinkError {
@@ -59,6 +68,19 @@ impl std::error::Error for SinkError {}
 pub trait OutboxSink: Send + Sync {
     /// Insert one row, returning whether it was new.
     fn insert(&self, row: &OutboxRow) -> Result<InsertOutcome, SinkError>;
+
+    /// Read a stored row by idempotency key, if present.
+    fn get(&self, key: &str) -> Option<OutboxRow> {
+        let _ = key;
+        None
+    }
+
+    /// Update an existing row in place. Returns [`UpdateOutcome::Missing`] when
+    /// no row carries the key.
+    fn update(&self, row: &OutboxRow) -> Result<UpdateOutcome, SinkError> {
+        let _ = row;
+        Err(SinkError::new("update not supported by this sink"))
+    }
 
     /// Number of distinct rows stored.
     fn row_count(&self) -> usize;
@@ -92,6 +114,23 @@ impl OutboxSink for InMemoryOutboxSink {
         }
         rows.insert(row.idempotency_key.clone(), row.clone());
         Ok(InsertOutcome::Inserted)
+    }
+
+    fn get(&self, key: &str) -> Option<OutboxRow> {
+        self.rows
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .get(key)
+            .cloned()
+    }
+
+    fn update(&self, row: &OutboxRow) -> Result<UpdateOutcome, SinkError> {
+        let mut rows = self.rows.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        if !rows.contains_key(&row.idempotency_key) {
+            return Ok(UpdateOutcome::Missing);
+        }
+        rows.insert(row.idempotency_key.clone(), row.clone());
+        Ok(UpdateOutcome::Updated)
     }
 
     fn row_count(&self) -> usize {
