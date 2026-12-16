@@ -66,6 +66,7 @@ fn make_command(issuer: &InMemoryKeyProvider, sequence_number: u64) -> CommandMe
         challenge_nonce: None,
         co_signatures: Vec::<CoSignature>::new(),
         signature: DeviceSignature::Ed25519([0u8; 64]),
+        authorization_token: Vec::new(),
     }
 }
 

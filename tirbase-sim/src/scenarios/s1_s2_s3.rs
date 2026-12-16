@@ -148,6 +148,7 @@ pub fn scenario_s1_envelope_violation_rejected() {
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, &issuer).unwrap();
     let ctx = AdmitContext {
@@ -268,6 +269,7 @@ pub fn scenario_s2_slow_ramp_drift_rejected() {
             challenge_nonce: None,
             co_signatures: vec![],
             signature: DeviceSignature::Ed25519([0; 64]),
+            authorization_token: Vec::new(),
         };
         sign_command(&mut cmd, &issuer).unwrap();
         cmd
@@ -400,6 +402,7 @@ pub fn scenario_s3_replay_returns_cached_no_second_actuation() {
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, &issuer).unwrap();
     let ctx = AdmitContext {
@@ -443,6 +446,7 @@ pub fn scenario_s3_replay_duplicate_idempotency_no_second_actuation() {
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, &issuer).unwrap();
     let dir = std::env::temp_dir().join(format!(

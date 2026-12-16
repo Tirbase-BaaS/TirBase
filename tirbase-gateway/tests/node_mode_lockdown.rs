@@ -84,6 +84,7 @@ fn signed_cmd(target: &TargetId, issuer: &InMemoryKeyProvider) -> CommandMessage
         co_signatures: vec![],
         challenge_nonce: None,
         signature: DeviceSignature::Ed25519([0u8; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, issuer).unwrap();
     cmd

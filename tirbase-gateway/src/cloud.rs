@@ -203,6 +203,7 @@ struct CloudCommandMessage {
     frame_hex: Option<String>,
 }
 
+
 #[derive(Debug, Clone, Deserialize)]
 struct CloudChallengeRequest {
     request_id: u64,

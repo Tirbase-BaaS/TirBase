@@ -8114,7 +8114,8 @@ mod tests {
             challenge_nonce: None,
             co_signatures: Vec::new(),
             signature: DeviceSignature::Ed25519([0u8; 64]),
-        };
+        
+        authorization_token: Vec::new(),};
 
         handle
             .receive_inbound(GossipMessage::InboundCommand(command.clone()))

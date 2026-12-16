@@ -56,7 +56,7 @@ updated to reference it.
 | ID | Ticket | Source ID | North Star | Priority | Owner | Depends on | Milestone | Status | Verify |
 |---|---|---|---|---|---|---|---|---|---|
 | NS-7a | Baseline mechanical boundary gates (allowlist current vertical members/routes so no new drift; core dependency ban) | NS-7 (stage 1) | §5.1, §6, §8 | P1 | Unassigned | — | M0 | Done | `bash scripts/check-northstar.sh`; synthetic violations fail |
-| NS-9.1 | Mesh authorization token propagation | P1-1 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Real-mesh test with attached Biscuit token admitted + dispatched |
+| NS-9.1 | Mesh authorization token propagation | P1-1 | §5.5, §5.7 | P0 | Unassigned | — | M1 | In progress | Real-mesh test with attached Biscuit token admitted + dispatched |
 | NS-9.2 | Wire supervised driver through all ingress paths | P1-2 | §5.5, §5.7 | P0 | Unassigned | NS-9.3 | M1 | Done | End-to-end ingress → supervised driver → confirmation test |
 | NS-9.3 | Permit-derived or cryptographically bound physical frame (HARD GATE) | P1-4 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Mismatched `frame_hex` rejected; frame derived from `ActuationPermit` |
 | NS-9.4 | Stage-distinct response fields (admitted/durable/dispatched/confirmed) | P2-1 | §5.5 | P0 | Unassigned | — | M1 | Todo | `Unknown` physical outcome never reported as successful actuation |
@@ -461,7 +461,7 @@ permit.
   populate `AdmitRequest.token` from the mesh-delivered command's attached token.
 - **Acceptance criteria**
   - [ ] Mesh command with valid Biscuit token is admitted and dispatched to real driver.
-  - [ ] Negative test: missing/invalid token rejected at Stage 3; valid token from mesh
+  - [x] Negative test: missing/invalid token rejected at Stage 3; valid token from mesh
         delivery accepted.
   - [ ] Real-mesh end-to-end test covers signed command → token → admission → dispatch.
 

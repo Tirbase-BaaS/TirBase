@@ -78,7 +78,7 @@ proptest! {
         let guard=CommandGuard::with_mode(epochs,GuardConfig{targets},NodeModeState::new(tirbase_guard::node_mode::NodeMode::Normal)).with_pipeline(pipeline,Arc::new(pm),Arc::new(ArcSwap::from_pointee(None)));
  // Token is validly minted (any key / standard attenuation) — must not relax envelope.
         let tok=create_command_token(issuer.did(),"CommandIssuer",3600,"pump-1","speed",&[],&ca.secret_seed()).unwrap();
-        let mut cmd=CommandMessage{issuer_did:Did::new(issuer.did()),role:CommandRole::CommandIssuer,target_id:target,param:"speed".into(),desired_state:fpv(out_of_bounds_mantissa),sequence_number:1,idempotency_key:[3;16],expiry_est:9_999_999_999,policy_version:1,enrollment_epoch:0,challenge_nonce:None,co_signatures:vec![],signature:DeviceSignature::Ed25519([0;64])};
+        let mut cmd=CommandMessage{issuer_did:Did::new(issuer.did()),role:CommandRole::CommandIssuer,target_id:target,param:"speed".into(),desired_state:fpv(out_of_bounds_mantissa),sequence_number:1,idempotency_key:[3;16],expiry_est:9_999_999_999,policy_version:1,enrollment_epoch:0,challenge_nonce:None,co_signatures:vec![],signature:DeviceSignature::Ed25519([0;64]), authorization_token: Vec::new(),};
         sign_command(&mut cmd,&issuer).unwrap();
         let ctx=AdmitContext{ingress:IngressSource::LocalAdmin,source_key:"p",biscuit_token:Some(&tok),now_est_secs:Some(1_000),simulate:false};
         let mut out=Vec::new(); let mut proxy=DriverProxy::new(Cursor::new(&mut out));

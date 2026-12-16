@@ -51,6 +51,7 @@ fn make_command(issuer: &InMemoryKeyProvider, epoch: u64) -> CommandMessage {
         challenge_nonce: None,
         co_signatures: Vec::<CoSignature>::new(),
         signature: DeviceSignature::Ed25519([0u8; 64]),
+        authorization_token: Vec::new(),
     }
 }
 

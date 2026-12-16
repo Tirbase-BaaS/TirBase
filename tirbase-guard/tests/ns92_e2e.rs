@@ -71,7 +71,8 @@ fn ns92_signed_command_to_complete() {
         challenge_nonce: None,
         co_signatures: Vec::new(),
         signature: DeviceSignature::Ed25519([0u8; 64]),
-    };
+    
+    authorization_token: Vec::new(),};
     sign_command(&mut cmd, &issuer).unwrap();
 
     let frame = tirbase_guard::derived_frame_for_command(&cmd);

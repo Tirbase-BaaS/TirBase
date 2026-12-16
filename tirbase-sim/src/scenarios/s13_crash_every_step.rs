@@ -57,6 +57,7 @@ fn command(issuer: &InMemoryKeyProvider, idempotency_key: [u8; 16]) -> CommandMe
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut command, issuer).expect("sign command");
     command

@@ -400,7 +400,8 @@ fn admin_policy_mode_simulate_challenge_and_unimplemented_endpoints_over_binary(
         challenge_nonce: None,
         co_signatures: Vec::new(),
         signature: DeviceSignature::Ed25519([0; 64]),
-    };
+    
+    authorization_token: Vec::new(),};
     sign_command(&mut command, &issuer).expect("sign command");
     let simulate = gateway.cmd(json!({"cmd":"simulate","payload":{"command": command}}));
     assert_non_501("simulate", &simulate, &gateway);

@@ -358,10 +358,13 @@ fn command(
         challenge_nonce,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     tirbase_guard::sign_command(&mut cmd, issuer).expect("sign command");
     cmd
 }
+
+
 
 fn mechanism_for(rejection: AdmitRejection) -> &'static str {
     match rejection {

@@ -49,6 +49,10 @@ pub struct CommandMessage {
     pub co_signatures: Vec<CoSignature>,
     /// Signature over canonical CBOR of all fields except this one.
     pub signature: DeviceSignature,
+    /// Authorization token (Biscuit) carried with the command through delivery
+    /// paths such as the mesh. Not part of the signed body.
+    #[serde(default)]
+    pub authorization_token: Vec<u8>,
 }
 
 /// Co-signature carried on a critical-parameter command.

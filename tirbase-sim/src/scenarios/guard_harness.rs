@@ -166,6 +166,7 @@ impl AdversaryFixture {
             challenge_nonce: None,
             co_signatures: vec![],
             signature: DeviceSignature::Ed25519([0; 64]),
+            authorization_token: Vec::new(),
         };
         sign_command(&mut command, &self.issuer).map_err(|e| format!("harness sign: {e}"))?;
         Ok(command)

@@ -183,10 +183,12 @@ impl Harness {
             challenge_nonce: None,
             co_signatures: vec![],
             signature: DeviceSignature::Ed25519([0; 64]),
+            authorization_token: Vec::new(),
         };
         sign_command(&mut cmd, &self.issuer).unwrap();
         cmd
     }
+
     fn admit(&self, cmd: &CommandMessage, ctx: &AdmitContext<'_>) -> Result<(), AdmitRejection> {
         let mut out = Vec::new();
         let mut proxy = DriverProxy::new(Cursor::new(&mut out));
@@ -374,6 +376,7 @@ fn claim_14_15_drift_exceeded() {
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd1, &issuer).unwrap();
     {
@@ -400,6 +403,7 @@ fn claim_14_15_drift_exceeded() {
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, &issuer).unwrap();
     let mut out = Vec::new();

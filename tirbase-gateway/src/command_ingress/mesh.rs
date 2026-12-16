@@ -109,6 +109,7 @@ pub async fn process_mesh_command(
     stage16: Arc<SqliteStage16Store>,
     driver_handle: Option<SharedDriverHandle>,
 ) -> serde_json::Value {
+    let mesh_token = command.authorization_token.clone();
     let source_key = format!("Mesh:{}", command.issuer_did.as_str());
     // NS-9.3: the actuation frame is derived from the validated permit, not
     // from caller-supplied bytes.
@@ -125,7 +126,7 @@ pub async fn process_mesh_command(
             source_key,
             AdmitRequest {
                 cmd: command,
-                token: Vec::new(),
+                token: mesh_token.clone(),
                 ingress: IngressSource::Mesh,
                 now_est,
                 simulate: false,
@@ -145,7 +146,7 @@ pub async fn process_mesh_command(
             source_key,
             AdmitRequest {
                 cmd: command,
-                token: Vec::new(),
+                token: mesh_token.clone(),
                 ingress: IngressSource::Mesh,
                 now_est,
                 simulate: false,

@@ -166,10 +166,13 @@ fn mk_cmd(issuer: &InMemoryKeyProvider, nonce: Option<[u8; 32]>) -> CommandMessa
         co_signatures: vec![],
         challenge_nonce: nonce,
         signature: DeviceSignature::Ed25519([0u8; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, issuer).unwrap();
     cmd
 }
+
+
 
 #[test]
 fn claim_16_3_admin_challenge_issues_only_for_unverified_critical_param() {

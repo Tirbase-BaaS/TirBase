@@ -86,6 +86,7 @@ fn mk_cmd(issuer: &InMemoryKeyProvider, seq: u64, idem: u8, val: i64) -> Command
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, issuer).unwrap();
     cmd

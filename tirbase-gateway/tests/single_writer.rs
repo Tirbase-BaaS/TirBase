@@ -156,10 +156,13 @@ fn mk_cmd(issuer: &InMemoryKeyProvider, param: &str, val: i64, seq: u64) -> Comm
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, issuer).unwrap();
     cmd
 }
+
+
 fn ctx<'a>(tok: Option<&'a [u8]>) -> AdmitContext<'a> {
     AdmitContext {
         ingress: IngressSource::LocalAdmin,
@@ -330,7 +333,8 @@ fn claim_21_10_stage13_dwell_interlock_rejects() {
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
-    };
+    
+    authorization_token: Vec::new(),};
     sign_command(&mut cmd, &issuer).unwrap();
     match guard.simulate(&cmd, &ctx(Some(&tok))) {
         AdmitDecision::Rejected {

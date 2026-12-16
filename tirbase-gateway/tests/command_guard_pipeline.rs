@@ -157,6 +157,7 @@ fn mk_cmd(
         challenge_nonce: critical_nonce,
         co_signatures: co_sigs,
         signature: DeviceSignature::Ed25519([0; 64]),
+        authorization_token: Vec::new(),
     };
     sign_command(&mut cmd, issuer).unwrap();
     cmd
@@ -346,7 +347,8 @@ fn claim_14_7_revoked_issuer_14_8_epoch_14_9_expiry_14_11_envelope_14_13_bounds(
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
-    };
+    
+    authorization_token: Vec::new(),};
     sign_command(&mut cmd, &issuer).unwrap();
     let mut out = Vec::new();
     let mut proxy = DriverProxy::new(Cursor::new(&mut out));
