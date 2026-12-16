@@ -80,6 +80,7 @@ async fn mesh_command_receiver_runs_every_command_through_admission() {
         receiver,
         guard.clone(),
         stage16.clone(),
+        None,
     ));
 
     sender.send(signed_command(&issuer, 1)).expect("send first");

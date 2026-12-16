@@ -57,7 +57,7 @@ updated to reference it.
 |---|---|---|---|---|---|---|---|---|---|
 | NS-7a | Baseline mechanical boundary gates (allowlist current vertical members/routes so no new drift; core dependency ban) | NS-7 (stage 1) | §5.1, §6, §8 | P1 | Unassigned | — | M0 | Done | `bash scripts/check-northstar.sh`; synthetic violations fail |
 | NS-9.1 | Mesh authorization token propagation | P1-1 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Real-mesh test with attached Biscuit token admitted + dispatched |
-| NS-9.2 | Wire supervised driver through all ingress paths | P1-2 | §5.5, §5.7 | P0 | Unassigned | NS-9.3 | M1 | Todo | End-to-end ingress → supervised driver → confirmation test |
+| NS-9.2 | Wire supervised driver through all ingress paths | P1-2 | §5.5, §5.7 | P0 | Unassigned | NS-9.3 | M1 | Done | End-to-end ingress → supervised driver → confirmation test |
 | NS-9.3 | Permit-derived or cryptographically bound physical frame (HARD GATE) | P1-4 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Mismatched `frame_hex` rejected; frame derived from `ActuationPermit` |
 | NS-9.4 | Stage-distinct response fields (admitted/durable/dispatched/confirmed) | P2-1 | §5.5 | P0 | Unassigned | — | M1 | Todo | `Unknown` physical outcome never reported as successful actuation |
 | NS-10.1 | Local-admin trusted time + `SO_PEERCRED` auth | P1-3 | §5.6, §5.7 | P0 | Unassigned | — | M1 | Done | `now_est_secs` rejected/ignored; peer-credential denial test |
@@ -480,9 +480,9 @@ permit.
 - **Do not** merely connect the real driver before NS-9.3 (permit-derived/bound frame)
   lands; doing so would transmit caller-supplied frame bytes.
 - **Acceptance criteria**
-  - [ ] `admit_and_dispatch_blocking` receives `SupervisedDriver` proxy/reader from `main.rs`.
-  - [ ] All three ingress paths dispatch to the supervised driver / real confirmation channel.
-  - [ ] End-to-end test: signed command → permit → driver adapter → frame → device →
+  - [x] `admit_and_dispatch_blocking` receives `SupervisedDriver` proxy/reader from `main.rs`.
+  - [x] All three ingress paths dispatch to the supervised driver / real confirmation channel.
+  - [x] End-to-end test: signed command → permit → driver adapter → frame → device →
         confirmation → `Complete`.
 
 ### NS-9.3 (P1-4) — Permit-derived or cryptographically bound physical frame (HARD RELEASE GATE)

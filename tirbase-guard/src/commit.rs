@@ -358,3 +358,94 @@ where
         }
     }
 }
+
+#[cfg(unix)]
+pub fn commit_dispatch_finalize_supervised<S>(
+    store: &S,
+    cmd: &tirbase_types::command::CommandMessage,
+    ctx: FinalizeContext,
+    driver: &mut crate::driver_proxy::SupervisedDriver,
+    frame: &[u8],
+) -> serde_json::Value
+where
+    S: Stage16Store + ?Sized,
+{
+    let original = serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id)}).to_string();
+    let req = Stage16Request {
+        cmd,
+        entry_id: ctx.entry_id,
+        actuating_ts: ctx.actuating_ts,
+        now_est: ctx.now_est,
+        now_mono_secs: ctx.now_mono_secs,
+        lease_duration_secs: 30,
+        max_consecutive_renewals: 10,
+        original_result_json: &original,
+        idempotency_retention_secs: DEFAULT_IDEMPOTENCY_RETENTION_SECS,
+    };
+    match store.commit_actuating(&req) {
+        Err(Stage16Error::LeaseHeld { holder }) => {
+            let mut v = stage17_rejection(cmd, AdmitRejection::TargetBusy, &format!("lease held by {holder}"), false);
+            v["code"] = serde_json::json!(CoarseRejection::LeaseHeld.as_str());
+            v
+        }
+        Err(Stage16Error::AntiReplay) => {
+            let mut v = stage17_rejection(cmd, AdmitRejection::CommitConflict, "anti-replay", false);
+            v["code"] = serde_json::json!(CoarseRejection::AntiReplay.as_str());
+            v
+        }
+        Err(Stage16Error::IdempotencyHit { original_result }) => {
+            serde_json::json!({"status":"accepted","idempotency_cache_hit":true,"original_result":original_result})
+        }
+        Err(Stage16Error::Store(e)) => {
+            stage17_rejection(cmd, AdmitRejection::Unsupported, &e, false)
+        }
+        Ok(()) => {
+            stage17_acceptance(cmd, &ctx.entry_id);
+            let permit = ActuationPermit::new(
+                cmd.target_id.clone(),
+                cmd.param.clone(),
+                cmd.desired_state,
+                ctx.entry_id,
+            );
+            match driver.dispatch(permit, frame) {
+                Ok(_) => {
+                    let mut buf = [0u8; 128];
+                    let n = driver.receive_with_timeout(&mut buf, Duration::from_secs(30)).unwrap_or(0);
+                    let terminal = if n > 0 {
+                        let s = String::from_utf8_lossy(&buf[..n]).to_ascii_uppercase();
+                        if s.contains("OK") || s.contains("COMPLETE") || s.contains("SUCCESS") {
+                            EffectTerminalState::Complete
+                        } else if s.contains("FAIL") || s.contains("ERROR") || s.contains("REJECT") {
+                            EffectTerminalState::Failed
+                        } else {
+                            EffectTerminalState::Unknown
+                        }
+                    } else {
+                        EffectTerminalState::Unknown
+                    };
+                    let driver_response = if n > 0 { Some(&buf[..n]) } else { None };
+                    let _ = store.finalize_terminal(
+                        &ctx.entry_id,
+                        cmd.target_id.as_str(),
+                        cmd.issuer_did.as_str(),
+                        terminal.clone(),
+                        ctx.completion_ts,
+                        driver_response,
+                    );
+                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":terminal.as_str()})
+                }
+                Err(e) => {
+                    let _ = store.finalize_terminal(
+                        &ctx.entry_id,
+                        cmd.target_id.as_str(),
+                        cmd.issuer_did.as_str(),
+                        EffectTerminalState::Unknown,
+                        ctx.completion_ts,
+                        None,
+                    );
+                    serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id),"terminal_state":"Unknown","dispatch_error":e.to_string()})
+                }
+            }
+        }
+    }
+}

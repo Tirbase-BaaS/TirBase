@@ -164,6 +164,10 @@ fn try_reference_cli(args: &[String]) -> Option<Result<()>> {
     }
 }
 
+#[cfg(unix)]
+static DRIVER_HANDLE: std::sync::OnceLock<std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>> =
+    std::sync::OnceLock::new();
+
 #[tokio::main]
 async fn main() -> Result<()> {
     let raw: Vec<String> = std::env::args().skip(1).collect();
@@ -824,6 +828,11 @@ async fn main() -> Result<()> {
     );
     let _pending_approvals = pending_approvals;
 
+    #[cfg(unix)]
+    let driver_handle: Option<crate::guard::SharedDriverHandle> = DRIVER_HANDLE.get().cloned();
+    #[cfg(not(unix))]
+    let driver_handle: Option<crate::guard::SharedDriverHandle> = None;
+
     // /36.8a–36.8f: outbound-initiated cloud channel. There is no
     // inbound cloud listener anywhere in this binary; the connection is dialled
     // from here and re-established with exponential backoff.
@@ -838,6 +847,7 @@ async fn main() -> Result<()> {
                     stage16,
                     time_source: time_source.clone(),
                     key_provider: key_provider.clone(),
+                    driver_handle: driver_handle.clone(),
                 };
                 match tirbase_gateway::cloud::CloudClient::from_config(&config, runtime) {
                     Ok(Some(client)) => {
@@ -1121,12 +1131,14 @@ async fn main() -> Result<()> {
             command_runtime.guard.clone(),
             command_runtime.stage16.clone(),
         ) {
+            let driver_handle = driver_handle.clone();
             tokio::spawn(async move {
                 if let Err(error) =
                     tirbase_gateway::command_ingress::local_admin::run_local_admin_command_listener(
                         command_addr,
                         guard,
                         stage16,
+                        driver_handle,
                     )
                     .await
                 {
@@ -1157,7 +1169,7 @@ async fn main() -> Result<()> {
             tokio::spawn(async move {
                 if let Err(error) =
                     tirbase_gateway::command_ingress::mesh::run_mesh_command_receiver(
-                        core, guard, stage16,
+                        core, guard, stage16, driver_handle.clone(),
                     )
                     .await
                 {
@@ -1357,15 +1369,19 @@ fn start_driver_supervision() {
     };
     match tirbase_guard::driver_proxy::SupervisedDriver::start(config) {
         Ok(driver) => {
+            let pid = driver.child_pid();
+            let peer = driver.peer_credentials();
             tracing::info!(
-                pid = driver.child_pid(),
-                peer = ?driver.peer_credentials(),
+                pid = pid,
+                peer = ?peer,
                 device_addr = %device_addr,
                 "driver child spawned over socketpair; device fd passed via SCM_RIGHTS, peer credentials checked before first write"
             );
+            let handle = std::sync::Arc::new(std::sync::Mutex::new(Some(driver)));
+            let _ = DRIVER_HANDLE.set(handle.clone());
             let spawned = std::thread::Builder::new()
                 .name("driver-supervision".into())
-                .spawn(move || driver_supervision_loop(driver));
+                .spawn(move || driver_supervision_loop(handle));
             if let Err(error) = spawned {
                 tracing::error!(%error, "failed to start driver supervision thread");
             }
@@ -1404,13 +1420,18 @@ impl tirbase_drivers::lifecycle::DriverCrashSupervisor for GatewayDriverCrashSup
 }
 
 #[cfg(unix)]
-fn driver_supervision_loop(mut driver: tirbase_guard::driver_proxy::SupervisedDriver) {
+fn driver_supervision_loop(handle: std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>) {
     use tirbase_drivers::lifecycle::DriverRestartDecision;
 
     let supervisor = GatewayDriverCrashSupervisor;
     let mut stable_ticks: u32 = 0;
     loop {
         std::thread::sleep(tirbase_guard::driver_proxy::DRIVER_RESTART_POLL_INTERVAL);
+        let mut guard = handle.lock().unwrap();
+        let driver = match guard.as_mut() {
+            Some(d) => d,
+            None => return,
+        };
         match driver.try_wait() {
             Ok(Some(status)) => {
                 stable_ticks = 0;
@@ -1433,18 +1454,18 @@ fn driver_supervision_loop(mut driver: tirbase_guard::driver_proxy::SupervisedDr
                             attempts,
                             "driver child crash loop escalated; driver supervision halted"
                         );
+                        *guard = None;
                         return;
                     }
                     Err(error) => {
                         tracing::error!(%error, "driver child respawn failed; driver supervision halted");
+                        *guard = None;
                         return;
                     }
                 }
             }
             Ok(None) => {
                 stable_ticks = stable_ticks.saturating_add(1);
-                // 60s of uninterrupted uptime (120 x 500ms) clears the crash
-                // accounting, so a later isolated crash starts at 1s again.
                 if stable_ticks >= 120 && driver.consecutive_crashes() > 0 {
                     driver.note_stable();
                     stable_ticks = 0;
@@ -1453,6 +1474,7 @@ fn driver_supervision_loop(mut driver: tirbase_guard::driver_proxy::SupervisedDr
             }
             Err(error) => {
                 tracing::error!(%error, "driver child wait failed; driver supervision halted");
+                *guard = None;
                 return;
             }
         }

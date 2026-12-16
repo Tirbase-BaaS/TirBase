@@ -14,7 +14,10 @@ use tirbase_guard::admit::AdmitContext;
 use tirbase_guard::{AdmitError, AdmittedCommand, CommandGuard, DriverProxy, IngressSource};
 use tirbase_types::command::CommandMessage;
 
-use crate::guard::{admit_and_dispatch_blocking, AdmitRequest, DispatchTarget, SqliteStage16Store};
+use crate::guard::{
+    admit_and_dispatch_blocking, admit_and_dispatch_blocking_supervised, AdmitRequest,
+    DispatchTarget, SharedDriverHandle, SqliteStage16Store,
+};
 
 /// Admit a mesh-delivered command (legacy path).
 pub fn handle_mesh_command<W: std::io::Write + Send>(
@@ -49,10 +52,11 @@ pub async fn run_mesh_command_receiver(
     core: Arc<CoreHandle>,
     guard: Arc<CommandGuard>,
     stage16: Arc<SqliteStage16Store>,
+    driver_handle: Option<SharedDriverHandle>,
 ) -> anyhow::Result<()> {
     let receiver = core.subscribe_mesh_commands();
     tracing::info!("mesh command ingress listening (CLAIM-35.7)");
-    run_mesh_command_receiver_with(receiver, guard, stage16).await
+    run_mesh_command_receiver_with(receiver, guard, stage16, driver_handle).await
 }
 
 /// Receiver loop over an already-subscribed channel.
@@ -62,6 +66,7 @@ pub async fn run_mesh_command_receiver_with(
     mut receiver: tokio::sync::broadcast::Receiver<CommandMessage>,
     guard: Arc<CommandGuard>,
     stage16: Arc<SqliteStage16Store>,
+    driver_handle: Option<SharedDriverHandle>,
 ) -> anyhow::Result<()> {
     use tokio::sync::broadcast::error::RecvError;
 
@@ -70,7 +75,7 @@ pub async fn run_mesh_command_receiver_with(
             Ok(command) => {
                 let issuer = command.issuer_did.as_str().to_string();
                 let target = command.target_id.as_str().to_string();
-                let decision = process_mesh_command(command, guard.clone(), stage16.clone()).await;
+                let decision = process_mesh_command(command, guard.clone(), stage16.clone(), driver_handle.clone()).await;
                 let status = decision
                     .get("status")
                     .and_then(|value| value.as_str())
@@ -102,6 +107,7 @@ pub async fn process_mesh_command(
     command: CommandMessage,
     guard: Arc<CommandGuard>,
     stage16: Arc<SqliteStage16Store>,
+    driver_handle: Option<SharedDriverHandle>,
 ) -> serde_json::Value {
     let source_key = format!("Mesh:{}", command.issuer_did.as_str());
     // NS-9.3: the actuation frame is derived from the validated permit, not
@@ -112,25 +118,48 @@ pub async fn process_mesh_command(
         (now, now)
     });
 
-    admit_and_dispatch_blocking(
-        guard,
-        source_key,
-        AdmitRequest {
-            cmd: command,
-            token: Vec::new(),
-            ingress: IngressSource::Mesh,
-            now_est,
-            simulate: false,
-        },
-        DispatchTarget {
-            store: stage16,
-            proxy: DriverProxy::new(Vec::new()),
+    #[cfg(unix)]
+    {
+        admit_and_dispatch_blocking_supervised(
+            guard,
+            source_key,
+            AdmitRequest {
+                cmd: command,
+                token: Vec::new(),
+                ingress: IngressSource::Mesh,
+                now_est,
+                simulate: false,
+            },
+            stage16,
+            driver_handle,
             frame,
-            driver_reader: Cursor::new(Vec::new()),
             now_mono_secs,
-        },
-    )
-    .await
+        )
+        .await
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = driver_handle;
+        admit_and_dispatch_blocking(
+            guard,
+            source_key,
+            AdmitRequest {
+                cmd: command,
+                token: Vec::new(),
+                ingress: IngressSource::Mesh,
+                now_est,
+                simulate: false,
+            },
+            DispatchTarget {
+                store: stage16,
+                proxy: DriverProxy::new(Vec::new()),
+                frame,
+                driver_reader: Cursor::new(Vec::new()),
+                now_mono_secs,
+            },
+        )
+        .await
+    }
 }
 
 fn pipeline_clock(guard: &CommandGuard) -> Option<(i64, i64)> {

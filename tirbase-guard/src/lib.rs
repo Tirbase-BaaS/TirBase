@@ -131,6 +131,8 @@ pub use commit::{
     stage17_rejection, CoarseRejection, EffectTerminalState, Stage16Error, Stage16Request,
     Stage16Store,
 };
+#[cfg(unix)]
+pub use commit::commit_dispatch_finalize_supervised;
 pub use current_loop::{
     CalibrationStoreError, CurrentLoopCalibrationStore, CALIBRATION_FILE_VERSION,
 };

@@ -572,6 +572,137 @@ where
     }
 }
 
+#[cfg(unix)]
+pub async fn admit_and_dispatch_blocking_supervised(
+    guard: std::sync::Arc<tirbase_guard::CommandGuard>,
+    ctx_source_key: String,
+    req: AdmitRequest,
+    store: std::sync::Arc<SqliteStage16Store>,
+    driver_handle: Option<SharedDriverHandle>,
+    frame: Vec<u8>,
+    now_mono_secs: i64,
+) -> serde_json::Value {
+    use tirbase_guard::commit::FinalizeContext;
+    let AdmitRequest { cmd, token, ingress, now_est, simulate } = req;
+    let metrics = crate::metrics::global_metrics();
+    let decision_started = std::time::Instant::now();
+    if simulate {
+        let sim_ctx = tirbase_guard::admit::AdmitContext {
+            ingress,
+            source_key: &ctx_source_key,
+            biscuit_token: Some(&token),
+            now_est_secs: Some(now_est),
+            simulate: true,
+        };
+        let d = guard.simulate(&cmd, &sim_ctx);
+        let simulated_accept = matches!(&d, tirbase_guard::AdmitDecision::Simulated { would_accept: true, .. });
+        metrics.inc_guard_decision();
+        metrics.observe_guard_decision(decision_started.elapsed());
+        return match d {
+            tirbase_guard::AdmitDecision::Simulated { would_accept: true, derived_role, .. } => {
+                serde_json::json!({"status":"simulated","would_accept":true,"derived_role":format!("{derived_role:?}")})
+            }
+            tirbase_guard::AdmitDecision::Simulated { would_accept: false, rejection, .. } => {
+                let (cat, detail, retry) = rejection.unwrap_or((tirbase_guard::AdmitRejection::Unsupported, "rejected".into(), None));
+                let mut v = tirbase_guard::stage17_rejection(&cmd, cat, &detail, false);
+                if let Some(r) = retry { v["retry_after_secs"] = serde_json::json!(r); }
+                v["simulated"] = serde_json::json!(true);
+                v
+            }
+            other => serde_json::json!({"status":"simulated","decision":format!("{other:?}")}),
+        };
+    }
+    let guard2 = guard.clone();
+    let cmd2 = cmd.clone();
+    let sk = ctx_source_key.clone();
+    let tok = token.clone();
+    let decision = match tokio::task::spawn_blocking(move || {
+        let ctx = tirbase_guard::admit::AdmitContext {
+            ingress,
+            source_key: &sk,
+            biscuit_token: Some(&tok),
+            now_est_secs: Some(now_est),
+            simulate: false,
+        };
+        guard2.admit_stages_0_to_15_with_pipeline(&cmd2, &ctx)
+    }).await {
+        Ok(d) => d,
+        Err(e) => {
+            metrics.inc_guard_decision();
+            metrics.observe_guard_decision(decision_started.elapsed());
+            return tirbase_guard::stage17_rejection(&cmd, tirbase_guard::AdmitRejection::Unsupported, &format!("admit join: {e}"), false);
+        }
+    };
+    match decision {
+        tirbase_guard::AdmitDecision::Accepted { idempotency_cache_hit: true, .. } => {
+            metrics.inc_guard_decision();
+            metrics.observe_guard_decision(decision_started.elapsed());
+            serde_json::json!({"status":"accepted","idempotency_cache_hit":true})
+        }
+        tirbase_guard::AdmitDecision::Accepted { .. } => {
+            metrics.inc_guard_decision();
+            metrics.observe_guard_decision(decision_started.elapsed());
+            let entry_id = make_entry_id(&cmd);
+            if driver_handle.is_none() {
+                return serde_json::json!({"status":"rejected","code":"DRIVER_UNAVAILABLE","detail":"no supervised driver wired"});
+            }
+            let store2 = store.clone();
+            let cmd3 = cmd.clone();
+            let handle2 = driver_handle.clone();
+            let frame2 = frame.clone();
+            let outcome = tokio::task::spawn_blocking(move || {
+                let handle = handle2.unwrap();
+                let mut guard = handle.lock().unwrap();
+                let driver = match guard.as_mut() {
+                    Some(d) => d,
+                    None => return serde_json::json!({"status":"rejected","code":"DRIVER_UNAVAILABLE","detail":"supervised driver not running"}),
+                };
+                tirbase_guard::commit_dispatch_finalize_supervised(
+                    &*store2,
+                    &cmd3,
+                    FinalizeContext {
+                        entry_id,
+                        actuating_ts: now_est,
+                        now_est,
+                        now_mono_secs,
+                        completion_ts: now_est,
+                    },
+                    driver,
+                    &frame2,
+                )
+            }).await.unwrap_or_else(|e| {
+                tirbase_guard::stage17_rejection(&cmd, tirbase_guard::AdmitRejection::Unsupported, &format!("dispatch join: {e}"), false)
+            });
+            metrics.observe_ledger_append(decision_started.elapsed());
+            if outcome.get("status").and_then(|v| v.as_str()) != Some("rejected") {
+                metrics.inc_effects_ledger_write();
+                metrics.inc_driver_operation("device", "dispatch", "ok");
+            } else if outcome.get("code").and_then(|v| v.as_str()) == Some("ANTI_REPLAY") {
+                metrics.inc_replay_rejection();
+                metrics.inc_driver_operation("device", "dispatch", "rejected");
+            } else {
+                metrics.inc_driver_operation("device", "dispatch", "rejected");
+            }
+            outcome
+        }
+        tirbase_guard::AdmitDecision::Rejected { category, detail, retry_after_secs } => {
+            metrics.inc_guard_decision();
+            metrics.observe_guard_decision(decision_started.elapsed());
+            if matches!(category, tirbase_guard::AdmitRejection::CommitConflict) {
+                metrics.inc_replay_rejection();
+            }
+            let mut v = tirbase_guard::stage17_rejection(&cmd, category, &detail, false);
+            if let Some(r) = retry_after_secs { v["retry_after_secs"] = serde_json::json!(r); }
+            v
+        }
+        other => {
+            metrics.inc_guard_decision();
+            metrics.observe_guard_decision(decision_started.elapsed());
+            serde_json::json!({"status":"unexpected","decision":format!("{other:?}")})
+        }
+    }
+}
+
 fn make_entry_id(cmd: &tirbase_types::command::CommandMessage) -> [u8; 16] {
     // Deterministic 16-byte entry id derived from command identity.
     // (Production deployments may use a monotonic allocator; this is stable for tests/wiring.)
@@ -656,3 +787,12 @@ pub fn open_drift_timing_store(
         crate::db::drift_rate_history::SqliteDriftRateHistoryStore::open(primary_db_path)?,
     ))
 }
+
+#[cfg(unix)]
+pub use tirbase_guard::commit_dispatch_finalize_supervised;
+
+#[cfg(unix)]
+pub type SharedDriverHandle = std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>;
+
+#[cfg(not(unix))]
+pub type SharedDriverHandle = ();

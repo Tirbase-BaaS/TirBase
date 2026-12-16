@@ -13,7 +13,10 @@ use tirbase_guard::admit::AdmitContext;
 use tirbase_guard::{AdmitError, AdmittedCommand, CommandGuard, DriverProxy, IngressSource};
 use tirbase_types::command::CommandMessage;
 
-use crate::guard::{admit_and_dispatch_blocking, AdmitRequest, DispatchTarget, SqliteStage16Store};
+use crate::guard::{
+    admit_and_dispatch_blocking, admit_and_dispatch_blocking_supervised, AdmitRequest,
+    DispatchTarget, SharedDriverHandle, SqliteStage16Store,
+};
 
 /// Admit a command received over the local admin API and dispatch via the
 /// guard-owned proxy (legacy path; no Biscuit/pipeline context).
@@ -71,6 +74,7 @@ pub async fn run_local_admin_command_listener(
     addr: std::net::SocketAddr,
     guard: Arc<CommandGuard>,
     stage16: Arc<SqliteStage16Store>,
+    driver_handle: Option<SharedDriverHandle>,
 ) -> anyhow::Result<()> {
     let listener = tokio::net::TcpListener::bind(addr).await?;
     tracing::info!(%addr, "local-admin command ingress listening");
@@ -82,8 +86,9 @@ pub async fn run_local_admin_command_listener(
         }
         let guard = guard.clone();
         let stage16 = stage16.clone();
+        let driver_handle = driver_handle.clone();
         tokio::spawn(async move {
-            if let Err(error) = serve_local_admin_command(stream, guard, stage16).await {
+            if let Err(error) = serve_local_admin_command(stream, guard, stage16, driver_handle).await {
                 tracing::warn!(%error, "local-admin command connection failed");
             }
         });
@@ -94,6 +99,7 @@ async fn serve_local_admin_command(
     stream: tokio::net::TcpStream,
     guard: Arc<CommandGuard>,
     stage16: Arc<SqliteStage16Store>,
+    driver_handle: Option<SharedDriverHandle>,
 ) -> anyhow::Result<()> {
     use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 
@@ -105,7 +111,7 @@ async fn serve_local_admin_command(
         }
         let response = match serde_json::from_str::<LocalAdminCommandRequest>(&line) {
             Ok(request) => {
-                process_local_admin_request(request, guard.clone(), stage16.clone()).await
+                process_local_admin_request(request, guard.clone(), stage16.clone(), driver_handle.clone()).await
             }
             Err(error) => serde_json::json!({
                 "status": "bad_request",
@@ -125,6 +131,7 @@ async fn process_local_admin_request(
     request: LocalAdminCommandRequest,
     guard: Arc<CommandGuard>,
     stage16: Arc<SqliteStage16Store>,
+    driver_handle: Option<SharedDriverHandle>,
 ) -> serde_json::Value {
     let token = match request.biscuit_token_hex.as_deref() {
         Some(hex_token) => match hex::decode(hex_token.trim()) {
@@ -169,7 +176,8 @@ async fn process_local_admin_request(
         (now, now)
     });
 
-    let decision = admit_and_dispatch_blocking(
+    #[cfg(unix)]
+    let decision = admit_and_dispatch_blocking_supervised(
         guard,
         source_key,
         AdmitRequest {
@@ -179,15 +187,35 @@ async fn process_local_admin_request(
             now_est,
             simulate: request.simulate,
         },
-        DispatchTarget {
-            store: stage16,
-            proxy: DriverProxy::new(Vec::new()),
-            frame,
-            driver_reader: Cursor::new(Vec::new()),
-            now_mono_secs,
-        },
+        stage16,
+        driver_handle,
+        frame,
+        now_mono_secs,
     )
     .await;
+    #[cfg(not(unix))]
+    let decision = {
+        let _ = driver_handle;
+        admit_and_dispatch_blocking(
+            guard,
+            source_key,
+            AdmitRequest {
+                cmd: request.command,
+                token,
+                ingress: IngressSource::LocalAdmin,
+                now_est,
+                simulate: request.simulate,
+            },
+            DispatchTarget {
+                store: stage16,
+                proxy: DriverProxy::new(Vec::new()),
+                frame,
+                driver_reader: Cursor::new(Vec::new()),
+                now_mono_secs,
+            },
+        )
+        .await
+    };
 
     serde_json::json!({
         "status": "ok",

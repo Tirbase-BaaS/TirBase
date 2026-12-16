@@ -289,6 +289,7 @@ pub struct CloudRuntime {
     pub stage16: Arc<SqliteStage16Store>,
     pub time_source: Arc<dyn TimeSource>,
     pub key_provider: Arc<dyn KeyProvider>,
+    pub driver_handle: Option<crate::guard::SharedDriverHandle>,
 }
 
 /// Outbound cloud client shared by the reconnect loop and callers that need to
@@ -598,6 +599,24 @@ impl CloudClient {
             .pipeline()
             .map(|pipeline| pipeline.mono_secs_now())
             .unwrap_or_else(|| (self.runtime.time_source.monotonic_now() / 1_000_000) as i64);
+        #[cfg(unix)]
+        let decision = crate::guard::admit_and_dispatch_blocking_supervised(
+            self.runtime.guard.clone(),
+            source_key.clone(),
+            AdmitRequest {
+                cmd: message.command.clone(),
+                token: token.clone(),
+                ingress: IngressSource::CloudApi,
+                now_est,
+                simulate: false,
+            },
+            self.runtime.stage16.clone(),
+            self.runtime.driver_handle.clone(),
+            frame.clone(),
+            now_mono,
+        )
+        .await;
+        #[cfg(not(unix))]
         let decision = admit_and_dispatch_blocking(
             self.runtime.guard.clone(),
             source_key,
@@ -617,6 +636,7 @@ impl CloudClient {
             },
         )
         .await;
+        let _ = source_key;
         let status = decision
             .get("status")
             .and_then(|v| v.as_str())
