@@ -1,6 +1,11 @@
 # @tirbase/sdk
 
-TypeScript SDK wrapping the WASM-compiled `tirbase-core` — offline-capable local execution and P2P mesh sync for TirBase integrators.
+TypeScript SDK for TirBase distributed trust and execution infrastructure.
+
+Wraps the WASM-compiled `tirbase-core` and exposes stable customer concepts
+(operations, trust and identity status, sync and reconciliation outcome, policy
+and revocation status, recovery state). Internal Rust and WASM mechanism types
+stay private behind the adapter layer (NS-5).
 
 ## Installation
 

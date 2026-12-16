@@ -1,7 +1,7 @@
 {
   "name": "@tirbase/sdk",
   "version": "0.1.0",
-  "description": "Apache-2.0 TypeScript SDK wrapper over the AGPL-3.0-only TirBase core WASM",
+  "description": "Apache-2.0 TypeScript SDK for TirBase distributed trust and execution infrastructure (wraps the AGPL-3.0-only core compiled to WASM)",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -22,13 +22,14 @@
     "typecheck": "tsc --noEmit"
   },
   "keywords": [
-    "offline-first",
-    "local-first",
-    "crdt",
-    "sync",
-    "mesh",
     "tirbase",
-    "wasm"
+    "distributed-trust",
+    "execution-infrastructure",
+    "identity",
+    "revocation",
+    "mesh",
+    "wasm",
+    "offline-capable"
   ],
   "license": "Apache-2.0",
   "dependencies": {

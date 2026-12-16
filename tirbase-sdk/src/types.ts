@@ -3,8 +3,10 @@
 /**
  * Core TypeScript types for the @tirbase/sdk public API.
  *
- * These types mirror the Rust public API surface in tirbase-core (Req 1.2, 1.5)
- * and are the canonical TypeScript representations of the WASM-exposed types.
+ * These types describe stable customer-facing concepts for distributed trust and
+ * execution (operations, trust/identity status, sync/reconciliation outcome,
+ * policy/revocation status, recovery state). Internal Rust/WASM mechanism types
+ * remain implementation details behind the adapter layer (NS-5).
  */
 
 // ─── Trust Level ─────────────────────────────────────────────────────────────
