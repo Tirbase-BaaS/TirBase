@@ -724,3 +724,19 @@ bash scripts/check-docs-claims.sh
 python3 scripts/check-commercial-boundary.py
 python3 scripts/check-licence-matrix.py
 ```
+
+---
+
+## Remaining blockers (recorded at program close-out)
+
+- `NS-9.1` remains `In progress`: mesh authorization token is propagated and
+  validated (see `mesh_command_ingress` tests), but a real-mesh end-to-end test
+  covering signed command → token → admission → dispatch to the supervised driver
+  is not yet present. Status stays `In progress` until that evidence lands.
+- `NS-11.3` residual: `tag_contamination_root` fails closed (done), but the
+  `VERIFY_DATA` decontamination path in `tirbase-core/src/contamination/mod.rs`
+  still discards `taint::append_tag` errors via `let _ =`. Tracked as a
+  follow-up hardening item; not a release-gate blocker because the contamination
+  root tagging path is the fail-closed boundary tested by the CCE suites.
+- `NS-5`/`NS-6`/`NS-7b` delivered as scaffolding/roadmap revisions; full TS
+  surface rename and Go/Kotlin SDKs remain future work per D-2 and NS-5b notes.
