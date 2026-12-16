@@ -42,6 +42,11 @@ pub(crate) fn append_tag_to_db(
     delta_id: &DeltaId,
     tag: DeltaTag,
 ) -> Result<(), TirBaseError> {
+    crate::fail_crate::fail_point!("fp_cce_tag_write", |_| Err(
+        TirBaseError::LocalStoreWriteFailed {
+            reason: "injected tag write failure".to_string(),
+        }
+    ));
     // Read existing tags, deserialise, push, serialise back.
     let existing_json: String = conn
         .query_row(
@@ -250,23 +255,23 @@ pub(crate) fn walk_late_arrival_descendants(
     let at = crate::contamination::resolution::now_micros();
     for delta_id in &late_arrivals {
         if resolved {
-            let _ = append_tag(
+            append_tag(
                 conn,
                 delta_id,
                 DeltaTag::Decontaminated {
                     incident_id,
                     resolved_at: at,
                 },
-            );
+            )?;
         } else {
-            let _ = append_tag(
+            append_tag(
                 conn,
                 delta_id,
                 DeltaTag::Contaminated {
                     root_id: *root_delta_id,
                     incident_id,
                 },
-            );
+            )?;
         }
     }
 
@@ -300,21 +305,21 @@ pub(crate) fn walk_late_arrival_descendants(
     let at = crate::contamination::resolution::now_micros();
     for delta_id in &late_arrivals {
         if resolved {
-            let _ = append_tag(
+            append_tag(
                 delta_id,
                 DeltaTag::Decontaminated {
                     incident_id,
                     resolved_at: at,
                 },
-            );
+            )?;
         } else {
-            let _ = append_tag(
+            append_tag(
                 delta_id,
                 DeltaTag::Contaminated {
                     root_id: *root_delta_id,
                     incident_id,
                 },
-            );
+            )?;
         }
     }
 

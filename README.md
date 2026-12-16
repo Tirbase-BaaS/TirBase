@@ -175,11 +175,11 @@ for the authoritative component matrix, SDK packaging details, and contribution 
 
 _Generated from `CLAIMS.md` by `scripts/generate-readme-status.py` (CLAIM-50.2). Do not edit this section manually._
 
-- **Proven:** 424
+- **Proven:** 425
 - **Implemented and wired (unproven):** 3
 - **Implemented but not wired:** 0
 - **Planned:** 6
-- **Total claims:** 433
+- **Total claims:** 434
 
 **Implemented and wired, awaiting evidence:** `CLAIM-6.7b`, `CLAIM-52.2`, `CLAIM-52.3`.
 

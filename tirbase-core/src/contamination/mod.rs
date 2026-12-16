@@ -424,43 +424,46 @@ impl CausalContaminationEngine {
         // BFS walk from the root — collect all reachable descendant Delta IDs.
         let descendants = taint::walk_dag_descendants(&self.dag, &root_delta_id)?;
 
-        // Obtain a connection lock for tag writes.
-        let conn_guard = self
-            .conn
-            .lock()
-            .map_err(|e| TirBaseError::LocalStoreWriteFailed {
-                reason: format!("CCE mutex poisoned: {e}"),
-            })?;
-
-        // Append Contaminated tag to every reachable Delta.
-        for delta_id in &descendants {
-            let _ = taint::append_tag(
-                &conn_guard,
-                delta_id,
-                DeltaTag::Contaminated {
-                    root_id: root_delta_id,
-                    incident_id: ico_id,
-                },
-            );
-        }
-        drop(conn_guard);
-
-        // Resolve affected projection rows and mark them contaminated (Req 10.7).
+        // Obtain a connection lock for tag writes. Wrap all tag + row-mark writes
+        // in a single transaction so a failure rolls back (no partial state,
+        // NS-11.3).
         let affected_rows = {
-            let conn_guard2 =
-                self.conn
-                    .lock()
-                    .map_err(|e| TirBaseError::LocalStoreWriteFailed {
-                        reason: format!("CCE mutex poisoned: {e}"),
-                    })?;
-            let rows = taint::resolve_affected_rows(&conn_guard2, &descendants, root_delta_id)?;
+            let mut conn_guard = self
+                .conn
+                .lock()
+                .map_err(|e| TirBaseError::LocalStoreWriteFailed {
+                    reason: format!("CCE mutex poisoned: {e}"),
+                })?;
+            let tx = conn_guard
+                .transaction()
+                .map_err(|e| TirBaseError::LocalStoreWriteFailed {
+                    reason: format!("cce tag tx begin: {e}"),
+                })?;
+
+            // Append Contaminated tag to every reachable Delta. Fail closed.
+            for delta_id in &descendants {
+                taint::append_tag(
+                    &tx,
+                    delta_id,
+                    DeltaTag::Contaminated {
+                        root_id: root_delta_id,
+                        incident_id: ico_id,
+                    },
+                )?;
+            }
+
+            let rows = taint::resolve_affected_rows(&tx, &descendants, root_delta_id)?;
             for row in &rows {
-                let _ = crate::store::projection::mark_row_contaminated(
-                    &conn_guard2,
+                crate::store::projection::mark_row_contaminated(
+                    &tx,
                     &row.table,
                     &row.row_key,
-                );
+                )?;
             }
+
+            tx.commit().map_err(|e| TirBaseError::LocalStoreWriteFailed {
+                reason: format!("cce tag tx commit: {e}"),
+            })?;
             rows
         };
 
@@ -884,6 +887,14 @@ impl CausalContaminationEngine {
         self.conn.clone()
     }
 
+    /// Read tags for a delta (test hook, NS-11.3).
+    #[doc(hidden)]
+    #[cfg(any(test, feature = "test-hooks"))]
+    pub fn test_read_tags(&self, delta_id: DeltaId) -> Vec<crate::crdt::delta::DeltaTag> {
+        let conn = self.conn.lock().expect("conn");
+        crate::contamination::taint::read_tags_from_db(&conn, &delta_id).unwrap_or_default()
+    }
+
     /// Retrieve a snapshot of a `CompositeIncidentInstance` by ID.
     #[doc(hidden)]
     #[cfg(any(test, feature = "test-hooks"))]
@@ -942,15 +953,15 @@ impl CausalContaminationEngine {
         // BFS walk from the root — collect all reachable descendant Delta IDs.
         let descendants = taint::walk_dag_descendants(&self.dag, &root_delta_id)?;
 
-        // Append Contaminated tag to every reachable Delta.
+        // Append Contaminated tag to every reachable Delta. Fail closed (NS-11.3).
         for delta_id in &descendants {
-            let _ = taint::append_tag(
+            taint::append_tag(
                 delta_id,
                 DeltaTag::Contaminated {
                     root_id: root_delta_id,
                     incident_id: ico_id,
                 },
-            );
+            )?;
         }
 
         // Resolve affected rows (empty on WASM).
