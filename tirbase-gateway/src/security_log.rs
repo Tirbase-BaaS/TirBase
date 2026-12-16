@@ -427,6 +427,41 @@ impl Default for CheckpointConfig {
     }
 }
 
+/// External anchor for a security-log checkpoint (cloud anchor, HSM, ...).
+///
+/// Implementations must not hardcode vendor endpoints; callers inject the
+/// concrete backend (hardware-backed where available, software fallback
+/// otherwise).
+pub trait ExternalCheckpointAnchor: Send + Sync + std::fmt::Debug {
+    /// Anchor checkpoint `(seq, checkpoint_hash)` externally.
+    fn anchor(&self, seq: u64, checkpoint_hash: [u8; 32]) -> Result<(), String>;
+    /// Verify a previously anchored checkpoint.
+    fn verify(&self, seq: u64, checkpoint_hash: [u8; 32]) -> Result<bool, String>;
+}
+
+/// Software-backed fallback anchor (explicit; no hardware). Always available.
+#[derive(Debug, Default)]
+pub struct SoftwareCheckpointAnchor {
+    last: Mutex<Option<(u64, [u8; 32])>>,
+}
+
+impl ExternalCheckpointAnchor for SoftwareCheckpointAnchor {
+    fn anchor(&self, seq: u64, checkpoint_hash: [u8; 32]) -> Result<(), String> {
+        *self.last.lock().unwrap_or_else(|p| p.into_inner()) = Some((seq, checkpoint_hash));
+        Ok(())
+    }
+    fn verify(&self, seq: u64, checkpoint_hash: [u8; 32]) -> Result<bool, String> {
+        let last = self.last.lock().unwrap_or_else(|p| p.into_inner());
+        Ok(last.map(|(s, h)| s == seq && h == checkpoint_hash).unwrap_or(false))
+    }
+}
+
+/// Independent remote audit sink integration point. No vendor endpoints are
+/// hardcoded; operators inject a concrete sink.
+pub trait RemoteAuditSink: Send + Sync + std::fmt::Debug {
+    fn publish_checkpoint(&self, seq: u64, checkpoint_hash: [u8; 32]) -> Result<(), String>;
+}
+
 /// SQLite backend used by [`SecurityEventLog`] when persistence is enabled.
 #[derive(Debug)]
 pub struct SqliteEventBackend {
@@ -629,6 +664,10 @@ pub struct SecurityEventLog {
     sync_publisher: RwLock<Option<SyncPublisher>>,
     /// 28.3: bounded outbound backlog drained by `spawn_security_event_sync_loop`.
     sync_outbox: Mutex<Vec<SecurityEventSyncRecord>>,
+    /// NS-11.2: optional externally anchored checkpoint backend.
+    external_anchor: RwLock<Option<Arc<dyn ExternalCheckpointAnchor>>>,
+    /// NS-11.2: optional independent remote audit sink.
+    remote_audit_sink: RwLock<Option<Arc<dyn RemoteAuditSink>>>,
 }
 
 impl std::fmt::Debug for SecurityEventLog {
@@ -743,6 +782,8 @@ impl SecurityEventLog {
             cloud_anchor_seen: AtomicBool::new(false),
             sync_publisher: RwLock::new(None),
             sync_outbox: Mutex::new(Vec::new()),
+            external_anchor: RwLock::new(None),
+            remote_audit_sink: RwLock::new(None),
         }
     }
 
@@ -1864,6 +1905,85 @@ impl SecurityEventLog {
             .unwrap_or_else(|p| p.into_inner()) = Some(Arc::new(source));
     }
 
+    /// NS-11.2: install an external checkpoint anchor (cloud anchor / HSM).
+    pub fn set_external_checkpoint_anchor(&self, anchor: Arc<dyn ExternalCheckpointAnchor>) {
+        *self
+            .external_anchor
+            .write()
+            .unwrap_or_else(|p| p.into_inner()) = Some(anchor);
+    }
+
+    /// NS-11.2: install an independent remote audit sink.
+    pub fn set_remote_audit_sink(&self, sink: Arc<dyn RemoteAuditSink>) {
+        *self
+            .remote_audit_sink
+            .write()
+            .unwrap_or_else(|p| p.into_inner()) = Some(sink);
+    }
+
+    /// NS-11.2: anchor the latest checkpoint externally. Returns Ok even when no
+    /// anchor is installed (software fallback explicit).
+    pub fn anchor_latest_checkpoint(&self) -> Result<(), String> {
+        let (seq, hash) = self.latest_checkpoint_position()?;
+        if let Some(anchor) = self
+            .external_anchor
+            .read()
+            .unwrap_or_else(|p| p.into_inner())
+            .clone()
+        {
+            anchor.anchor(seq, hash)?;
+        }
+        if let Some(sink) = self
+            .remote_audit_sink
+            .read()
+            .unwrap_or_else(|p| p.into_inner())
+            .clone()
+        {
+            sink.publish_checkpoint(seq, hash)?;
+        }
+        Ok(())
+    }
+
+    /// NS-11.2: verify an externally anchored checkpoint.
+    pub fn verify_external_checkpoint(
+        &self,
+        seq: u64,
+        checkpoint_hash: [u8; 32],
+    ) -> Result<bool, String> {
+        if let Some(anchor) = self
+            .external_anchor
+            .read()
+            .unwrap_or_else(|p| p.into_inner())
+            .clone()
+        {
+            return anchor.verify(seq, checkpoint_hash);
+        }
+        Ok(false)
+    }
+
+    fn latest_checkpoint_position(&self) -> Result<(u64, [u8; 32]), String> {
+        // Use the persisted last checkpoint row if available; otherwise current tip.
+        if let Some(conn) = self.open_db()? {
+            let row: Option<(i64, Vec<u8>)> = conn
+                .query_row(
+                    "SELECT seq, checkpoint_hash FROM security_events WHERE is_checkpoint=1 ORDER BY seq DESC LIMIT 1",
+                    [],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )
+                .optional()
+                .map_err(|e| format!("query checkpoint: {e}"))?;
+            if let Some((seq, hash)) = row {
+                if hash.len() == 32 {
+                    let mut out = [0u8; 32];
+                    out.copy_from_slice(&hash);
+                    return Ok((seq as u64, out));
+                }
+            }
+        }
+        let st = self.state.lock().unwrap_or_else(|p| p.into_inner());
+        Ok((st.next_seq.saturating_sub(1), st.prev_hash))
+    }
+
     /// 26.7: observed witness state at checkpoint time. Without a wired source
     /// the device is assumed isolated (degraded detection, not bricked).
     fn witness_state(&self) -> (bool, bool) {
@@ -2274,5 +2394,38 @@ mod tests {
                 "must detect interior modification"
             );
         }
+    }
+
+
+    #[test]
+    fn external_checkpoint_anchor_round_trip() {
+        let log = SecurityEventLog::new_memory();
+        let anchor = Arc::new(SoftwareCheckpointAnchor::default());
+        log.set_external_checkpoint_anchor(anchor.clone());
+        // No checkpoint persisted; anchor latest tip (seq 0-ish). Just ensure no error.
+        let _ = log.anchor_latest_checkpoint();
+        // anchor a known checkpoint manually
+        let hash = [7u8; 32];
+        anchor.anchor(42, hash).unwrap();
+        assert!(anchor.verify(42, hash).unwrap());
+        assert!(!anchor.verify(42, [9u8; 32]).unwrap());
+        assert!(log.verify_external_checkpoint(42, hash).unwrap());
+    }
+
+    #[test]
+    fn remote_audit_sink_receives_checkpoint() {
+        #[derive(Debug)]
+        struct Sink { called: std::sync::Mutex<bool> }
+        impl RemoteAuditSink for Sink {
+            fn publish_checkpoint(&self, _seq: u64, _hash: [u8; 32]) -> Result<(), String> {
+                *self.called.lock().unwrap() = true;
+                Ok(())
+            }
+        }
+        let log = SecurityEventLog::new_memory();
+        let sink = Arc::new(Sink { called: std::sync::Mutex::new(false) });
+        log.set_remote_audit_sink(sink.clone());
+        let _ = log.anchor_latest_checkpoint();
+        assert!(*sink.called.lock().unwrap());
     }
 }

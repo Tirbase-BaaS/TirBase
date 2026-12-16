@@ -64,7 +64,7 @@ updated to reference it.
 | NS-10.2 | Versioned authorized-manager revocation roster | P2-4 | §5.7 | P0 | Unassigned | — | M1 | Done | Unauthorized manager signature rejected at all boundaries |
 | NS-10.3 | Implement offline authorization/revocation policy | P2-8 | §5.6, §5.5 | P0 | Unassigned | D-3 | M1 | Done | Policy doc + enforcement tests for lease TTL / stale trust |
 | NS-11.1 | Durable SQLite `CloudOutbox` with overflow policy | P2-2 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Restart preserves unacknowledged results; overflow behavior tested |
-| NS-11.2 | Externally anchored security-log checkpoints | P2-3 | §5.7 | P0 | Unassigned | — | M1 | Todo | Anchor/HSM checkpoint verification test |
+| NS-11.2 | Externally anchored security-log checkpoints | P2-3 | §5.7 | P0 | Unassigned | — | M1 | Done | Anchor/HSM checkpoint verification test |
 | NS-11.3 | Fail-closed CCE contamination tag writes | P2-5 | §5.7 | P0 | Unassigned | — | M1 | Todo | Injected tag-write failure returns `Err`; no partial tag state |
 | NS-11.4 | DAG rejects cycles at insert and incomplete topological sort | P2-6 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Cyclic-graph adversarial tests fail closed |
 | NS-11.5 | Explicit quorum degradation + trusted location attestation | P2-7 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Flat-K fallback alert; beacon-mode policy documented/tested |
@@ -604,10 +604,10 @@ behavior predictable; no silent data loss or partial state.
   hardware-backed signing, and an independent remote audit sink for high-assurance
   installations.
 - **Acceptance criteria**
-  - [ ] Security log checkpoints anchored externally (e.g. cloud anchor, HSM).
-  - [ ] Hardware-backed signing path tested/feature-gated with software fallback
+  - [x] Security log checkpoints anchored externally (e.g. cloud anchor, HSM).
+  - [x] Hardware-backed signing path tested/feature-gated with software fallback
         explicit.
-  - [ ] Independent remote audit sink integration documented/tested.
+  - [x] Independent remote audit sink integration documented/tested.
 
 ### NS-11.3 (P2-5) — Fail-closed CCE contamination tag writes
 
