@@ -20,7 +20,7 @@ For teams integrating TirBase into a site: hardware, networking, drivers, profil
 
 ## APIs and SDKs
 
-- Admin HTTP API: documented OpenAPI/spec artifacts in repo (see `docs/api/` or generated specs). Use `tirbase-sdk` (TS/Python) where available.
+- Admin HTTP API: documented OpenAPI/spec artifacts in repo (see `docs/api/` or generated specs). Use `@tirbase/sdk` (TypeScript) and the generated gateway admin clients (TypeScript/Python) where available; Python is an admin client only, not a full SDK (see `docs/design-notes/sdk-language-coverage.md`).
 - Vertical APIs (F-08): follow API docs and tenant scoping rules.
 
 ## Testing before go-live

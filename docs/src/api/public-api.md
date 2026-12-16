@@ -20,7 +20,7 @@ network/admin interfaces rather than library public API manifests.
 ## Gateway admin HTTP/socket API
 
 - Machine-readable definition (OpenAPI 3.1): [`docs/api/gateway-admin-openapi.yaml`](../../api/gateway-admin-openapi.yaml)
-- Generated TypeScript SDK: `sdk/typescript/` (generated from the OpenAPI spec; manual edits rejected by CI)
+- Generated gateway admin clients: `sdk/typescript/` and `sdk/python/` (generated from the OpenAPI spec; manual edits rejected by CI). Python is an admin client only, not a full SDK (see `docs/design-notes/sdk-language-coverage.md`).
 
 ## WASM surface
 

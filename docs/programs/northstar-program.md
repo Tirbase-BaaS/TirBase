@@ -260,7 +260,7 @@ the core are a non-goal).
 - `docs/api/gateway-admin-openapi.yaml` documents these paths/schemas as gateway admin
   API; `sdk/typescript/openapi.yaml` and generated clients
   (`sdk/typescript/src/*`, `sdk/python/tirbase_gateway_client.py`, generation manifest)
-  include them. `sdk/python/README.md` uses `create_cold_chain_site` as its example.
+  include them. `sdk/python/README.md` previously used `create_cold_chain_site` as its example (now a generic admin call).
 - `tirbase-gateway/tests/openapi.rs` / contract tests assert the vertical route
   templates (`VERTICAL_ROUTE_TEMPLATES`) exist in OpenAPI and both SDKs.
 
@@ -411,8 +411,8 @@ table (available / planned / not planned) consistent with §4/§8 honesty.
 
 **Acceptance criteria**
 - [x] Decision recorded and linked from this program (`docs/design-notes/sdk-language-coverage.md`).
-- [ ] If Go SDK shipped: `sdk/go` exists with tests in CI and documented usage, and the
-      admin-only vs application-facing API boundary is documented. (Not selected; N/A.)
+- [x] If Go SDK shipped: N/A — roadmap revision path selected; no Go SDK shipped.
+      (Admin-only vs application-facing API boundary documented in §5.2 and the ADR.)
 - [x] If roadmap revised: §5.2 distinguishes supported/planned languages honestly.
 
 ---

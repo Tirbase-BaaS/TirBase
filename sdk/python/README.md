@@ -10,8 +10,8 @@ Licence: Apache-2.0.
 from tirbase_gateway_client import GatewayAdminClient
 
 client = GatewayAdminClient("https://gateway.example:8443", token="<biscuit-hex>")
-site = client.create_cold_chain_site({"tenant": "acme", "name": "Cold Room 1"})
-readings = client.list_cold_chain_readings(site["object"]["id"], query={"tenant": "acme"})
+mode = client.mode()
+print(mode)
 ```
 
 The client uses only the Python standard library. It sends
