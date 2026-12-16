@@ -174,8 +174,6 @@ NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES_DEFAULT=''
 NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES="${NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES-$NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES_DEFAULT}"
 
 NORTHSTAR_ROOT_MANIFEST="$NORTHSTAR_ROOT_MANIFEST" \
-NORTHSTAR_ALLOWED_VERTICAL_MEMBERS="$NORTHSTAR_ALLOWED_VERTICAL_MEMBERS" \
-NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES="$NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES" \
 python3 - <<'PYNS7A'
 from pathlib import Path
 import os
@@ -184,8 +182,9 @@ import sys
 
 failures = 0
 manifest = Path(os.environ["NORTHSTAR_ROOT_MANIFEST"])
-allowed_members = {l.strip() for l in os.environ["NORTHSTAR_ALLOWED_VERTICAL_MEMBERS"].splitlines() if l.strip()}
-allowed_route_files = {l.strip() for l in os.environ["NORTHSTAR_ALLOWED_VERTICAL_ROUTE_FILES"].splitlines() if l.strip()}
+# NS-7b: temporary allowlists removed; vertical patterns are fully rejected.
+allowed_members = set()
+allowed_route_files = set()
 vertical_member = re.compile(r"^(tirbase-venue(?:[-_].*)?|tirbase-pos)$")
 vertical_route = re.compile(r"/admin/(?:venues(?:/|\"|'|$)|cold-chain(?:/|\"|'|$)|pos(?:/|\"|'|$))")
 
@@ -265,6 +264,24 @@ if [[ "$ns7a_rc" -ne 0 ]]; then
   failures=$((failures + 1))
 fi
 
+# 7. NS-7b — integration production caller (North Star §3/§5.3/§6C).
+#    `tirbase-integrations` must have a real production caller in the gateway/runtime.
+NORTHSTAR_GATEWAY_SRC="${NORTHSTAR_GATEWAY_SRC:-tirbase-gateway/src}"
+if ! grep -RqE "tirbase[-_]integrations" "$NORTHSTAR_GATEWAY_SRC" 2>/dev/null; then
+  echo "ERROR: tirbase-integrations has no production caller in $NORTHSTAR_GATEWAY_SRC (NS-7b)" >&2
+  failures=$((failures + 1))
+fi
+
+# 8. NS-7b — SDK public index must not re-export internal bridge/mechanism symbols.
+NORTHSTAR_SDK_INDEX="${NORTHSTAR_SDK_INDEX:-tirbase-sdk/src/index.ts}"
+if [[ -f "$NORTHSTAR_SDK_INDEX" ]]; then
+  if grep -nE "\b(WasmCore|MockWasmCore|TaintSource|AffectedRow|IncidentContextObject|SaturateManagerSignature)\b" "$NORTHSTAR_SDK_INDEX" >/dev/null; then
+    echo "ERROR: $NORTHSTAR_SDK_INDEX re-exports internal bridge/mechanism symbols (NS-7b)" >&2
+    grep -nE "\b(WasmCore|MockWasmCore|TaintSource|AffectedRow|IncidentContextObject|SaturateManagerSignature)\b" "$NORTHSTAR_SDK_INDEX" >&2
+    failures=$((failures + 1))
+  fi
+fi
+
 # Self-test: prove each NS-7a rule fails on a synthetic violation (CLAIM-3.14).
 # Skipped when invoked by the self-test itself to avoid recursion.
 if [[ "${NORTHSTAR_SKIP_SELFTEST:-0}" != "1" ]]; then
@@ -335,6 +352,19 @@ with tempfile.TemporaryDirectory() as td2:
         print("ERROR: NS-7a self-test expected route rule failure", file=sys.stderr)
         print(out, file=sys.stderr)
         ok = False
+
+# Synthetic: integration production caller rule (NS-7b)
+with tempfile.TemporaryDirectory() as td3:
+    src = Path(td3) / "src"
+    src.mkdir()
+    (src / "lib.rs").write_text("// no integrations here\n", encoding="utf-8")
+    ok &= run({"NORTHSTAR_GATEWAY_SRC": str(src)}, "tirbase-integrations has no production caller")
+
+# Synthetic: SDK public index rule (NS-7b)
+with tempfile.TemporaryDirectory() as td4:
+    idx = Path(td4) / "index.ts"
+    idx.write_text("export type { WasmCore } from './wasm-bridge';\n", encoding="utf-8")
+    ok &= run({"NORTHSTAR_SDK_INDEX": str(idx)}, "re-exports internal bridge/mechanism symbols")
 
 sys.exit(0 if ok else 1)
 PYTEST
