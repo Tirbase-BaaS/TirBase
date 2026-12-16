@@ -157,16 +157,18 @@ fn drain(rx: &Receiver<String>) -> Vec<String> {
 }
 
 /// Admitted actuation through the sole `ActuationPermit` issuer.
-fn dispatch_admitted(driver: &mut SupervisedDriver, sequence_number: u64) {
+fn dispatch_admitted(driver: &mut SupervisedDriver, sequence_number: u64) -> Vec<u8> {
     let issuer = InMemoryKeyProvider::generate().unwrap();
     let registry = Arc::new(EpochRegistry::new(Arc::new(InMemoryEpochStore::default())));
     registry.ensure_enrolled(&device_id(), 1_000).unwrap();
     let guard = single_target_guard(registry, target(), device_id());
     let mut cmd = make_command(&issuer, sequence_number);
     sign_command(&mut cmd, &issuer).expect("sign");
+    let frame = tirbase_guard::derived_frame_for_command(&cmd);
     guard
-        .admit(&cmd, IngressSource::Mesh, driver.proxy_mut(), b"PING")
+        .admit(&cmd, IngressSource::Mesh, driver.proxy_mut(), &frame)
         .expect("admitted command dispatched to the real driver child");
+    frame
 }
 
 fn unique_marker() -> PathBuf {
@@ -241,12 +243,12 @@ fn real_child_applies_sandbox_and_serves_admitted_frames() {
     }
 
     // Dispatch through the guard-owned permit path and read the echo back.
-    dispatch_admitted(&mut driver, 1);
-    let mut buf = [0u8; 16];
+    let frame = dispatch_admitted(&mut driver, 1);
+    let mut buf = vec![0u8; frame.len()];
     let n = driver
         .receive_with_timeout(&mut buf, Duration::from_secs(5))
         .expect("driver child echoes the frame");
-    assert_eq!(&buf[..n], b"PING");
+    assert_eq!(&buf[..n], frame.as_slice());
     assert_eq!(driver.consecutive_crashes(), 0);
 }
 

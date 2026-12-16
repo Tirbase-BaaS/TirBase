@@ -82,7 +82,7 @@ proptest! {
         sign_command(&mut cmd,&issuer).unwrap();
         let ctx=AdmitContext{ingress:IngressSource::LocalAdmin,source_key:"p",biscuit_token:Some(&tok),now_est_secs:Some(1_000),simulate:false};
         let mut out=Vec::new(); let mut proxy=DriverProxy::new(Cursor::new(&mut out));
-        let e=guard.admit_with_context(&cmd,&ctx,&mut proxy,b"f").unwrap_err();
+        let e=guard.admit_with_context(&cmd,&ctx,&mut proxy,&tirbase_guard::derived_frame_for_command(&cmd)).unwrap_err();
         prop_assert!(matches!(e, tirbase_guard::AdmitError::Pipeline{category:AdmitRejection::EnvelopeViolation,..} | tirbase_guard::AdmitError::Pipeline{category:AdmitRejection::ValueInvalid,..}), "out-of-envelope must be rejected, got {e:?}");
         prop_assert!(out.is_empty(), "no actuation frame on rejection");
     }

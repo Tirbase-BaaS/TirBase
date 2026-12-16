@@ -58,7 +58,7 @@ updated to reference it.
 | NS-7a | Baseline mechanical boundary gates (allowlist current vertical members/routes so no new drift; core dependency ban) | NS-7 (stage 1) | §5.1, §6, §8 | P1 | Unassigned | — | M0 | Done | `bash scripts/check-northstar.sh`; synthetic violations fail |
 | NS-9.1 | Mesh authorization token propagation | P1-1 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Real-mesh test with attached Biscuit token admitted + dispatched |
 | NS-9.2 | Wire supervised driver through all ingress paths | P1-2 | §5.5, §5.7 | P0 | Unassigned | NS-9.3 | M1 | Todo | End-to-end ingress → supervised driver → confirmation test |
-| NS-9.3 | Permit-derived or cryptographically bound physical frame (HARD GATE) | P1-4 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Mismatched `frame_hex` rejected; frame derived from `ActuationPermit` |
+| NS-9.3 | Permit-derived or cryptographically bound physical frame (HARD GATE) | P1-4 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Mismatched `frame_hex` rejected; frame derived from `ActuationPermit` |
 | NS-9.4 | Stage-distinct response fields (admitted/durable/dispatched/confirmed) | P2-1 | §5.5 | P0 | Unassigned | — | M1 | Todo | `Unknown` physical outcome never reported as successful actuation |
 | NS-10.1 | Local-admin trusted time + `SO_PEERCRED` auth | P1-3 | §5.6, §5.7 | P0 | Unassigned | — | M1 | Done | `now_est_secs` rejected/ignored; peer-credential denial test |
 | NS-10.2 | Versioned authorized-manager revocation roster | P2-4 | §5.7 | P0 | Unassigned | — | M1 | Todo | Unauthorized manager signature rejected at all boundaries |
@@ -498,10 +498,10 @@ permit.
   Do NOT fix by merely connecting the real driver — the driver must only execute
   operations derived from the permit.
 - **Acceptance criteria**
-  - [ ] Cloud/local-admin command with `frame_hex` is rejected unless frame matches
+  - [x] Cloud/local-admin command with `frame_hex` is rejected unless frame matches
         permit-derived/bound frame.
-  - [ ] Tests cover mismatched target/parameter/value/frame bytes and tampered frame hash.
-  - [ ] Driver adapter executes only permit-derived operations.
+  - [x] Tests cover mismatched target/parameter/value/frame bytes and tampered frame hash.
+  - [x] Driver adapter executes only permit-derived operations.
 
 ### NS-9.4 (P2-1) — Stage-distinct response fields
 

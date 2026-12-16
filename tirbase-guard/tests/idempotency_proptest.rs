@@ -158,7 +158,7 @@ proptest! {
                 completion_ts: now_est + 1,
             },
             &mut p1,
-            b"A",
+            &tirbase_guard::derived_frame_for_command(&cmd),
             &mut d1,
         );
         prop_assert_eq!(v1["status"].as_str(), Some("accepted"));

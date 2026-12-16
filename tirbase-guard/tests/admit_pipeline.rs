@@ -191,7 +191,12 @@ impl Harness {
         let mut out = Vec::new();
         let mut proxy = DriverProxy::new(Cursor::new(&mut out));
         self.guard
-            .admit_with_context(cmd, ctx, &mut proxy, b"f")
+            .admit_with_context(
+                cmd,
+                ctx,
+                &mut proxy,
+                &tirbase_guard::derived_frame_for_command(cmd),
+            )
             .map(|_| ())
             .map_err(|e| match e {
                 tirbase_guard::AdmitError::Pipeline { category, .. } => category,
@@ -374,7 +379,12 @@ fn claim_14_15_drift_exceeded() {
     {
         let mut out = Vec::new();
         let mut proxy = DriverProxy::new(Cursor::new(&mut out));
-        let _ = guard.admit_with_context(&cmd1, &ctx, &mut proxy, b"f");
+        let _ = guard.admit_with_context(
+            &cmd1,
+            &ctx,
+            &mut proxy,
+            &tirbase_guard::derived_frame_for_command(&cmd1),
+        );
     }
     let mut cmd = CommandMessage {
         issuer_did: Did::new(issuer.did()),
@@ -395,7 +405,12 @@ fn claim_14_15_drift_exceeded() {
     let mut out = Vec::new();
     let mut proxy = DriverProxy::new(Cursor::new(&mut out));
     let e = guard
-        .admit_with_context(&cmd, &ctx, &mut proxy, b"f")
+        .admit_with_context(
+            &cmd,
+            &ctx,
+            &mut proxy,
+            &tirbase_guard::derived_frame_for_command(&cmd),
+        )
         .unwrap_err();
     assert!(
         matches!(

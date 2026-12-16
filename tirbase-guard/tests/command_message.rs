@@ -67,15 +67,15 @@ fn signed_command_is_accepted_and_dispatched_through_driver_proxy() {
 
     let mut wire = Vec::new();
     let mut proxy = DriverProxy::new(&mut wire);
-    let frame = b"ACTUATE:pump-1:speed=50.0";
+    let frame = tirbase_guard::derived_frame_for_command(&cmd);
     let admitted = guard
-        .admit(&cmd, IngressSource::Mesh, &mut proxy, frame)
+        .admit(&cmd, IngressSource::Mesh, &mut proxy, &frame)
         .expect("signed command admitted");
 
     assert_eq!(admitted.ingress, IngressSource::Mesh);
     assert_eq!(admitted.permit_ref.target_id, target());
     assert_eq!(admitted.permit_ref.param, "speed");
-    assert_eq!(wire.as_slice(), frame);
+    assert_eq!(wire.as_slice(), frame.as_slice());
 }
 
 #[test]
@@ -164,4 +164,74 @@ fn signature_covers_all_fields_except_signature() {
         command_signing_bytes(&c).unwrap(),
         "signing bytes must exclude the signature field"
     );
+}
+
+#[test]
+fn mismatched_frame_bytes_are_rejected() {
+    let issuer = InMemoryKeyProvider::generate().unwrap();
+    let registry = Arc::new(EpochRegistry::new(Arc::new(InMemoryEpochStore::default())));
+    registry.ensure_enrolled(&device_id(), 1_000).unwrap();
+    let guard = single_target_guard(registry, target(), device_id());
+
+    let mut cmd = make_command(&issuer, 0);
+    sign_command(&mut cmd, &issuer).expect("sign");
+
+    let mut wire = Vec::new();
+    let mut proxy = DriverProxy::new(&mut wire);
+    let err = guard
+        .admit(&cmd, IngressSource::Mesh, &mut proxy, b"NOT-THE-DERIVED-FRAME")
+        .unwrap_err();
+    assert!(
+        matches!(err, AdmitError::Dispatch(_)),
+        "mismatched frame must be rejected at dispatch: {err:?}"
+    );
+    assert!(wire.is_empty(), "mismatched frame must not reach the device");
+}
+
+#[test]
+fn tampered_derived_frame_is_rejected() {
+    let issuer = InMemoryKeyProvider::generate().unwrap();
+    let registry = Arc::new(EpochRegistry::new(Arc::new(InMemoryEpochStore::default())));
+    registry.ensure_enrolled(&device_id(), 1_000).unwrap();
+    let guard = single_target_guard(registry, target(), device_id());
+
+    let mut cmd = make_command(&issuer, 0);
+    sign_command(&mut cmd, &issuer).expect("sign");
+
+    // A frame derived from a tampered value (different mantissa) must not match.
+    let tampered = tirbase_guard::derived_frame(
+        cmd.target_id.as_str(),
+        &cmd.param,
+        &FixedPointValue::new(999, -1, UNIT_PERCENT),
+    );
+    let mut wire = Vec::new();
+    let mut proxy = DriverProxy::new(&mut wire);
+    let err = guard
+        .admit(&cmd, IngressSource::CloudApi, &mut proxy, &tampered)
+        .unwrap_err();
+    assert!(
+        matches!(err, AdmitError::Dispatch(_)),
+        "tampered frame must be rejected at dispatch: {err:?}"
+    );
+    assert!(wire.is_empty(), "tampered frame must not reach the device");
+}
+
+#[test]
+fn valid_permit_derived_frame_is_accepted() {
+    let issuer = InMemoryKeyProvider::generate().unwrap();
+    let registry = Arc::new(EpochRegistry::new(Arc::new(InMemoryEpochStore::default())));
+    registry.ensure_enrolled(&device_id(), 1_000).unwrap();
+    let guard = single_target_guard(registry, target(), device_id());
+
+    let mut cmd = make_command(&issuer, 0);
+    sign_command(&mut cmd, &issuer).expect("sign");
+
+    let frame = tirbase_guard::derived_frame_for_command(&cmd);
+    let mut wire = Vec::new();
+    let mut proxy = DriverProxy::new(&mut wire);
+    let admitted = guard
+        .admit(&cmd, IngressSource::LocalAdmin, &mut proxy, &frame)
+        .expect("valid permit-derived frame is accepted");
+    assert_eq!(admitted.ingress, IngressSource::LocalAdmin);
+    assert_eq!(wire.as_slice(), frame.as_slice());
 }

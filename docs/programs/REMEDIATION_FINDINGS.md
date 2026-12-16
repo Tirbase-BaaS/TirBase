@@ -31,7 +31,7 @@
 
 **Acceptance criteria for this workstream**:
 - [ ] Mesh command with valid Biscuit token is admitted and dispatched to real driver
-- [ ] Cloud/local-admin command with `frame_hex` is rejected unless frame matches permit-derived frame
+- [x] Cloud/local-admin command with `frame_hex` is rejected unless frame matches permit-derived frame
 - [ ] `admit_and_dispatch_blocking` receives `SupervisedDriver` proxy/reader from `main.rs`
 - [ ] `commit_dispatch_finalize` returns distinct status fields for each pipeline stage
 - [ ] End-to-end test: signed command → permit → driver adapter → frame → device → confirmation → `Complete`

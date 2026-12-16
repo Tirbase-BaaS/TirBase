@@ -9,6 +9,7 @@
 //! only [`ActuationPermitRef`] (a plain data view) from the guard's
 //! `DriverProxy`.
 
+use tirbase_types::command::CommandMessage;
 use tirbase_types::{FixedPointValue, TargetId};
 
 /// Unforgeable actuation capability token.
@@ -70,6 +71,15 @@ impl ActuationPermit {
         &self.entry_id
     }
 
+    /// Canonical physical frame derived from this permit (NS-9.3).
+    ///
+    /// The driver must only execute bytes derived from the validated permit;
+    /// any caller-supplied frame that does not byte-for-byte equal this value
+    /// is rejected by [`crate::driver_proxy::DriverProxy::dispatch`].
+    pub fn derived_frame(&self) -> Vec<u8> {
+        derived_frame(self.target_id.as_str(), &self.param, &self.value)
+    }
+
     /// Consume the permit and return the plain data view sent to drivers.
     pub fn into_ref(self) -> ActuationPermitRef {
         ActuationPermitRef {
@@ -79,6 +89,28 @@ impl ActuationPermit {
             entry_id: self.entry_id,
         }
     }
+}
+
+/// Canonical physical frame derived from a validated target/parameter/value triple.
+///
+/// This is the single source of truth for the bytes that may be written to the
+/// device for an admitted command (NS-9.3). `DriverProxy::dispatch` compares
+/// the supplied frame against this value and rejects any mismatch.
+pub fn derived_frame(
+    target_id: &str,
+    param: &str,
+    value: &FixedPointValue,
+) -> Vec<u8> {
+    format!(
+        "PERMIT:{}:{}:{}:{}:{}",
+        target_id, param, value.mantissa, value.exponent, value.unit_id
+    )
+    .into_bytes()
+}
+
+/// Convenience helper: derived frame for a signed [`CommandMessage`].
+pub fn derived_frame_for_command(cmd: &CommandMessage) -> Vec<u8> {
+    derived_frame(cmd.target_id.as_str(), &cmd.param, &cmd.desired_state)
 }
 
 /// Plain-data view of an actuation decision.

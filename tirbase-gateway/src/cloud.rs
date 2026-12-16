@@ -548,18 +548,37 @@ impl CloudClient {
             .as_deref()
             .and_then(|hex_token| hex::decode(hex_token.trim()).ok())
             .unwrap_or_default();
-        let frame = message
-            .frame_hex
-            .as_deref()
-            .and_then(|hex_frame| hex::decode(hex_frame.trim()).ok())
-            .unwrap_or_else(|| {
-                format!(
-                    "CLOUD:{}:{}",
-                    message.command.target_id.as_str(),
-                    message.command.param
-                )
-                .into_bytes()
-            });
+        // NS-9.3: the actuation frame is derived from the validated permit.
+        // A caller-supplied `frame_hex` is accepted only when it byte-for-byte
+        // matches the permit-derived frame; otherwise the command is rejected.
+        let expected_frame = tirbase_guard::derived_frame_for_command(&message.command);
+        let frame = if let Some(hex_frame) = message.frame_hex.as_deref() {
+            match hex::decode(hex_frame.trim()) {
+                Ok(decoded) if decoded == expected_frame => expected_frame.clone(),
+                Ok(_) => {
+                    return CloudResult {
+                        kind: "result".into(),
+                        id: message.id,
+                        accepted: false,
+                        code: Some("FRAME_MISMATCH".to_string()),
+                        detail: Some(
+                            "frame_hex does not match permit-derived frame".to_string(),
+                        ),
+                    };
+                }
+                Err(error) => {
+                    return CloudResult {
+                        kind: "result".into(),
+                        id: message.id,
+                        accepted: false,
+                        code: Some("BAD_REQUEST".to_string()),
+                        detail: Some(format!("frame_hex: {error}")),
+                    };
+                }
+            }
+        } else {
+            expected_frame
+        };
         let source_key = format!("Cloud:{}", message.command.issuer_did.as_str());
         let now_est = self
             .runtime

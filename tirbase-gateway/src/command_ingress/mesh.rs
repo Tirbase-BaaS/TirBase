@@ -104,7 +104,9 @@ pub async fn process_mesh_command(
     stage16: Arc<SqliteStage16Store>,
 ) -> serde_json::Value {
     let source_key = format!("Mesh:{}", command.issuer_did.as_str());
-    let frame = format!("MESH:{}:{}", command.target_id.as_str(), command.param).into_bytes();
+    // NS-9.3: the actuation frame is derived from the validated permit, not
+    // from caller-supplied bytes.
+    let frame = tirbase_guard::derived_frame_for_command(&command);
     let (now_est, now_mono_secs) = pipeline_clock(&guard).unwrap_or_else(|| {
         let now = tirbase_core::traits::wall_hint_secs().unwrap_or_default();
         (now, now)

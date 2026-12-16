@@ -141,7 +141,10 @@ pub use guard::{
 };
 #[cfg(unix)]
 pub use onewire::{GuardOneWireSensor, W1SysfsBus, MAX_W1_SLAVE_BYTES};
-pub use permit::{ActuationPermit, ActuationPermitRef};
+pub use permit::{
+    derived_frame, derived_frame_for_command, ActuationPermit, ActuationPermitRef,
+};
+pub use permit::derived_frame as permit_derived_frame;
 pub use tirbase_types::command::CONTEXT_COMMAND_MESSAGE;
 
 pub use lockdown::{

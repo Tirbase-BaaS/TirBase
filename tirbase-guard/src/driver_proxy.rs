@@ -85,8 +85,18 @@ impl<W: Write + Send> DriverProxy<W> {
             frame_bytes = frame.len()
         )
         .entered();
+        // NS-9.3: only bytes derived from the sealed permit may reach the device.
+        // A caller-supplied frame that does not byte-for-byte match the
+        // permit-derived canonical frame is rejected before any write.
+        let derived = permit.derived_frame();
+        if frame != derived {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "frame does not match permit-derived frame",
+            ));
+        }
         let permit_ref = permit.into_ref();
-        self.device.write_all(frame)?;
+        self.device.write_all(&derived)?;
         self.device.flush()?;
         Ok(permit_ref)
     }

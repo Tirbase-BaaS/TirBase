@@ -135,19 +135,25 @@ async fn process_local_admin_request(
         },
         None => Vec::new(),
     };
+    // NS-9.3: the actuation frame is derived from the validated permit. A
+    // caller-supplied `frame_hex` is accepted only when it byte-for-byte matches
+    // the permit-derived frame.
+    let expected_frame =
+        tirbase_guard::derived_frame_for_command(&request.command);
     let frame = match request.frame_hex.as_deref() {
         Some(hex_frame) => match hex::decode(hex_frame.trim()) {
-            Ok(frame) => frame,
+            Ok(decoded) if decoded == expected_frame => expected_frame.clone(),
+            Ok(_) => {
+                return serde_json::json!({
+                    "status": "bad_request",
+                    "error": "frame_hex does not match permit-derived frame"
+                });
+            }
             Err(error) => {
                 return serde_json::json!({"status":"bad_request","error":format!("frame_hex: {error}")});
             }
         },
-        None => format!(
-            "LOCAL_ADMIN:{}:{}",
-            request.command.target_id.as_str(),
-            request.command.param
-        )
-        .into_bytes(),
+        None => expected_frame,
     };
     if request.now_est_secs.is_some() {
         return serde_json::json!({

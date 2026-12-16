@@ -47,16 +47,17 @@ fn setup() -> (tirbase_guard::CommandGuard, CommandMessage) {
 
 #[test]
 fn mesh_cloud_and_local_admin_all_converge_on_admit_before_driver_proxy() {
-    for (ingress, frame) in [
-        (IngressSource::Mesh, b"MESH" as &[u8]),
-        (IngressSource::CloudApi, b"CLOUD"),
-        (IngressSource::LocalAdmin, b"ADMIN"),
+    for ingress in [
+        IngressSource::Mesh,
+        IngressSource::CloudApi,
+        IngressSource::LocalAdmin,
     ] {
         let (guard, cmd) = setup();
+        let frame = tirbase_guard::derived_frame_for_command(&cmd);
         let mut wire = Vec::new();
         let mut proxy = DriverProxy::new(&mut wire);
         let admitted = guard
-            .admit(&cmd, ingress, &mut proxy, frame)
+            .admit(&cmd, ingress, &mut proxy, &frame)
             .expect("ingress must converge on admit()");
         assert_eq!(admitted.ingress, ingress);
         assert_eq!(wire, frame);
