@@ -163,21 +163,7 @@ fi
 #    shrink the allowlist to empty, making the pattern fully rejected.
 NORTHSTAR_ROOT_MANIFEST="${NORTHSTAR_ROOT_MANIFEST:-Cargo.toml}"
 # Baseline allowlist: current vertical members present in this repo. NS-1 removes them.
-NORTHSTAR_ALLOWED_VERTICAL_MEMBERS_DEFAULT='tirbase-pos
-tirbase-venue
-tirbase-venue-access
-tirbase-venue-admission
-tirbase-venue-capacity
-tirbase-venue-command-center
-tirbase-venue-connectors
-tirbase-venue-gate
-tirbase-venue-gateway
-tirbase-venue-hil
-tirbase-venue-lockdown
-tirbase-venue-privacy
-tirbase-venue-scenario-runner
-tirbase-venue-scenarios
-tirbase-venue-ticket'
+NORTHSTAR_ALLOWED_VERTICAL_MEMBERS_DEFAULT=''
 NORTHSTAR_ALLOWED_VERTICAL_MEMBERS="${NORTHSTAR_ALLOWED_VERTICAL_MEMBERS-$NORTHSTAR_ALLOWED_VERTICAL_MEMBERS_DEFAULT}"
 
 # 6. Vertical admin route boundary (NS-7a / CLAIM-3.14, North Star §6/§8).

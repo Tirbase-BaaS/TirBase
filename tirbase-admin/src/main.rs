@@ -260,21 +260,6 @@ fn main() -> Result<()> {
             })?;
             println!("{body}");
         }
-        "vertical" => {
-            let result = cmd::vertical::run(&cmd::vertical::VerticalArgs {
-                db_path: req(&flags, "db-path")?.into(),
-                action: one(&flags, "action").unwrap_or_else(|| "list".to_string()),
-                vertical: req(&flags, "vertical")?,
-                kind: req(&flags, "kind")?,
-                id: one(&flags, "id"),
-                parent_id: one(&flags, "parent-id"),
-                tenant: one(&flags, "tenant"),
-                data_json: one(&flags, "data-json"),
-                limit: one(&flags, "limit").and_then(|s| s.parse().ok()),
-                cursor: one(&flags, "cursor").and_then(|s| s.parse().ok()),
-            })?;
-            println!("{}", result.body);
-        }
         "provisioning" => {
             let action = rest.first().cloned().unwrap_or_default();
             if action.is_empty() {

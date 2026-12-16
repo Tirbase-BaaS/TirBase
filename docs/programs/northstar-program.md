@@ -69,7 +69,7 @@ updated to reference it.
 | NS-11.4 | DAG rejects cycles at insert and incomplete topological sort | P2-6 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Cyclic-graph adversarial tests fail closed |
 | NS-11.5 | Explicit quorum degradation + trusted location attestation | P2-7 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Done | Flat-K fallback alert; beacon-mode policy documented/tested |
 | NS-2 | Remove vertical admin API from core gateway + regenerate SDKs | NS-2 | §6, §8 | P1 | Unassigned | NS-7a | M2 | Done | No `/admin/{venues,cold-chain,pos}` in source/OpenAPI/SDKs; generation + compat checks pass |
-| NS-1 | Move venue crates and POS out of AGPL core workspace | NS-1 | §6, §7, §8 | P1 | Unassigned | NS-7a, NS-2, D-1 | M2 | Todo | `cargo check --workspace`, licence matrix pass; no vertical members |
+| NS-1 | Move venue crates and POS out of AGPL core workspace | NS-1 | §6, §7, §8 | P1 | Unassigned | NS-7a, NS-2, D-1 | M2 | Done | `cargo check --workspace`, licence matrix pass; no vertical members |
 | NS-3 | Wire integration framework into gateway + one reference adapter | NS-3 | §3, §5.3, §6C | P1 | Unassigned | NS-7a, NS-1 | M3 | Todo | Gateway delivery/outbox e2e + restart test; reverse-proof |
 | NS-4 | Production OIDC verifier/adapter | NS-4 | §3, §5.3 | P2 | Unassigned | NS-3 | M3 | Todo | Local mock IdP e2e; explicit offline failure behavior |
 | NS-8 | Explicit source-of-truth ownership contract for adapters | NS-8 | §5.4 | P3 | Unassigned | NS-3 | M3 | Todo | Both ownership modes tested in reference adapter |
@@ -231,12 +231,12 @@ platform), §7 (AGPL core + proprietary connectors/vertical commercial offerings
 - Remove/adjust CI jobs and gates that target the removed crates so `ci.yml` stays green.
 
 **Acceptance criteria**
-- [ ] `cargo check --workspace` and `bash scripts/check-licence-matrix.py` pass with no
+  - [x] `cargo check --workspace` and `bash scripts/check-licence-matrix.py` pass with no
       `tirbase-venue*` or `tirbase-pos` members in this repository.
-- [ ] `LICENSING.md` and `CLAIMS.md` contain no references to removed workspace paths.
-- [ ] `scripts/check-northstar.sh` rejects re-adding a vertical product crate (NS-7a/7b).
-- [ ] `python3 scripts/check-commercial-boundary.py` passes.
-- [ ] Venue CI scripts/jobs removed or migrated; `ci.yml` green.
+  - [x] `LICENSING.md` and `CLAIMS.md` contain no references to removed workspace paths.
+  - [x] `scripts/check-northstar.sh` rejects re-adding a vertical product crate (NS-7a/7b).
+  - [x] `python3 scripts/check-commercial-boundary.py` passes.
+  - [x] Venue CI scripts/jobs removed or migrated; `ci.yml` green.
 
 **Risks / notes:** largest change; touches many claims and CI scripts. Do NS-7a and NS-2
 first so the boundary cannot drift back and the gateway no longer references vertical

@@ -13,5 +13,4 @@ pub mod rollout;
 pub mod rotate;
 pub mod storage;
 pub mod verify_log;
-pub mod vertical;
 pub mod webhook;
