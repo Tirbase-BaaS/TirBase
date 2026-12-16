@@ -60,6 +60,8 @@ tirbase-driver-api = { workspace = true }
 tirbase-demo       = { workspace = true }
 # Apache-2.0 alert connectors: SMTP, webhook, console (CC-17).
 tirbase-notify     = { workspace = true }
+# Apache-2.0 OIDC verifier adapter (NS-4).
+tirbase-oidc       = { workspace = true }
 
 # Async runtime
 tokio = { version = "1", features = ["full"] }

@@ -13,6 +13,7 @@ members = [
     "tirbase-notify",
     "tirbase-integrations",
     "tirbase-postgres-outbox",
+    "tirbase-oidc",
     "tirbase-en16931",
     "examples/vendor-driver",
 ]
@@ -32,3 +33,5 @@ tirbase-integrations = { path = "tirbase-integrations" }
 tirbase-demo    = { path = "tirbase-demo" }
 # Apache-2.0 alert connectors; the AGPL gateway delivers through them (CC-17).
 tirbase-notify  = { path = "tirbase-notify" }
+# Apache-2.0 OIDC verifier adapter (NS-4).
+tirbase-oidc    = { path = "tirbase-oidc" }
