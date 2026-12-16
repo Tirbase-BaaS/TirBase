@@ -60,7 +60,7 @@ updated to reference it.
 | NS-9.2 | Wire supervised driver through all ingress paths | P1-2 | §5.5, §5.7 | P0 | Unassigned | NS-9.3 | M1 | Todo | End-to-end ingress → supervised driver → confirmation test |
 | NS-9.3 | Permit-derived or cryptographically bound physical frame (HARD GATE) | P1-4 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Mismatched `frame_hex` rejected; frame derived from `ActuationPermit` |
 | NS-9.4 | Stage-distinct response fields (admitted/durable/dispatched/confirmed) | P2-1 | §5.5 | P0 | Unassigned | — | M1 | Todo | `Unknown` physical outcome never reported as successful actuation |
-| NS-10.1 | Local-admin trusted time + `SO_PEERCRED` auth | P1-3 | §5.6, §5.7 | P0 | Unassigned | — | M1 | Todo | `now_est_secs` rejected/ignored; peer-credential denial test |
+| NS-10.1 | Local-admin trusted time + `SO_PEERCRED` auth | P1-3 | §5.6, §5.7 | P0 | Unassigned | — | M1 | Done | `now_est_secs` rejected/ignored; peer-credential denial test |
 | NS-10.2 | Versioned authorized-manager revocation roster | P2-4 | §5.7 | P0 | Unassigned | — | M1 | Todo | Unauthorized manager signature rejected at all boundaries |
 | NS-10.3 | Implement offline authorization/revocation policy | P2-8 | §5.6, §5.5 | P0 | Unassigned | D-3 | M1 | Todo | Policy doc + enforcement tests for lease TTL / stale trust |
 | NS-11.1 | Durable SQLite `CloudOutbox` with overflow policy | P2-2 | §5.5, §5.7 | P0 | Unassigned | — | M1 | Todo | Restart preserves unacknowledged results; overflow behavior tested |
@@ -540,9 +540,9 @@ clock attacks; define explicit policy for offline/revocation scenarios.
   TimeRatchet (`ratchet.now_est()`); require authenticated local clients via kernel peer
   credentials (match the admin Unix socket mechanism).
 - **Acceptance criteria**
-  - [ ] Local-admin command with `now_est_secs` is rejected (400 Bad Request) or ignored.
-  - [ ] Local-admin listener authenticates via `SO_PEERCRED` (uid/gid match).
-  - [ ] Tests cover clock override rejection and peer-credential denial.
+  - [x] Local-admin command with `now_est_secs` is rejected (400 Bad Request) or ignored.
+  - [x] Local-admin listener authenticates via `SO_PEERCRED` (uid/gid match).
+  - [x] Tests cover clock override rejection and peer-credential denial.
 
 ### NS-10.2 (P2-4) — Versioned authorized-manager revocation roster
 

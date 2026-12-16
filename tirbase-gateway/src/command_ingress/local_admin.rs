@@ -51,7 +51,8 @@ pub struct LocalAdminCommandRequest {
     /// Stage-0 pre-auth rate limit key (defaults to `LocalAdmin:<issuer>`).
     #[serde(default)]
     pub source_key: Option<String>,
-    /// Authenticated time override; defaults to the pipeline ratchet.
+    /// Caller-supplied security time. REJECTED (400): trusted time from the
+    /// pipeline `TimeRatchet` is always used; a client may not override it.
     #[serde(default)]
     pub now_est_secs: Option<i64>,
     /// Dry-run: evaluate Stages 0–15 without writing the effects ledger.
@@ -148,16 +149,19 @@ async fn process_local_admin_request(
         )
         .into_bytes(),
     };
+    if request.now_est_secs.is_some() {
+        return serde_json::json!({
+            "status": "bad_request",
+            "error": "now_est_secs is not accepted; trusted pipeline time is used"
+        });
+    }
     let source_key = request
         .source_key
         .unwrap_or_else(|| format!("LocalAdmin:{}", request.command.issuer_did.as_str()));
-    let (now_est, now_mono_secs) = pipeline_now(&guard)
-        .or_else(|| request.now_est_secs.map(|now| (now, now)))
-        .unwrap_or_else(|| {
-            let now = tirbase_core::traits::wall_hint_secs().unwrap_or_default();
-            (now, now)
-        });
-    let now_est = request.now_est_secs.unwrap_or(now_est);
+    let (now_est, now_mono_secs) = pipeline_now(&guard).unwrap_or_else(|| {
+        let now = tirbase_core::traits::wall_hint_secs().unwrap_or_default();
+        (now, now)
+    });
 
     let decision = admit_and_dispatch_blocking(
         guard,
