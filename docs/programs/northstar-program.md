@@ -47,7 +47,7 @@ updated to reference it.
 
 | ID | Ticket | Source | North Star | Priority | Owner | Depends on | Milestone | Status |
 |---|---|---|---|---|---|---|---|---|
-| D-1 | Decide vertical-stack relocation target (venue/POS repos or private workspace; keep `tirbase-en16931`/`tirbase-epcis` public adapters) | NS-1 decision | §6, §7, §8 | P1 | Unassigned | — | M2 | Todo |
+| D-1 | Decide vertical-stack relocation target (venue/POS repos or private workspace; keep `tirbase-en16931`/`tirbase-epcis` public adapters) | NS-1 decision | §6, §7, §8 | P1 | Unassigned | — | M2 | Done | ADR: `docs/design-notes/vertical-stack-relocation.md` |
 | D-2 | Decide SDK language coverage: implement Go/Kotlin or revise §5.2 into a status-marked roadmap | NS-6 decision | §5.2 | P2 | Unassigned | — | M4 | Todo |
 | D-3 | Decide offline authorization and revocation policy: max credential lease TTL (incl. critical commands), stale-trust threshold, degraded operation set | NS-10 / P2-8 | §5.6, §5.5 | P0 | Unassigned | — | M1 | Done |
 
