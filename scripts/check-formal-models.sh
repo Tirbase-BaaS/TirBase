@@ -17,7 +17,7 @@ JAR="$(cd "$(dirname "$JAR")" && pwd)/$(basename "$JAR")"
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FORMAL_DIR="$REPO_ROOT/formal"
-SPECS=(policy_lifecycle command_freshness ledger_recovery single_writer_lease)
+SPECS=(policy_lifecycle command_freshness ledger_recovery single_writer_lease controller_lease)
 
 status=0
 for spec in "${SPECS[@]}"; do
