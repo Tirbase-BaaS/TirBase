@@ -43,3 +43,10 @@ path = "fuzz_targets/bacnet_ip.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "mavlink_frame"
+path = "fuzz_targets/mavlink_frame.rs"
+test = false
+doc = false
+bench = false
