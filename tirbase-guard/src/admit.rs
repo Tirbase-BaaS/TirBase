@@ -359,6 +359,7 @@ pub struct AdmitPipelineState {
     pub(crate) challenge_store: Arc<RwLock<Option<Arc<dyn ChallengeNonceStore>>>>,
     pub(crate) quorum_provider: Arc<RwLock<Option<Arc<dyn PendingApprovalQuorum>>>>,
     pub(crate) capability_authority_public_key: Arc<RwLock<Option<Vec<u8>>>>,
+    pub(crate) revoked_capability_ids: Arc<RwLock<BTreeSet<String>>>,
     pub(crate) desired_state: Arc<RwLock<BTreeMap<(String, String), FixedPointValue>>>, // (target,param) pending+committed
 }
 
@@ -395,6 +396,7 @@ impl AdmitPipelineState {
             challenge_store: Arc::new(RwLock::new(None)),
             quorum_provider: Arc::new(RwLock::new(None)),
             capability_authority_public_key: Arc::new(RwLock::new(None)),
+            revoked_capability_ids: Arc::new(RwLock::new(BTreeSet::new())),
             desired_state: Arc::new(RwLock::new(BTreeMap::new())),
         }
     }
@@ -430,6 +432,13 @@ impl AdmitPipelineState {
     pub fn set_capability_authority_public_key(&self, key: Option<Vec<u8>>) {
         if let Ok(mut g) = self.capability_authority_public_key.write() {
             *g = key;
+        }
+    }
+    /// Revoke a capability token id (P029). Revoked capability tokens are
+    /// rejected during admission Stage 15.
+    pub fn revoke_capability(&self, capability_id: impl Into<String>) {
+        if let Ok(mut g) = self.revoked_capability_ids.write() {
+            g.insert(capability_id.into());
         }
     }
     pub fn revoke_did(&self, did: impl Into<String>) {
@@ -1275,7 +1284,11 @@ pub fn admit_stages_0_to_15(
             .ok()
             .and_then(|g| g.clone());
         if let Some(key) = key_opt {
-            let revoked_caps = BTreeSet::new();
+            let revoked_caps = pipeline
+                .revoked_capability_ids
+                .read()
+                .map(|g| g.clone())
+                .unwrap_or_default();
             let revoked_principals = pipeline
                 .revoked_dids
                 .read()
