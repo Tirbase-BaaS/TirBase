@@ -38,6 +38,7 @@ use crate::epoch::{
     decommission_message, verify_decommission_credential, DecommissionCredential,
     EnrollmentNonceStore, EpochError, EpochRegistry,
 };
+use crate::key_storage::KeyStorage;
 use crate::trust_root::TrustRootRecord;
 
 /// Domain separator for the signed enrollment bootstrap message.
@@ -170,7 +171,7 @@ pub struct EnrollmentService {
     nonces: std::sync::Arc<dyn EnrollmentNonceStore>,
     epochs: std::sync::Arc<EpochRegistry>,
     trust_root: std::sync::Arc<TrustRootRecord>,
-    root_ca_private_key: Vec<u8>,
+    key_storage: std::sync::Arc<dyn KeyStorage>,
     token_ttl_secs: u64,
 }
 
@@ -178,18 +179,18 @@ impl EnrollmentService {
     /// Construct the service.
     ///
     /// `token_ttl_secs` is clamped to the Biscuit window `[3600, 86400]`.
-    pub fn new(
+    pub fn new<K: KeyStorage + 'static>(
         nonces: std::sync::Arc<dyn EnrollmentNonceStore>,
         epochs: std::sync::Arc<EpochRegistry>,
         trust_root: std::sync::Arc<TrustRootRecord>,
-        root_ca_private_key: Vec<u8>,
+        key_storage: K,
         token_ttl_secs: u64,
     ) -> Self {
         EnrollmentService {
             nonces,
             epochs,
             trust_root,
-            root_ca_private_key,
+            key_storage: std::sync::Arc::new(key_storage),
             token_ttl_secs: token_ttl_secs.clamp(biscuit::TTL_MIN_SECS, biscuit::TTL_MAX_SECS),
         }
     }
@@ -264,14 +265,15 @@ impl EnrollmentService {
 
         let epoch = self.epochs.ensure_enrolled(&request.device_did, now_est)?;
 
-        let token = biscuit::create_token(
-            &request.device_did,
-            request.role.as_str(),
-            self.token_ttl_secs,
-            &self.root_ca_private_key,
-            false,
-        )
-        .map_err(|error| EpochError::TokenIssuance(error.to_string()))?;
+        let token = self
+            .key_storage
+            .mint_token(
+                &request.device_did,
+                request.role.as_str(),
+                self.token_ttl_secs,
+                false,
+            )
+            .map_err(|error| EpochError::TokenIssuance(error.to_string()))?;
 
         emit(
             SecurityEvent::new(
@@ -349,8 +351,29 @@ impl EnrollmentService {
 }
 
 impl Drop for EnrollmentService {
-    fn drop(&mut self) {
-        zeroize::Zeroize::zeroize(&mut self.root_ca_private_key);
+    fn drop(&mut self) {}
+}
+
+// Keep a helper for callers that still hold raw bytes: wrap them in software storage.
+impl EnrollmentService {
+    /// Construct from a raw Ed25519 seed (convenience; wraps in software storage).
+    pub fn from_raw_seed(
+        nonces: std::sync::Arc<dyn EnrollmentNonceStore>,
+        epochs: std::sync::Arc<EpochRegistry>,
+        trust_root: std::sync::Arc<TrustRootRecord>,
+        seed: Vec<u8>,
+        token_ttl_secs: u64,
+    ) -> Self {
+        let mut arr = [0u8; 32];
+        let n = seed.len().min(32);
+        arr[..n].copy_from_slice(&seed[..n]);
+        Self::new(
+            nonces,
+            epochs,
+            trust_root,
+            crate::key_storage::SoftwareKeyStorage::from_seed(arr),
+            token_ttl_secs,
+        )
     }
 }
 
@@ -401,7 +424,7 @@ mod tests {
             nonces,
             epochs,
             std::sync::Arc::new(trust_root_with_rm(&rm)),
-            root_key.to_vec(),
+            crate::key_storage::SoftwareKeyStorage::from_seed(root_key),
             3_600,
         );
         Fixture {
@@ -484,7 +507,7 @@ mod tests {
                     InMemoryEpochStore::default(),
                 ))),
                 std::sync::Arc::new(trust_root_with_rm(&rm)),
-                root_key.to_vec(),
+                crate::key_storage::SoftwareKeyStorage::from_seed(root_key),
                 ttl,
             )
         };
