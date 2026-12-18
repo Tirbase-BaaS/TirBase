@@ -164,3 +164,32 @@ fn export_evidence_bundle_cli_contains_required_parts() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn verify_exported_log_binary_exits_zero_intact_and_nonzero_tampered() {
+    let dir = unique_temp_dir("verifyexportedbin");
+    let db = make_db(&dir);
+    let key = make_key(&dir);
+    let out = dir.join("log.json");
+    let st = Command::new(admin_bin())
+        .args(["export-log", "--db-path"])
+        .arg(&db)
+        .args(["--key-path"])
+        .arg(&key)
+        .args(["--output"])
+        .arg(&out)
+        .status()
+        .expect("export");
+    assert!(st.success());
+    let bin = PathBuf::from(env!("CARGO_BIN_EXE_tirbase-verify-exported-log"));
+    let ok = Command::new(&bin).arg(&out).status().expect("verify");
+    assert!(ok.success(), "intact exported log must exit 0");
+    // tamper signature
+    let mut v: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&out).unwrap()).unwrap();
+    v["signature_hex"] = serde_json::json!("00".repeat(64));
+    std::fs::write(&out, serde_json::to_vec_pretty(&v).unwrap()).unwrap();
+    let bad = Command::new(&bin).arg(&out).status().expect("verify");
+    assert!(!bad.success(), "tampered export must exit non-zero");
+    let _ = std::fs::remove_dir_all(&dir);
+}
