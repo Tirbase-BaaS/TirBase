@@ -88,6 +88,7 @@ pub mod admit;
 pub mod commit;
 pub mod controller_lease;
 pub mod one_shot;
+pub mod short_lease;
 pub mod guard;
 
 /// First-boot device identity generation, replay-safe bootstrap, and scoped
