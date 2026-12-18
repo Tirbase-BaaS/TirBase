@@ -8,6 +8,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0).
 
 ## [Unreleased]
 
+### Known limits (v0.1.1)
+- CLAIM-4.2 — Planned
+- CLAIM-6.7b — Implemented and wired (unproven)
+- CLAIM-30.7 — Planned
+- CLAIM-30.10 — Planned
+- CLAIM-32.4 — Planned
+- CLAIM-34.9 — Implemented but not wired
+- CLAIM-52.1 — Planned
+- CLAIM-52.2 — Implemented and wired (unproven)
+- CLAIM-52.3 — Implemented and wired (unproven)
+- CLAIM-64.1 — Planned
+
+
 - **Repository split — proprietary artefacts moved out of the open repository
   (F-01):** the sold kits, vendor connectors, fiscal modules and PCI/OEM bundles
   no longer live in this repository, not even as git-ignored staging. They now
