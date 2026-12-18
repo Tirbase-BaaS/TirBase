@@ -58,7 +58,7 @@ pub fn run(args: &EnrollArgs) -> Result<EnrolledDevice> {
         nonces,
         epochs,
         Arc::new(trust_root),
-        seed.to_vec(),
+        tirbase_guard::key_storage::SoftwareKeyStorage::from_seed(seed),
         args.ttl_secs,
     );
 
