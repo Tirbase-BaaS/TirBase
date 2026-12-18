@@ -34,6 +34,7 @@ use crate::command::verify_command_signature;
 use crate::driver_proxy::IngressSource;
 use crate::epoch::EpochRegistry;
 use crate::node_mode::NodeModeState;
+use crate::one_shot::is_safety_action;
 use crate::time::{FreshnessState, TimeRatchet};
 
 pub(crate) const DEFAULT_PRE_AUTH_RPS: u32 = 50;
@@ -1250,8 +1251,10 @@ pub fn admit_stages_0_to_15(
         return reject(AdmitRejection::RateLimit, format!("per-issuer rate limit exceeded ({issuer_rps} cmd/s); retry_after_secs={retry_after_secs}"), &cmd.issuer_did, &cmd.target_id);
     }
 
-    // Stage 15: quorum for critical parameters (co-signatures and/or pending_approvals provider)
-    if spec.critical {
+    // Stage 15: quorum for critical parameters (co-signatures and/or pending_approvals provider).
+    // Safety actions (return-to-launch, land) are never blocked by a missing quorum,
+    // even when the profile marks them critical (P019).
+    if spec.critical && !is_safety_action(&cmd.param) {
         let m = profile.policy_loosen_m.max(2) as usize; // conservative default for critical commands
         let mut seen: BTreeSet<String> = BTreeSet::new();
         let mut ok_count = 0usize;
