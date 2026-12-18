@@ -35,6 +35,9 @@ use crate::driver_proxy::IngressSource;
 use crate::epoch::EpochRegistry;
 use crate::node_mode::NodeModeState;
 use crate::one_shot::is_safety_action;
+use tirbase_core::operator_auth::capability::{
+    verify_capability_token, CapabilityVerification,
+};
 use crate::time::{FreshnessState, TimeRatchet};
 
 pub(crate) const DEFAULT_PRE_AUTH_RPS: u32 = 50;
@@ -355,6 +358,7 @@ pub struct AdmitPipelineState {
     pub(crate) decided_store: Arc<RwLock<Option<Arc<dyn DecidedOutcomeStore>>>>,
     pub(crate) challenge_store: Arc<RwLock<Option<Arc<dyn ChallengeNonceStore>>>>,
     pub(crate) quorum_provider: Arc<RwLock<Option<Arc<dyn PendingApprovalQuorum>>>>,
+    pub(crate) capability_authority_public_key: Arc<RwLock<Option<Vec<u8>>>>,
     pub(crate) desired_state: Arc<RwLock<BTreeMap<(String, String), FixedPointValue>>>, // (target,param) pending+committed
 }
 
@@ -390,6 +394,7 @@ impl AdmitPipelineState {
             decided_store: Arc::new(RwLock::new(None)),
             challenge_store: Arc::new(RwLock::new(None)),
             quorum_provider: Arc::new(RwLock::new(None)),
+            capability_authority_public_key: Arc::new(RwLock::new(None)),
             desired_state: Arc::new(RwLock::new(BTreeMap::new())),
         }
     }
@@ -417,6 +422,15 @@ impl AdmitPipelineState {
     pub fn set_challenge_requests_per_minute(&self, n: u32) {
         self.challenge_requests_per_minute
             .store(n as u64, Ordering::Relaxed);
+    }
+    /// Wire operator capability verification into admission (P023). When set,
+    /// a non-empty `authorization_token` on a command is verified as a
+    /// capability token against this authority public key behind the existing
+    /// admission gates.
+    pub fn set_capability_authority_public_key(&self, key: Option<Vec<u8>>) {
+        if let Ok(mut g) = self.capability_authority_public_key.write() {
+            *g = key;
+        }
     }
     pub fn revoke_did(&self, did: impl Into<String>) {
         if let Ok(mut g) = self.revoked_dids.write() {
@@ -1249,6 +1263,46 @@ pub fn admit_stages_0_to_15(
     {
         let retry_after_secs = if issuer_rps == 0 { 0 } else { 1 };
         return reject(AdmitRejection::RateLimit, format!("per-issuer rate limit exceeded ({issuer_rps} cmd/s); retry_after_secs={retry_after_secs}"), &cmd.issuer_did, &cmd.target_id);
+    }
+
+    // Stage 15 (P023): operator capability token verification behind existing gates.
+    // When an authority key is configured and the command carries an authorization
+    // token, verify it as a capability token (signature, expiry, revocation).
+    if !cmd.authorization_token.is_empty() {
+        let key_opt = pipeline
+            .capability_authority_public_key
+            .read()
+            .ok()
+            .and_then(|g| g.clone());
+        if let Some(key) = key_opt {
+            let revoked_caps = BTreeSet::new();
+            let revoked_principals = pipeline
+                .revoked_dids
+                .read()
+                .map(|g| g.clone())
+                .unwrap_or_default();
+            let ts = pipeline.time_source.clone();
+            let now_secs = pipeline
+                .ratchet
+                .lock()
+                .map(|r| r.now_est(ts.as_ref()))
+                .unwrap_or(0);
+            let verification = CapabilityVerification::new(
+                &revoked_caps,
+                &revoked_principals,
+                now_secs,
+            );
+            if let Err(e) =
+                verify_capability_token(&cmd.authorization_token, &key, &verification)
+            {
+                return reject(
+                    AdmitRejection::InvalidSignature,
+                    format!("capability verification failed: {e}"),
+                    &cmd.issuer_did,
+                    &cmd.target_id,
+                );
+            }
+        }
     }
 
     // Stage 15: quorum for critical parameters (co-signatures and/or pending_approvals provider).
