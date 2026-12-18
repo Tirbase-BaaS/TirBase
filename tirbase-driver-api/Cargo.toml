@@ -8,3 +8,4 @@ license = "Apache-2.0"
 
 [dependencies]
 tirbase-types = { workspace = true }
+sha2 = "0.10"
