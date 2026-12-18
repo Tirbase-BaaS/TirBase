@@ -35,6 +35,7 @@ pub mod cold_room_sim;
 pub mod isolation;
 pub mod lifecycle;
 pub mod modbus;
+pub mod mavlink;
 pub mod mqtt;
 pub mod onewire;
 pub mod thermostat;
@@ -73,6 +74,15 @@ pub mod modbus_codec {
 )]
 pub mod mqtt_codec {
     pub use tirbase_driver_api::mqtt_codec::*;
+}
+
+/// Deprecated compatibility path for the Apache-2.0 MAVLink 2 codec.
+#[deprecated(
+    since = "0.1.1",
+    note = "use `tirbase_driver_api::mavlink_codec` (Apache-2.0) instead; this AGPL re-export is removed at the next major version"
+)]
+pub mod mavlink_codec {
+    pub use tirbase_driver_api::mavlink_codec::*;
 }
 
 // Flat compatibility re-exports of the codec API. These names remain available
