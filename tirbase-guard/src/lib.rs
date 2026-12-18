@@ -86,6 +86,7 @@ pub mod current_loop;
 /// Unified command admission: the only `ActuationPermit` issuer (13).
 pub mod admit;
 pub mod commit;
+pub mod controller_lease;
 pub mod one_shot;
 pub mod guard;
 
