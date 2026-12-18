@@ -161,7 +161,7 @@ pub fn scenario_s1_envelope_violation_rejected() {
     let mut out = Vec::new();
     let mut proxy = DriverProxy::new(Cursor::new(&mut out));
     let e = guard
-        .admit_with_context(&cmd, &ctx, &mut proxy, b"f")
+        .admit_with_context(&cmd, &ctx, &mut proxy, &tirbase_guard::derived_frame_for_command(&cmd))
         .unwrap_err();
     assert!(
         matches!(
@@ -284,12 +284,12 @@ pub fn scenario_s2_slow_ramp_drift_rejected() {
     {
         let mut out = Vec::new();
         let mut proxy = DriverProxy::new(Cursor::new(&mut out));
-        let _ = guard.admit_with_context(&mk(1, 1), &ctx, &mut proxy, b"f");
+        let _ = guard.admit_with_context(&mk(1, 1), &ctx, &mut proxy, &tirbase_guard::derived_frame_for_command(&mk(1, 1)));
     }
     let mut out = Vec::new();
     let mut proxy = DriverProxy::new(Cursor::new(&mut out));
     let e = guard
-        .admit_with_context(&mk(500, 2), &ctx, &mut proxy, b"f")
+        .admit_with_context(&mk(500, 2), &ctx, &mut proxy, &tirbase_guard::derived_frame_for_command(&mk(500, 2)))
         .unwrap_err();
     assert!(
         matches!(
@@ -415,12 +415,12 @@ pub fn scenario_s3_replay_returns_cached_no_second_actuation() {
     let mut out = Vec::new();
     let mut proxy = DriverProxy::new(Cursor::new(&mut out));
     guard
-        .admit_with_context(&cmd, &ctx, &mut proxy, b"f")
+        .admit_with_context(&cmd, &ctx, &mut proxy, &tirbase_guard::derived_frame_for_command(&cmd))
         .unwrap();
     let mut out2 = Vec::new();
     let mut proxy2 = DriverProxy::new(Cursor::new(&mut out2));
     guard
-        .admit_with_context(&cmd, &ctx, &mut proxy2, b"f")
+        .admit_with_context(&cmd, &ctx, &mut proxy2, &tirbase_guard::derived_frame_for_command(&cmd))
         .expect("S3: in-memory decided-outcome cache returns cached acceptance");
 }
 
@@ -472,7 +472,7 @@ pub fn scenario_s3_replay_duplicate_idempotency_no_second_actuation() {
             completion_ts: 101,
         },
         &mut proxy1,
-        b"ACT",
+        &tirbase_guard::derived_frame_for_command(&cmd),
         &mut drv1,
     );
     assert_eq!(v1["status"], "accepted");
@@ -493,7 +493,7 @@ pub fn scenario_s3_replay_duplicate_idempotency_no_second_actuation() {
             completion_ts: 103,
         },
         &mut proxy2,
-        b"ACT",
+        &tirbase_guard::derived_frame_for_command(&cmd),
         &mut drv2,
     );
     assert_eq!(v2["status"], "accepted");

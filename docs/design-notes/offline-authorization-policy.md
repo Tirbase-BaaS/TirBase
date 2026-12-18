@@ -147,3 +147,25 @@ set, and that last-known trust state is reported as possibly stale. Doctrine is 
 
 NS-10.3 implements and tests this policy in code/config. Until then, this record is the
 authoritative definition and the runtime retains its current (permissive) behaviour.
+---
+
+## 6. Partitioned device revocation bound (P024)
+
+When a holder is revoked on the connected side of a partition, an isolated device
+cannot receive the revocation delta. It keeps acting on its last-known trust state
+until one of two events happens:
+
+1. Connectivity returns and the pending revocation delta is applied, or
+2. The credential lease expires (`now_est > lease_expiry`).
+
+Until then, non-critical commands within the freshness tolerance window may still
+be accepted and are flagged `UNVERIFIED`. Critical commands are rejected once trust
+information is stale (section 2(c)), regardless of lease validity. Past lease
+expiry, all authorization is unavailable until re-authentication, and the device
+holds its last safe state (it does not fail open).
+
+The bound is measured in authenticated time (`now_est`), not wall clock: a
+wall-clock rollback cannot extend a lease. Scenario S36 (`tirbase-sim`) tests this
+bound. Revocation is therefore not instantaneous across a partition; callers and
+operators must not interpret a successful offline operation as proof that no
+revocation occurred elsewhere (section 3).

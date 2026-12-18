@@ -1,6 +1,6 @@
 # Adversary Scenarios Catalog
 
-**Status:** [CLAIM-3.7 — Proven]; S1–S35 are wired in `tirbase-sim/scenarios/*.toml` and executed by `tirbase-sim/src/runner.rs` (CLAIM-39.1–39.4).
+**Status:** [CLAIM-3.7 — Proven]; S1–S36 are wired in `tirbase-sim/scenarios/*.toml` and executed by `tirbase-sim/src/runner.rs` (CLAIM-39.1–39.5).
 
 This document catalogs all adversary scenarios (S1–S35) for TirBase. Each entry records the attack vector, expected system response, PV requirement reference, pass/fail criteria, and a test ID (populated when the corresponding `tirbase-sim` scenario or integration test is implemented).
 
@@ -882,6 +882,27 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 3. **Demo packs** (PV-16) reference specific scenarios for each vertical: guard-actuator packs (cold-chain, energy edge, water, buildings) use S1–S3; data-mesh packs (logistics, remote-ops) use S10 or S12; defense-logistics uses S3 or S9.
 
-4. **CLAIMS.md entry:** This document satisfies [CLAIM-3.7]. Status is Proven: every S1–S35 entry is wired to `tirbase-sim/scenarios/S*.toml` and executed by `cargo test -p tirbase-sim --test scenario_runner`.
+4. **CLAIMS.md entry:** This document satisfies [CLAIM-3.7]. Status is Proven: every S1–S36 entry is wired to `tirbase-sim/scenarios/S*.toml` and executed by `cargo test -p tirbase-sim --test scenario_runner`.
 
 5. **When adding a new scenario:** Add it here before writing any production code for the capability it covers (PV-12.5, PV-23.4). Assign the next available S-number, fill all fields, set Test ID to `PLANNED`, and add an entry to the coverage summary table and cross-reference table.
+
+---
+
+## S36 — Partitioned Device Revocation Bound
+
+**Attack Vector:** A holder's credential is revoked on the connected side of a mesh partition while a device is cut off. The isolated device cannot receive the revocation delta and continues to accept commands on its last-known trust state.
+
+**Expected Response:** The device stops accepting commands no later than the authenticated credential lease expiry (`now_est > lease_expiry`). Wall-clock rollback must not extend the bound; reconnection applies pending deltas but an expired lease stays expired. Revocation reaches isolated devices only when connectivity returns or the lease ends.
+
+**PV Requirement:** PV-5.6, NS-10.3
+
+**Pass Criteria:**
+- Commands are accepted before lease expiry.
+- Commands are rejected once authenticated time passes lease expiry.
+- Wall-clock rollback does not resurrect an expired lease.
+
+**Fail Criteria:**
+- Device accepts commands after lease expiry.
+- Wall-clock manipulation extends the lease.
+
+**Test ID:** `tirbase-sim/src/scenarios/s36_partitioned_revocation.rs::run_s36`

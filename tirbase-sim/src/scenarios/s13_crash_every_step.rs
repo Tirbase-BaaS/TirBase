@@ -115,7 +115,7 @@ fn run_s13_inner(seed: u64, db_path: &std::path::Path) -> Result<(), String> {
             completion_ts: 1_001,
         },
         &mut proxy,
-        b"ACT",
+        &tirbase_guard::derived_frame_for_command(&cmd),
         &mut driver,
     );
     if accepted["status"] != "accepted" || wire.is_empty() {
@@ -140,7 +140,7 @@ fn run_s13_inner(seed: u64, db_path: &std::path::Path) -> Result<(), String> {
             completion_ts: 1_003,
         },
         &mut retry_proxy,
-        b"ACT",
+        &tirbase_guard::derived_frame_for_command(&cmd),
         &mut retry_driver,
     );
     if retried["idempotency_cache_hit"] != true || !retry_wire.is_empty() {

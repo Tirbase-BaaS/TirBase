@@ -68,7 +68,7 @@ fn commit(
             completion_ts: now + 1,
         },
         &mut proxy,
-        b"ACT",
+        &tirbase_guard::derived_frame_for_command(command),
         &mut driver,
     );
     Outcome {

@@ -18,11 +18,11 @@ fn catalog_dir() -> PathBuf {
 }
 
 #[test]
-fn catalog_declares_s1_through_s35_and_at_least_1000_seeds() {
+fn catalog_declares_s1_through_s36_and_at_least_1000_seeds() {
     let specs = load_scenario_dir(catalog_dir()).expect("load scenario catalog");
-    assert_eq!(specs.len(), 35, "catalog must contain S1..S35");
+    assert_eq!(specs.len(), 36, "catalog must contain S1..S36");
     let ids: std::collections::BTreeSet<&str> = specs.iter().map(|s| s.id.as_str()).collect();
-    for index in 1..=35 {
+    for index in 1..=36 {
         let id = format!("S{index}");
         assert!(ids.contains(id.as_str()), "{id} missing from TOML catalog");
     }
@@ -48,13 +48,13 @@ fn ci_executes_every_seeded_scenario() {
     let summary = runner.run_to(&mut std::io::sink()).unwrap_or_else(|error| {
         panic!("scenario catalog failed: {error}");
     });
-    assert_eq!(summary.scenarios, 35);
+    assert_eq!(summary.scenarios, 36);
     assert!(
         summary.seeds_executed >= MIN_SEEDS_PER_RUN,
         "executed only {} seeded scenarios",
         summary.seeds_executed
     );
-    assert_eq!(summary.per_scenario.len(), 35);
+    assert_eq!(summary.per_scenario.len(), 36);
 }
 
 fn failing(_seed: u64) -> Result<(), String> {
