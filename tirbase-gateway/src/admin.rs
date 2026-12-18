@@ -3041,7 +3041,12 @@ mod tests {
             Arc::new(InMemoryNonceStore::new()),
             epochs.clone(),
             trust_root.clone(),
-            root_seed.to_vec(),
+            tirbase_guard::key_storage::SoftwareKeyStorage::from_seed({
+                let mut arr = [0u8; 32];
+                let n = root_seed.len().min(32);
+                arr[..n].copy_from_slice(&root_seed[..n]);
+                arr
+            }),
             3_600,
         ));
         (AdminState::new(service, epochs, trust_root), root_public)

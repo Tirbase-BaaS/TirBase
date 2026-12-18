@@ -1752,11 +1752,17 @@ fn build_enrollment_service(
         )
         .context("failed to open the enrollment nonce store")?,
     );
+    let storage = tirbase_guard::key_storage::SoftwareKeyStorage::from_seed({
+        let mut arr = [0u8; 32];
+        let n = seed.len().min(32);
+        arr[..n].copy_from_slice(&seed[..n]);
+        arr
+    });
     let service = Arc::new(EnrollmentService::new(
         nonces.clone(),
         epochs,
         record,
-        seed,
+        storage,
         config.enrollment_token_ttl_secs,
     ));
     let purge_interval_secs = config.enrollment_nonce_purge_interval_secs.max(1);
