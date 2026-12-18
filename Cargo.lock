@@ -5094,14 +5094,17 @@ name = "tirbase-guard"
 version = "0.1.0"
 dependencies = [
  "arc-swap",
+ "async-trait",
  "ciborium",
  "criterion",
+ "ed25519-dalek 3.0.0",
  "hex",
  "iai-callgrind",
  "libc",
  "loom",
  "proptest",
  "rusqlite",
+ "secrecy",
  "serde",
  "serde_json",
  "sha2 0.11.0",
