@@ -17,6 +17,7 @@ REQUIRED=(
   "tirbase-drivers:bacnet_ip"
   "tirbase-drivers:mavlink_frame"
   "tirbase-drivers:sunspec_codec"
+  "tirbase-drivers:ocpp_codec"
   "tirbase-guard:envelope_profile_parse"
   "tirbase-guard:command_message_parse"
 )

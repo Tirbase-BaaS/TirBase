@@ -15,6 +15,7 @@ cargo-fuzz = true
 libfuzzer-sys = "0.4"
 tirbase-drivers = { path = ".." }
 tirbase-driver-api = { path = "../../tirbase-driver-api" }
+serde_json = "1.0"
 
 [[bin]]
 name = "modbus_frame"
@@ -55,6 +56,13 @@ bench = false
 [[bin]]
 name = "sunspec_codec"
 path = "fuzz_targets/sunspec_codec.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ocpp_codec"
+path = "fuzz_targets/ocpp_codec.rs"
 test = false
 doc = false
 bench = false
