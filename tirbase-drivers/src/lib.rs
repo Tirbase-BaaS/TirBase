@@ -39,6 +39,7 @@ pub mod mavlink;
 pub mod mqtt;
 pub mod onewire;
 pub mod sunspec;
+pub mod ocpp;
 /// Compatibility alias for the SunSpec driver module.
 pub mod sunspec_driver {
     pub use super::sunspec::*;
@@ -143,6 +144,7 @@ pub use onewire::{
     Ds18b20Bus, Ds18b20Codec, Ds18b20Fault, Ds18b20Health, Ds18b20Sensor, OneWireError,
 };
 pub use sunspec::{SunSpec, SunSpecCodec, SunSpecDriver};
+pub use ocpp::{Ocpp, OcppCodec, OcppDriver};
 pub use thermostat::{ModbusClient, ThermostatDevice};
 
 pub use tirbase_types;

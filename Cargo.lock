@@ -5005,6 +5005,7 @@ dependencies = [
  "rcgen",
  "rustls",
  "rustls-pki-types",
+ "serde_json",
  "tirbase-driver-api",
  "tirbase-sim",
  "tirbase-types",
