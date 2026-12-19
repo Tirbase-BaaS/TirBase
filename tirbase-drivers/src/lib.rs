@@ -32,6 +32,7 @@ pub mod bacnet;
 pub mod ble;
 
 pub mod cold_room_sim;
+pub mod dnp3;
 pub mod isolation;
 pub mod lifecycle;
 pub mod modbus;
@@ -147,10 +148,16 @@ pub use onewire::{
 pub use sunspec::{SunSpec, SunSpecCodec, SunSpecDriver};
 pub use ocpp::{Ocpp, OcppCodec, OcppDriver};
 pub use opcua::{OpcUa, OpcUaCodec, OpcUaDriver};
+pub use dnp3::{Dnp3, Dnp3Codec, Dnp3Driver};
 /// Compatibility alias exposing both the driver and the Apache-2.0 codec.
 pub mod opcua_codec {
     pub use super::opcua::*;
     pub use tirbase_driver_api::opcua_codec::*;
+}
+/// Compatibility alias exposing both the driver and the Apache-2.0 codec.
+pub mod dnp3_codec {
+    pub use super::dnp3::*;
+    pub use tirbase_driver_api::dnp3_codec::*;
 }
 pub use thermostat::{ModbusClient, ThermostatDevice};
 
