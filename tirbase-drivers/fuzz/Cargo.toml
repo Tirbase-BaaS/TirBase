@@ -50,3 +50,11 @@ path = "fuzz_targets/mavlink_frame.rs"
 test = false
 doc = false
 bench = false
+
+
+[[bin]]
+name = "sunspec_codec"
+path = "fuzz_targets/sunspec_codec.rs"
+test = false
+doc = false
+bench = false
