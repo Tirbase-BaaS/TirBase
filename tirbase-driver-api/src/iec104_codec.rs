@@ -558,6 +558,9 @@ pub fn decode_apdu(input: &[u8]) -> Result<Iec104Apdu, Iec104Error> {
     if input.len() < 2 + len {
         return Err(Iec104Error::Truncated);
     }
+    if input.len() != 2 + len {
+        return Err(Iec104Error::InvalidField("trailing bytes".into()));
+    }
     if len < 4 {
         return Err(Iec104Error::BadLength {
             declared: len,
