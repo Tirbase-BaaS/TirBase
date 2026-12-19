@@ -66,3 +66,10 @@ path = "fuzz_targets/ocpp_codec.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "opcua_codec"
+path = "fuzz_targets/opcua_codec.rs"
+test = false
+doc = false
+bench = false
