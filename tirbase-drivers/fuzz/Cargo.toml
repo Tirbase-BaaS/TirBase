@@ -80,3 +80,10 @@ path = "fuzz_targets/dnp3_codec.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "iec61850_codec"
+path = "fuzz_targets/iec61850_codec.rs"
+test = false
+doc = false
+bench = false
