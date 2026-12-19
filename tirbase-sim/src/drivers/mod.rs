@@ -8,6 +8,7 @@ pub mod cold_room;
 pub mod modbus_server;
 pub mod onewire;
 pub mod ocpp_server;
+pub mod opcua_server;
 pub mod simulators;
 pub mod sunspec_server;
 
@@ -19,6 +20,7 @@ pub use cold_room::ColdRoomThermalSim;
 pub use modbus_server::{ModbusServerHandle, ModbusSimServer};
 pub use onewire::SimOneWireBus;
 pub use ocpp_server::{OcppFaults, OcppSim, OcppSimDevice, OcppSimServer, OcppSimServerHandle};
+pub use opcua_server::{OpcUaFaults, OpcUaSim, OpcUaSimDevice, OpcUaSimServer, OpcUaSimServerHandle};
 pub use sunspec_server::{SunSpecFaults, SunSpecSim, SunSpecSimDevice, SunSpecSimServer, SunSpecSimServerHandle};
 pub use simulators::{
     GateState, Sim4To20MaAdc, SimGateController, SimulatorDescriptor, SimulatorKind,
