@@ -76,8 +76,6 @@ pub use ds18b20::*;
 pub use mavlink_codec::*;
 pub use modbus_codec::*;
 pub use mqtt_codec::*;
-pub use ocpp_codec::*;
-pub use opcua_codec::*;
 pub use register_map::*;
 pub use thermostat::*;
 pub use sunspec_codec::*;
