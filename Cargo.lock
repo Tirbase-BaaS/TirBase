@@ -5045,6 +5045,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "tirbase-ffi"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "tirbase-gateway"
 version = "0.1.0"
 dependencies = [
