@@ -16,15 +16,24 @@ fn wall_clock() -> impl Fn() -> u64 {
 #[test]
 fn dnp3_driver_passes_conformance() {
     let driver = Dnp3Driver::new();
-    let frame = dnp3_codec::encode_frame(1, 2, dnp3_codec::LINK_USER_DATA, &[]);
+    let app = dnp3_codec::encode_application_response(
+        0x81,
+        0,
+        (30, 1, 0x01, &[0u8, 0u8]),
+        &[42u8, 0u8],
+    );
+    let th = dnp3_codec::transport_header(0, true, true);
+    let mut payload = vec![th];
+    payload.extend_from_slice(&app);
+    let frame = dnp3_codec::encode_frame(1, 2, dnp3_codec::LINK_USER_DATA, &payload);
 
     let cases = vec![CodecCase {
         name: "value".into(),
         parameter: "value".into(),
         read_response: frame.clone(),
-        expected_read: FixedPointValue::new(1, 0, 0),
+        expected_read: FixedPointValue::new(42, 0, 0),
         read_back_frame: frame.clone(),
-        expected_read_back: FixedPointValue::new(1, 0, 0),
+        expected_read_back: FixedPointValue::new(42, 0, 0),
         actuation: ActuationPermitRef {
             target_id: TargetId::new("dnp3-1"),
             param: "value".into(),

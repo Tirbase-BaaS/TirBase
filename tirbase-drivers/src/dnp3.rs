@@ -126,9 +126,33 @@ impl DriverTrait for Dnp3Driver {
 
     fn decode_read_response(&self, frame: &[u8]) -> DriverResult<FixedPointValue> {
         let parsed: Dnp3Frame = parse_frame(frame).map_err(|e| DriverError::InvalidFrame(e.to_string()))?;
-        // A valid frame counts as a confirmation.
-        let _ = parsed;
-        Ok(FixedPointValue::new(1, 0, self.unit_type_id))
+        let payload = &parsed.payload;
+        if payload.is_empty() {
+            return Err(DriverError::InvalidFrame("empty dnp3 payload".into()));
+        }
+        // Skip the transport-fragment header byte.
+        let app = &payload[1..];
+        if app.len() < 7 {
+            return Err(DriverError::InvalidFrame("short dnp3 application response".into()));
+        }
+        let function = app[1];
+        if function != 0x81 {
+            return Err(DriverError::InvalidFrame(format!("unexpected function 0x{function:02x}")));
+        }
+        let qualifier = app[6];
+        let range_len = match qualifier {
+            0x00 => 0,
+            0x01 | 0x04 => 2,
+            0x02 | 0x05 => 4,
+            0x03 => 8,
+            _ => return Err(DriverError::InvalidFrame(format!("unsupported qualifier 0x{qualifier:02x}"))),
+        };
+        let data_start = 7 + range_len;
+        if app.len() < data_start + 2 {
+            return Err(DriverError::InvalidFrame("short dnp3 object data".into()));
+        }
+        let value = i16::from_le_bytes([app[data_start], app[data_start + 1]]);
+        Ok(FixedPointValue::new(value as i64, 0, self.unit_type_id))
     }
 
     fn encode_actuation(&self, permit: &ActuationPermitRef) -> DriverResult<Frame> {
@@ -182,11 +206,7 @@ impl DriverTrait for Dnp3Driver {
     }
 
     fn decode_read_back(&self, frame: &[u8]) -> DriverResult<FixedPointValue> {
-        if frame.is_empty() {
-            return Err(DriverError::InvalidFrame("empty read-back".into()));
-        }
-        let _ = parse_frame(frame).map_err(|e| DriverError::InvalidFrame(e.to_string()))?;
-        Ok(FixedPointValue::new(1, 0, self.unit_type_id))
+        self.decode_read_response(frame)
     }
 
     fn encode_health_check(&self) -> DriverResult<Frame> {

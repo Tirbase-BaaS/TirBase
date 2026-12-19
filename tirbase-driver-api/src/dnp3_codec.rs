@@ -300,6 +300,29 @@ pub struct Dnp3ApplicationRequest {
 }
 
 /// Parses an application-layer request body.
+/// Builds an application-layer response body.
+///
+/// `object_header` is `(group, variation, qualifier, range_bytes)`. `object_data`
+/// is the raw object payload. Internal indications are a 16-bit status word.
+pub fn encode_application_response(
+    function: u8,
+    internal_indications: u16,
+    object_header: (u8, u8, u8, &[u8]),
+    object_data: &[u8],
+) -> Vec<u8> {
+    let (group, variation, qualifier, range) = object_header;
+    let mut out = Vec::with_capacity(4 + 3 + range.len() + object_data.len());
+    out.push(AC_FIRST | AC_FINAL);
+    out.push(function);
+    out.extend_from_slice(&internal_indications.to_le_bytes());
+    out.push(group);
+    out.push(variation);
+    out.push(qualifier);
+    out.extend_from_slice(range);
+    out.extend_from_slice(object_data);
+    out
+}
+
 pub fn parse_application_request(input: &[u8]) -> Result<Dnp3ApplicationRequest, Dnp3Error> {
     if input.len() < 5 {
         return Err(Dnp3Error::Truncated);
