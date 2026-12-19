@@ -7,6 +7,7 @@ license = "AGPL-3.0-only"
 
 [dependencies]
 tirbase-types = { workspace = true }
+tirbase-verifier = { path = "../tirbase-verifier" }
 tirbase-core  = { workspace = true }
 # CC-05: pure 4–20 mA conversion, fault, and drift types.
 tirbase-driver-api = { workspace = true }

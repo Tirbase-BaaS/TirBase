@@ -1,0 +1,16 @@
+[package]
+name = "tirbase-verifier"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[lib]
+name = "tirbase_verifier"
+crate-type = ["rlib"]
+
+[dependencies]
+tirbase-types = { path = "../tirbase-types", default-features = false }
+ed25519-dalek = { version = "3.0.0", default-features = false, features = ["alloc"] }
+
+[features]
+default = []

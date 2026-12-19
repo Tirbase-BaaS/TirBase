@@ -16,6 +16,7 @@ members = [
     "tirbase-oidc",
     "tirbase-en16931",
     "tirbase-ffi",
+    "tirbase-verifier",
     "examples/vendor-driver",
 ]
 resolver = "2"

@@ -712,12 +712,9 @@ pub fn verify_decommission_credential(
 /// Verify a raw Ed25519 signature over `message` (helper for callers that hold
 /// a public key rather than a trust root).
 pub fn verify_ed25519(public_key: &[u8], message: &[u8], signature: &DeviceSignature) -> bool {
-    let Ok(key) = <[u8; 32]>::try_from(public_key) else {
-        return false;
-    };
     match signature {
         DeviceSignature::Ed25519(bytes) => {
-            keypair::verify(&key, message, &Ed25519Signature::from_bytes(*bytes)).is_ok()
+            tirbase_verifier::verify_ed25519(public_key, message, bytes)
         }
         DeviceSignature::P256(_) => false,
     }
