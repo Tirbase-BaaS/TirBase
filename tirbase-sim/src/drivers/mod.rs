@@ -5,6 +5,7 @@
 pub mod bacnet_server;
 pub mod ble;
 pub mod cold_room;
+pub mod iec61850_server;
 pub mod dnp3_server;
 pub mod modbus_server;
 pub mod onewire;
@@ -18,6 +19,7 @@ pub use bacnet_server::{
 };
 pub use ble::SimBleGattPeripheral;
 pub use cold_room::ColdRoomThermalSim;
+pub use iec61850_server::{Iec61850Faults, Iec61850Sim, Iec61850SimDevice, Iec61850SimServer, Iec61850SimServerHandle};
 pub use dnp3_server::{Dnp3Faults, Dnp3Sim, Dnp3SimDevice, Dnp3SimServer, Dnp3SimServerHandle};
 pub use modbus_server::{ModbusServerHandle, ModbusSimServer};
 pub use onewire::SimOneWireBus;
