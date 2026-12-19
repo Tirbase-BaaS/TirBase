@@ -21,6 +21,7 @@ REQUIRED=(
   "tirbase-drivers:dnp3_codec"
   "tirbase-drivers:iec61850_codec"
   "tirbase-drivers:iec104_codec"
+  "tirbase-drivers:ccsds_codec"
   "tirbase-drivers:opcua_codec"
   "tirbase-guard:envelope_profile_parse"
   "tirbase-guard:command_message_parse"

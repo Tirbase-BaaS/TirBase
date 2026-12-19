@@ -94,3 +94,10 @@ path = "fuzz_targets/iec104_codec.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "ccsds_codec"
+path = "fuzz_targets/ccsds_codec.rs"
+test = false
+doc = false
+bench = false
