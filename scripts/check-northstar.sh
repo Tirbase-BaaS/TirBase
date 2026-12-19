@@ -333,7 +333,7 @@ for rel in ["docs/api/gateway-admin-openapi.yaml","sdk/typescript/openapi.yaml",
     path = root / rel
     for lineno, line in enumerate(path.read_text(encoding='utf-8').splitlines(), start=1):
         if vertical_route.search(line) and rel not in allowed:
-            print(f"ERROR: {path}:{lineno}: vertical admin route is not on the NS-7a allowlist (North Star §6/§8: no /admin/{venues,cold-chain,pos} in core gateway/OpenAPI): {line.strip()[:160]}", file=sys.stderr)
+            print(f"ERROR: {path}:{lineno}: vertical admin route is not on the NS-7a allowlist (North Star §6/§8: no /admin/{{venues,cold-chain,pos}} in core gateway/OpenAPI): {line.strip()[:160]}", file=sys.stderr)
             local += 1
 sys.exit(1 if local else 0)
 '''

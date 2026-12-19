@@ -33,3 +33,6 @@ sha2 = "0.10"
 name = "tirbase-verify-log"
 path = "src/bin/tirbase_verify_log.rs"
 
+[[bin]]
+name = "tirbase-verify-exported-log"
+path = "src/bin/tirbase_verify_exported_log.rs"

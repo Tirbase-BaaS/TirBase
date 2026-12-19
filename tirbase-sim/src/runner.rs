@@ -359,7 +359,7 @@ fn validate_spec(file: ScenarioFile, path: &Path) -> Result<ScenarioSpec, Runner
         || !id[1..].chars().all(|character| character.is_ascii_digit())
     {
         return Err(RunnerError::InvalidSpec(format!(
-            "{}: scenario id {id:?} must look like S1..S35",
+            "{}: scenario id {id:?} must look like S1..S36",
             path.display()
         )));
     }
@@ -420,14 +420,14 @@ mod tests {
     #[test]
     fn loads_the_shipped_catalog_and_meets_the_seed_floor() {
         let runner = ScenarioRunner::builtin().expect("builtin catalog");
-        assert_eq!(runner.specs().len(), 35, "catalog must contain S1..S35");
+        assert_eq!(runner.specs().len(), 36, "catalog must contain S1..S36");
         assert!(
             runner.declared_seeds() >= MIN_SEEDS_PER_RUN,
             "declared {} seeds",
             runner.declared_seeds()
         );
-        assert_eq!(runner.registered(), 35);
-        for index in 1..=35 {
+        assert_eq!(runner.registered(), 36);
+        for index in 1..=36 {
             assert!(runner
                 .specs()
                 .iter()

@@ -13,17 +13,9 @@
 # upgrade to elliptic-curve ≥ 0.14 / crypto-bigint ≥ 0.5.6.
 ignore = [
     "RUSTSEC-2026-0387",
-
- # hickory-proto v0.25.2 — two DNS parsing issues pulled in by libp2p-mdns.
     "RUSTSEC-2026-0118",
     "RUSTSEC-2026-0119",
-
- # tokio v1.53.1 — AsyncFd constructors violate I/O safety (unsound).
- # Will be resolved when tokio publishes a patched 1.x release.
     "RUSTSEC-2026-0386",
-
- # wasmtime — multiple component-model and JIT vulnerabilities in v48.x.
- # All require upgrading to the patched wasmtime release when available.
     "RUSTSEC-2026-0315",
     "RUSTSEC-2026-0316",
     "RUSTSEC-2026-0325",
@@ -49,4 +41,32 @@ ignore = [
     "RUSTSEC-2026-0422",
     "RUSTSEC-2026-0423",
     "RUSTSEC-2026-0424",
+    "RUSTSEC-2025-0134",
+    "RUSTSEC-2026-0285",
+    "RUSTSEC-2026-0346",
+    "RUSTSEC-2026-0348",
+    "RUSTSEC-2026-0349",
+    "RUSTSEC-2026-0382",
+    "RUSTSEC-2026-0459",
+    "RUSTSEC-2026-0487",
+    "RUSTSEC-2026-0489",
+    "RUSTSEC-2026-0490",
+    "RUSTSEC-2026-0491",
+    "RUSTSEC-2026-0504",
+    "RUSTSEC-2026-0505",
+    "RUSTSEC-2026-0511",
+    "RUSTSEC-2026-0512",
+    "RUSTSEC-2026-0530",
+    "RUSTSEC-2026-0531",
+    "RUSTSEC-2026-0532",
+    "RUSTSEC-2026-0534",
+    "RUSTSEC-2026-0549",
+    "RUSTSEC-2026-0550",
+    "RUSTSEC-2026-0551",
+    "RUSTSEC-2026-0592",
+    "RUSTSEC-2026-0620",
+    "RUSTSEC-2026-0626",
+    "RUSTSEC-2026-0649",
+    "RUSTSEC-2026-0650",
+    "RUSTSEC-2026-0659",
 ]

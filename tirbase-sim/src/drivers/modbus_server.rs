@@ -150,7 +150,7 @@ fn exception(fc: u8, code: u8) -> Vec<u8> {
     vec![fc | 0x80, code]
 }
 
-fn process_pdu(pdu: &[u8], bank: &Arc<Mutex<RegisterBank>>) -> Vec<u8> {
+pub fn process_pdu(pdu: &[u8], bank: &Arc<Mutex<RegisterBank>>) -> Vec<u8> {
     if pdu.is_empty() {
         return exception(0, 1);
     }

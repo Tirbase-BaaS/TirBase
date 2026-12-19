@@ -1,0 +1,8 @@
+# Adversary scenario 36 — Partitioned Device Revocation Bound
+# Executed by tirbase-sim/src/runner.rs (CLAIM-39.1).
+id = "S36"
+title = "Partitioned Device Revocation Bound"
+seeds = 32
+ticks = 16
+requirements = ["PV-5.6", "NS-10.3"]
+guards = ["lease_expiry_bound"]

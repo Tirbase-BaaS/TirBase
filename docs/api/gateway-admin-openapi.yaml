@@ -2,6 +2,9 @@ openapi: 3.1.0
 info:
   title: TirBase Gateway Admin API
   version: "1.2.0"
+  x-tirbase-contract: console-admin
+  x-tirbase-version-header: X-TirBase-Admin-Version
+  x-tirbase-deprecation-policy: "Deprecated operations remain available for at least one minor version; removal requires a major version bump and prior deprecation."
   description: |
     Administrative API for a TirBase edge gateway (PV-11.2).
 
@@ -30,6 +33,7 @@ tags:
   - name: operations
 paths:
   /admin/enroll:
+    x-stability: stable
     post:
       tags: [enrollment]
       operationId: enrollDevice
@@ -50,6 +54,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/mint:
+    x-stability: stable
     post:
       tags: [tokens]
       operationId: mintToken
@@ -70,6 +75,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/rotate:
+    x-stability: stable
     post:
       tags: [keys]
       operationId: rotateKey
@@ -85,6 +91,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/policy:
+    x-stability: stable
     post:
       tags: [policy]
       operationId: pushPolicy
@@ -105,6 +112,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/events:
+    x-stability: stable
     get:
       tags: [events]
       operationId: listEvents
@@ -122,6 +130,7 @@ paths:
               schema: { $ref: '#/components/schemas/EventList' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/simulate:
+    x-stability: stable
     post:
       tags: [commands]
       operationId: simulateCommand
@@ -140,6 +149,7 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/challenge:
+    x-stability: stable
     post:
       tags: [commands]
       operationId: challengeNonce
@@ -160,6 +170,7 @@ paths:
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/mode:
+    x-stability: stable
     get:
       tags: [mode]
       operationId: getMode
@@ -172,6 +183,7 @@ paths:
               schema: { $ref: '#/components/schemas/ModeResult' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/lockdown-exit:
+    x-stability: stable
     post:
       tags: [recovery]
       operationId: exitLockdown
@@ -190,6 +202,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/chain-recovery:
+    x-stability: stable
     post:
       tags: [recovery]
       operationId: chainRecovery
@@ -208,6 +221,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/status/{issuer_did}:
+    x-stability: stable
     get:
       tags: [status]
       operationId: issuerStatus
@@ -224,6 +238,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/sequence-reset:
+    x-stability: stable
     post:
       tags: [operations]
       operationId: sequenceReset
@@ -242,6 +257,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/lease-preempt:
+    x-stability: stable
     post:
       tags: [operations]
       operationId: leasePreempt
@@ -260,6 +276,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/quarantine-replay:
+    x-stability: stable
     post:
       tags: [operations]
       operationId: quarantineReplay
@@ -279,6 +296,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/time-reset:
+    x-stability: stable
     post:
       tags: [operations]
       operationId: timeReset
@@ -297,6 +315,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/unknown-clear:
+    x-stability: stable
     post:
       tags: [operations]
       operationId: clearUnknown
@@ -316,6 +335,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/restore:
+    x-stability: stable
     post:
       tags: [operations]
       operationId: restoreDevice
@@ -334,6 +354,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/epoch-bump:
+    x-stability: stable
     post:
       tags: [operations]
       operationId: epochBump
@@ -352,6 +373,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unconfigured' }
   /admin/rollout-status:
+    x-stability: stable
     get:
       tags: [operations]
       operationId: rolloutStatus

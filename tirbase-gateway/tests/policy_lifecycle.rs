@@ -154,7 +154,7 @@ fn admin_state() -> AdminState {
         Arc::new(InMemoryNonceStore::new()),
         epochs.clone(),
         tr.clone(),
-        vec![1u8; 32],
+        tirbase_guard::key_storage::SoftwareKeyStorage::from_seed([1u8; 32]),
         3600,
     ));
     AdminState::new(svc, epochs, tr)

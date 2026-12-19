@@ -35,8 +35,19 @@ pub mod cold_room_sim;
 pub mod isolation;
 pub mod lifecycle;
 pub mod modbus;
+pub mod mavlink;
 pub mod mqtt;
 pub mod onewire;
+pub mod sunspec;
+/// Compatibility alias for the SunSpec driver module.
+pub mod sunspec_driver {
+    pub use super::sunspec::*;
+}
+/// Compatibility alias exposing both the driver and the Apache-2.0 codec.
+pub mod sunspec_codec {
+    pub use super::sunspec::*;
+    pub use tirbase_driver_api::sunspec_codec::*;
+}
 pub mod thermostat;
 
 /// Deprecated compatibility path for the Apache-2.0 driver trait API.
@@ -73,6 +84,15 @@ pub mod modbus_codec {
 )]
 pub mod mqtt_codec {
     pub use tirbase_driver_api::mqtt_codec::*;
+}
+
+/// Deprecated compatibility path for the Apache-2.0 MAVLink 2 codec.
+#[deprecated(
+    since = "0.1.1",
+    note = "use `tirbase_driver_api::mavlink_codec` (Apache-2.0) instead; this AGPL re-export is removed at the next major version"
+)]
+pub mod mavlink_codec {
+    pub use tirbase_driver_api::mavlink_codec::*;
 }
 
 // Flat compatibility re-exports of the codec API. These names remain available
@@ -122,6 +142,7 @@ pub use mqtt::{
 pub use onewire::{
     Ds18b20Bus, Ds18b20Codec, Ds18b20Fault, Ds18b20Health, Ds18b20Sensor, OneWireError,
 };
+pub use sunspec::{SunSpec, SunSpecCodec, SunSpecDriver};
 pub use thermostat::{ModbusClient, ThermostatDevice};
 
 pub use tirbase_types;

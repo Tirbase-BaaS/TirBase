@@ -83,7 +83,7 @@ async fn enrolled_token_verifies_on_two_real_core_handles() {
         nonces,
         epochs.clone(),
         Arc::new(trust_root_with_rm(&rm, root_public)),
-        root_seed.to_vec(),
+        tirbase_guard::key_storage::SoftwareKeyStorage::from_seed(root_seed),
         3_600,
     );
 

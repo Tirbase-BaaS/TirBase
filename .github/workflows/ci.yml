@@ -738,6 +738,10 @@ jobs:
         working-directory: tirbase-drivers
         run: cargo +nightly fuzz run register_map_parse -- -max_total_time=55 -runs=1000000
 
+      - name: Smoke test mavlink_frame (<=60s)
+        working-directory: tirbase-drivers
+        run: cargo +nightly fuzz run mavlink_frame -- -max_total_time=55 -runs=1000000
+
       - name: Run tirbase-drivers bacnet_ip fuzz target
         working-directory: tirbase-drivers/fuzz
         run: cargo +nightly fuzz run bacnet_ip -- -max_total_time=55 -runs=1000000

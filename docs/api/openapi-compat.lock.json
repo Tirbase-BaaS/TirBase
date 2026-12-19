@@ -1,64 +1,197 @@
 {
   "version": "1.2.0",
   "algorithm": "sha256",
-  "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "hash": "cbb62401108a5f1c710458511bbdc4250cda84b19dd681524edffd0fead65de9",
   "paths": {
     "/admin/enroll": {
-      "post": "enrollDevice"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "enrollDevice",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/mint": {
-      "post": "mintToken"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "mintToken",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/rotate": {
-      "post": "rotateKey"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "rotateKey",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/policy": {
-      "post": "pushPolicy"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "pushPolicy",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/events": {
-      "get": "listEvents"
+      "stability": "stable",
+      "methods": {
+        "get": {
+          "operationId": "listEvents",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/simulate": {
-      "post": "simulateCommand"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "simulateCommand",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/challenge": {
-      "post": "challengeNonce"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "challengeNonce",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/mode": {
-      "get": "getMode"
+      "stability": "stable",
+      "methods": {
+        "get": {
+          "operationId": "getMode",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/lockdown-exit": {
-      "post": "exitLockdown"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "exitLockdown",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/chain-recovery": {
-      "post": "chainRecovery"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "chainRecovery",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/status/{issuer_did}": {
-      "get": "issuerStatus"
+      "stability": "stable",
+      "methods": {
+        "get": {
+          "operationId": "issuerStatus",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/sequence-reset": {
-      "post": "sequenceReset"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "sequenceReset",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/lease-preempt": {
-      "post": "leasePreempt"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "leasePreempt",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/quarantine-replay": {
-      "post": "quarantineReplay"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "quarantineReplay",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/time-reset": {
-      "post": "timeReset"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "timeReset",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/unknown-clear": {
-      "post": "clearUnknown"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "clearUnknown",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/restore": {
-      "post": "restoreDevice"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "restoreDevice",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/epoch-bump": {
-      "post": "epochBump"
+      "stability": "stable",
+      "methods": {
+        "post": {
+          "operationId": "epochBump",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     },
     "/admin/rollout-status": {
-      "get": "rolloutStatus"
+      "stability": "stable",
+      "methods": {
+        "get": {
+          "operationId": "rolloutStatus",
+          "stability": "stable",
+          "deprecated": false
+        }
+      }
     }
   }
 }

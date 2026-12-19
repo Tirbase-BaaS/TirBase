@@ -141,6 +141,26 @@ pub struct CaseOutcome {
     pub metric: Option<Metric>,
 }
 
+/// Where the campaign ran: against a simulator or a real device endpoint.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RunTarget {
+    /// In-process / loopback simulators (default).
+    Simulator,
+    /// A real device endpoint (Modbus TCP host:port, etc.).
+    RealDevice,
+}
+
+impl RunTarget {
+    /// Stable name recorded in the report.
+    pub fn name(self) -> &'static str {
+        match self {
+            RunTarget::Simulator => "simulator",
+            RunTarget::RealDevice => "real_device",
+        }
+    }
+}
+
 /// Deterministic campaign evidence document.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CampaignReport {
@@ -148,6 +168,12 @@ pub struct CampaignReport {
     pub schema: String,
     /// Seed for the campaign's deterministic jitter.
     pub seed: u64,
+    /// Which target the campaign ran against (simulator or real device).
+    pub target: RunTarget,
+    /// Human-readable name of the target mode, recorded in every report.
+    pub mode: String,
+    /// Optional real-device endpoint (None for simulator mode).
+    pub endpoint: Option<String>,
     /// Cycles executed by the stability case.
     pub stability_cycles: u32,
     /// Every case, in execution order.
@@ -200,8 +226,17 @@ impl CampaignReport {
     }
 }
 
-/// Runs the whole software bench campaign for `seed`.
+/// Runs the whole software bench campaign for `seed` against the simulator.
 pub fn run_campaign(seed: u64) -> CampaignReport {
+    run_campaign_with_target(seed, RunTarget::Simulator, None)
+}
+
+/// Runs the campaign against a named target (simulator or real device endpoint).
+pub fn run_campaign_with_target(
+    seed: u64,
+    target: RunTarget,
+    endpoint: Option<String>,
+) -> CampaignReport {
     let mut jitter = Lcg::new(seed);
     let mut cases = Vec::new();
     cases.extend(ds18b20_cases(&mut jitter));
@@ -217,9 +252,16 @@ pub fn run_campaign(seed: u64) -> CampaignReport {
     let canonical = serde_json::to_vec(&cases).expect("cases serialise");
     let mut hasher = Sha256::new();
     hasher.update(&canonical);
+    let mode = match target {
+        RunTarget::Simulator => "simulator".to_string(),
+        RunTarget::RealDevice => format!("real_device:{}", endpoint.clone().unwrap_or_default()),
+    };
     CampaignReport {
         schema: CAMPAIGN_SCHEMA.to_string(),
         seed,
+        target,
+        mode,
+        endpoint,
         stability_cycles: cycles,
         cases,
         passed,

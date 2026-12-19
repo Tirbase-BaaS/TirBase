@@ -500,3 +500,262 @@ pub fn export_evidence_bundle(
     f.write_all(&bundle).map_err(|e| e.to_string())?;
     Ok(())
 }
+
+/// Decode a 32-byte hex string.
+fn hex32(s: &str) -> Option<[u8; 32]> {
+    let b = hex::decode(s).ok()?;
+    if b.len() != 32 {
+        return None;
+    }
+    let mut a = [0u8; 32];
+    a.copy_from_slice(&b);
+    Some(a)
+}
+
+/// Convert an exported event into the gateway chained record for hash recomputation.
+fn exported_to_security_event(ev: &ExportedEvent, _is_checkpoint: bool) -> SecurityEvent {
+    SecurityEvent {
+        seq: ev.seq,
+        segment_id: ev.segment_id,
+        category: parse_cat(&ev.category),
+        severity: parse_sev(&ev.severity),
+        actor_did: ev.actor_did.clone(),
+        target: ev.target.clone(),
+        reason_code: parse_reason(&ev.reason_code),
+        best_effort_wall_time: ev.best_effort_wall_time,
+        time_source_flag: parse_tsf(&ev.time_source_flag),
+        prev_hash: hex32(&ev.prev_hash_hex).unwrap_or([0u8; 32]),
+        checkpoint_signature: None,
+        checkpoint_hash: None,
+        personal_commitments: ev
+            .personal_commitments
+            .iter()
+            .map(|c| ExportedPersonalCommitment {
+                field_name: c.field_name.clone(),
+                commitment_hex: c.commitment_hex.clone(),
+            })
+            .map(|c| PersonalFieldCommitment {
+                field_name: c.field_name,
+                commitment: hex32(&c.commitment_hex).unwrap_or([0u8; 32]),
+            })
+            .collect(),
+        time_evidence: ev.time_evidence.clone(),
+    }
+}
+
+/// Standalone verification of an exported security-event log (no DB, no network).
+///
+/// Returns a [`VerifyReport`] with `ok == true` only when the hash chain, the
+/// recorded counts, and the export signature all verify.
+pub fn verify_exported_log_bytes(bytes: &[u8]) -> VerifyReport {
+    verify_exported_log_bytes_with_trusted(bytes, None)
+}
+
+/// Same as [`verify_exported_log_bytes`] but also checks the signer DID against
+/// a trusted-key set when one is supplied.
+pub fn verify_exported_log_bytes_with_trusted(
+    bytes: &[u8],
+    trusted: Option<&std::collections::BTreeMap<String, Vec<u8>>>,
+) -> VerifyReport {
+    let export: ExportedLog = match serde_json::from_slice::<ExportedLog>(bytes) {
+        Ok(v) => v,
+        Err(_) => {
+            let mut cursor = std::io::Cursor::new(bytes);
+            match ciborium::de::from_reader::<ExportedLog, _>(&mut cursor) {
+                Ok(v) => v,
+                Err(e) => {
+                    return VerifyReport {
+                        ok: false,
+                        checked: 0,
+                        broken_ranges: vec![BrokenRange {
+                            start_seq: 0,
+                            end_seq: 0,
+                            reason: format!("invalid export format: {e}"),
+                        }],
+                        message: "invalid export format".into(),
+                    };
+                }
+            }
+        }
+    };
+
+    let events = &export.events;
+    let mut broken: Vec<BrokenRange> = Vec::new();
+    let checked_report = export.chain_report.checked;
+
+    // Count-based truncation/insertion detection.
+    if checked_report > 0 && events.len() != checked_report {
+        if events.len() < checked_report {
+            broken.push(BrokenRange {
+                start_seq: events.last().map(|e| e.seq).unwrap_or(0),
+                end_seq: events.last().map(|e| e.seq).unwrap_or(0),
+                reason: format!(
+                    "truncated tail: event count {} < recorded {}",
+                    events.len(),
+                    checked_report
+                ),
+            });
+        } else {
+            broken.push(BrokenRange {
+                start_seq: events.last().map(|e| e.seq).unwrap_or(0),
+                end_seq: events.last().map(|e| e.seq).unwrap_or(0),
+                reason: format!(
+                    "inserted entry: event count {} > recorded {}",
+                    events.len(),
+                    checked_report
+                ),
+            });
+        }
+    }
+
+    // Sequence ordering.
+    let mut seqs_sorted = true;
+    for i in 1..events.len() {
+        if events[i].seq <= events[i - 1].seq {
+            seqs_sorted = false;
+            break;
+        }
+    }
+    if !seqs_sorted && !events.is_empty() {
+        broken.push(BrokenRange {
+            start_seq: 0,
+            end_seq: 0,
+            reason: "reordered entries: sequences not in increasing order".into(),
+        });
+    }
+
+    // Contiguity / inserted detection.
+    for (i, ev) in events.iter().enumerate() {
+        if ev.seq != (i as u64 + 1) {
+            if broken.iter().all(|b| !b.reason.contains("reordered")) {
+                broken.push(BrokenRange {
+                    start_seq: ev.seq,
+                    end_seq: ev.seq,
+                    reason: format!(
+                        "inserted entry: sequence gap expected {} got {}",
+                        i + 1,
+                        ev.seq
+                    ),
+                });
+            }
+            break;
+        }
+    }
+
+    // prev_hash + hash recompute.
+    let checkpoint_seqs: std::collections::BTreeSet<u64> =
+        export.checkpoints.iter().map(|c| c.seq).collect();
+    let mut expected_prev = [0u8; 32];
+    for ev in events {
+        let prev = hex32(&ev.prev_hash_hex).unwrap_or([0u8; 32]);
+        if prev != expected_prev {
+            let reason = if !seqs_sorted {
+                "reordered entries: prev_hash mismatch".to_string()
+            } else {
+                "edited entry: prev_hash mismatch".to_string()
+            };
+            broken.push(BrokenRange {
+                start_seq: ev.seq,
+                end_seq: ev.seq,
+                reason,
+            });
+        }
+        let is_checkpoint = checkpoint_seqs.contains(&ev.seq);
+        let sec = exported_to_security_event(ev, is_checkpoint);
+        let recomputed = event_hash(&sec, is_checkpoint);
+        let hash = hex32(&ev.hash_hex).unwrap_or([0u8; 32]);
+        if hash != recomputed {
+            broken.push(BrokenRange {
+                start_seq: ev.seq,
+                end_seq: ev.seq,
+                reason: "edited entry: hash mismatch".into(),
+            });
+        }
+        expected_prev = hash;
+    }
+
+    // Checkpoint truncation.
+    for cp in &export.checkpoints {
+        if cp.seq > events.len() as u64 {
+            broken.push(BrokenRange {
+                start_seq: cp.seq,
+                end_seq: cp.seq,
+                reason: "truncated tail: checkpoint beyond end".into(),
+            });
+        }
+    }
+
+    // Truncated if last event removed but count report matches? already count.
+    if events.is_empty() {
+        broken.push(BrokenRange {
+            start_seq: 0,
+            end_seq: 0,
+            reason: "truncated tail: no events".into(),
+        });
+    }
+
+    // Signature verification (only report wrong signer when chain is otherwise intact).
+    let chain_ok_before_sig = broken.is_empty();
+    let mut export_for_sign = export.clone();
+    export_for_sign.signature_hex = String::new();
+    let signable = canonical_cbor_bytes(&export_for_sign).unwrap_or_default();
+    let pk_bytes = hex::decode(&export.device_public_key_hex).unwrap_or_default();
+    let sig_bytes = hex::decode(&export.signature_hex).unwrap_or_default();
+    let mut sig_ok = if pk_bytes.len() == 32 && sig_bytes.len() == 64 {
+        let mut arr = [0u8; 32];
+        arr.copy_from_slice(&pk_bytes);
+        let mut sig = [0u8; 64];
+        sig.copy_from_slice(&sig_bytes);
+        let ed_sig = tirbase_core::crdt::delta::Ed25519Signature::from_bytes(sig);
+        tirbase_core::identity::keypair::verify(&arr, &signable, &ed_sig).is_ok()
+    } else {
+        false
+    };
+    // Trusted key check.
+    if let Some(trusted) = trusted {
+        if !trusted.contains_key(&export.device_did) {
+            sig_ok = false;
+        } else if let Some(pk) = trusted.get(&export.device_did) {
+            if pk.as_slice() != pk_bytes.as_slice() {
+                sig_ok = false;
+            }
+        }
+    }
+    if !sig_ok && chain_ok_before_sig {
+        broken.push(BrokenRange {
+            start_seq: 0,
+            end_seq: 0,
+            reason: "wrong signer: signature verification failed".into(),
+        });
+    } else if !sig_ok {
+        // chain already broken; still note signature for completeness but not as distinct primary? skip
+    }
+
+    let ok = broken.is_empty();
+    VerifyReport {
+        ok,
+        checked: events.len(),
+        broken_ranges: broken,
+        message: if ok {
+            "chain intact".into()
+        } else {
+            "exported log verification failed".into()
+        },
+    }
+}
+
+pub fn verify_exported_log_at_path(path: &std::path::Path) -> Result<VerifyReport, String> {
+    let bytes = std::fs::read(path).map_err(|e| format!("read {}: {e}", path.display()))?;
+    Ok(verify_exported_log_bytes(&bytes))
+}
+
+pub fn verify_exported_log(path: &std::path::Path) -> Result<VerifyReport, String> {
+    verify_exported_log_at_path(path)
+}
+
+pub fn verify_exported_log_with_trusted_bytes(
+    bytes: &[u8],
+    trusted: &std::collections::BTreeMap<String, Vec<u8>>,
+) -> VerifyReport {
+    verify_exported_log_bytes_with_trusted(bytes, Some(trusted))
+}

@@ -86,7 +86,18 @@ pub mod current_loop;
 /// Unified command admission: the only `ActuationPermit` issuer (13).
 pub mod admit;
 pub mod commit;
+pub mod controller_lease;
+pub mod one_shot;
+pub mod short_lease;
 pub mod guard;
+pub mod key_storage;
+pub use key_storage::{
+    KeyStorage, MockKeyStorage, SoftwareKeyStorage,
+};
+#[cfg(feature = "tpm2")]
+pub use key_storage::Tpm2KeyStorage;
+#[cfg(feature = "pkcs11")]
+pub use key_storage::Pkcs11KeyStorage;
 
 /// First-boot device identity generation, replay-safe bootstrap, and scoped
 /// token issuance (CLAIM-8.6, PV-3.11).

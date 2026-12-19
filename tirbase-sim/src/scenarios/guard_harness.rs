@@ -191,9 +191,10 @@ impl AdversaryFixture {
             simulate: false,
         };
         let mut wire = Vec::new();
+        let frame = tirbase_guard::derived_frame_for_command(command);
         let mut proxy = DriverProxy::new(Cursor::new(&mut wire));
         self.guard
-            .admit_with_context(command, &context, &mut proxy, b"FRAME")
+            .admit_with_context(command, &context, &mut proxy, &frame)
             .map(|_| ())
     }
 }

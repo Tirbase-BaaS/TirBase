@@ -610,3 +610,104 @@ fn f03_local_and_oidc_auth_sessions_lockout_and_mfa_hooks() {
         ));
     });
 }
+
+#[test]
+fn f03_delegation_cannot_widen_command_classes_expiry_device_scope_or_caveat() {
+    with_sink(|_sink| {
+        let (privk, pubk) = authority_keys();
+        let tenant = org_site("acme", "site-a");
+        let empty_revoked_caps = BTreeSet::new();
+        let empty_revoked_principals = BTreeSet::new();
+        let verification =
+            CapabilityVerification::new(&empty_revoked_caps, &empty_revoked_principals, 2_000);
+
+        let parent = cap(
+            base_principal("admin-a", tenant.clone()),
+            OperatorRole::Admin,
+            tenant.clone(),
+            vec![OperatorPermission::Read, OperatorPermission::Command],
+            Some(Vertical::Retail),
+            10_000,
+            true,
+            2,
+            "cap-parent-p023",
+        );
+        let parent_token = issue_capability_token(&parent, &privk).expect("issue");
+
+        // 1. extra command class (permission not in parent)
+        let extra_cmd = cap(
+            base_principal("op-b", tenant.clone()),
+            OperatorRole::Operator,
+            tenant.clone(),
+            vec![OperatorPermission::Read, OperatorPermission::Command, OperatorPermission::Administer],
+            Some(Vertical::Retail),
+            5_000,
+            false,
+            0,
+            "cap-extra-cmd",
+        );
+        assert!(delegate_capability_token(&parent_token, &extra_cmd, &privk, &pubk, &verification).is_err());
+
+        // 2. longer expiry
+        let longer = cap(
+            base_principal("op-b", tenant.clone()),
+            OperatorRole::Operator,
+            tenant.clone(),
+            vec![OperatorPermission::Read],
+            Some(Vertical::Retail),
+            20_000,
+            false,
+            0,
+            "cap-longer",
+        );
+        assert!(delegate_capability_token(&parent_token, &longer, &privk, &pubk, &verification).is_err());
+
+        // 3. broader device scope (vertical dropped)
+        let broader_device = cap(
+            base_principal("op-b", tenant.clone()),
+            OperatorRole::Operator,
+            tenant.clone(),
+            vec![OperatorPermission::Read],
+            None,
+            5_000,
+            false,
+            0,
+            "cap-broader-device",
+        );
+        assert!(delegate_capability_token(&parent_token, &broader_device, &privk, &pubk, &verification).is_err());
+
+        // 4. dropping a caveat (delegation depth not decreased)
+        let same_depth = cap(
+            base_principal("op-b", tenant.clone()),
+            OperatorRole::Operator,
+            tenant.clone(),
+            vec![OperatorPermission::Read],
+            Some(Vertical::Retail),
+            5_000,
+            true,
+            2,
+            "cap-same-depth-p023",
+        );
+        assert!(delegate_capability_token(&parent_token, &same_depth, &privk, &pubk, &verification).is_err());
+
+        // attenuation path too
+        let att_extra = cap(
+            base_principal("admin-a", tenant.clone()),
+            OperatorRole::Admin,
+            tenant.clone(),
+            vec![OperatorPermission::Read, OperatorPermission::Command, OperatorPermission::BreakGlass],
+            Some(Vertical::Retail),
+            5_000,
+            false,
+            0,
+            "cap-att-extra",
+        );
+        let mut revoked_caps = BTreeSet::new();
+        let mut revoked_principals = BTreeSet::new();
+        let v2 = CapabilityVerification::new(&revoked_caps, &revoked_principals, 2_000);
+        // parent lacks break-glass, so introducing it must fail
+        assert!(tirbase_core::operator_auth::capability::attenuate_capability_token(
+            &parent_token, &att_extra, &privk, &pubk, &v2
+        ).is_err());
+    });
+}

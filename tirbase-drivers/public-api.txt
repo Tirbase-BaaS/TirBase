@@ -80,6 +80,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::ble::BleError
 pub fn tirbase_drivers::ble::BleError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::ble::BleError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::ble::BleError
+impl<T> typenum::type_operators::Same for tirbase_drivers::ble::BleError
+pub type tirbase_drivers::ble::BleError::Output = T
 pub struct tirbase_drivers::ble::BleDevice
 pub tirbase_drivers::ble::BleDevice::advertisement: tirbase_driver_api::ble_gatt::BleAdvertisement
 pub tirbase_drivers::ble::BleDevice::id: tirbase_drivers::ble::BleDeviceId
@@ -123,6 +125,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::ble::BleDevice
 pub fn tirbase_drivers::ble::BleDevice::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::ble::BleDevice
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::ble::BleDevice
+impl<T> typenum::type_operators::Same for tirbase_drivers::ble::BleDevice
+pub type tirbase_drivers::ble::BleDevice::Output = T
 pub struct tirbase_drivers::ble::BleDeviceId(_)
 impl tirbase_drivers::ble::BleDeviceId
 pub fn tirbase_drivers::ble::BleDeviceId::as_str(&self) -> &str
@@ -176,6 +180,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::ble::BleDeviceId
 pub fn tirbase_drivers::ble::BleDeviceId::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::ble::BleDeviceId
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::ble::BleDeviceId
+impl<T> typenum::type_operators::Same for tirbase_drivers::ble::BleDeviceId
+pub type tirbase_drivers::ble::BleDeviceId::Output = T
 pub struct tirbase_drivers::ble::BleScanFilter
 pub tirbase_drivers::ble::BleScanFilter::service: tirbase_driver_api::ble_gatt::BleUuid
 impl core::clone::Clone for tirbase_drivers::ble::BleScanFilter
@@ -218,6 +224,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::ble::BleScanFilter
 pub fn tirbase_drivers::ble::BleScanFilter::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::ble::BleScanFilter
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::ble::BleScanFilter
+impl<T> typenum::type_operators::Same for tirbase_drivers::ble::BleScanFilter
+pub type tirbase_drivers::ble::BleScanFilter::Output = T
 pub trait tirbase_drivers::ble::BleCentral
 pub fn tirbase_drivers::ble::BleCentral::connect(&mut self, &tirbase_drivers::ble::BleDeviceId, core::time::Duration) -> core::result::Result<(), tirbase_drivers::ble::BleError>
 pub fn tirbase_drivers::ble::BleCentral::disconnect(&mut self, &tirbase_drivers::ble::BleDeviceId) -> core::result::Result<(), tirbase_drivers::ble::BleError>
@@ -273,6 +281,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::cold_room_sim::ColdRoomSimDr
 pub fn tirbase_drivers::cold_room_sim::ColdRoomSimDriver::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::cold_room_sim::ColdRoomSimDriver
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::cold_room_sim::ColdRoomSimDriver
+impl<T> typenum::type_operators::Same for tirbase_drivers::cold_room_sim::ColdRoomSimDriver
+pub type tirbase_drivers::cold_room_sim::ColdRoomSimDriver::Output = T
 pub struct tirbase_drivers::cold_room_sim::FirstOrderThermalModel
 pub tirbase_drivers::cold_room_sim::FirstOrderThermalModel::ambient_mdeg_c: i64
 pub tirbase_drivers::cold_room_sim::FirstOrderThermalModel::compressor_on: bool
@@ -327,6 +337,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::cold_room_sim::FirstOrderThe
 pub fn tirbase_drivers::cold_room_sim::FirstOrderThermalModel::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::cold_room_sim::FirstOrderThermalModel
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::cold_room_sim::FirstOrderThermalModel
+impl<T> typenum::type_operators::Same for tirbase_drivers::cold_room_sim::FirstOrderThermalModel
+pub type tirbase_drivers::cold_room_sim::FirstOrderThermalModel::Output = T
 pub mod tirbase_drivers::driver_trait
 pub use tirbase_drivers::driver_trait::<<tirbase_driver_api::driver_trait::*>>
 pub mod tirbase_drivers::isolation
@@ -384,6 +396,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::isolation::IsolationError
 pub fn tirbase_drivers::isolation::IsolationError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::isolation::IsolationError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::isolation::IsolationError
+impl<T> typenum::type_operators::Same for tirbase_drivers::isolation::IsolationError
+pub type tirbase_drivers::isolation::IsolationError::Output = T
 pub struct tirbase_drivers::isolation::DriverSocketPair
 pub tirbase_drivers::isolation::DriverSocketPair::child_fd: i32
 pub tirbase_drivers::isolation::DriverSocketPair::parent_fd: i32
@@ -414,6 +428,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::isolation::DriverSocketPair
 pub fn tirbase_drivers::isolation::DriverSocketPair::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::isolation::DriverSocketPair
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::isolation::DriverSocketPair
+impl<T> typenum::type_operators::Same for tirbase_drivers::isolation::DriverSocketPair
+pub type tirbase_drivers::isolation::DriverSocketPair::Output = T
 pub struct tirbase_drivers::isolation::DriverSpawnPlan
 pub tirbase_drivers::isolation::DriverSpawnPlan::child_args: alloc::vec::Vec<alloc::string::String>
 pub tirbase_drivers::isolation::DriverSpawnPlan::child_program: std::path::PathBuf
@@ -458,6 +474,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::isolation::DriverSpawnPlan
 pub fn tirbase_drivers::isolation::DriverSpawnPlan::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::isolation::DriverSpawnPlan
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::isolation::DriverSpawnPlan
+impl<T> typenum::type_operators::Same for tirbase_drivers::isolation::DriverSpawnPlan
+pub type tirbase_drivers::isolation::DriverSpawnPlan::Output = T
 pub struct tirbase_drivers::isolation::KernelIsolationCaps
 pub tirbase_drivers::isolation::KernelIsolationCaps::kernel_major: u32
 pub tirbase_drivers::isolation::KernelIsolationCaps::kernel_minor: u32
@@ -505,6 +523,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::isolation::KernelIsolationCa
 pub fn tirbase_drivers::isolation::KernelIsolationCaps::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::isolation::KernelIsolationCaps
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::isolation::KernelIsolationCaps
+impl<T> typenum::type_operators::Same for tirbase_drivers::isolation::KernelIsolationCaps
+pub type tirbase_drivers::isolation::KernelIsolationCaps::Output = T
 pub const tirbase_drivers::isolation::DEGRADED_ISOLATION_OPT_IN_FLAG: &str
 pub const tirbase_drivers::isolation::DRIVER_SOCKET_FD_ARG: &str
 pub fn tirbase_drivers::isolation::apply_child_sandbox(tirbase_drivers::isolation::KernelIsolationCaps, bool) -> core::result::Result<(), tirbase_drivers::isolation::IsolationError>
@@ -562,6 +582,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::lifecycle::DriverRestartDeci
 pub fn tirbase_drivers::lifecycle::DriverRestartDecision::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::lifecycle::DriverRestartDecision
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::lifecycle::DriverRestartDecision
+impl<T> typenum::type_operators::Same for tirbase_drivers::lifecycle::DriverRestartDecision
+pub type tirbase_drivers::lifecycle::DriverRestartDecision::Output = T
 pub struct tirbase_drivers::lifecycle::DriverLifecycle
 impl tirbase_drivers::lifecycle::DriverLifecycle
 pub fn tirbase_drivers::lifecycle::DriverLifecycle::consecutive_crashes(&self) -> u32
@@ -605,6 +627,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::lifecycle::DriverLifecycle
 pub fn tirbase_drivers::lifecycle::DriverLifecycle::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::lifecycle::DriverLifecycle
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::lifecycle::DriverLifecycle
+impl<T> typenum::type_operators::Same for tirbase_drivers::lifecycle::DriverLifecycle
+pub type tirbase_drivers::lifecycle::DriverLifecycle::Output = T
 pub struct tirbase_drivers::lifecycle::LifecycleConfigError(pub alloc::string::String)
 impl core::clone::Clone for tirbase_drivers::lifecycle::LifecycleConfigError
 pub fn tirbase_drivers::lifecycle::LifecycleConfigError::clone(&self) -> tirbase_drivers::lifecycle::LifecycleConfigError
@@ -650,6 +674,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::lifecycle::LifecycleConfigEr
 pub fn tirbase_drivers::lifecycle::LifecycleConfigError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::lifecycle::LifecycleConfigError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::lifecycle::LifecycleConfigError
+impl<T> typenum::type_operators::Same for tirbase_drivers::lifecycle::LifecycleConfigError
+pub type tirbase_drivers::lifecycle::LifecycleConfigError::Output = T
 pub const tirbase_drivers::lifecycle::DRIVER_RESTART_INITIAL: core::time::Duration
 pub const tirbase_drivers::lifecycle::DRIVER_RESTART_MAX: core::time::Duration
 pub const tirbase_drivers::lifecycle::DRIVER_RESTART_MAX_RETRIES: u32
@@ -657,6 +683,65 @@ pub trait tirbase_drivers::lifecycle::DriverCrashSupervisor: core::marker::Send 
 pub fn tirbase_drivers::lifecycle::DriverCrashSupervisor::on_driver_escalate_lockdown(&self, u32)
 pub fn tirbase_drivers::lifecycle::DriverCrashSupervisor::on_driver_restart(&self, u32, core::time::Duration)
 pub fn tirbase_drivers::lifecycle::apply_restart_decision<S: tirbase_drivers::lifecycle::DriverCrashSupervisor + ?core::marker::Sized>(tirbase_drivers::lifecycle::DriverRestartDecision, &S)
+pub mod tirbase_drivers::mavlink
+pub struct tirbase_drivers::mavlink::MavlinkDriver
+pub tirbase_drivers::mavlink::MavlinkDriver::clock: core::option::Option<tirbase_drivers::mavlink::MonotonicMillisFn>
+pub tirbase_drivers::mavlink::MavlinkDriver::compid: u8
+pub tirbase_drivers::mavlink::MavlinkDriver::heartbeat_timeout_ms: u64
+pub tirbase_drivers::mavlink::MavlinkDriver::last_heartbeat_ms: core::option::Option<u64>
+pub tirbase_drivers::mavlink::MavlinkDriver::sysid: u8
+pub tirbase_drivers::mavlink::MavlinkDriver::target_compid: u8
+pub tirbase_drivers::mavlink::MavlinkDriver::target_sysid: u8
+impl tirbase_drivers::mavlink::MavlinkDriver
+pub fn tirbase_drivers::mavlink::MavlinkDriver::new(u8, u8, u8, u8) -> Self
+pub fn tirbase_drivers::mavlink::MavlinkDriver::with_clock(self, tirbase_drivers::mavlink::MonotonicMillisFn) -> Self
+pub fn tirbase_drivers::mavlink::MavlinkDriver::with_heartbeat_timeout(self, u64) -> Self
+impl core::clone::Clone for tirbase_drivers::mavlink::MavlinkDriver
+pub fn tirbase_drivers::mavlink::MavlinkDriver::clone(&self) -> tirbase_drivers::mavlink::MavlinkDriver
+impl tirbase_driver_api::driver_trait::DriverTrait for tirbase_drivers::mavlink::MavlinkDriver
+pub fn tirbase_drivers::mavlink::MavlinkDriver::capability_discovery(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DeviceModel>
+pub fn tirbase_drivers::mavlink::MavlinkDriver::decode_health_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DriverHealth>
+pub fn tirbase_drivers::mavlink::MavlinkDriver::decode_read_back(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::mavlink::MavlinkDriver::decode_read_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::mavlink::MavlinkDriver::encode_actuation(&self, &tirbase_driver_api::driver_trait::ActuationPermitRef) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::mavlink::MavlinkDriver::encode_health_check(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::mavlink::MavlinkDriver::encode_read(&self, &str) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+impl core::marker::Freeze for tirbase_drivers::mavlink::MavlinkDriver
+impl core::marker::Send for tirbase_drivers::mavlink::MavlinkDriver
+impl core::marker::Sync for tirbase_drivers::mavlink::MavlinkDriver
+impl core::marker::Unpin for tirbase_drivers::mavlink::MavlinkDriver
+impl core::marker::UnsafeUnpin for tirbase_drivers::mavlink::MavlinkDriver
+impl !core::panic::unwind_safe::RefUnwindSafe for tirbase_drivers::mavlink::MavlinkDriver
+impl !core::panic::unwind_safe::UnwindSafe for tirbase_drivers::mavlink::MavlinkDriver
+impl<T, U> core::convert::Into<U> for tirbase_drivers::mavlink::MavlinkDriver where U: core::convert::From<T>
+pub fn tirbase_drivers::mavlink::MavlinkDriver::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_drivers::mavlink::MavlinkDriver where U: core::convert::Into<T>
+pub type tirbase_drivers::mavlink::MavlinkDriver::Error = core::convert::Infallible
+pub fn tirbase_drivers::mavlink::MavlinkDriver::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_drivers::mavlink::MavlinkDriver where U: core::convert::TryFrom<T>
+pub type tirbase_drivers::mavlink::MavlinkDriver::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_drivers::mavlink::MavlinkDriver::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for tirbase_drivers::mavlink::MavlinkDriver where T: core::clone::Clone
+pub type tirbase_drivers::mavlink::MavlinkDriver::Owned = T
+pub fn tirbase_drivers::mavlink::MavlinkDriver::clone_into(&self, &mut T)
+pub fn tirbase_drivers::mavlink::MavlinkDriver::to_owned(&self) -> T
+impl<T> core::any::Any for tirbase_drivers::mavlink::MavlinkDriver where T: 'static + ?core::marker::Sized
+pub fn tirbase_drivers::mavlink::MavlinkDriver::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_drivers::mavlink::MavlinkDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::mavlink::MavlinkDriver::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_drivers::mavlink::MavlinkDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::mavlink::MavlinkDriver::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for tirbase_drivers::mavlink::MavlinkDriver where T: core::clone::Clone
+pub unsafe fn tirbase_drivers::mavlink::MavlinkDriver::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for tirbase_drivers::mavlink::MavlinkDriver
+pub fn tirbase_drivers::mavlink::MavlinkDriver::from(T) -> T
+impl<T> tracing::instrument::Instrument for tirbase_drivers::mavlink::MavlinkDriver
+impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mavlink::MavlinkDriver
+impl<T> typenum::type_operators::Same for tirbase_drivers::mavlink::MavlinkDriver
+pub type tirbase_drivers::mavlink::MavlinkDriver::Output = T
+pub type tirbase_drivers::mavlink::MonotonicMillisFn = alloc::sync::Arc<(dyn core::ops::function::Fn() -> u64 + core::marker::Send + core::marker::Sync)>
+pub mod tirbase_drivers::mavlink_codec
+pub use tirbase_drivers::mavlink_codec::<<tirbase_driver_api::mavlink_codec::*>>
 pub mod tirbase_drivers::modbus
 pub use tirbase_drivers::modbus::<<tirbase_driver_api::modbus_codec::*>>
 pub enum tirbase_drivers::modbus::ModbusRtuParity
@@ -705,6 +790,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::modbus::ModbusRtuParity
 pub fn tirbase_drivers::modbus::ModbusRtuParity::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::modbus::ModbusRtuParity
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::modbus::ModbusRtuParity
+impl<T> typenum::type_operators::Same for tirbase_drivers::modbus::ModbusRtuParity
+pub type tirbase_drivers::modbus::ModbusRtuParity::Output = T
 pub struct tirbase_drivers::modbus::ModbusRtuClient<T: alloc::io::read::Read + core::io::write::Write>
 pub tirbase_drivers::modbus::ModbusRtuClient::unit_id: u8
 impl<T: alloc::io::read::Read + core::io::write::Write> tirbase_drivers::modbus::ModbusRtuClient<T>
@@ -743,6 +830,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::modbus::ModbusRtuClient<T>
 pub fn tirbase_drivers::modbus::ModbusRtuClient<T>::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::modbus::ModbusRtuClient<T>
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::modbus::ModbusRtuClient<T>
+impl<T> typenum::type_operators::Same for tirbase_drivers::modbus::ModbusRtuClient<T>
+pub type tirbase_drivers::modbus::ModbusRtuClient<T>::Output = T
 pub struct tirbase_drivers::modbus::ModbusRtuSerialConfig
 pub tirbase_drivers::modbus::ModbusRtuSerialConfig::baud_rate: u32
 pub tirbase_drivers::modbus::ModbusRtuSerialConfig::data_bits: u8
@@ -791,6 +880,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::modbus::ModbusRtuSerialConfi
 pub fn tirbase_drivers::modbus::ModbusRtuSerialConfig::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::modbus::ModbusRtuSerialConfig
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::modbus::ModbusRtuSerialConfig
+impl<T> typenum::type_operators::Same for tirbase_drivers::modbus::ModbusRtuSerialConfig
+pub type tirbase_drivers::modbus::ModbusRtuSerialConfig::Output = T
 pub struct tirbase_drivers::modbus::ModbusTcpClient<T: alloc::io::read::Read + core::io::write::Write>
 pub tirbase_drivers::modbus::ModbusTcpClient::unit_id: u8
 impl tirbase_drivers::modbus::ModbusTcpClient<std::net::tcp::TcpStream>
@@ -832,6 +923,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::modbus::ModbusTcpClient<T>
 pub fn tirbase_drivers::modbus::ModbusTcpClient<T>::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::modbus::ModbusTcpClient<T>
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::modbus::ModbusTcpClient<T>
+impl<T> typenum::type_operators::Same for tirbase_drivers::modbus::ModbusTcpClient<T>
+pub type tirbase_drivers::modbus::ModbusTcpClient<T>::Output = T
 pub fn tirbase_drivers::modbus::open_modbus_rtu(&std::path::Path, tirbase_drivers::modbus::ModbusRtuSerialConfig) -> core::io::error::Result<std::os::fd::owned::OwnedFd>
 pub fn tirbase_drivers::modbus::read_tcp_adu_with_timeout<R: alloc::io::read::Read>(&mut R, core::time::Duration, &dyn core::ops::function::Fn() -> u64) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::modbus_codec::ModbusTcpAdu>
 pub type tirbase_drivers::modbus::MonotonicMillisFn = alloc::sync::Arc<(dyn core::ops::function::Fn() -> u64 + core::marker::Send + core::marker::Sync)>
@@ -891,6 +984,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttBridgeError
 pub fn tirbase_drivers::mqtt::MqttBridgeError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttBridgeError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttBridgeError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttBridgeError
+pub type tirbase_drivers::mqtt::MqttBridgeError::Output = T
 pub enum tirbase_drivers::mqtt::MqttError
 pub tirbase_drivers::mqtt::MqttError::InvalidUri(alloc::string::String)
 pub tirbase_drivers::mqtt::MqttError::Io(core::io::error::Error)
@@ -939,6 +1034,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttError
 pub fn tirbase_drivers::mqtt::MqttError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttError
+pub type tirbase_drivers::mqtt::MqttError::Output = T
 pub enum tirbase_drivers::mqtt::PayloadError
 pub tirbase_drivers::mqtt::PayloadError::DuplicateField(alloc::string::String)
 pub tirbase_drivers::mqtt::PayloadError::Empty
@@ -1000,6 +1097,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::PayloadError
 pub fn tirbase_drivers::mqtt::PayloadError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::PayloadError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::PayloadError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::PayloadError
+pub type tirbase_drivers::mqtt::PayloadError::Output = T
 pub enum tirbase_drivers::mqtt::ReplayError
 pub tirbase_drivers::mqtt::ReplayError::DuplicateSequence
 pub tirbase_drivers::mqtt::ReplayError::DuplicateSequence::device_id: alloc::string::String
@@ -1056,6 +1155,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::ReplayError
 pub fn tirbase_drivers::mqtt::ReplayError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::ReplayError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::ReplayError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::ReplayError
+pub type tirbase_drivers::mqtt::ReplayError::Output = T
 pub struct tirbase_drivers::mqtt::MqttBridgeClient
 impl tirbase_drivers::mqtt::MqttBridgeClient
 pub fn tirbase_drivers::mqtt::MqttBridgeClient::connect(&tirbase_drivers::mqtt::MqttBridgeConfig, &tirbase_drivers::mqtt::MqttTlsTrust, tirbase_drivers::mqtt::MqttClockFn) -> core::result::Result<Self, tirbase_drivers::mqtt::MqttBridgeError>
@@ -1091,6 +1192,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttBridgeClient
 pub fn tirbase_drivers::mqtt::MqttBridgeClient::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttBridgeClient
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttBridgeClient
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttBridgeClient
+pub type tirbase_drivers::mqtt::MqttBridgeClient::Output = T
 pub struct tirbase_drivers::mqtt::MqttBridgeConfig
 pub tirbase_drivers::mqtt::MqttBridgeConfig::client_id: alloc::string::String
 pub tirbase_drivers::mqtt::MqttBridgeConfig::connect_timeout: core::time::Duration
@@ -1140,6 +1243,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttBridgeConfig
 pub fn tirbase_drivers::mqtt::MqttBridgeConfig::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttBridgeConfig
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttBridgeConfig
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttBridgeConfig
+pub type tirbase_drivers::mqtt::MqttBridgeConfig::Output = T
 pub struct tirbase_drivers::mqtt::MqttConnectConfig
 pub tirbase_drivers::mqtt::MqttConnectConfig::client_id: alloc::string::String
 pub tirbase_drivers::mqtt::MqttConnectConfig::tls_configured: bool
@@ -1185,6 +1290,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttConnectConfig
 pub fn tirbase_drivers::mqtt::MqttConnectConfig::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttConnectConfig
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttConnectConfig
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttConnectConfig
+pub type tirbase_drivers::mqtt::MqttConnectConfig::Output = T
 pub struct tirbase_drivers::mqtt::MqttDeviceCredentials
 impl tirbase_drivers::mqtt::MqttDeviceCredentials
 pub fn tirbase_drivers::mqtt::MqttDeviceCredentials::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, tirbase_drivers::mqtt::MqttBridgeError>
@@ -1224,6 +1331,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttDeviceCredentials
 pub fn tirbase_drivers::mqtt::MqttDeviceCredentials::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttDeviceCredentials
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttDeviceCredentials
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttDeviceCredentials
+pub type tirbase_drivers::mqtt::MqttDeviceCredentials::Output = T
 pub struct tirbase_drivers::mqtt::MqttReplayGuard
 impl tirbase_drivers::mqtt::MqttReplayGuard
 pub fn tirbase_drivers::mqtt::MqttReplayGuard::last_sequence(&self, &str) -> core::option::Option<u64>
@@ -1266,6 +1375,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttReplayGuard
 pub fn tirbase_drivers::mqtt::MqttReplayGuard::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttReplayGuard
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttReplayGuard
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttReplayGuard
+pub type tirbase_drivers::mqtt::MqttReplayGuard::Output = T
 pub struct tirbase_drivers::mqtt::MqttSecurityError
 impl core::clone::Clone for tirbase_drivers::mqtt::MqttSecurityError
 pub fn tirbase_drivers::mqtt::MqttSecurityError::clone(&self) -> tirbase_drivers::mqtt::MqttSecurityError
@@ -1311,6 +1422,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttSecurityError
 pub fn tirbase_drivers::mqtt::MqttSecurityError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttSecurityError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttSecurityError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttSecurityError
+pub type tirbase_drivers::mqtt::MqttSecurityError::Output = T
 pub struct tirbase_drivers::mqtt::MqttSensorReading
 pub tirbase_drivers::mqtt::MqttSensorReading::device_id: alloc::string::String
 pub tirbase_drivers::mqtt::MqttSensorReading::humidity: tirbase_types::fixed_point::FixedPointValue
@@ -1360,6 +1473,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttSensorReading
 pub fn tirbase_drivers::mqtt::MqttSensorReading::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttSensorReading
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttSensorReading
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttSensorReading
+pub type tirbase_drivers::mqtt::MqttSensorReading::Output = T
 pub struct tirbase_drivers::mqtt::MqttTlsClient
 impl tirbase_drivers::mqtt::MqttTlsClient
 pub fn tirbase_drivers::mqtt::MqttTlsClient::connect_mqtts(&str, &str, alloc::sync::Arc<rustls::client::client_conn::ClientConfig>, core::time::Duration) -> core::result::Result<Self, tirbase_drivers::mqtt::MqttError>
@@ -1394,6 +1509,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttTlsClient
 pub fn tirbase_drivers::mqtt::MqttTlsClient::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttTlsClient
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttTlsClient
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttTlsClient
+pub type tirbase_drivers::mqtt::MqttTlsClient::Output = T
 pub struct tirbase_drivers::mqtt::MqttTlsTrust
 impl tirbase_drivers::mqtt::MqttTlsTrust
 pub fn tirbase_drivers::mqtt::MqttTlsTrust::client_config(&self) -> core::result::Result<alloc::sync::Arc<rustls::client::client_conn::ClientConfig>, tirbase_drivers::mqtt::MqttError>
@@ -1439,6 +1556,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttTlsTrust
 pub fn tirbase_drivers::mqtt::MqttTlsTrust::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttTlsTrust
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttTlsTrust
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttTlsTrust
+pub type tirbase_drivers::mqtt::MqttTlsTrust::Output = T
 pub struct tirbase_drivers::mqtt::MqttTopicAllowlist
 impl tirbase_drivers::mqtt::MqttTopicAllowlist
 pub fn tirbase_drivers::mqtt::MqttTopicAllowlist::allows(&self, &str) -> bool
@@ -1485,6 +1604,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttTopicAllowlist
 pub fn tirbase_drivers::mqtt::MqttTopicAllowlist::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttTopicAllowlist
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttTopicAllowlist
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttTopicAllowlist
+pub type tirbase_drivers::mqtt::MqttTopicAllowlist::Output = T
 pub struct tirbase_drivers::mqtt::TlsValidatedEndpoint
 pub tirbase_drivers::mqtt::TlsValidatedEndpoint::client_id: alloc::string::String
 pub tirbase_drivers::mqtt::TlsValidatedEndpoint::uri: alloc::string::String
@@ -1527,6 +1648,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::TlsValidatedEndpoint
 pub fn tirbase_drivers::mqtt::TlsValidatedEndpoint::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::TlsValidatedEndpoint
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::TlsValidatedEndpoint
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::TlsValidatedEndpoint
+pub type tirbase_drivers::mqtt::TlsValidatedEndpoint::Output = T
 pub const tirbase_drivers::mqtt::DEFAULT_MAX_PAYLOAD_BYTES: usize
 pub const tirbase_drivers::mqtt::DEFAULT_REPLAY_WINDOW_MS: u64
 pub const tirbase_drivers::mqtt::MAX_DEVICE_ID_LEN: usize
@@ -1613,6 +1736,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::Ds18b20Fault
 pub fn tirbase_drivers::onewire::Ds18b20Fault::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::Ds18b20Fault
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::Ds18b20Fault
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::Ds18b20Fault
+pub type tirbase_drivers::onewire::Ds18b20Fault::Output = T
 pub enum tirbase_drivers::onewire::OneWireError
 pub tirbase_drivers::onewire::OneWireError::BusContention
 pub tirbase_drivers::onewire::OneWireError::ConversionIncomplete
@@ -1667,6 +1792,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::OneWireError
 pub fn tirbase_drivers::onewire::OneWireError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::OneWireError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::OneWireError
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::OneWireError
+pub type tirbase_drivers::onewire::OneWireError::Output = T
 pub struct tirbase_drivers::onewire::Ds18b20Codec
 impl tirbase_drivers::onewire::Ds18b20Codec
 pub fn tirbase_drivers::onewire::Ds18b20Codec::new(tirbase_driver_api::ds18b20::Ds18b20Resolution) -> Self
@@ -1716,6 +1843,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::Ds18b20Codec
 pub fn tirbase_drivers::onewire::Ds18b20Codec::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::Ds18b20Codec
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::Ds18b20Codec
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::Ds18b20Codec
+pub type tirbase_drivers::onewire::Ds18b20Codec::Output = T
 pub struct tirbase_drivers::onewire::Ds18b20Health
 pub tirbase_drivers::onewire::Ds18b20Health::consecutive_failures: u32
 pub tirbase_drivers::onewire::Ds18b20Health::last_fault: core::option::Option<tirbase_drivers::onewire::Ds18b20Fault>
@@ -1765,6 +1894,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::Ds18b20Health
 pub fn tirbase_drivers::onewire::Ds18b20Health::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::Ds18b20Health
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::Ds18b20Health
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::Ds18b20Health
+pub type tirbase_drivers::onewire::Ds18b20Health::Output = T
 pub struct tirbase_drivers::onewire::Ds18b20Sensor<B: tirbase_drivers::onewire::Ds18b20Bus>
 impl<B: tirbase_drivers::onewire::Ds18b20Bus> tirbase_drivers::onewire::Ds18b20Sensor<B>
 pub fn tirbase_drivers::onewire::Ds18b20Sensor<B>::bus(&self) -> &B
@@ -1813,6 +1944,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::Ds18b20Sensor<B>
 pub fn tirbase_drivers::onewire::Ds18b20Sensor<B>::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::Ds18b20Sensor<B>
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::Ds18b20Sensor<B>
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::Ds18b20Sensor<B>
+pub type tirbase_drivers::onewire::Ds18b20Sensor<B>::Output = T
 pub trait tirbase_drivers::onewire::Ds18b20Bus
 pub fn tirbase_drivers::onewire::Ds18b20Bus::read_bytes(&mut self, usize) -> core::result::Result<alloc::vec::Vec<u8>, tirbase_drivers::onewire::OneWireError>
 pub fn tirbase_drivers::onewire::Ds18b20Bus::reset_presence(&mut self) -> core::result::Result<bool, tirbase_drivers::onewire::OneWireError>
@@ -1820,6 +1953,211 @@ pub fn tirbase_drivers::onewire::Ds18b20Bus::wait_conversion(&mut self, tirbase_
 pub fn tirbase_drivers::onewire::Ds18b20Bus::write(&mut self, &[u8]) -> core::result::Result<(), tirbase_drivers::onewire::OneWireError>
 pub mod tirbase_drivers::register_map
 pub use tirbase_drivers::register_map::<<tirbase_driver_api::register_map::*>>
+pub mod tirbase_drivers::sunspec
+pub struct tirbase_drivers::sunspec::SunSpecDriver
+pub tirbase_drivers::sunspec::SunSpecDriver::holding_register: u16
+pub tirbase_drivers::sunspec::SunSpecDriver::input_register: u16
+pub tirbase_drivers::sunspec::SunSpecDriver::quantity: u16
+pub tirbase_drivers::sunspec::SunSpecDriver::scale_exponent: i8
+pub tirbase_drivers::sunspec::SunSpecDriver::scale_mantissa: i64
+pub tirbase_drivers::sunspec::SunSpecDriver::unit_id: u8
+pub tirbase_drivers::sunspec::SunSpecDriver::unit_type_id: tirbase_types::UnitId
+impl tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_models_from_frame(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<alloc::vec::Vec<tirbase_driver_api::sunspec_codec::SunSpecModel>>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_models(&self, &[tirbase_driver_api::sunspec_codec::SunSpecModel]) -> alloc::vec::Vec<u16>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::new() -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_quantity(self, u16) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_registers(self, u16, u16) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_scale(self, i64, i8) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_unit_id(self, u8) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_unit_type(self, tirbase_types::UnitId) -> Self
+impl core::clone::Clone for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::clone(&self) -> tirbase_drivers::sunspec::SunSpecDriver
+impl core::default::Default for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::default() -> Self
+impl core::fmt::Debug for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl tirbase_driver_api::driver_trait::DriverTrait for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::capability_discovery(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DeviceModel>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_health_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DriverHealth>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_read_back(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_read_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_actuation(&self, &tirbase_driver_api::driver_trait::ActuationPermitRef) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_health_check(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_read(&self, &str) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+impl core::marker::Freeze for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Send for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Sync for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Unpin for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::UnsafeUnpin for tirbase_drivers::sunspec::SunSpecDriver
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_drivers::sunspec::SunSpecDriver
+impl core::panic::unwind_safe::UnwindSafe for tirbase_drivers::sunspec::SunSpecDriver
+impl<T, U> core::convert::Into<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::From<T>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::Into<T>
+pub type tirbase_drivers::sunspec::SunSpecDriver::Error = core::convert::Infallible
+pub fn tirbase_drivers::sunspec::SunSpecDriver::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::TryFrom<T>
+pub type tirbase_drivers::sunspec::SunSpecDriver::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_drivers::sunspec::SunSpecDriver::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for tirbase_drivers::sunspec::SunSpecDriver where T: core::clone::Clone
+pub type tirbase_drivers::sunspec::SunSpecDriver::Owned = T
+pub fn tirbase_drivers::sunspec::SunSpecDriver::clone_into(&self, &mut T)
+pub fn tirbase_drivers::sunspec::SunSpecDriver::to_owned(&self) -> T
+impl<T> core::any::Any for tirbase_drivers::sunspec::SunSpecDriver where T: 'static + ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_drivers::sunspec::SunSpecDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_drivers::sunspec::SunSpecDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for tirbase_drivers::sunspec::SunSpecDriver where T: core::clone::Clone
+pub unsafe fn tirbase_drivers::sunspec::SunSpecDriver::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::from(T) -> T
+impl<T> tracing::instrument::Instrument for tirbase_drivers::sunspec::SunSpecDriver
+impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::sunspec::SunSpecDriver
+impl<T> typenum::type_operators::Same for tirbase_drivers::sunspec::SunSpecDriver
+pub type tirbase_drivers::sunspec::SunSpecDriver::Output = T
+pub type tirbase_drivers::sunspec::MonotonicMillisFn = alloc::sync::Arc<(dyn core::ops::function::Fn() -> u64 + core::marker::Send + core::marker::Sync)>
+pub type tirbase_drivers::sunspec::SunSpec = tirbase_drivers::sunspec::SunSpecDriver
+pub type tirbase_drivers::sunspec::SunSpecCodec = tirbase_drivers::sunspec::SunSpecDriver
+pub mod tirbase_drivers::sunspec_codec
+pub use tirbase_drivers::sunspec_codec::<<tirbase_driver_api::sunspec_codec::*>>
+pub struct tirbase_drivers::sunspec_codec::SunSpecDriver
+pub tirbase_drivers::sunspec_codec::SunSpecDriver::holding_register: u16
+pub tirbase_drivers::sunspec_codec::SunSpecDriver::input_register: u16
+pub tirbase_drivers::sunspec_codec::SunSpecDriver::quantity: u16
+pub tirbase_drivers::sunspec_codec::SunSpecDriver::scale_exponent: i8
+pub tirbase_drivers::sunspec_codec::SunSpecDriver::scale_mantissa: i64
+pub tirbase_drivers::sunspec_codec::SunSpecDriver::unit_id: u8
+pub tirbase_drivers::sunspec_codec::SunSpecDriver::unit_type_id: tirbase_types::UnitId
+impl tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_models_from_frame(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<alloc::vec::Vec<tirbase_driver_api::sunspec_codec::SunSpecModel>>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_models(&self, &[tirbase_driver_api::sunspec_codec::SunSpecModel]) -> alloc::vec::Vec<u16>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::new() -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_quantity(self, u16) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_registers(self, u16, u16) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_scale(self, i64, i8) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_unit_id(self, u8) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_unit_type(self, tirbase_types::UnitId) -> Self
+impl core::clone::Clone for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::clone(&self) -> tirbase_drivers::sunspec::SunSpecDriver
+impl core::default::Default for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::default() -> Self
+impl core::fmt::Debug for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl tirbase_driver_api::driver_trait::DriverTrait for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::capability_discovery(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DeviceModel>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_health_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DriverHealth>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_read_back(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_read_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_actuation(&self, &tirbase_driver_api::driver_trait::ActuationPermitRef) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_health_check(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_read(&self, &str) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+impl core::marker::Freeze for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Send for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Sync for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Unpin for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::UnsafeUnpin for tirbase_drivers::sunspec::SunSpecDriver
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_drivers::sunspec::SunSpecDriver
+impl core::panic::unwind_safe::UnwindSafe for tirbase_drivers::sunspec::SunSpecDriver
+impl<T, U> core::convert::Into<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::From<T>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::Into<T>
+pub type tirbase_drivers::sunspec::SunSpecDriver::Error = core::convert::Infallible
+pub fn tirbase_drivers::sunspec::SunSpecDriver::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::TryFrom<T>
+pub type tirbase_drivers::sunspec::SunSpecDriver::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_drivers::sunspec::SunSpecDriver::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for tirbase_drivers::sunspec::SunSpecDriver where T: core::clone::Clone
+pub type tirbase_drivers::sunspec::SunSpecDriver::Owned = T
+pub fn tirbase_drivers::sunspec::SunSpecDriver::clone_into(&self, &mut T)
+pub fn tirbase_drivers::sunspec::SunSpecDriver::to_owned(&self) -> T
+impl<T> core::any::Any for tirbase_drivers::sunspec::SunSpecDriver where T: 'static + ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_drivers::sunspec::SunSpecDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_drivers::sunspec::SunSpecDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for tirbase_drivers::sunspec::SunSpecDriver where T: core::clone::Clone
+pub unsafe fn tirbase_drivers::sunspec::SunSpecDriver::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::from(T) -> T
+impl<T> tracing::instrument::Instrument for tirbase_drivers::sunspec::SunSpecDriver
+impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::sunspec::SunSpecDriver
+impl<T> typenum::type_operators::Same for tirbase_drivers::sunspec::SunSpecDriver
+pub type tirbase_drivers::sunspec::SunSpecDriver::Output = T
+pub type tirbase_drivers::sunspec_codec::MonotonicMillisFn = alloc::sync::Arc<(dyn core::ops::function::Fn() -> u64 + core::marker::Send + core::marker::Sync)>
+pub type tirbase_drivers::sunspec_codec::SunSpec = tirbase_drivers::sunspec::SunSpecDriver
+pub type tirbase_drivers::sunspec_codec::SunSpecCodec = tirbase_drivers::sunspec::SunSpecDriver
+pub mod tirbase_drivers::sunspec_driver
+pub struct tirbase_drivers::sunspec_driver::SunSpecDriver
+pub tirbase_drivers::sunspec_driver::SunSpecDriver::holding_register: u16
+pub tirbase_drivers::sunspec_driver::SunSpecDriver::input_register: u16
+pub tirbase_drivers::sunspec_driver::SunSpecDriver::quantity: u16
+pub tirbase_drivers::sunspec_driver::SunSpecDriver::scale_exponent: i8
+pub tirbase_drivers::sunspec_driver::SunSpecDriver::scale_mantissa: i64
+pub tirbase_drivers::sunspec_driver::SunSpecDriver::unit_id: u8
+pub tirbase_drivers::sunspec_driver::SunSpecDriver::unit_type_id: tirbase_types::UnitId
+impl tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_models_from_frame(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<alloc::vec::Vec<tirbase_driver_api::sunspec_codec::SunSpecModel>>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_models(&self, &[tirbase_driver_api::sunspec_codec::SunSpecModel]) -> alloc::vec::Vec<u16>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::new() -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_quantity(self, u16) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_registers(self, u16, u16) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_scale(self, i64, i8) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_unit_id(self, u8) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_unit_type(self, tirbase_types::UnitId) -> Self
+impl core::clone::Clone for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::clone(&self) -> tirbase_drivers::sunspec::SunSpecDriver
+impl core::default::Default for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::default() -> Self
+impl core::fmt::Debug for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl tirbase_driver_api::driver_trait::DriverTrait for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::capability_discovery(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DeviceModel>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_health_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DriverHealth>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_read_back(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_read_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_actuation(&self, &tirbase_driver_api::driver_trait::ActuationPermitRef) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_health_check(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_read(&self, &str) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+impl core::marker::Freeze for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Send for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Sync for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Unpin for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::UnsafeUnpin for tirbase_drivers::sunspec::SunSpecDriver
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_drivers::sunspec::SunSpecDriver
+impl core::panic::unwind_safe::UnwindSafe for tirbase_drivers::sunspec::SunSpecDriver
+impl<T, U> core::convert::Into<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::From<T>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::Into<T>
+pub type tirbase_drivers::sunspec::SunSpecDriver::Error = core::convert::Infallible
+pub fn tirbase_drivers::sunspec::SunSpecDriver::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::TryFrom<T>
+pub type tirbase_drivers::sunspec::SunSpecDriver::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_drivers::sunspec::SunSpecDriver::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for tirbase_drivers::sunspec::SunSpecDriver where T: core::clone::Clone
+pub type tirbase_drivers::sunspec::SunSpecDriver::Owned = T
+pub fn tirbase_drivers::sunspec::SunSpecDriver::clone_into(&self, &mut T)
+pub fn tirbase_drivers::sunspec::SunSpecDriver::to_owned(&self) -> T
+impl<T> core::any::Any for tirbase_drivers::sunspec::SunSpecDriver where T: 'static + ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_drivers::sunspec::SunSpecDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_drivers::sunspec::SunSpecDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for tirbase_drivers::sunspec::SunSpecDriver where T: core::clone::Clone
+pub unsafe fn tirbase_drivers::sunspec::SunSpecDriver::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::from(T) -> T
+impl<T> tracing::instrument::Instrument for tirbase_drivers::sunspec::SunSpecDriver
+impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::sunspec::SunSpecDriver
+impl<T> typenum::type_operators::Same for tirbase_drivers::sunspec::SunSpecDriver
+pub type tirbase_drivers::sunspec::SunSpecDriver::Output = T
+pub type tirbase_drivers::sunspec_driver::MonotonicMillisFn = alloc::sync::Arc<(dyn core::ops::function::Fn() -> u64 + core::marker::Send + core::marker::Sync)>
+pub type tirbase_drivers::sunspec_driver::SunSpec = tirbase_drivers::sunspec::SunSpecDriver
+pub type tirbase_drivers::sunspec_driver::SunSpecCodec = tirbase_drivers::sunspec::SunSpecDriver
 pub mod tirbase_drivers::thermostat
 pub use tirbase_drivers::thermostat::<<tirbase_driver_api::thermostat::*>>
 pub struct tirbase_drivers::thermostat::ThermostatDevice<C: tirbase_drivers::thermostat::ModbusClient>
@@ -1876,6 +2214,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::thermostat::ThermostatDevice
 pub fn tirbase_drivers::thermostat::ThermostatDevice<C>::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::thermostat::ThermostatDevice<C>
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::thermostat::ThermostatDevice<C>
+impl<T> typenum::type_operators::Same for tirbase_drivers::thermostat::ThermostatDevice<C>
+pub type tirbase_drivers::thermostat::ThermostatDevice<C>::Output = T
 pub trait tirbase_drivers::thermostat::ModbusClient
 pub fn tirbase_drivers::thermostat::ModbusClient::read_holding_registers(&mut self, u16, u16) -> tirbase_driver_api::driver_trait::DriverResult<alloc::vec::Vec<u16>>
 pub fn tirbase_drivers::thermostat::ModbusClient::read_input_registers(&mut self, u16, u16) -> tirbase_driver_api::driver_trait::DriverResult<alloc::vec::Vec<u16>>
@@ -1946,6 +2286,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::ble::BleError
 pub fn tirbase_drivers::ble::BleError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::ble::BleError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::ble::BleError
+impl<T> typenum::type_operators::Same for tirbase_drivers::ble::BleError
+pub type tirbase_drivers::ble::BleError::Output = T
 pub enum tirbase_drivers::DriverRestartDecision
 pub tirbase_drivers::DriverRestartDecision::EscalateLockdown
 pub tirbase_drivers::DriverRestartDecision::EscalateLockdown::attempts: u32
@@ -1994,6 +2336,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::lifecycle::DriverRestartDeci
 pub fn tirbase_drivers::lifecycle::DriverRestartDecision::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::lifecycle::DriverRestartDecision
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::lifecycle::DriverRestartDecision
+impl<T> typenum::type_operators::Same for tirbase_drivers::lifecycle::DriverRestartDecision
+pub type tirbase_drivers::lifecycle::DriverRestartDecision::Output = T
 pub enum tirbase_drivers::Ds18b20Fault
 pub tirbase_drivers::Ds18b20Fault::BadCrc
 pub tirbase_drivers::Ds18b20Fault::BadCrc::computed: u8
@@ -2060,6 +2404,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::Ds18b20Fault
 pub fn tirbase_drivers::onewire::Ds18b20Fault::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::Ds18b20Fault
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::Ds18b20Fault
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::Ds18b20Fault
+pub type tirbase_drivers::onewire::Ds18b20Fault::Output = T
 pub enum tirbase_drivers::IsolationError
 pub tirbase_drivers::IsolationError::Exec(core::io::error::ErrorKind, alloc::string::String)
 pub tirbase_drivers::IsolationError::InvalidChildConfig(alloc::string::String)
@@ -2114,6 +2460,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::isolation::IsolationError
 pub fn tirbase_drivers::isolation::IsolationError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::isolation::IsolationError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::isolation::IsolationError
+impl<T> typenum::type_operators::Same for tirbase_drivers::isolation::IsolationError
+pub type tirbase_drivers::isolation::IsolationError::Output = T
 pub enum tirbase_drivers::ModbusRtuParity
 pub tirbase_drivers::ModbusRtuParity::Even
 pub tirbase_drivers::ModbusRtuParity::None
@@ -2160,6 +2508,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::modbus::ModbusRtuParity
 pub fn tirbase_drivers::modbus::ModbusRtuParity::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::modbus::ModbusRtuParity
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::modbus::ModbusRtuParity
+impl<T> typenum::type_operators::Same for tirbase_drivers::modbus::ModbusRtuParity
+pub type tirbase_drivers::modbus::ModbusRtuParity::Output = T
 pub enum tirbase_drivers::MqttBridgeError
 pub tirbase_drivers::MqttBridgeError::CredentialsRejected
 pub tirbase_drivers::MqttBridgeError::InvalidConfig(&'static str)
@@ -2212,6 +2562,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttBridgeError
 pub fn tirbase_drivers::mqtt::MqttBridgeError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttBridgeError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttBridgeError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttBridgeError
+pub type tirbase_drivers::mqtt::MqttBridgeError::Output = T
 pub enum tirbase_drivers::MqttError
 pub tirbase_drivers::MqttError::InvalidUri(alloc::string::String)
 pub tirbase_drivers::MqttError::Io(core::io::error::Error)
@@ -2260,6 +2612,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttError
 pub fn tirbase_drivers::mqtt::MqttError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttError
+pub type tirbase_drivers::mqtt::MqttError::Output = T
 pub enum tirbase_drivers::OneWireError
 pub tirbase_drivers::OneWireError::BusContention
 pub tirbase_drivers::OneWireError::ConversionIncomplete
@@ -2314,6 +2668,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::OneWireError
 pub fn tirbase_drivers::onewire::OneWireError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::OneWireError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::OneWireError
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::OneWireError
+pub type tirbase_drivers::onewire::OneWireError::Output = T
 pub enum tirbase_drivers::PayloadError
 pub tirbase_drivers::PayloadError::DuplicateField(alloc::string::String)
 pub tirbase_drivers::PayloadError::Empty
@@ -2375,6 +2731,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::PayloadError
 pub fn tirbase_drivers::mqtt::PayloadError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::PayloadError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::PayloadError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::PayloadError
+pub type tirbase_drivers::mqtt::PayloadError::Output = T
 pub enum tirbase_drivers::ReplayError
 pub tirbase_drivers::ReplayError::DuplicateSequence
 pub tirbase_drivers::ReplayError::DuplicateSequence::device_id: alloc::string::String
@@ -2431,6 +2789,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::ReplayError
 pub fn tirbase_drivers::mqtt::ReplayError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::ReplayError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::ReplayError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::ReplayError
+pub type tirbase_drivers::mqtt::ReplayError::Output = T
 pub struct tirbase_drivers::BleDevice
 pub tirbase_drivers::BleDevice::advertisement: tirbase_driver_api::ble_gatt::BleAdvertisement
 pub tirbase_drivers::BleDevice::id: tirbase_drivers::ble::BleDeviceId
@@ -2474,6 +2834,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::ble::BleDevice
 pub fn tirbase_drivers::ble::BleDevice::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::ble::BleDevice
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::ble::BleDevice
+impl<T> typenum::type_operators::Same for tirbase_drivers::ble::BleDevice
+pub type tirbase_drivers::ble::BleDevice::Output = T
 pub struct tirbase_drivers::BleDeviceId(_)
 impl tirbase_drivers::ble::BleDeviceId
 pub fn tirbase_drivers::ble::BleDeviceId::as_str(&self) -> &str
@@ -2527,6 +2889,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::ble::BleDeviceId
 pub fn tirbase_drivers::ble::BleDeviceId::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::ble::BleDeviceId
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::ble::BleDeviceId
+impl<T> typenum::type_operators::Same for tirbase_drivers::ble::BleDeviceId
+pub type tirbase_drivers::ble::BleDeviceId::Output = T
 pub struct tirbase_drivers::BleScanFilter
 pub tirbase_drivers::BleScanFilter::service: tirbase_driver_api::ble_gatt::BleUuid
 impl core::clone::Clone for tirbase_drivers::ble::BleScanFilter
@@ -2569,6 +2933,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::ble::BleScanFilter
 pub fn tirbase_drivers::ble::BleScanFilter::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::ble::BleScanFilter
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::ble::BleScanFilter
+impl<T> typenum::type_operators::Same for tirbase_drivers::ble::BleScanFilter
+pub type tirbase_drivers::ble::BleScanFilter::Output = T
 pub struct tirbase_drivers::ColdRoomSimDriver
 pub tirbase_drivers::ColdRoomSimDriver::model: tirbase_drivers::cold_room_sim::FirstOrderThermalModel
 pub tirbase_drivers::ColdRoomSimDriver::target_id: tirbase_types::TargetId
@@ -2617,6 +2983,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::cold_room_sim::ColdRoomSimDr
 pub fn tirbase_drivers::cold_room_sim::ColdRoomSimDriver::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::cold_room_sim::ColdRoomSimDriver
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::cold_room_sim::ColdRoomSimDriver
+impl<T> typenum::type_operators::Same for tirbase_drivers::cold_room_sim::ColdRoomSimDriver
+pub type tirbase_drivers::cold_room_sim::ColdRoomSimDriver::Output = T
 pub struct tirbase_drivers::DriverLifecycle
 impl tirbase_drivers::lifecycle::DriverLifecycle
 pub fn tirbase_drivers::lifecycle::DriverLifecycle::consecutive_crashes(&self) -> u32
@@ -2660,6 +3028,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::lifecycle::DriverLifecycle
 pub fn tirbase_drivers::lifecycle::DriverLifecycle::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::lifecycle::DriverLifecycle
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::lifecycle::DriverLifecycle
+impl<T> typenum::type_operators::Same for tirbase_drivers::lifecycle::DriverLifecycle
+pub type tirbase_drivers::lifecycle::DriverLifecycle::Output = T
 pub struct tirbase_drivers::DriverSocketPair
 pub tirbase_drivers::DriverSocketPair::child_fd: i32
 pub tirbase_drivers::DriverSocketPair::parent_fd: i32
@@ -2690,6 +3060,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::isolation::DriverSocketPair
 pub fn tirbase_drivers::isolation::DriverSocketPair::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::isolation::DriverSocketPair
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::isolation::DriverSocketPair
+impl<T> typenum::type_operators::Same for tirbase_drivers::isolation::DriverSocketPair
+pub type tirbase_drivers::isolation::DriverSocketPair::Output = T
 pub struct tirbase_drivers::DriverSpawnPlan
 pub tirbase_drivers::DriverSpawnPlan::child_args: alloc::vec::Vec<alloc::string::String>
 pub tirbase_drivers::DriverSpawnPlan::child_program: std::path::PathBuf
@@ -2734,6 +3106,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::isolation::DriverSpawnPlan
 pub fn tirbase_drivers::isolation::DriverSpawnPlan::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::isolation::DriverSpawnPlan
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::isolation::DriverSpawnPlan
+impl<T> typenum::type_operators::Same for tirbase_drivers::isolation::DriverSpawnPlan
+pub type tirbase_drivers::isolation::DriverSpawnPlan::Output = T
 pub struct tirbase_drivers::Ds18b20Codec
 impl tirbase_drivers::onewire::Ds18b20Codec
 pub fn tirbase_drivers::onewire::Ds18b20Codec::new(tirbase_driver_api::ds18b20::Ds18b20Resolution) -> Self
@@ -2783,6 +3157,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::Ds18b20Codec
 pub fn tirbase_drivers::onewire::Ds18b20Codec::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::Ds18b20Codec
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::Ds18b20Codec
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::Ds18b20Codec
+pub type tirbase_drivers::onewire::Ds18b20Codec::Output = T
 pub struct tirbase_drivers::Ds18b20Health
 pub tirbase_drivers::Ds18b20Health::consecutive_failures: u32
 pub tirbase_drivers::Ds18b20Health::last_fault: core::option::Option<tirbase_drivers::onewire::Ds18b20Fault>
@@ -2832,6 +3208,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::Ds18b20Health
 pub fn tirbase_drivers::onewire::Ds18b20Health::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::Ds18b20Health
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::Ds18b20Health
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::Ds18b20Health
+pub type tirbase_drivers::onewire::Ds18b20Health::Output = T
 pub struct tirbase_drivers::Ds18b20Sensor<B: tirbase_drivers::onewire::Ds18b20Bus>
 impl<B: tirbase_drivers::onewire::Ds18b20Bus> tirbase_drivers::onewire::Ds18b20Sensor<B>
 pub fn tirbase_drivers::onewire::Ds18b20Sensor<B>::bus(&self) -> &B
@@ -2880,6 +3258,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::onewire::Ds18b20Sensor<B>
 pub fn tirbase_drivers::onewire::Ds18b20Sensor<B>::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::onewire::Ds18b20Sensor<B>
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::onewire::Ds18b20Sensor<B>
+impl<T> typenum::type_operators::Same for tirbase_drivers::onewire::Ds18b20Sensor<B>
+pub type tirbase_drivers::onewire::Ds18b20Sensor<B>::Output = T
 pub struct tirbase_drivers::FirstOrderThermalModel
 pub tirbase_drivers::FirstOrderThermalModel::ambient_mdeg_c: i64
 pub tirbase_drivers::FirstOrderThermalModel::compressor_on: bool
@@ -2934,6 +3314,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::cold_room_sim::FirstOrderThe
 pub fn tirbase_drivers::cold_room_sim::FirstOrderThermalModel::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::cold_room_sim::FirstOrderThermalModel
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::cold_room_sim::FirstOrderThermalModel
+impl<T> typenum::type_operators::Same for tirbase_drivers::cold_room_sim::FirstOrderThermalModel
+pub type tirbase_drivers::cold_room_sim::FirstOrderThermalModel::Output = T
 pub struct tirbase_drivers::KernelIsolationCaps
 pub tirbase_drivers::KernelIsolationCaps::kernel_major: u32
 pub tirbase_drivers::KernelIsolationCaps::kernel_minor: u32
@@ -2981,6 +3363,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::isolation::KernelIsolationCa
 pub fn tirbase_drivers::isolation::KernelIsolationCaps::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::isolation::KernelIsolationCaps
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::isolation::KernelIsolationCaps
+impl<T> typenum::type_operators::Same for tirbase_drivers::isolation::KernelIsolationCaps
+pub type tirbase_drivers::isolation::KernelIsolationCaps::Output = T
 pub struct tirbase_drivers::LifecycleConfigError(pub alloc::string::String)
 impl core::clone::Clone for tirbase_drivers::lifecycle::LifecycleConfigError
 pub fn tirbase_drivers::lifecycle::LifecycleConfigError::clone(&self) -> tirbase_drivers::lifecycle::LifecycleConfigError
@@ -3026,6 +3410,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::lifecycle::LifecycleConfigEr
 pub fn tirbase_drivers::lifecycle::LifecycleConfigError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::lifecycle::LifecycleConfigError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::lifecycle::LifecycleConfigError
+impl<T> typenum::type_operators::Same for tirbase_drivers::lifecycle::LifecycleConfigError
+pub type tirbase_drivers::lifecycle::LifecycleConfigError::Output = T
 pub struct tirbase_drivers::ModbusRtuClient<T: alloc::io::read::Read + core::io::write::Write>
 pub tirbase_drivers::ModbusRtuClient::unit_id: u8
 impl<T: alloc::io::read::Read + core::io::write::Write> tirbase_drivers::modbus::ModbusRtuClient<T>
@@ -3064,6 +3450,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::modbus::ModbusRtuClient<T>
 pub fn tirbase_drivers::modbus::ModbusRtuClient<T>::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::modbus::ModbusRtuClient<T>
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::modbus::ModbusRtuClient<T>
+impl<T> typenum::type_operators::Same for tirbase_drivers::modbus::ModbusRtuClient<T>
+pub type tirbase_drivers::modbus::ModbusRtuClient<T>::Output = T
 pub struct tirbase_drivers::ModbusRtuSerialConfig
 pub tirbase_drivers::ModbusRtuSerialConfig::baud_rate: u32
 pub tirbase_drivers::ModbusRtuSerialConfig::data_bits: u8
@@ -3112,6 +3500,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::modbus::ModbusRtuSerialConfi
 pub fn tirbase_drivers::modbus::ModbusRtuSerialConfig::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::modbus::ModbusRtuSerialConfig
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::modbus::ModbusRtuSerialConfig
+impl<T> typenum::type_operators::Same for tirbase_drivers::modbus::ModbusRtuSerialConfig
+pub type tirbase_drivers::modbus::ModbusRtuSerialConfig::Output = T
 pub struct tirbase_drivers::ModbusTcpClient<T: alloc::io::read::Read + core::io::write::Write>
 pub tirbase_drivers::ModbusTcpClient::unit_id: u8
 impl tirbase_drivers::modbus::ModbusTcpClient<std::net::tcp::TcpStream>
@@ -3153,6 +3543,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::modbus::ModbusTcpClient<T>
 pub fn tirbase_drivers::modbus::ModbusTcpClient<T>::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::modbus::ModbusTcpClient<T>
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::modbus::ModbusTcpClient<T>
+impl<T> typenum::type_operators::Same for tirbase_drivers::modbus::ModbusTcpClient<T>
+pub type tirbase_drivers::modbus::ModbusTcpClient<T>::Output = T
 pub struct tirbase_drivers::MqttBridgeClient
 impl tirbase_drivers::mqtt::MqttBridgeClient
 pub fn tirbase_drivers::mqtt::MqttBridgeClient::connect(&tirbase_drivers::mqtt::MqttBridgeConfig, &tirbase_drivers::mqtt::MqttTlsTrust, tirbase_drivers::mqtt::MqttClockFn) -> core::result::Result<Self, tirbase_drivers::mqtt::MqttBridgeError>
@@ -3188,6 +3580,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttBridgeClient
 pub fn tirbase_drivers::mqtt::MqttBridgeClient::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttBridgeClient
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttBridgeClient
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttBridgeClient
+pub type tirbase_drivers::mqtt::MqttBridgeClient::Output = T
 pub struct tirbase_drivers::MqttBridgeConfig
 pub tirbase_drivers::MqttBridgeConfig::client_id: alloc::string::String
 pub tirbase_drivers::MqttBridgeConfig::connect_timeout: core::time::Duration
@@ -3237,6 +3631,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttBridgeConfig
 pub fn tirbase_drivers::mqtt::MqttBridgeConfig::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttBridgeConfig
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttBridgeConfig
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttBridgeConfig
+pub type tirbase_drivers::mqtt::MqttBridgeConfig::Output = T
 pub struct tirbase_drivers::MqttConnectConfig
 pub tirbase_drivers::MqttConnectConfig::client_id: alloc::string::String
 pub tirbase_drivers::MqttConnectConfig::tls_configured: bool
@@ -3282,6 +3678,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttConnectConfig
 pub fn tirbase_drivers::mqtt::MqttConnectConfig::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttConnectConfig
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttConnectConfig
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttConnectConfig
+pub type tirbase_drivers::mqtt::MqttConnectConfig::Output = T
 pub struct tirbase_drivers::MqttDeviceCredentials
 impl tirbase_drivers::mqtt::MqttDeviceCredentials
 pub fn tirbase_drivers::mqtt::MqttDeviceCredentials::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, tirbase_drivers::mqtt::MqttBridgeError>
@@ -3321,6 +3719,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttDeviceCredentials
 pub fn tirbase_drivers::mqtt::MqttDeviceCredentials::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttDeviceCredentials
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttDeviceCredentials
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttDeviceCredentials
+pub type tirbase_drivers::mqtt::MqttDeviceCredentials::Output = T
 pub struct tirbase_drivers::MqttReplayGuard
 impl tirbase_drivers::mqtt::MqttReplayGuard
 pub fn tirbase_drivers::mqtt::MqttReplayGuard::last_sequence(&self, &str) -> core::option::Option<u64>
@@ -3363,6 +3763,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttReplayGuard
 pub fn tirbase_drivers::mqtt::MqttReplayGuard::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttReplayGuard
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttReplayGuard
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttReplayGuard
+pub type tirbase_drivers::mqtt::MqttReplayGuard::Output = T
 pub struct tirbase_drivers::MqttSecurityError
 impl core::clone::Clone for tirbase_drivers::mqtt::MqttSecurityError
 pub fn tirbase_drivers::mqtt::MqttSecurityError::clone(&self) -> tirbase_drivers::mqtt::MqttSecurityError
@@ -3408,6 +3810,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttSecurityError
 pub fn tirbase_drivers::mqtt::MqttSecurityError::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttSecurityError
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttSecurityError
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttSecurityError
+pub type tirbase_drivers::mqtt::MqttSecurityError::Output = T
 pub struct tirbase_drivers::MqttSensorReading
 pub tirbase_drivers::MqttSensorReading::device_id: alloc::string::String
 pub tirbase_drivers::MqttSensorReading::humidity: tirbase_types::fixed_point::FixedPointValue
@@ -3457,6 +3861,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttSensorReading
 pub fn tirbase_drivers::mqtt::MqttSensorReading::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttSensorReading
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttSensorReading
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttSensorReading
+pub type tirbase_drivers::mqtt::MqttSensorReading::Output = T
 pub struct tirbase_drivers::MqttTlsClient
 impl tirbase_drivers::mqtt::MqttTlsClient
 pub fn tirbase_drivers::mqtt::MqttTlsClient::connect_mqtts(&str, &str, alloc::sync::Arc<rustls::client::client_conn::ClientConfig>, core::time::Duration) -> core::result::Result<Self, tirbase_drivers::mqtt::MqttError>
@@ -3491,6 +3897,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttTlsClient
 pub fn tirbase_drivers::mqtt::MqttTlsClient::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttTlsClient
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttTlsClient
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttTlsClient
+pub type tirbase_drivers::mqtt::MqttTlsClient::Output = T
 pub struct tirbase_drivers::MqttTlsTrust
 impl tirbase_drivers::mqtt::MqttTlsTrust
 pub fn tirbase_drivers::mqtt::MqttTlsTrust::client_config(&self) -> core::result::Result<alloc::sync::Arc<rustls::client::client_conn::ClientConfig>, tirbase_drivers::mqtt::MqttError>
@@ -3536,6 +3944,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttTlsTrust
 pub fn tirbase_drivers::mqtt::MqttTlsTrust::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttTlsTrust
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttTlsTrust
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttTlsTrust
+pub type tirbase_drivers::mqtt::MqttTlsTrust::Output = T
 pub struct tirbase_drivers::MqttTopicAllowlist
 impl tirbase_drivers::mqtt::MqttTopicAllowlist
 pub fn tirbase_drivers::mqtt::MqttTopicAllowlist::allows(&self, &str) -> bool
@@ -3582,6 +3992,72 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::MqttTopicAllowlist
 pub fn tirbase_drivers::mqtt::MqttTopicAllowlist::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::MqttTopicAllowlist
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::MqttTopicAllowlist
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::MqttTopicAllowlist
+pub type tirbase_drivers::mqtt::MqttTopicAllowlist::Output = T
+pub struct tirbase_drivers::SunSpecDriver
+pub tirbase_drivers::SunSpecDriver::holding_register: u16
+pub tirbase_drivers::SunSpecDriver::input_register: u16
+pub tirbase_drivers::SunSpecDriver::quantity: u16
+pub tirbase_drivers::SunSpecDriver::scale_exponent: i8
+pub tirbase_drivers::SunSpecDriver::scale_mantissa: i64
+pub tirbase_drivers::SunSpecDriver::unit_id: u8
+pub tirbase_drivers::SunSpecDriver::unit_type_id: tirbase_types::UnitId
+impl tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_models_from_frame(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<alloc::vec::Vec<tirbase_driver_api::sunspec_codec::SunSpecModel>>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_models(&self, &[tirbase_driver_api::sunspec_codec::SunSpecModel]) -> alloc::vec::Vec<u16>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::new() -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_quantity(self, u16) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_registers(self, u16, u16) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_scale(self, i64, i8) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_unit_id(self, u8) -> Self
+pub fn tirbase_drivers::sunspec::SunSpecDriver::with_unit_type(self, tirbase_types::UnitId) -> Self
+impl core::clone::Clone for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::clone(&self) -> tirbase_drivers::sunspec::SunSpecDriver
+impl core::default::Default for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::default() -> Self
+impl core::fmt::Debug for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl tirbase_driver_api::driver_trait::DriverTrait for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::capability_discovery(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DeviceModel>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_health_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::DriverHealth>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_read_back(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::decode_read_response(&self, &[u8]) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_types::fixed_point::FixedPointValue>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_actuation(&self, &tirbase_driver_api::driver_trait::ActuationPermitRef) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_health_check(&self) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::encode_read(&self, &str) -> tirbase_driver_api::driver_trait::DriverResult<tirbase_driver_api::driver_trait::Frame>
+impl core::marker::Freeze for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Send for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Sync for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::Unpin for tirbase_drivers::sunspec::SunSpecDriver
+impl core::marker::UnsafeUnpin for tirbase_drivers::sunspec::SunSpecDriver
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_drivers::sunspec::SunSpecDriver
+impl core::panic::unwind_safe::UnwindSafe for tirbase_drivers::sunspec::SunSpecDriver
+impl<T, U> core::convert::Into<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::From<T>
+pub fn tirbase_drivers::sunspec::SunSpecDriver::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::Into<T>
+pub type tirbase_drivers::sunspec::SunSpecDriver::Error = core::convert::Infallible
+pub fn tirbase_drivers::sunspec::SunSpecDriver::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_drivers::sunspec::SunSpecDriver where U: core::convert::TryFrom<T>
+pub type tirbase_drivers::sunspec::SunSpecDriver::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_drivers::sunspec::SunSpecDriver::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for tirbase_drivers::sunspec::SunSpecDriver where T: core::clone::Clone
+pub type tirbase_drivers::sunspec::SunSpecDriver::Owned = T
+pub fn tirbase_drivers::sunspec::SunSpecDriver::clone_into(&self, &mut T)
+pub fn tirbase_drivers::sunspec::SunSpecDriver::to_owned(&self) -> T
+impl<T> core::any::Any for tirbase_drivers::sunspec::SunSpecDriver where T: 'static + ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_drivers::sunspec::SunSpecDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_drivers::sunspec::SunSpecDriver where T: ?core::marker::Sized
+pub fn tirbase_drivers::sunspec::SunSpecDriver::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for tirbase_drivers::sunspec::SunSpecDriver where T: core::clone::Clone
+pub unsafe fn tirbase_drivers::sunspec::SunSpecDriver::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for tirbase_drivers::sunspec::SunSpecDriver
+pub fn tirbase_drivers::sunspec::SunSpecDriver::from(T) -> T
+impl<T> tracing::instrument::Instrument for tirbase_drivers::sunspec::SunSpecDriver
+impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::sunspec::SunSpecDriver
+impl<T> typenum::type_operators::Same for tirbase_drivers::sunspec::SunSpecDriver
+pub type tirbase_drivers::sunspec::SunSpecDriver::Output = T
 pub struct tirbase_drivers::ThermostatDevice<C: tirbase_drivers::thermostat::ModbusClient>
 impl<C: tirbase_drivers::thermostat::ModbusClient> tirbase_drivers::thermostat::ThermostatDevice<C>
 pub fn tirbase_drivers::thermostat::ThermostatDevice<C>::client(&self) -> &C
@@ -3636,6 +4112,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::thermostat::ThermostatDevice
 pub fn tirbase_drivers::thermostat::ThermostatDevice<C>::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::thermostat::ThermostatDevice<C>
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::thermostat::ThermostatDevice<C>
+impl<T> typenum::type_operators::Same for tirbase_drivers::thermostat::ThermostatDevice<C>
+pub type tirbase_drivers::thermostat::ThermostatDevice<C>::Output = T
 pub struct tirbase_drivers::TlsValidatedEndpoint
 pub tirbase_drivers::TlsValidatedEndpoint::client_id: alloc::string::String
 pub tirbase_drivers::TlsValidatedEndpoint::uri: alloc::string::String
@@ -3678,6 +4156,8 @@ impl<T> core::convert::From<T> for tirbase_drivers::mqtt::TlsValidatedEndpoint
 pub fn tirbase_drivers::mqtt::TlsValidatedEndpoint::from(T) -> T
 impl<T> tracing::instrument::Instrument for tirbase_drivers::mqtt::TlsValidatedEndpoint
 impl<T> tracing::instrument::WithSubscriber for tirbase_drivers::mqtt::TlsValidatedEndpoint
+impl<T> typenum::type_operators::Same for tirbase_drivers::mqtt::TlsValidatedEndpoint
+pub type tirbase_drivers::mqtt::TlsValidatedEndpoint::Output = T
 pub const tirbase_drivers::DEGRADED_ISOLATION_OPT_IN_FLAG: &str
 pub const tirbase_drivers::DRIVER_RESTART_INITIAL: core::time::Duration
 pub const tirbase_drivers::DRIVER_RESTART_MAX: core::time::Duration
@@ -3728,4 +4208,6 @@ pub fn tirbase_drivers::scm_rights_device_fd_plan(i32) -> core::result::Result<i
 pub fn tirbase_drivers::send_fd_via_scm_rights(i32, i32) -> core::result::Result<(), tirbase_drivers::isolation::IsolationError>
 pub fn tirbase_drivers::verify_peercred(i32, core::option::Option<u32>) -> core::result::Result<(u32, i32), tirbase_drivers::isolation::IsolationError>
 pub type tirbase_drivers::MqttClockFn = alloc::sync::Arc<(dyn core::ops::function::Fn() -> u64 + core::marker::Send + core::marker::Sync)>
+pub type tirbase_drivers::SunSpec = tirbase_drivers::sunspec::SunSpecDriver
+pub type tirbase_drivers::SunSpecCodec = tirbase_drivers::sunspec::SunSpecDriver
 pub type tirbase_drivers::TlsTcpStream = rustls::stream::StreamOwned<rustls::client::client_conn::connection::ClientConnection, std::net::tcp::TcpStream>

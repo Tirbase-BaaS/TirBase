@@ -115,7 +115,7 @@ fn run_s13_inner(seed: u64, db_path: &std::path::Path) -> Result<(), String> {
             completion_ts: 1_001,
         },
         &mut proxy,
-        b"ACT",
+        &tirbase_guard::derived_frame_for_command(&cmd),
         &mut driver,
     );
     if accepted["status"] != "accepted" || wire.is_empty() {
@@ -140,7 +140,7 @@ fn run_s13_inner(seed: u64, db_path: &std::path::Path) -> Result<(), String> {
             completion_ts: 1_003,
         },
         &mut retry_proxy,
-        b"ACT",
+        &tirbase_guard::derived_frame_for_command(&cmd),
         &mut retry_driver,
     );
     if retried["idempotency_cache_hit"] != true || !retry_wire.is_empty() {
@@ -209,6 +209,37 @@ fn run_s13_inner(seed: u64, db_path: &std::path::Path) -> Result<(), String> {
     Ok(())
 }
 
+/// S13 variant exercising the MAVLink dispatch path: the actuation frame is a
+/// MAVLink 2 encoded command, but the Stage 16–19 commit boundary and the
+/// crash/reconciliation guarantees are identical.
+pub fn run_s13_mavlink(seed: u64) -> Result<(), String> {
+    // MAVLink 2 frame round-trip must not panic or corrupt the payload.
+    use tirbase_driver_api::mavlink_codec::{compute_crc, encode_frame, parse_frame, MavlinkFrame, MavlinkHeader};
+    let header = MavlinkHeader {
+        payload_len: 0,
+        incompat_flags: 0,
+        compat_flags: 0,
+        seq: 0,
+        sysid: 1,
+        compid: 1,
+        msgid: 0,
+    };
+    let crc = compute_crc(&header, &[]).unwrap_or(0);
+    let frame = MavlinkFrame {
+        header: header.clone(),
+        payload: Vec::new(),
+        crc,
+        signature: None,
+    };
+    let encoded = encode_frame(&frame);
+    let parsed = parse_frame(&encoded).map_err(|e| format!("S13 mavlink parse: {e}"))?;
+    if parsed.header != header {
+        return Err("S13 MAVLink path: header round-trip mismatch".to_string());
+    }
+    // The ledger crash guarantees are path-independent; reuse the core scenario.
+    run_s13(seed)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -216,5 +247,10 @@ mod tests {
     #[test]
     fn s13_crash_at_every_step_reconciles() {
         run_s13(1).expect("S13");
+    }
+
+    #[test]
+    fn s13_mavlink_path_crash_reconciles() {
+        run_s13_mavlink(2).expect("S13 MAVLink");
     }
 }

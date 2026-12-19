@@ -106,11 +106,41 @@ fn main() -> Result<()> {
             })?;
         }
         "verify-log" | "tirbase-verify-log" => {
-            let report = cmd::verify_log::run(&cmd::verify_log::VerifyLogArgs {
-                db_path: req(&flags, "db-path")?.into(),
+            if let Some(p) = one(&flags, "export")
+                .or_else(|| one(&flags, "input"))
+                .or_else(|| one(&flags, "file"))
+            {
+                let report = cmd::verify_exported_log::run(&cmd::verify_exported_log::VerifyExportedLogArgs {
+                    input: Some(p.into()),
+                    path: None,
+                    file: None,
+                    json: flags.contains_key("json") || one(&flags, "json").as_deref() == Some("true"),
+                })?;
+                let ok = cmd::verify_exported_log::print_report(&report, flags.contains_key("json"))?;
+                if !ok {
+                    std::process::exit(1);
+                }
+            } else {
+                let report = cmd::verify_log::run(&cmd::verify_log::VerifyLogArgs {
+                    db_path: req(&flags, "db-path")?.into(),
+                    json: flags.contains_key("json") || one(&flags, "json").as_deref() == Some("true"),
+                })?;
+                let ok = cmd::verify_log::print_report(&report, flags.contains_key("json"))?;
+                if !ok {
+                    std::process::exit(1);
+                }
+            }
+        }
+        "verify-exported-log" => {
+            let report = cmd::verify_exported_log::run(&cmd::verify_exported_log::VerifyExportedLogArgs {
+                input: one(&flags, "input").map(Into::into)
+                    .or_else(|| one(&flags, "file").map(Into::into))
+                    .or_else(|| one(&flags, "path").map(Into::into)),
+                path: None,
+                file: None,
                 json: flags.contains_key("json") || one(&flags, "json").as_deref() == Some("true"),
             })?;
-            let ok = cmd::verify_log::print_report(&report, flags.contains_key("json"))?;
+            let ok = cmd::verify_exported_log::print_report(&report, flags.contains_key("json"))?;
             if !ok {
                 std::process::exit(1);
             }

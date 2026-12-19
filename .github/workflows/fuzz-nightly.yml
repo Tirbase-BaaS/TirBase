@@ -37,6 +37,7 @@ jobs:
           cargo fuzz run modbus_frame -- -max_total_time=120 -runs=0
           cargo fuzz run mqtt_frame -- -max_total_time=120 -runs=0
           cargo fuzz run register_map_parse -- -max_total_time=120 -runs=0
+          cargo fuzz run mavlink_frame -- -max_total_time=120 -runs=0
       - name: Run tirbase-guard fuzz targets (extended)
         working-directory: tirbase-guard/fuzz
         run: |

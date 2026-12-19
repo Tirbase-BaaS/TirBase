@@ -579,6 +579,7 @@ pub type tirbase_sim::drivers::modbus_server::RegisterBank::Output = T
 impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::modbus_server::RegisterBank where T: ?core::marker::Sized
 impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::modbus_server::RegisterBank where V: ppv_lite86::types::MultiLane<T>
 pub fn tirbase_sim::drivers::modbus_server::RegisterBank::vzip(self) -> V
+pub fn tirbase_sim::drivers::modbus_server::process_pdu(&[u8], &alloc::sync::Arc<std::sync::poison::mutex::Mutex<tirbase_sim::drivers::modbus_server::RegisterBank>>) -> alloc::vec::Vec<u8>
 pub mod tirbase_sim::drivers::onewire
 pub struct tirbase_sim::drivers::onewire::SimOneWireBus
 impl tirbase_sim::drivers::onewire::SimOneWireBus
@@ -1039,6 +1040,180 @@ pub type tirbase_sim::drivers::simulators::SimulatorDescriptor::Output = T
 impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::simulators::SimulatorDescriptor where T: ?core::marker::Sized
 impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::simulators::SimulatorDescriptor where V: ppv_lite86::types::MultiLane<T>
 pub fn tirbase_sim::drivers::simulators::SimulatorDescriptor::vzip(self) -> V
+pub mod tirbase_sim::drivers::sunspec_server
+pub struct tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub tirbase_sim::drivers::sunspec_server::SunSpecFaults::delay_ms: u64
+pub tirbase_sim::drivers::sunspec_server::SunSpecFaults::drop_responses: bool
+pub tirbase_sim::drivers::sunspec_server::SunSpecFaults::duplicate_responses: bool
+pub tirbase_sim::drivers::sunspec_server::SunSpecFaults::reorder: bool
+pub tirbase_sim::drivers::sunspec_server::SunSpecFaults::wrong_confirmation: bool
+impl core::clone::Clone for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::clone(&self) -> tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::default::Default for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::default() -> tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::fmt::Debug for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Freeze for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::marker::Send for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::marker::Sync for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::marker::Unpin for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::marker::UnsafeUnpin for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::panic::unwind_safe::UnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl<A, B, T> hyper_util::server::conn::auto::HttpServerConnExec<A, B> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where B: http_body::Body
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<T, U> core::convert::Into<U> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where U: core::convert::From<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where U: core::convert::Into<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecFaults::Error = core::convert::Infallible
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where U: core::convert::TryFrom<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecFaults::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::clone::Clone
+pub type tirbase_sim::drivers::sunspec_server::SunSpecFaults::Owned = T
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::clone_into(&self, &mut T)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::to_owned(&self) -> T
+impl<T> axum_core::extract::from_ref::FromRef<T> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::clone::Clone
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::from_ref(&T) -> T
+impl<T> core::any::Any for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: 'static + ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::clone::Clone
+pub unsafe fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::from(T) -> T
+impl<T> downcast_rs::Downcast for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::any::Any
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::as_any(&self) -> &(dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::as_any_mut(&mut self) -> &mut (dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::into_any(alloc::boxed::Box<T>) -> alloc::boxed::Box<dyn core::any::Any>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::into_any_rc(alloc::rc::Rc<T>) -> alloc::rc::Rc<dyn core::any::Any>
+impl<T> downcast_rs::DowncastSync for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::any::Any + core::marker::Send + core::marker::Sync
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::into_any_arc(alloc::sync::Arc<T>) -> alloc::sync::Arc<(dyn core::any::Any + core::marker::Send + core::marker::Sync)>
+impl<T> either::into_either::IntoEither for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl<T> objc2::rc::autorelease::AutoreleaseSafe for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+impl<T> tower_http::follow_redirect::policy::PolicyExt for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl<T> tracing::instrument::WithSubscriber for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl<T> typenum::type_operators::Same for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub type tirbase_sim::drivers::sunspec_server::SunSpecFaults::Output = T
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where V: ppv_lite86::types::MultiLane<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::vzip(self) -> V
+pub struct tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::spawn() -> core::io::error::Result<tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::spawn_with_bank(tirbase_sim::drivers::modbus_server::RegisterBank) -> core::io::error::Result<tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle>
+impl core::marker::Freeze for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::marker::Send for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::marker::Sync for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::marker::Unpin for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::marker::UnsafeUnpin for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::panic::unwind_safe::UnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl<A, B, T> hyper_util::server::conn::auto::HttpServerConnExec<A, B> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where B: http_body::Body
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<T, U> core::convert::Into<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where U: core::convert::From<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where U: core::convert::Into<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServer::Error = core::convert::Infallible
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where U: core::convert::TryFrom<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServer::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> core::any::Any for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: 'static + ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::borrow_mut(&mut self) -> &mut T
+impl<T> core::convert::From<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::from(T) -> T
+impl<T> downcast_rs::Downcast for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: core::any::Any
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::as_any(&self) -> &(dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::as_any_mut(&mut self) -> &mut (dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::into_any(alloc::boxed::Box<T>) -> alloc::boxed::Box<dyn core::any::Any>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::into_any_rc(alloc::rc::Rc<T>) -> alloc::rc::Rc<dyn core::any::Any>
+impl<T> downcast_rs::DowncastSync for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: core::any::Any + core::marker::Send + core::marker::Sync
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::into_any_arc(alloc::sync::Arc<T>) -> alloc::sync::Arc<(dyn core::any::Any + core::marker::Send + core::marker::Sync)>
+impl<T> either::into_either::IntoEither for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl<T> objc2::rc::autorelease::AutoreleaseSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+impl<T> tower_http::follow_redirect::policy::PolicyExt for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl<T> tracing::instrument::WithSubscriber for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl<T> typenum::type_operators::Same for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServer::Output = T
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where V: ppv_lite86::types::MultiLane<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::vzip(self) -> V
+pub struct tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::addr(&self) -> core::net::socket_addr::SocketAddr
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::bank(&self) -> alloc::sync::Arc<std::sync::poison::mutex::Mutex<tirbase_sim::drivers::modbus_server::RegisterBank>>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::faults(&self) -> alloc::sync::Arc<std::sync::poison::mutex::Mutex<tirbase_sim::drivers::sunspec_server::SunSpecFaults>>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::set_faults(&self, tirbase_sim::drivers::sunspec_server::SunSpecFaults)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::stop(&self)
+impl core::ops::drop::Drop for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::drop(&mut self)
+impl core::marker::Freeze for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::marker::Send for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::marker::Sync for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::marker::Unpin for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::marker::UnsafeUnpin for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::panic::unwind_safe::UnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl<A, B, T> hyper_util::server::conn::auto::HttpServerConnExec<A, B> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where B: http_body::Body
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<T, U> core::convert::Into<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where U: core::convert::From<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where U: core::convert::Into<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::Error = core::convert::Infallible
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where U: core::convert::TryFrom<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> core::any::Any for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: 'static + ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::borrow_mut(&mut self) -> &mut T
+impl<T> core::convert::From<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::from(T) -> T
+impl<T> downcast_rs::Downcast for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: core::any::Any
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::as_any(&self) -> &(dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::as_any_mut(&mut self) -> &mut (dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::into_any(alloc::boxed::Box<T>) -> alloc::boxed::Box<dyn core::any::Any>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::into_any_rc(alloc::rc::Rc<T>) -> alloc::rc::Rc<dyn core::any::Any>
+impl<T> downcast_rs::DowncastSync for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: core::any::Any + core::marker::Send + core::marker::Sync
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::into_any_arc(alloc::sync::Arc<T>) -> alloc::sync::Arc<(dyn core::any::Any + core::marker::Send + core::marker::Sync)>
+impl<T> either::into_either::IntoEither for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl<T> objc2::rc::autorelease::AutoreleaseSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+impl<T> tower_http::follow_redirect::policy::PolicyExt for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl<T> tracing::instrument::WithSubscriber for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl<T> typenum::type_operators::Same for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::Output = T
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where V: ppv_lite86::types::MultiLane<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::vzip(self) -> V
+pub fn tirbase_sim::drivers::sunspec_server::sunspec_register_bank() -> tirbase_sim::drivers::modbus_server::RegisterBank
+pub type tirbase_sim::drivers::sunspec_server::SunSpecDeviceSimulator = tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSim = tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimDevice = tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimHandle = tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
 pub enum tirbase_sim::drivers::GateState
 pub tirbase_sim::drivers::GateState::ClosedLocked
 pub tirbase_sim::drivers::GateState::Closing
@@ -2013,6 +2188,176 @@ pub type tirbase_sim::drivers::simulators::SimulatorDescriptor::Output = T
 impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::simulators::SimulatorDescriptor where T: ?core::marker::Sized
 impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::simulators::SimulatorDescriptor where V: ppv_lite86::types::MultiLane<T>
 pub fn tirbase_sim::drivers::simulators::SimulatorDescriptor::vzip(self) -> V
+pub struct tirbase_sim::drivers::SunSpecFaults
+pub tirbase_sim::drivers::SunSpecFaults::delay_ms: u64
+pub tirbase_sim::drivers::SunSpecFaults::drop_responses: bool
+pub tirbase_sim::drivers::SunSpecFaults::duplicate_responses: bool
+pub tirbase_sim::drivers::SunSpecFaults::reorder: bool
+pub tirbase_sim::drivers::SunSpecFaults::wrong_confirmation: bool
+impl core::clone::Clone for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::clone(&self) -> tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::default::Default for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::default() -> tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::fmt::Debug for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Freeze for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::marker::Send for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::marker::Sync for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::marker::Unpin for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::marker::UnsafeUnpin for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl core::panic::unwind_safe::UnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl<A, B, T> hyper_util::server::conn::auto::HttpServerConnExec<A, B> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where B: http_body::Body
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<T, U> core::convert::Into<U> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where U: core::convert::From<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where U: core::convert::Into<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecFaults::Error = core::convert::Infallible
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where U: core::convert::TryFrom<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecFaults::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::clone::Clone
+pub type tirbase_sim::drivers::sunspec_server::SunSpecFaults::Owned = T
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::clone_into(&self, &mut T)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::to_owned(&self) -> T
+impl<T> axum_core::extract::from_ref::FromRef<T> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::clone::Clone
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::from_ref(&T) -> T
+impl<T> core::any::Any for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: 'static + ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::clone::Clone
+pub unsafe fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::from(T) -> T
+impl<T> downcast_rs::Downcast for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::any::Any
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::as_any(&self) -> &(dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::as_any_mut(&mut self) -> &mut (dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::into_any(alloc::boxed::Box<T>) -> alloc::boxed::Box<dyn core::any::Any>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::into_any_rc(alloc::rc::Rc<T>) -> alloc::rc::Rc<dyn core::any::Any>
+impl<T> downcast_rs::DowncastSync for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: core::any::Any + core::marker::Send + core::marker::Sync
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::into_any_arc(alloc::sync::Arc<T>) -> alloc::sync::Arc<(dyn core::any::Any + core::marker::Send + core::marker::Sync)>
+impl<T> either::into_either::IntoEither for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl<T> objc2::rc::autorelease::AutoreleaseSafe for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+impl<T> tower_http::follow_redirect::policy::PolicyExt for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl<T> tracing::instrument::WithSubscriber for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+impl<T> typenum::type_operators::Same for tirbase_sim::drivers::sunspec_server::SunSpecFaults
+pub type tirbase_sim::drivers::sunspec_server::SunSpecFaults::Output = T
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where T: ?core::marker::Sized
+impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::sunspec_server::SunSpecFaults where V: ppv_lite86::types::MultiLane<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecFaults::vzip(self) -> V
+pub struct tirbase_sim::drivers::SunSpecSimServer
+impl tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::spawn() -> core::io::error::Result<tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::spawn_with_bank(tirbase_sim::drivers::modbus_server::RegisterBank) -> core::io::error::Result<tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle>
+impl core::marker::Freeze for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::marker::Send for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::marker::Sync for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::marker::Unpin for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::marker::UnsafeUnpin for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl core::panic::unwind_safe::UnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl<A, B, T> hyper_util::server::conn::auto::HttpServerConnExec<A, B> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where B: http_body::Body
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<T, U> core::convert::Into<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where U: core::convert::From<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where U: core::convert::Into<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServer::Error = core::convert::Infallible
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where U: core::convert::TryFrom<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServer::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> core::any::Any for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: 'static + ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::borrow_mut(&mut self) -> &mut T
+impl<T> core::convert::From<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::from(T) -> T
+impl<T> downcast_rs::Downcast for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: core::any::Any
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::as_any(&self) -> &(dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::as_any_mut(&mut self) -> &mut (dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::into_any(alloc::boxed::Box<T>) -> alloc::boxed::Box<dyn core::any::Any>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::into_any_rc(alloc::rc::Rc<T>) -> alloc::rc::Rc<dyn core::any::Any>
+impl<T> downcast_rs::DowncastSync for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: core::any::Any + core::marker::Send + core::marker::Sync
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::into_any_arc(alloc::sync::Arc<T>) -> alloc::sync::Arc<(dyn core::any::Any + core::marker::Send + core::marker::Sync)>
+impl<T> either::into_either::IntoEither for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl<T> objc2::rc::autorelease::AutoreleaseSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+impl<T> tower_http::follow_redirect::policy::PolicyExt for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl<T> tracing::instrument::WithSubscriber for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+impl<T> typenum::type_operators::Same for tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServer::Output = T
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where T: ?core::marker::Sized
+impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::sunspec_server::SunSpecSimServer where V: ppv_lite86::types::MultiLane<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServer::vzip(self) -> V
+pub struct tirbase_sim::drivers::SunSpecSimServerHandle
+impl tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::addr(&self) -> core::net::socket_addr::SocketAddr
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::bank(&self) -> alloc::sync::Arc<std::sync::poison::mutex::Mutex<tirbase_sim::drivers::modbus_server::RegisterBank>>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::faults(&self) -> alloc::sync::Arc<std::sync::poison::mutex::Mutex<tirbase_sim::drivers::sunspec_server::SunSpecFaults>>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::set_faults(&self, tirbase_sim::drivers::sunspec_server::SunSpecFaults)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::stop(&self)
+impl core::ops::drop::Drop for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::drop(&mut self)
+impl core::marker::Freeze for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::marker::Send for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::marker::Sync for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::marker::Unpin for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::marker::UnsafeUnpin for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl core::panic::unwind_safe::UnwindSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl<A, B, T> hyper_util::server::conn::auto::HttpServerConnExec<A, B> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where B: http_body::Body
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<T, U> core::convert::Into<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where U: core::convert::From<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where U: core::convert::Into<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::Error = core::convert::Infallible
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where U: core::convert::TryFrom<T>
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> core::any::Any for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: 'static + ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::borrow_mut(&mut self) -> &mut T
+impl<T> core::convert::From<T> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::from(T) -> T
+impl<T> downcast_rs::Downcast for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: core::any::Any
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::as_any(&self) -> &(dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::as_any_mut(&mut self) -> &mut (dyn core::any::Any + 'static)
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::into_any(alloc::boxed::Box<T>) -> alloc::boxed::Box<dyn core::any::Any>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::into_any_rc(alloc::rc::Rc<T>) -> alloc::rc::Rc<dyn core::any::Any>
+impl<T> downcast_rs::DowncastSync for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: core::any::Any + core::marker::Send + core::marker::Sync
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::into_any_arc(alloc::sync::Arc<T>) -> alloc::sync::Arc<(dyn core::any::Any + core::marker::Send + core::marker::Sync)>
+impl<T> either::into_either::IntoEither for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl<T> objc2::rc::autorelease::AutoreleaseSafe for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+impl<T> tower_http::follow_redirect::policy::PolicyExt for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl<T> tracing::instrument::WithSubscriber for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+impl<T> typenum::type_operators::Same for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
+pub type tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::Output = T
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where T: ?core::marker::Sized
+impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle where V: ppv_lite86::types::MultiLane<T>
+pub fn tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle::vzip(self) -> V
+pub type tirbase_sim::drivers::SunSpecSim = tirbase_sim::drivers::sunspec_server::SunSpecSimServer
+pub type tirbase_sim::drivers::SunSpecSimDevice = tirbase_sim::drivers::sunspec_server::SunSpecSimServerHandle
 pub mod tirbase_sim::hil
 pub enum tirbase_sim::hil::CaseKind
 pub tirbase_sim::hil::CaseKind::Accuracy
@@ -2093,6 +2438,84 @@ pub type tirbase_sim::hil::CaseKind::Output = T
 impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::hil::CaseKind where T: ?core::marker::Sized
 impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::hil::CaseKind where V: ppv_lite86::types::MultiLane<T>
 pub fn tirbase_sim::hil::CaseKind::vzip(self) -> V
+pub enum tirbase_sim::hil::RunTarget
+pub tirbase_sim::hil::RunTarget::RealDevice
+pub tirbase_sim::hil::RunTarget::Simulator
+impl tirbase_sim::hil::RunTarget
+pub fn tirbase_sim::hil::RunTarget::name(self) -> &'static str
+impl core::clone::Clone for tirbase_sim::hil::RunTarget
+pub fn tirbase_sim::hil::RunTarget::clone(&self) -> tirbase_sim::hil::RunTarget
+impl core::cmp::Eq for tirbase_sim::hil::RunTarget
+impl core::cmp::PartialEq for tirbase_sim::hil::RunTarget
+pub fn tirbase_sim::hil::RunTarget::eq(&self, &tirbase_sim::hil::RunTarget) -> bool
+impl core::fmt::Debug for tirbase_sim::hil::RunTarget
+pub fn tirbase_sim::hil::RunTarget::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for tirbase_sim::hil::RunTarget
+impl core::marker::StructuralPartialEq for tirbase_sim::hil::RunTarget
+impl serde_core::ser::Serialize for tirbase_sim::hil::RunTarget
+pub fn tirbase_sim::hil::RunTarget::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for tirbase_sim::hil::RunTarget
+pub fn tirbase_sim::hil::RunTarget::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Freeze for tirbase_sim::hil::RunTarget
+impl core::marker::Send for tirbase_sim::hil::RunTarget
+impl core::marker::Sync for tirbase_sim::hil::RunTarget
+impl core::marker::Unpin for tirbase_sim::hil::RunTarget
+impl core::marker::UnsafeUnpin for tirbase_sim::hil::RunTarget
+impl core::panic::unwind_safe::RefUnwindSafe for tirbase_sim::hil::RunTarget
+impl core::panic::unwind_safe::UnwindSafe for tirbase_sim::hil::RunTarget
+impl<A, B, T> hyper_util::server::conn::auto::HttpServerConnExec<A, B> for tirbase_sim::hil::RunTarget where B: http_body::Body
+impl<Q, K> equivalent::Equivalent<K> for tirbase_sim::hil::RunTarget where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+pub fn tirbase_sim::hil::RunTarget::equivalent(&self, &K) -> bool
+impl<Q, K> hashbrown::Equivalent<K> for tirbase_sim::hil::RunTarget where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for tirbase_sim::hil::RunTarget where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+pub fn tirbase_sim::hil::RunTarget::equivalent(&self, &K) -> bool
+pub fn tirbase_sim::hil::RunTarget::equivalent(&self, &K) -> bool
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for tirbase_sim::hil::RunTarget where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for tirbase_sim::hil::RunTarget where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<T, U> core::convert::Into<U> for tirbase_sim::hil::RunTarget where U: core::convert::From<T>
+pub fn tirbase_sim::hil::RunTarget::into(self) -> U
+impl<T, U> core::convert::TryFrom<U> for tirbase_sim::hil::RunTarget where U: core::convert::Into<T>
+pub type tirbase_sim::hil::RunTarget::Error = core::convert::Infallible
+pub fn tirbase_sim::hil::RunTarget::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+impl<T, U> core::convert::TryInto<U> for tirbase_sim::hil::RunTarget where U: core::convert::TryFrom<T>
+pub type tirbase_sim::hil::RunTarget::Error = <U as core::convert::TryFrom<T>>::Error
+pub fn tirbase_sim::hil::RunTarget::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+impl<T> alloc::borrow::ToOwned for tirbase_sim::hil::RunTarget where T: core::clone::Clone
+pub type tirbase_sim::hil::RunTarget::Owned = T
+pub fn tirbase_sim::hil::RunTarget::clone_into(&self, &mut T)
+pub fn tirbase_sim::hil::RunTarget::to_owned(&self) -> T
+impl<T> axum_core::extract::from_ref::FromRef<T> for tirbase_sim::hil::RunTarget where T: core::clone::Clone
+pub fn tirbase_sim::hil::RunTarget::from_ref(&T) -> T
+impl<T> core::any::Any for tirbase_sim::hil::RunTarget where T: 'static + ?core::marker::Sized
+pub fn tirbase_sim::hil::RunTarget::type_id(&self) -> core::any::TypeId
+impl<T> core::borrow::Borrow<T> for tirbase_sim::hil::RunTarget where T: ?core::marker::Sized
+pub fn tirbase_sim::hil::RunTarget::borrow(&self) -> &T
+impl<T> core::borrow::BorrowMut<T> for tirbase_sim::hil::RunTarget where T: ?core::marker::Sized
+pub fn tirbase_sim::hil::RunTarget::borrow_mut(&mut self) -> &mut T
+impl<T> core::clone::CloneToUninit for tirbase_sim::hil::RunTarget where T: core::clone::Clone
+pub unsafe fn tirbase_sim::hil::RunTarget::clone_to_uninit(&self, *mut u8)
+impl<T> core::convert::From<T> for tirbase_sim::hil::RunTarget
+pub fn tirbase_sim::hil::RunTarget::from(T) -> T
+impl<T> downcast_rs::Downcast for tirbase_sim::hil::RunTarget where T: core::any::Any
+pub fn tirbase_sim::hil::RunTarget::as_any(&self) -> &(dyn core::any::Any + 'static)
+pub fn tirbase_sim::hil::RunTarget::as_any_mut(&mut self) -> &mut (dyn core::any::Any + 'static)
+pub fn tirbase_sim::hil::RunTarget::into_any(alloc::boxed::Box<T>) -> alloc::boxed::Box<dyn core::any::Any>
+pub fn tirbase_sim::hil::RunTarget::into_any_rc(alloc::rc::Rc<T>) -> alloc::rc::Rc<dyn core::any::Any>
+impl<T> downcast_rs::DowncastSync for tirbase_sim::hil::RunTarget where T: core::any::Any + core::marker::Send + core::marker::Sync
+pub fn tirbase_sim::hil::RunTarget::into_any_arc(alloc::sync::Arc<T>) -> alloc::sync::Arc<(dyn core::any::Any + core::marker::Send + core::marker::Sync)>
+impl<T> either::into_either::IntoEither for tirbase_sim::hil::RunTarget
+impl<T> objc2::rc::autorelease::AutoreleaseSafe for tirbase_sim::hil::RunTarget where T: ?core::marker::Sized
+impl<T> serde_core::de::DeserializeOwned for tirbase_sim::hil::RunTarget where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> tower_http::follow_redirect::policy::PolicyExt for tirbase_sim::hil::RunTarget where T: ?core::marker::Sized
+pub fn tirbase_sim::hil::RunTarget::and<P, B, E>(self, P) -> tower_http::follow_redirect::policy::and::And<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+pub fn tirbase_sim::hil::RunTarget::or<P, B, E>(self, P) -> tower_http::follow_redirect::policy::or::Or<T, P> where T: core::marker::Sized + tower_http::follow_redirect::policy::Policy<B, E>, P: tower_http::follow_redirect::policy::Policy<B, E>
+impl<T> tracing::instrument::Instrument for tirbase_sim::hil::RunTarget
+impl<T> tracing::instrument::WithSubscriber for tirbase_sim::hil::RunTarget
+impl<T> typenum::type_operators::Same for tirbase_sim::hil::RunTarget
+pub type tirbase_sim::hil::RunTarget::Output = T
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for tirbase_sim::hil::RunTarget where T: ?core::marker::Sized
+impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::hil::RunTarget where V: ppv_lite86::types::MultiLane<T>
+pub fn tirbase_sim::hil::RunTarget::vzip(self) -> V
 pub enum tirbase_sim::hil::Transport
 pub tirbase_sim::hil::Transport::Bacnet
 pub tirbase_sim::hil::Transport::Ble
@@ -2184,10 +2607,13 @@ pub fn tirbase_sim::hil::Transport::vzip(self) -> V
 pub struct tirbase_sim::hil::CampaignReport
 pub tirbase_sim::hil::CampaignReport::cases: alloc::vec::Vec<tirbase_sim::hil::CaseOutcome>
 pub tirbase_sim::hil::CampaignReport::digest: alloc::string::String
+pub tirbase_sim::hil::CampaignReport::endpoint: core::option::Option<alloc::string::String>
+pub tirbase_sim::hil::CampaignReport::mode: alloc::string::String
 pub tirbase_sim::hil::CampaignReport::passed: bool
 pub tirbase_sim::hil::CampaignReport::schema: alloc::string::String
 pub tirbase_sim::hil::CampaignReport::seed: u64
 pub tirbase_sim::hil::CampaignReport::stability_cycles: u32
+pub tirbase_sim::hil::CampaignReport::target: tirbase_sim::hil::RunTarget
 impl tirbase_sim::hil::CampaignReport
 pub fn tirbase_sim::hil::CampaignReport::to_json(&self) -> alloc::string::String
 pub fn tirbase_sim::hil::CampaignReport::to_markdown(&self) -> alloc::string::String
@@ -2550,6 +2976,7 @@ impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusi
 impl<V, T> ppv_lite86::types::VZip<V> for tirbase_sim::hil::ReferencePoint where V: ppv_lite86::types::MultiLane<T>
 pub fn tirbase_sim::hil::ReferencePoint::vzip(self) -> V
 pub fn tirbase_sim::hil::run_campaign(u64) -> tirbase_sim::hil::CampaignReport
+pub fn tirbase_sim::hil::run_campaign_with_target(u64, tirbase_sim::hil::RunTarget, core::option::Option<alloc::string::String>) -> tirbase_sim::hil::CampaignReport
 pub fn tirbase_sim::hil::verify_recovery(&std::path::Path) -> core::result::Result<tirbase_sim::hil::RecoveryCheck, alloc::string::String>
 pub mod tirbase_sim::invariants
 pub enum tirbase_sim::invariants::InvariantId
@@ -4588,6 +5015,7 @@ pub mod tirbase_sim::scenarios::s12_partition_rejoin
 pub fn tirbase_sim::scenarios::s12_partition_rejoin::run_s12(u64) -> core::result::Result<(), alloc::string::String>
 pub mod tirbase_sim::scenarios::s13_crash_every_step
 pub fn tirbase_sim::scenarios::s13_crash_every_step::run_s13(u64) -> core::result::Result<(), alloc::string::String>
+pub fn tirbase_sim::scenarios::s13_crash_every_step::run_s13_mavlink(u64) -> core::result::Result<(), alloc::string::String>
 pub mod tirbase_sim::scenarios::s14_log_flooding
 pub const tirbase_sim::scenarios::s14_log_flooding::S14_SEED: u64
 pub fn tirbase_sim::scenarios::s14_log_flooding::run_s14(u64) -> core::result::Result<(), alloc::string::String>
@@ -4628,6 +5056,8 @@ pub mod tirbase_sim::scenarios::s34_partial_sig
 pub fn tirbase_sim::scenarios::s34_partial_sig::run_s34(u64) -> core::result::Result<(), alloc::string::String>
 pub mod tirbase_sim::scenarios::s35_fd_leakage
 pub fn tirbase_sim::scenarios::s35_fd_leakage::run_s35(u64) -> core::result::Result<(), alloc::string::String>
+pub mod tirbase_sim::scenarios::s36_partitioned_revocation
+pub fn tirbase_sim::scenarios::s36_partitioned_revocation::run_s36(u64) -> core::result::Result<(), alloc::string::String>
 pub mod tirbase_sim::scenarios::s36_postcondition_failure
 pub fn tirbase_sim::scenarios::s36_postcondition_failure::scenario_s36_postcondition_failure_preserves_pre_execution_state()
 pub fn tirbase_sim::scenarios::s36_postcondition_failure::scenario_s36_postcondition_pass_produces_shadow_projections()

@@ -38,6 +38,7 @@ pub mod s32_challenge_nonce_flood;
 pub mod s33_pending_queue_bomb;
 pub mod s34_partial_sig;
 pub mod s35_fd_leakage;
+pub mod s36_partitioned_revocation;
 pub mod s36_postcondition_failure;
 pub mod s4_clock_poisoning;
 pub mod s5_s15_crdt_caps;
@@ -197,6 +198,10 @@ fn s35(seed: u64) -> Result<(), String> {
     s35_fd_leakage::run_s35(seed)
 }
 
+fn s36(seed: u64) -> Result<(), String> {
+    s36_partitioned_revocation::run_s36(seed)
+}
+
 /// The scenario registry consumed by [`crate::runner::ScenarioRunner`].
 ///
 /// Every ID in the `S1`..`S35` catalog has exactly one implementation. The
@@ -244,6 +249,7 @@ pub fn registry() -> BTreeMap<String, ScenarioFn> {
         ("S33", s33),
         ("S34", s34),
         ("S35", s35),
+        ("S36", s36),
     ] {
         registry.insert(id.to_string(), scenario);
     }
@@ -257,8 +263,8 @@ mod tests {
     #[test]
     fn registry_covers_every_catalog_scenario() {
         let registry = registry();
-        assert_eq!(registry.len(), 35, "S1..S35 must all be registered");
-        for index in 1..=35 {
+        assert_eq!(registry.len(), 36, "S1..S36 must all be registered");
+        for index in 1..=36 {
             assert!(
                 registry.contains_key(&format!("S{index}")),
                 "S{index} is missing from the registry"

@@ -112,6 +112,16 @@ cargo test -p tirbase-guard --test ble_probe
 cargo check -p tirbase-guard --features ble-radio
 ```
 
+## Status of the native radio adapter
+
+The `BtleplugCentral` adapter (`tirbase-drivers::ble`, feature `ble-radio`) is
+implemented and compiles (`cargo check -p tirbase-guard --features ble-radio`),
+but it is **not wired into any production call site**: no gateway code calls
+`GuardBleProbe::open`, so the BLE probe runs against the simulator
+(`tirbase_sim::SimBleGattPeripheral`) in CI. Using a real radio requires
+enabling the `ble-radio` feature and provisioned BLE hardware. See
+`CLAIM-65.2`.
+
 ## Limits
 
 - One climate profile per probe; a probe reads both characteristics.

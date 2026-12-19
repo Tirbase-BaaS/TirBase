@@ -12,5 +12,6 @@ pub mod restore;
 pub mod rollout;
 pub mod rotate;
 pub mod storage;
+pub mod verify_exported_log;
 pub mod verify_log;
 pub mod webhook;
