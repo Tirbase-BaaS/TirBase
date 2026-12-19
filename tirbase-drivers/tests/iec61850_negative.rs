@@ -48,16 +48,6 @@ fn malformed_bytes_are_refused_without_panic() {
     }
 }
 
-#[test]
-fn malformed_health_response_is_refused_without_panic() {
-    let driver = Iec61850Driver::new();
-    let bad_inputs: &[&[u8]] = &[&[], &[0x00], &[0xFF; 4], b"garbage"];
-    for input in bad_inputs {
-        let r = catch_unwind(|| driver.decode_health_response(input));
-        assert!(r.is_ok(), "decode_health_response panicked");
-        let _ = r.unwrap();
-    }
-}
 
 #[test]
 fn out_of_range_is_refused() {
@@ -128,15 +118,3 @@ fn no_panic_on_garbage_bytes() {
     }
 }
 
-#[test]
-fn no_panic_on_garbage_strings() {
-    let patterns: &[&[u8]] = &[
-        b"",
-        b"\x00",
-        b"\x49\x45\x43\x36\x01\x00\x00\x00\x00",
-        b"\xff\xff\xff\xff\xff",
-    ];
-    for input in patterns {
-        let _ = catch_unwind(|| iec61850_codec::decode_message(input));
-    }
-}

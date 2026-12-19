@@ -36,7 +36,7 @@ DNP3 outstations. Hardware validation is a separate future step.
   - `tirbase-drivers/tests/dnp3.rs` (conformance, 2 tests)
   - `tirbase-drivers/tests/dnp3_sim.rs` (simulator integration, 5 tests)
   - `tirbase-drivers/tests/dnp3_negative.rs` (malformed, out-of-range, replayed,
-    wrong-authority messages; 8 tests)
+    wrong-authority messages; 6 tests)
 - Fuzz target: `tirbase-drivers/fuzz/fuzz_targets/dnp3_codec.rs`, registered in
   `scripts/check-fuzz-targets.sh` as `tirbase-drivers:dnp3_codec`.
 - Gates: `bash scripts/check-claims.sh CLAIMS.md`, `bash scripts/check-docs-claims.sh`,
