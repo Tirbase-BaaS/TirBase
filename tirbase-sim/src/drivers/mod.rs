@@ -3,6 +3,7 @@
 //! Simulated device servers/backends for reference drivers (PV-10.7, CLAIM-34.1/34.3).
 
 pub mod bacnet_server;
+pub mod ccsds_server;
 pub mod ble;
 pub mod cold_room;
 pub mod iec61850_server;
@@ -18,6 +19,7 @@ pub mod sunspec_server;
 pub use bacnet_server::{
     BacnetSimDevice, BacnetSimServer, BacnetSimServerHandle, BacnetSimServerOptions,
 };
+pub use ccsds_server::{CcsdsFaults, CcsdsSim, CcsdsSimDevice, CcsdsSimServer, CcsdsSimServerHandle};
 pub use ble::SimBleGattPeripheral;
 pub use cold_room::ColdRoomThermalSim;
 pub use iec61850_server::{Iec61850Faults, Iec61850Sim, Iec61850SimDevice, Iec61850SimServer, Iec61850SimServerHandle};
