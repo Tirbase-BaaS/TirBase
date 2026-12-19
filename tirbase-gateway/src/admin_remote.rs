@@ -267,7 +267,7 @@ fn reason_phrase(status: u16) -> &'static str {
 
 fn http_response(status: u16, reason: &str, body: &str) -> String {
     format!(
-        "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+        "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nX-TirBase-Admin-Version: 1.2.0\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
         body.len()
     )
 }
