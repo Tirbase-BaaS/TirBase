@@ -6,7 +6,7 @@ license = "AGPL-3.0-only"
 
 [lib]
 name = "tirbase_ffi"
-crate-type = ["staticlib", "rlib"]
+crate-type = ["staticlib", "cdylib", "rlib"]
 
 [dependencies]
 libc = "0.2"
