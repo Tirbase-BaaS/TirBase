@@ -15,6 +15,7 @@ members = [
     "tirbase-postgres-outbox",
     "tirbase-oidc",
     "tirbase-en16931",
+    "tirbase-ffi",
     "examples/vendor-driver",
 ]
 resolver = "2"
