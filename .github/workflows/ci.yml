@@ -1643,3 +1643,28 @@ jobs:
       # harness is moved onto the real type and observed green.
       - name: Run the envelope-arithmetic proof harnesses
         run: kani formal/kani_envelope_arith.rs
+
+  c-device-example:
+    name: C device example build and run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-c-device-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Build and run the C device example
+        run: |
+          set -euo pipefail
+          cd examples/c-device
+          make
+          ./c-device
