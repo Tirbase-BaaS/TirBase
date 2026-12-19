@@ -5,6 +5,7 @@
 pub mod bacnet_server;
 pub mod ble;
 pub mod cold_room;
+pub mod dnp3_server;
 pub mod modbus_server;
 pub mod onewire;
 pub mod ocpp_server;
@@ -17,6 +18,7 @@ pub use bacnet_server::{
 };
 pub use ble::SimBleGattPeripheral;
 pub use cold_room::ColdRoomThermalSim;
+pub use dnp3_server::{Dnp3Faults, Dnp3Sim, Dnp3SimDevice, Dnp3SimServer, Dnp3SimServerHandle};
 pub use modbus_server::{ModbusServerHandle, ModbusSimServer};
 pub use onewire::SimOneWireBus;
 pub use ocpp_server::{OcppFaults, OcppSim, OcppSimDevice, OcppSimServer, OcppSimServerHandle};
