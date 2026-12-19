@@ -511,6 +511,12 @@ deliverable`, or `n/a — data/demo pack`.
 | CLAIM-66.5 | C ABI is packaged as static and shared libraries with header and licence notes; clean-machine build steps are documented and verified | Proven | n/a — packaging deliverable | `scripts/package-c-abi.sh`; `docs/packaging/c-abi.md`; `tirbase_abi_version` |
 | CLAIM-66.6 | CI check fails when the C ABI header changes without a crate version bump and passes otherwise | Proven | n/a — docs/CI deliverable | `scripts/check-c-abi.sh`; `.github/workflows/ci.yml` (`c-abi-compat` job); `tirbase_abi_version` |
 
+| CLAIM-67.1 | `tirbase-verifier` is a `no_std` + `alloc` crate exposing `verify_ed25519`; it builds for `thumbv7em-none-eabihf` and the guard delegates Ed25519 verification to it | Proven | `tirbase-verifier/src/lib.rs` | `tirbase-verifier/src/lib.rs::tests::shared_vectors`, `cargo build -p tirbase-verifier --target thumbv7em-none-eabihf` |
+| CLAIM-67.2 | std (`tirbase-core::identity::keypair::verify`) and no_std (`tirbase-verifier::verify_ed25519`) verifiers pass the same shared Ed25519 vector file | Proven | `tirbase-verifier/src/lib.rs`, `tirbase-core/src/identity/keypair.rs` | `shared_vectors`, `shared_ed25519_vectors` |
+| CLAIM-67.3 | Persistent replay state tolerates power loss: write ordering keeps the last valid slot and recovery is conservative; a cut-at-every-write-step test never accepts a replay | Proven | `tirbase-verifier/src/replay.rs` | `cut_at_every_step_never_accepts_replay`, `normal_commit_round_trips` |
+| CLAIM-67.4 | `examples/no-std-verifier` builds a `no_std` binary using the verifier, but has not been run on hardware or an emulator (UNVERIFIED) | Implemented but not wired | none — implemented but not wired | `main` |
+| CLAIM-67.5 | Embedded flash/RAM and verification timing are recorded in `docs/evidence/embedded.md` (target `thumbv7em-none-eabihf`); target timing remains unmeasured | Planned | none — not implemented | — |
+
 ## Blocker Note
 
 The deployment requires three command ingress paths (local admin, mesh, cloud API). All

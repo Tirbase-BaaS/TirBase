@@ -175,17 +175,17 @@ for the authoritative component matrix, SDK packaging details, and contribution 
 
 _Generated from `CLAIMS.md` by `scripts/generate-readme-status.py` (CLAIM-50.2). Do not edit this section manually._
 
-- **Proven:** 443
+- **Proven:** 446
 - **Implemented and wired (unproven):** 3
-- **Implemented but not wired:** 16
-- **Planned:** 6
-- **Total claims:** 468
+- **Implemented but not wired:** 17
+- **Planned:** 7
+- **Total claims:** 473
 
 **Implemented and wired, awaiting evidence:** `CLAIM-6.7b`, `CLAIM-52.2`, `CLAIM-52.3`.
 
-**Not done (no production caller yet):** `CLAIM-34.9`, `CLAIM-34.10`, `CLAIM-34.11`, `CLAIM-34.13`, `CLAIM-34.14`, `CLAIM-34.16`, `CLAIM-34.17`, `CLAIM-34.19`, `CLAIM-34.20`, `CLAIM-34.22`, `CLAIM-34.23`, `CLAIM-34.25`, `CLAIM-34.26`, `CLAIM-34.28`, `CLAIM-34.29`, `CLAIM-65.2`.
+**Not done (no production caller yet):** `CLAIM-34.9`, `CLAIM-34.10`, `CLAIM-34.11`, `CLAIM-34.13`, `CLAIM-34.14`, `CLAIM-34.16`, `CLAIM-34.17`, `CLAIM-34.19`, `CLAIM-34.20`, `CLAIM-34.22`, `CLAIM-34.23`, `CLAIM-34.25`, `CLAIM-34.26`, `CLAIM-34.28`, `CLAIM-34.29`, `CLAIM-65.2`, `CLAIM-67.4`.
 
-**Planned (not yet implemented):** `CLAIM-4.2`, `CLAIM-30.7`, `CLAIM-30.10`, `CLAIM-32.4`, `CLAIM-52.1`, `CLAIM-64.1`.
+**Planned (not yet implemented):** `CLAIM-4.2`, `CLAIM-30.7`, `CLAIM-30.10`, `CLAIM-32.4`, `CLAIM-52.1`, `CLAIM-64.1`, `CLAIM-67.5`.
 
 The full claim registry, including each claim's production caller and test or CI gate, is maintained in [`CLAIMS.md`](CLAIMS.md). Product direction and open engineering work are tracked in [`docs/programs/northstar.md`](docs/programs/northstar.md) and [`docs/programs/northstar-program.md`](docs/programs/northstar-program.md).
 
