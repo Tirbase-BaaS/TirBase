@@ -1,0 +1,58 @@
+[
+  {
+    "name": "valid_0",
+    "public_key": "ac3799e4df96243ece82467955ee9e287054d2c314ea14978cd26547bce159c7",
+    "message": "6d6573736167652030",
+    "signature": "3b1ae82e85367518e2f26ea60c3d401c98355ac45d3877d55368bb0b16e4993cd6289c757b6ea6165406ecba6e3cc981857b2567dfc16a79df03433c3a00390a",
+    "expected": true
+  },
+  {
+    "name": "valid_1",
+    "public_key": "c98b1a2309ab8b2604c103fe063f5dc89a1b7c6423b7ded4652d151d853d9fc7",
+    "message": "6d6573736167652031",
+    "signature": "c9d936cb6d36b2d6b110d773d9f1fd87e733dda21ff7ca761a1214b88c7ecebe7a4fa202666f1081093b7c0a94450e2bb396f607651064757b03e88cd753570f",
+    "expected": true
+  },
+  {
+    "name": "valid_2",
+    "public_key": "566a2eafd1f395127c34b7d12a7e32b3c9a2d633e543cd36883f0e9b8701b3e4",
+    "message": "6d6573736167652032",
+    "signature": "068de6fe8705f75229f40d87b7debaea6a479b2e5a491fdd9b22fd59785a2bf800345b3abae305fdd92042bcb74eb658d8bd81cbdbf090f563bad47a6bf38702",
+    "expected": true
+  },
+  {
+    "name": "tampered_message",
+    "public_key": "95626e8997c20cbdf8c3fa8f391b483334864bb0ae049757487ff00bb357d2ad",
+    "message": "74616d7065726564",
+    "signature": "e933316901f2991935410d102de53739472ea641b0033199e10ccee15a6748085a5888aead0868903a4dd7b9ee2dea0dd2a09895cabbf579442ed0ffc0a04600",
+    "expected": false
+  },
+  {
+    "name": "tampered_signature",
+    "public_key": "a8495396f4e0d68254bb1f80b6dc71620c42c060d67333647d3fe9a9331318cf",
+    "message": "6d7367",
+    "signature": "ecb88d5f9ac7cc385662fe268cad4aa87a525bd2081faa35f5162ad42f4007f839814ae058e0755112ae4002be80ec50ad5216c206b3300b4cca4542df27c30f",
+    "expected": false
+  },
+  {
+    "name": "wrong_key",
+    "public_key": "233b3a56fb6f6d57f7980923363c714f66d772d29ebc3587a4f5b205675dbded",
+    "message": "6d7367",
+    "signature": "19d1b8132403e9526122930079a351b6b7c0fa260e018ed4cbf97c6494b1952a66fefb31bf3729528f10e930de4c86f0dc6b9636bd869e98f9e9c78a1bb0e105",
+    "expected": false
+  },
+  {
+    "name": "short_pk",
+    "public_key": "00",
+    "message": "6d7367",
+    "signature": "19d1b8132403e9526122930079a351b6b7c0fa260e018ed4cbf97c6494b1952a66fefb31bf3729528f10e930de4c86f0dc6b9636bd869e98f9e9c78a1bb0e105",
+    "expected": false
+  },
+  {
+    "name": "short_sig",
+    "public_key": "233b3a56fb6f6d57f7980923363c714f66d772d29ebc3587a4f5b205675dbded",
+    "message": "6d7367",
+    "signature": "00",
+    "expected": false
+  }
+]

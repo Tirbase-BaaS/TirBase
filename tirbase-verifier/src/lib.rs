@@ -23,3 +23,38 @@ impl ReplayState {
         Self { entries: [0; 256], count: 0 }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde::Deserialize;
+
+    #[derive(Deserialize)]
+    struct Vector {
+        name: alloc::string::String,
+        public_key: alloc::string::String,
+        message: alloc::string::String,
+        signature: alloc::string::String,
+        expected: bool,
+    }
+
+    fn hex_decode(s: &str) -> alloc::vec::Vec<u8> {
+        (0..s.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap_or(0))
+            .collect()
+    }
+
+    #[test]
+    fn shared_vectors() {
+        let data = include_str!("../test-vectors/ed25519.json");
+        let vectors: alloc::vec::Vec<Vector> = serde_json::from_str(data).unwrap();
+        for v in vectors {
+            let pk = hex_decode(&v.public_key);
+            let msg = hex_decode(&v.message);
+            let sig = hex_decode(&v.signature);
+            let got = verify_ed25519(&pk, &msg, &sig);
+            assert_eq!(got, v.expected, "vector {}", v.name);
+        }
+    }
+}
