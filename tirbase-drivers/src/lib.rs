@@ -40,6 +40,7 @@ pub mod mqtt;
 pub mod onewire;
 pub mod sunspec;
 pub mod ocpp;
+pub mod opcua;
 /// Compatibility alias for the SunSpec driver module.
 pub mod sunspec_driver {
     pub use super::sunspec::*;
@@ -145,6 +146,12 @@ pub use onewire::{
 };
 pub use sunspec::{SunSpec, SunSpecCodec, SunSpecDriver};
 pub use ocpp::{Ocpp, OcppCodec, OcppDriver};
+pub use opcua::{OpcUa, OpcUaCodec, OpcUaDriver};
+/// Compatibility alias exposing both the driver and the Apache-2.0 codec.
+pub mod opcua_codec {
+    pub use super::opcua::*;
+    pub use tirbase_driver_api::opcua_codec::*;
+}
 pub use thermostat::{ModbusClient, ThermostatDevice};
 
 pub use tirbase_types;
