@@ -53,6 +53,7 @@
 #![warn(dead_code)]
 
 pub mod bacnet_codec;
+pub mod dnp3_codec;
 pub mod ble_gatt;
 pub mod conformance;
 pub mod current_loop;
