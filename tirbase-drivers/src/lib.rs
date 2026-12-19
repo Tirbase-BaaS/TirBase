@@ -34,6 +34,7 @@ pub mod ble;
 pub mod cold_room_sim;
 pub mod dnp3;
 pub mod iec61850;
+pub mod iec104;
 pub mod isolation;
 pub mod lifecycle;
 pub mod modbus;
@@ -151,6 +152,7 @@ pub use ocpp::{Ocpp, OcppCodec, OcppDriver};
 pub use opcua::{OpcUa, OpcUaCodec, OpcUaDriver};
 pub use dnp3::{Dnp3, Dnp3Codec, Dnp3Driver};
 pub use iec61850::{Iec61850, Iec61850Driver};
+pub use iec104::{Iec104, Iec104Driver};
 /// Compatibility alias exposing both the driver and the Apache-2.0 codec.
 pub mod opcua_codec {
     pub use super::opcua::*;
@@ -165,6 +167,11 @@ pub mod dnp3_codec {
 pub mod iec61850_codec {
     pub use super::iec61850::*;
     pub use tirbase_driver_api::iec61850_codec::*;
+}
+/// Compatibility alias exposing both the driver and the Apache-2.0 codec.
+pub mod iec104_codec {
+    pub use super::iec104::*;
+    pub use tirbase_driver_api::iec104_codec::*;
 }
 pub use thermostat::{ModbusClient, ThermostatDevice};
 
