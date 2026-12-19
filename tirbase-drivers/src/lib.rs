@@ -27,6 +27,10 @@
 
 #[cfg(feature = "bacnet-ip")]
 pub mod bacnet;
+pub mod ccsds;
+pub mod ccsds_telecommand {
+    pub use super::ccsds::*;
+}
 
 /// BLE probe transport boundary and native radio adapter (CC-06).
 pub mod ble;
@@ -153,6 +157,7 @@ pub use opcua::{OpcUa, OpcUaCodec, OpcUaDriver};
 pub use dnp3::{Dnp3, Dnp3Codec, Dnp3Driver};
 pub use iec61850::{Iec61850, Iec61850Driver};
 pub use iec104::{Iec104, Iec104Driver};
+pub use ccsds::{Ccsds, CcsdsDriver};
 /// Compatibility alias exposing both the driver and the Apache-2.0 codec.
 pub mod opcua_codec {
     pub use super::opcua::*;
@@ -172,6 +177,14 @@ pub mod iec61850_codec {
 pub mod iec104_codec {
     pub use super::iec104::*;
     pub use tirbase_driver_api::iec104_codec::*;
+}
+pub mod ccsds_codec {
+    pub use super::ccsds::*;
+    pub use tirbase_driver_api::ccsds_codec::*;
+}
+pub mod ccsds_telecommand_codec {
+    pub use super::ccsds::*;
+    pub use tirbase_driver_api::ccsds_codec::*;
 }
 pub use thermostat::{ModbusClient, ThermostatDevice};
 
