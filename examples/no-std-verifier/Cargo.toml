@@ -1,0 +1,16 @@
+[package]
+name = "no-std-verifier-example"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[[bin]]
+name = "no-std-verifier-example"
+path = "src/main.rs"
+
+[dependencies]
+tirbase-verifier = { path = "../../tirbase-verifier" }
+
+[profile.release]
+opt-level = "z"
+lto = true
