@@ -18,6 +18,7 @@ REQUIRED=(
   "tirbase-drivers:mavlink_frame"
   "tirbase-drivers:sunspec_codec"
   "tirbase-drivers:ocpp_codec"
+  "tirbase-drivers:dnp3_codec"
   "tirbase-drivers:opcua_codec"
   "tirbase-guard:envelope_profile_parse"
   "tirbase-guard:command_message_parse"
