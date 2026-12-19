@@ -1668,3 +1668,18 @@ jobs:
           cd examples/c-device
           make
           ./c-device
+
+  c-abi-compat:
+    name: C ABI compatibility check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cbindgen
+        run: cargo install cbindgen --locked
+
+      - name: Check C ABI (header up to date, version bump on change)
+        run: bash scripts/check-c-abi.sh
