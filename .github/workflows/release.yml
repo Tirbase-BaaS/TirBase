@@ -27,6 +27,11 @@ jobs:
       - name: Compute subjects
         id: subjects
         run: echo "value=$(sha256sum release-artifacts/* | base64 -w0)" >> "$GITHUB_OUTPUT"
+      - name: Upload release notes
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: release-notes.md
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -69,6 +74,11 @@ jobs:
         with:
           name: release-artifacts
           path: release-artifacts
+      - name: Download release notes
+        uses: actions/download-artifact@v4
+        with:
+          name: release-notes
+          path: .
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
