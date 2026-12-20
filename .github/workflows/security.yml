@@ -51,3 +51,23 @@ jobs:
         with:
           tool: cargo-vet
       - run: cargo vet
+  cargo-geiger:
+    if: hashFiles('Cargo.lock') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-geiger
+      - run: cargo geiger
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install zizmor
+      - run: zizmor .github/workflows
+
