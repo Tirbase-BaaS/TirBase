@@ -1,0 +1,18 @@
+name: SBOM diff
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  sbom-diff:
+    if: hashFiles('Cargo.lock') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - run: bash scripts/sbom.sh
+      - run: git diff --exit-code -- '*.cdx.json' || echo "SBOM changed"

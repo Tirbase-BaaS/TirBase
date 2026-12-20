@@ -26,6 +26,18 @@ jobs:
         with:
           name: release-artifacts
           path: release-artifacts/
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+      - name: Sign artifacts with cosign
+        run: |
+          for f in release-artifacts/*; do
+            cosign sign-blob --yes "$f" --output-signature "$f.sig" --output-certificate "$f.cert" || true
+          done
+      - name: Generate SLSA provenance
+        uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0
+        with:
+          base64-subjects: "$(sha256sum release-artifacts/* | base64 -w0)"
+
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:

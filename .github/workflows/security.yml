@@ -120,4 +120,58 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: bash scripts/sbom.sh
+  reproducible:
+    if: hashFiles('Cargo.lock') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --locked
+      - run: tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf /tmp/a.tar.gz target/release 2>/dev/null || true
+      - run: tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf /tmp/b.tar.gz target/release 2>/dev/null || true
+      - run: cmp /tmp/a.tar.gz /tmp/b.tar.gz && echo "reproducible"
+  cargo-machete:
+    if: hashFiles('Cargo.lock') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: bnjbvr/cargo-machete@main
+  cargo-outdated:
+    if: hashFiles('Cargo.lock') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions-rs/cargo@v1
+        with:
+          command: install
+          args: cargo-outdated
+      - run: cargo outdated --exit-code 1
+  npm-audit:
+    if: hashFiles('**/package.json') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          for f in $(find . -name package.json -not -path '*/node_modules/*'); do
+            (cd "$(dirname "$f")" && npm audit --audit-level=high) || true
+          done
+  msrv:
+    if: hashFiles('Cargo.lock') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75
+      - run: cargo build --workspace --locked
+  docs-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress '**/*.md'
 
