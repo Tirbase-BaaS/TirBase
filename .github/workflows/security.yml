@@ -70,4 +70,19 @@ jobs:
           python-version: "3.11"
       - run: pip install zizmor
       - run: zizmor .github/workflows
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+  doc-tests:
+    if: hashFiles('Cargo.lock') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --doc --workspace
 
