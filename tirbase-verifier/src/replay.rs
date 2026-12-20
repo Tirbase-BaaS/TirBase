@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 
 //! Persistent replay state with power-loss tolerance (no_std).
 

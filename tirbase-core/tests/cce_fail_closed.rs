@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #![cfg(all(feature = "native", feature = "test-hooks", feature = "failpoints"))]
 
 use std::env;

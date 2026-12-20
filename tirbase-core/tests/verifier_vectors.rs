@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
 use serde::Deserialize;
 use tirbase_core::identity::keypair;
 

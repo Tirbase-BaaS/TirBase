@@ -403,6 +403,7 @@ mod zeroize_registry_tests {
         "OperatorAuthService",
         "StoredIdentity",
         "EnrollmentService",
+        "SoftwareKeyStorage",
     ];
 
     fn assert_zeroize_on_drop<T: ZeroizeOnDrop>() {}
@@ -434,7 +435,7 @@ mod zeroize_registry_tests {
     fn registry_entries_have_type_assertions() {
         // Core types have compile-time assertions above; EnrollmentService lives
         // in tirbase-guard (cross-crate) and is asserted there.
-        assert_eq!(ZEROIZE_ON_DROP_REGISTRY.len(), 8);
+        assert_eq!(ZEROIZE_ON_DROP_REGISTRY.len(), 9);
         assert!(ZEROIZE_ON_DROP_REGISTRY.contains(&"EnrollmentService"));
     }
 

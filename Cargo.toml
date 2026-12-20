@@ -18,7 +18,6 @@ members = [
     "tirbase-ffi",
     "tirbase-verifier",
     "examples/vendor-driver",
-    "examples/no-std-verifier",
 ]
 resolver = "2"
 
