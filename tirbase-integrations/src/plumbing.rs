@@ -22,7 +22,8 @@ pub struct HttpRequest {
 
 impl HttpRequest {
     /// Build a form-encoded POST request.
-    pub fn post_form(url: impl Into<String>, body: impl Into<String>) -> Self {
+    pub fn post_form(url: impl Into<String>, body: impl AsRef<[u8]>) -> Self {
+        let body = String::from_utf8_lossy(body.as_ref()).into_owned();
         let mut headers = BTreeMap::new();
         headers.insert(
             "content-type".to_string(),
@@ -37,20 +38,27 @@ impl HttpRequest {
     }
 
     /// Build a JSON POST request.
-    pub fn post_json(url: impl Into<String>, body: impl Into<String>) -> Self {
+    pub fn post_json(url: impl Into<String>, body: impl AsRef<[u8]>) -> Self {
+        let body = String::from_utf8_lossy(body.as_ref()).into_owned();
         let mut headers = BTreeMap::new();
         headers.insert("content-type".to_string(), "application/json".to_string());
         Self {
             method: "POST".to_string(),
             url: url.into(),
             headers,
-            body: body.into(),
+            body,
         }
     }
 
     /// Add a header.
     pub fn with_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
         self.headers.insert(name.into(), value.into());
+        self
+    }
+
+    /// Override HTTP method.
+    pub fn with_method(mut self, method: impl Into<String>) -> Self {
+        self.method = method.into();
         self
     }
 }
