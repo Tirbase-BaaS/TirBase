@@ -5161,7 +5161,7 @@ dependencies = [
 name = "tirbase-oidc"
 version = "0.1.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "reqwest",
  "ring",
  "serde",
