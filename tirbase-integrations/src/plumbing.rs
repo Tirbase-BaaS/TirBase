@@ -63,6 +63,17 @@ impl HttpRequest {
     }
 }
 
+impl HttpResponse {
+    /// Create a response.
+    pub fn new(status: u16, body: impl Into<String>) -> Self {
+        Self {
+            status,
+            body: body.into(),
+            retry_after_secs: None,
+        }
+    }
+}
+
 /// One downstream HTTP response.
 #[derive(Debug, Clone)]
 pub struct HttpResponse {
