@@ -210,12 +210,12 @@ impl Sandbox {
     }
 
     /// Read a credential from an environment variable.
-    pub fn credential(name: &str) -> Option<String> {
+    pub fn credential(name: &str) -> Option<crate::SecretString> {
         let value = std::env::var(name).ok()?;
         if value.trim().is_empty() {
             None
         } else {
-            Some(value)
+            Some(crate::SecretString::new(value))
         }
     }
 }
