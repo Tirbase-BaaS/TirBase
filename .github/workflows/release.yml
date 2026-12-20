@@ -57,6 +57,11 @@ jobs:
           for f in release-artifacts/*; do
             cosign sign-blob --yes "$f" --output-signature "$f.sig" --output-certificate "$f.cert" || true
           done
+      - name: Upload signed artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-artifacts-signed
+          path: release-artifacts/
 
   provenance:
     needs: build
@@ -69,10 +74,10 @@ jobs:
     needs: [build, sign, provenance]
     runs-on: ubuntu-latest
     steps:
-      - name: Download artifacts
+      - name: Download signed artifacts
         uses: actions/download-artifact@v4
         with:
-          name: release-artifacts
+          name: release-artifacts-signed
           path: release-artifacts
       - name: Download release notes
         uses: actions/download-artifact@v4
