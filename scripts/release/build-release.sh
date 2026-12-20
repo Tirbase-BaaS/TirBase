@@ -14,6 +14,9 @@ else
 fi
 python3 scripts/release/gen-sbom.py --output "$OUT/sbom.cdx.json"
 bash scripts/sbom.sh || true
+if command -v gpg >/dev/null 2>&1; then
+  gpg --batch --yes --detach-sign --armor "$OUT/sbom.cdx.json" || true
+fi
 find target/release -maxdepth 1 -type f \( -perm -111 -o -name '*.dylib' \) -exec strip {} \; 2>/dev/null || true
 (cd target/release && find . -maxdepth 1 -type f -perm -111 -print0 | sort -z | xargs -0 sha256sum) > "$OUT/checksums.sha256"
 openssl genpkey -algorithm RSA -out "$OUT/test-signing.key" >/dev/null 2>&1
