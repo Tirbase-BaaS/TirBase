@@ -19,7 +19,7 @@ ciborium = "0.2"
 arc-swap = "1"
 zeroize = { version = "1.9", features = ["derive"] }
 async-trait = "0.1.88"
-secrecy = "0.8"
+secrecy = "0.10"
 ed25519-dalek = "3.0.0"
 # F-10: driver dispatch audit/trace spans (logging only).
 tracing = "0.1"

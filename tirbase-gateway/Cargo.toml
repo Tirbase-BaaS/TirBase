@@ -116,7 +116,7 @@ ciborium = "0.2"
 
 # Secret-typed private material (PKCS#11 PIN, key seeds) and zeroize-on-drop
 # assertions for key-material structs.
-secrecy = { version = "0.8" }
+secrecy = { version = "0.10" }
 zeroize = { version = "1.9", features = ["derive"] }
 
 # Hex decoding for TimeAnchor public keys in the beacon trust file (task 7.4).
