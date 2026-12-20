@@ -36,6 +36,18 @@ impl HttpRequest {
         }
     }
 
+    /// Build a JSON POST request.
+    pub fn post_json(url: impl Into<String>, body: impl Into<String>) -> Self {
+        let mut headers = BTreeMap::new();
+        headers.insert("content-type".to_string(), "application/json".to_string());
+        Self {
+            method: "POST".to_string(),
+            url: url.into(),
+            headers,
+            body: body.into(),
+        }
+    }
+
     /// Add a header.
     pub fn with_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
         self.headers.insert(name.into(), value.into());
