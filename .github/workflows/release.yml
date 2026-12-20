@@ -7,10 +7,13 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      subjects: ${{ steps.subjects.outputs.value }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust
@@ -21,11 +24,27 @@ jobs:
         run: bash scripts/release/build-release.sh
       - name: Generate changelog
         run: bash scripts/generate-changelog.sh release-notes.md
+      - name: Compute subjects
+        id: subjects
+        run: echo "value=$(sha256sum release-artifacts/* | base64 -w0)" >> "$GITHUB_OUTPUT"
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: release-artifacts
           path: release-artifacts/
+
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-artifacts
+          path: release-artifacts
       - name: Install cosign
         uses: sigstore/cosign-installer@v3
       - name: Sign artifacts with cosign
@@ -33,11 +52,23 @@ jobs:
           for f in release-artifacts/*; do
             cosign sign-blob --yes "$f" --output-signature "$f.sig" --output-certificate "$f.cert" || true
           done
-      - name: Generate SLSA provenance
-        uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0
-        with:
-          base64-subjects: "$(sha256sum release-artifacts/* | base64 -w0)"
 
+  provenance:
+    needs: build
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0
+    with:
+      base64-subjects: ${{ needs.build.outputs.subjects }}
+    secrets: inherit
+
+  release:
+    needs: [build, sign, provenance]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-artifacts
+          path: release-artifacts
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
