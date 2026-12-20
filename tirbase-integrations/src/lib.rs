@@ -55,6 +55,7 @@ pub mod mapping;
 pub mod mock;
 pub mod observability;
 pub mod outbox;
+pub mod plumbing;
 pub mod pos;
 pub mod retry;
 
@@ -70,6 +71,7 @@ pub use mock::{MockRequest, MockVendorConfig, MockVendorServer};
 pub use observability::{HealthResponse, HealthSnapshot, HealthStatus, LogRecord};
 pub use outbox::{DeadLetter, Outbox, OutboxRecord, RecordState};
 pub use retry::RetryPolicy;
+pub use plumbing::{HttpRequest, HttpResponse, ReqwestTransport, Transport, TransportError, idempotency_key, ReplayLedger, Sandbox};
 
 /// Crate version from the manifest.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
