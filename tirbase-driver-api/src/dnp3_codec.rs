@@ -98,7 +98,10 @@ impl fmt::Display for Dnp3Error {
             Self::Truncated => write!(f, "dnp3 frame truncated"),
             Self::BadStart => write!(f, "dnp3 bad start bytes"),
             Self::BadCrc { expected, actual } => {
-                write!(f, "dnp3 crc mismatch: expected 0x{expected:04x}, got 0x{actual:04x}")
+                write!(
+                    f,
+                    "dnp3 crc mismatch: expected 0x{expected:04x}, got 0x{actual:04x}"
+                )
             }
             Self::BadLength(l) => write!(f, "dnp3 bad length {l}"),
             Self::InvalidField(s) => write!(f, "dnp3 invalid field: {s}"),
@@ -175,7 +178,13 @@ pub fn encode_frame(destination: u16, source: u16, control: u8, payload: &[u8]) 
     out.push(control);
     out.extend_from_slice(&destination.to_le_bytes());
     out.extend_from_slice(&source.to_le_bytes());
-    let header_crc = crc16_dnp(&[control, destination as u8, (destination >> 8) as u8, source as u8, (source >> 8) as u8]);
+    let header_crc = crc16_dnp(&[
+        control,
+        destination as u8,
+        (destination >> 8) as u8,
+        source as u8,
+        (source >> 8) as u8,
+    ]);
     out.extend_from_slice(&header_crc.to_le_bytes());
 
     // Transport blocks
@@ -211,7 +220,13 @@ pub fn parse_frame(input: &[u8]) -> Result<Dnp3Frame, Dnp3Error> {
     let destination = u16::from_le_bytes([input[4], input[5]]);
     let source = u16::from_le_bytes([input[6], input[7]]);
     let header_crc_actual = u16::from_le_bytes([input[8], input[9]]);
-    let header_crc_expected = crc16_dnp(&[control, destination as u8, (destination >> 8) as u8, source as u8, (source >> 8) as u8]);
+    let header_crc_expected = crc16_dnp(&[
+        control,
+        destination as u8,
+        (destination >> 8) as u8,
+        source as u8,
+        (source >> 8) as u8,
+    ]);
     if header_crc_actual != header_crc_expected {
         return Err(Dnp3Error::BadCrc {
             expected: header_crc_expected,
@@ -443,7 +458,10 @@ mod tests {
 
     #[test]
     fn truncated_frame_rejected() {
-        assert!(matches!(parse_frame(&[0x05, 0x64]), Err(Dnp3Error::Truncated)));
+        assert!(matches!(
+            parse_frame(&[0x05, 0x64]),
+            Err(Dnp3Error::Truncated)
+        ));
     }
 
     #[test]

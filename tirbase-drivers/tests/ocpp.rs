@@ -2,10 +2,10 @@
 
 #![allow(deprecated)]
 
-use tirbase_drivers::ocpp::OcppDriver;
-use tirbase_drivers::{ActuationPermitRef, DriverTrait};
 use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
 use tirbase_driver_api::ocpp_codec;
+use tirbase_drivers::ocpp::OcppDriver;
+use tirbase_drivers::{ActuationPermitRef, DriverTrait};
 use tirbase_types::{FixedPointValue, TargetId};
 
 fn ocpp_frame(json: &str) -> Vec<u8> {
@@ -69,7 +69,10 @@ fn ocpp_driver_passes_conformance() {
 fn ocpp_missing_confirmation_is_not_complete() {
     let driver = OcppDriver::new();
     let res = driver.decode_read_back(&[]);
-    assert!(res.is_err(), "missing confirmation must not be reported as Complete");
+    assert!(
+        res.is_err(),
+        "missing confirmation must not be reported as Complete"
+    );
 }
 
 #[test]

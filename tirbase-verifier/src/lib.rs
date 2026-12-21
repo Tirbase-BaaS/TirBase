@@ -22,7 +22,10 @@ pub struct ReplayState {
 
 impl ReplayState {
     pub const fn new() -> Self {
-        Self { entries: [0; 256], count: 0 }
+        Self {
+            entries: [0; 256],
+            count: 0,
+        }
     }
 }
 

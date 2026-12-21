@@ -64,10 +64,10 @@ impl OidcVerifier {
         let payload_bytes = b64url_decode(parts[1])?;
         let sig_bytes = b64url_decode(parts[2])?;
 
-        let header: serde_json::Value =
-            serde_json::from_slice(&header_bytes).map_err(|e| OidcError::new(format!("header: {e}")))?;
-        let claims: serde_json::Value =
-            serde_json::from_slice(&payload_bytes).map_err(|e| OidcError::new(format!("claims: {e}")))?;
+        let header: serde_json::Value = serde_json::from_slice(&header_bytes)
+            .map_err(|e| OidcError::new(format!("header: {e}")))?;
+        let claims: serde_json::Value = serde_json::from_slice(&payload_bytes)
+            .map_err(|e| OidcError::new(format!("claims: {e}")))?;
 
         let alg = header.get("alg").and_then(|v| v.as_str()).unwrap_or("");
         if alg != "RS256" {
@@ -85,8 +85,16 @@ impl OidcVerifier {
         }
         let jwk = key.ok_or_else(|| OidcError::new("no matching jwk"))?;
 
-        let n = b64url_decode(jwk.n.as_deref().ok_or_else(|| OidcError::new("missing n"))?)?;
-        let e = b64url_decode(jwk.e.as_deref().ok_or_else(|| OidcError::new("missing e"))?)?;
+        let n = b64url_decode(
+            jwk.n
+                .as_deref()
+                .ok_or_else(|| OidcError::new("missing n"))?,
+        )?;
+        let e = b64url_decode(
+            jwk.e
+                .as_deref()
+                .ok_or_else(|| OidcError::new("missing e"))?,
+        )?;
         let components = signature::RsaPublicKeyComponents { n: &n, e: &e };
         let signed_input = format!("{}.{}", parts[0], parts[1]);
         components
@@ -153,7 +161,8 @@ impl OidcVerifier {
             let cache = self.cache.lock().unwrap_or_else(|e| e.into_inner());
             if !force
                 && cache.jwks.is_some()
-                && now_secs.saturating_sub(cache.fetched_at) < self.config.jwks_cache_ttl_secs as i64
+                && now_secs.saturating_sub(cache.fetched_at)
+                    < self.config.jwks_cache_ttl_secs as i64
             {
                 return Ok(cache.jwks.clone().unwrap());
             }

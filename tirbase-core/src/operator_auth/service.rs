@@ -190,7 +190,6 @@ impl std::fmt::Debug for OperatorAuthService {
     }
 }
 
-
 impl Zeroize for OperatorAuthService {
     fn zeroize(&mut self) {
         self.authority_private_key.zeroize();

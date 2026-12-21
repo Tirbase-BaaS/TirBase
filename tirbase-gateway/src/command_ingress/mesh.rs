@@ -75,7 +75,13 @@ pub async fn run_mesh_command_receiver_with(
             Ok(command) => {
                 let issuer = command.issuer_did.as_str().to_string();
                 let target = command.target_id.as_str().to_string();
-                let decision = process_mesh_command(command, guard.clone(), stage16.clone(), driver_handle.clone()).await;
+                let decision = process_mesh_command(
+                    command,
+                    guard.clone(),
+                    stage16.clone(),
+                    driver_handle.clone(),
+                )
+                .await;
                 let status = decision
                     .get("status")
                     .and_then(|value| value.as_str())

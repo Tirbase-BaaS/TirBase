@@ -11,11 +11,13 @@
 
 use std::sync::Arc;
 
-use tirbase_driver_api::iec61850_codec;
-use tirbase_driver_api::iec61850_codec::{Iec61850DataValue, Iec61850Message, Iec61850Value, STATUS_GOOD};
 use tirbase_driver_api::driver_trait::{
     ActuationPermitRef, DeviceModel, DriverError, DriverHealth, DriverResult, DriverTrait, Frame,
     ParameterDescriptor,
+};
+use tirbase_driver_api::iec61850_codec;
+use tirbase_driver_api::iec61850_codec::{
+    Iec61850DataValue, Iec61850Message, Iec61850Value, STATUS_GOOD,
 };
 use tirbase_types::{FixedPointValue, UnitId};
 
@@ -85,8 +87,7 @@ impl DriverTrait for Iec61850Driver {
                     request_id: 1,
                     object_refs: vec![param.to_string()],
                 };
-                iec61850_codec::encode_message(&msg)
-                    .map_err(|e| DriverError::Codec(e.to_string()))
+                iec61850_codec::encode_message(&msg).map_err(|e| DriverError::Codec(e.to_string()))
             }
             _ => Err(DriverError::UnsupportedParam(param.into())),
         }
@@ -127,7 +128,11 @@ impl DriverTrait for Iec61850Driver {
         let healthy = iec61850_codec::decode_message(frame).is_ok();
         Ok(DriverHealth {
             healthy,
-            detail: if healthy { "ok".into() } else { "invalid".into() },
+            detail: if healthy {
+                "ok".into()
+            } else {
+                "invalid".into()
+            },
         })
     }
 }

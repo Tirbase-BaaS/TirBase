@@ -35,10 +35,8 @@ use crate::driver_proxy::IngressSource;
 use crate::epoch::EpochRegistry;
 use crate::node_mode::NodeModeState;
 use crate::one_shot::is_safety_action;
-use tirbase_core::operator_auth::capability::{
-    verify_capability_token, CapabilityVerification,
-};
 use crate::time::{FreshnessState, TimeRatchet};
+use tirbase_core::operator_auth::capability::{verify_capability_token, CapabilityVerification};
 
 pub(crate) const DEFAULT_PRE_AUTH_RPS: u32 = 50;
 pub(crate) const DEFAULT_ISSUER_RPS: u32 = 10;
@@ -1300,14 +1298,9 @@ pub fn admit_stages_0_to_15(
                 .lock()
                 .map(|r| r.now_est(ts.as_ref()))
                 .unwrap_or(0);
-            let verification = CapabilityVerification::new(
-                &revoked_caps,
-                &revoked_principals,
-                now_secs,
-            );
-            if let Err(e) =
-                verify_capability_token(&cmd.authorization_token, &key, &verification)
-            {
+            let verification =
+                CapabilityVerification::new(&revoked_caps, &revoked_principals, now_secs);
+            if let Err(e) = verify_capability_token(&cmd.authorization_token, &key, &verification) {
                 return reject(
                     AdmitRejection::InvalidSignature,
                     format!("capability verification failed: {e}"),

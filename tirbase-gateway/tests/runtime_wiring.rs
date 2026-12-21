@@ -280,8 +280,9 @@ fn claim_21_9_unknown_target_blocks_then_operator_clear_unblocks_runtime() {
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
-    
-    authorization_token: Vec::new(),};
+
+        authorization_token: Vec::new(),
+    };
     sign_command(&mut cmd, &issuer).unwrap();
     let ctx = tirbase_guard::admit::AdmitContext {
         ingress: tirbase_guard::driver_proxy::IngressSource::LocalAdmin,

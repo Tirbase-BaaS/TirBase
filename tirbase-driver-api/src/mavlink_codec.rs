@@ -38,7 +38,10 @@ impl std::fmt::Display for MavlinkError {
             MavlinkError::UnsupportedMessage(id) => write!(f, "unsupported message id {id}"),
             MavlinkError::Truncated(s) => write!(f, "truncated: {s}"),
             MavlinkError::BadCrc { expected, actual } => {
-                write!(f, "crc mismatch: expected 0x{expected:04x}, got 0x{actual:04x}")
+                write!(
+                    f,
+                    "crc mismatch: expected 0x{expected:04x}, got 0x{actual:04x}"
+                )
             }
             MavlinkError::BadSignature => write!(f, "bad signature"),
         }
@@ -146,7 +149,9 @@ pub fn parse_frame(input: &[u8]) -> Result<MavlinkFrame, MavlinkError> {
         return Err(MavlinkError::InvalidFrame("missing STX 0xFD".into()));
     }
     if input.len() < 12 {
-        return Err(MavlinkError::Truncated("frame shorter than header+CRC".into()));
+        return Err(MavlinkError::Truncated(
+            "frame shorter than header+CRC".into(),
+        ));
     }
     let payload_len = input[1] as usize;
     if payload_len > MAX_PAYLOAD_LEN {
@@ -188,7 +193,10 @@ pub fn parse_frame(input: &[u8]) -> Result<MavlinkFrame, MavlinkError> {
     // verify CRC if known message
     if let Some(expected) = compute_crc(&header, &payload) {
         if expected != crc {
-            return Err(MavlinkError::BadCrc { expected, actual: crc });
+            return Err(MavlinkError::BadCrc {
+                expected,
+                actual: crc,
+            });
         }
     }
 
@@ -252,11 +260,7 @@ pub fn encode_frame(frame: &MavlinkFrame) -> Vec<u8> {
 /// Verify a signature block against a secret key.
 /// `signed_bytes` must be the frame bytes from STX through the CRC (inclusive),
 /// i.e. everything before the signature block.
-pub fn verify_signature(
-    secret_key: &[u8; 32],
-    signed_bytes: &[u8],
-    sig: &SignatureBlock,
-) -> bool {
+pub fn verify_signature(secret_key: &[u8; 32], signed_bytes: &[u8], sig: &SignatureBlock) -> bool {
     let mut prefix = [0u8; 7];
     prefix[0] = sig.link_id;
     let ts = sig.timestamp.to_le_bytes();
@@ -363,7 +367,12 @@ impl CommandLong {
     pub fn encode(&self) -> Vec<u8> {
         let mut v = Vec::with_capacity(33);
         for f in [
-            self.param1, self.param2, self.param3, self.param4, self.param5, self.param6,
+            self.param1,
+            self.param2,
+            self.param3,
+            self.param4,
+            self.param5,
+            self.param6,
             self.param7,
         ] {
             v.extend_from_slice(&f.to_le_bytes());
@@ -506,7 +515,13 @@ impl MissionCount {
         off += 1;
         let target_component = p[off];
         off += 1;
-        let mission_type = if off < p.len() { let v = p[off]; off += 1; v } else { 0 };
+        let mission_type = if off < p.len() {
+            let v = p[off];
+            off += 1;
+            v
+        } else {
+            0
+        };
         let opaque_id = if off + 4 <= p.len() {
             u32::from_le_bytes([p[off], p[off + 1], p[off + 2], p[off + 3]])
         } else {
@@ -687,12 +702,14 @@ impl MavlinkMessage {
             MSG_ID_HEARTBEAT => Ok(MavlinkMessage::Heartbeat(Heartbeat::decode(payload)?)),
             MSG_ID_SET_MODE => Ok(MavlinkMessage::SetMode(SetMode::decode(payload)?)),
             MSG_ID_PARAM_SET => Ok(MavlinkMessage::ParamSet(ParamSet::decode(payload)?)),
-            MSG_ID_MISSION_COUNT => Ok(MavlinkMessage::MissionCount(MissionCount::decode(payload)?)),
+            MSG_ID_MISSION_COUNT => {
+                Ok(MavlinkMessage::MissionCount(MissionCount::decode(payload)?))
+            }
             MSG_ID_COMMAND_LONG => Ok(MavlinkMessage::CommandLong(CommandLong::decode(payload)?)),
             MSG_ID_COMMAND_INT => Ok(MavlinkMessage::CommandInt(CommandInt::decode(payload)?)),
-            MSG_ID_MISSION_ITEM_INT => {
-                Ok(MavlinkMessage::MissionItemInt(MissionItemInt::decode(payload)?))
-            }
+            MSG_ID_MISSION_ITEM_INT => Ok(MavlinkMessage::MissionItemInt(MissionItemInt::decode(
+                payload,
+            )?)),
             other => Err(MavlinkError::UnsupportedMessage(other)),
         }
     }
@@ -789,7 +806,10 @@ mod tests {
         let frame = build_frame(&msg, 1, 1, 1, None);
         let bytes = encode_frame(&frame);
         let err = parse_frame(&bytes[..5]).unwrap_err();
-        assert!(matches!(err, MavlinkError::Truncated(_) | MavlinkError::InvalidFrame(_)));
+        assert!(matches!(
+            err,
+            MavlinkError::Truncated(_) | MavlinkError::InvalidFrame(_)
+        ));
     }
 
     #[test]
@@ -806,14 +826,17 @@ mod tests {
         // force payload_len > max by constructing raw frame with 256? We test parse with len 256 in header.
         // Build a buffer claiming 256 payload (invalid: max 255)
         let mut buf = vec![STX, 0]; // placeholder
-        // easier: set payload_len 255 is allowed; test 256 via direct parse path impossible (u8). 
-        // Instead test that 255 payload with unknown msgid rejected.
+                                    // easier: set payload_len 255 is allowed; test 256 via direct parse path impossible (u8).
+                                    // Instead test that 255 payload with unknown msgid rejected.
         let _ = (header, buf);
         // Oversized payload test: message with payload_len 255 but msgid known; parse succeeds only if CRC ok.
         // We'll just ensure parse rejects payload_len beyond available bytes.
         let bytes = vec![STX, 200u8, 0, 0, 0, 1, 1, 0, 0, 0];
         let err = parse_frame(&bytes).unwrap_err();
-        assert!(matches!(err, MavlinkError::Truncated(_) | MavlinkError::UnsupportedMessage(_)));
+        assert!(matches!(
+            err,
+            MavlinkError::Truncated(_) | MavlinkError::UnsupportedMessage(_)
+        ));
     }
 
     #[test]

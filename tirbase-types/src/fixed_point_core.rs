@@ -22,7 +22,7 @@
 /// the minimum of the three exponents). Values above 38 cannot be represented
 /// even in `i128`, and a negative delta is not a valid scaling direction.
 pub(crate) fn scale_mantissa(mantissa: i64, exp_delta: i16) -> Option<i128> {
-    if exp_delta < 0 || exp_delta > 38 {
+    if !(0..=38).contains(&exp_delta) {
         return None;
     }
     let mut scale: i128 = 1;
@@ -34,14 +34,3 @@ pub(crate) fn scale_mantissa(mantissa: i64, exp_delta: i16) -> Option<i128> {
     (mantissa as i128).checked_mul(scale)
 }
 
-/// Ordering decision for the three scaled mantissas: `-1` below minimum,
-/// `0` within bounds, `1` above maximum.
-pub(crate) fn compare_scaled(value: i128, min: i128, max: i128) -> i8 {
-    if value < min {
-        -1
-    } else if value > max {
-        1
-    } else {
-        0
-    }
-}

@@ -10,9 +10,7 @@ use tirbase_drivers::DriverTrait;
 
 #[test]
 fn malformed_messages_are_refused_without_panic() {
-    let bad_inputs: &[&[u8]] = &[
-        &[], &[0x00], &[0x1A, 0xCF], &[0xFF; 64], b"garbage",
-    ];
+    let bad_inputs: &[&[u8]] = &[&[], &[0x00], &[0x1A, 0xCF], &[0xFF; 64], b"garbage"];
     for input in bad_inputs {
         let r = catch_unwind(|| ccsds_codec::decode_frame(input));
         assert!(r.is_ok(), "decode_frame panicked on malformed input");
@@ -28,11 +26,18 @@ fn malformed_messages_are_refused_without_panic() {
 fn malformed_bytes_are_refused_without_panic() {
     let driver = CcsdsDriver::new();
     let bad_inputs: &[&[u8]] = &[
-        &[], &[0x00], &[0x1A, 0xCF, 0xFC, 0x1D, 0x01], &[0xFF; 8], b"not ccsds",
+        &[],
+        &[0x00],
+        &[0x1A, 0xCF, 0xFC, 0x1D, 0x01],
+        &[0xFF; 8],
+        b"not ccsds",
     ];
     for input in bad_inputs {
         let r = catch_unwind(|| driver.decode_read_response(input));
-        assert!(r.is_ok(), "decode_read_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_read_response panicked on malformed input"
+        );
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_read_back(input));
@@ -40,7 +45,10 @@ fn malformed_bytes_are_refused_without_panic() {
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_health_response(input));
-        assert!(r.is_ok(), "decode_health_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_health_response panicked on malformed input"
+        );
         let _ = r.unwrap();
     }
 }

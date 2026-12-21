@@ -183,7 +183,9 @@ fn handle_conn(
         }
         let mut resp_pdu = process_pdu(&req, &bank);
         // Wrong confirmation.
-        if f.wrong_confirmation && (resp_pdu.first() == Some(&0x06) || resp_pdu.first() == Some(&0x10)) {
+        if f.wrong_confirmation
+            && (resp_pdu.first() == Some(&0x06) || resp_pdu.first() == Some(&0x10))
+        {
             if resp_pdu.len() >= 5 {
                 resp_pdu[4] = resp_pdu[4].wrapping_add(1);
             }
@@ -197,7 +199,9 @@ fn handle_conn(
 
         // Reorder: gather a second request if one arrives shortly.
         if f.reorder {
-            stream.set_read_timeout(Some(Duration::from_millis(500))).ok();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(500)))
+                .ok();
             let mut batch: Vec<Vec<u8>> = vec![out.clone()];
             if let Ok(Some((r2, m2))) = read_one_request(&mut stream) {
                 let f2 = faults.lock().unwrap().clone();
@@ -213,7 +217,9 @@ fn handle_conn(
                     batch.push(build_response(&m2, &rp));
                 }
             }
-            stream.set_read_timeout(Some(Duration::from_millis(200))).ok();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(200)))
+                .ok();
             batch.reverse();
             for r in &batch {
                 if f.duplicate_responses {

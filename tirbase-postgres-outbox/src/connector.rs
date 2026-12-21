@@ -5,12 +5,11 @@
 use std::sync::Arc;
 
 use tirbase_integrations::connector::{
-    Connector, ConnectorCapabilities, ConnectorHealth, ConnectorKind, DeliveryRequest, DeliveryResult,
+    Connector, ConnectorCapabilities, ConnectorHealth, ConnectorKind, DeliveryRequest,
+    DeliveryResult,
 };
 
-use crate::config::{
-    AuthoritativeSource, ConflictResolution, PostgresOutboxConfig,
-};
+use crate::config::{AuthoritativeSource, ConflictResolution, PostgresOutboxConfig};
 use crate::sink::{InMemoryOutboxSink, InsertOutcome, OutboxRow, OutboxSink, SinkError};
 
 /// Outcome of applying one update under the configured ownership rule.
@@ -75,9 +74,7 @@ impl PostgresOutboxConnector {
         let Some(existing) = existing else {
             return ConflictOutcome::Applied;
         };
-        if existing.event_id == incoming.event_id
-            && existing.payload == incoming.payload
-        {
+        if existing.event_id == incoming.event_id && existing.payload == incoming.payload {
             return ConflictOutcome::Duplicate;
         }
         match self.config.conflict_resolution {
@@ -164,7 +161,9 @@ impl Connector for PostgresOutboxConnector {
 
     fn deliver(&self, request: &DeliveryRequest) -> DeliveryResult {
         // Size check.
-        let size = serde_json::to_vec(&request.payload).map(|b| b.len()).unwrap_or(0);
+        let size = serde_json::to_vec(&request.payload)
+            .map(|b| b.len())
+            .unwrap_or(0);
         if size > self.capabilities().max_payload_bytes {
             return DeliveryResult::permanent("payload exceeds ceiling");
         }
@@ -182,9 +181,7 @@ impl Connector for PostgresOutboxConnector {
             Ok(ConflictOutcome::Applied) => {
                 DeliveryResult::delivered("inserted into postgres outbox")
             }
-            Ok(ConflictOutcome::Merged) => {
-                DeliveryResult::delivered("merged into postgres outbox")
-            }
+            Ok(ConflictOutcome::Merged) => DeliveryResult::delivered("merged into postgres outbox"),
             Ok(ConflictOutcome::Duplicate) | Ok(ConflictOutcome::Ignored) => {
                 DeliveryResult::duplicate("idempotency key already present")
             }
@@ -199,4 +196,3 @@ impl Connector for PostgresOutboxConnector {
         ConnectorHealth::healthy("postgres outbox sink ready")
     }
 }
-

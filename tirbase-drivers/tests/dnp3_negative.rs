@@ -10,9 +10,7 @@ use tirbase_drivers::DriverTrait;
 
 #[test]
 fn malformed_messages_are_refused_without_panic() {
-    let bad_inputs: &[&[u8]] = &[
-        &[], &[0x00], &[0x05, 0x64], &[0xFF; 64], b"garbage",
-    ];
+    let bad_inputs: &[&[u8]] = &[&[], &[0x00], &[0x05, 0x64], &[0xFF; 64], b"garbage"];
     for input in bad_inputs {
         let r = catch_unwind(|| dnp3_codec::parse_frame(input));
         assert!(r.is_ok(), "parse_frame panicked on malformed input");
@@ -27,12 +25,13 @@ fn malformed_messages_are_refused_without_panic() {
 #[test]
 fn malformed_bytes_are_refused_without_panic() {
     let driver = Dnp3Driver::new();
-    let bad_inputs: &[&[u8]] = &[
-        &[], &[0x00], &[0x05, 0x64, 0x05], &[0xFF; 8], b"not dnp3",
-    ];
+    let bad_inputs: &[&[u8]] = &[&[], &[0x00], &[0x05, 0x64, 0x05], &[0xFF; 8], b"not dnp3"];
     for input in bad_inputs {
         let r = catch_unwind(|| driver.decode_read_response(input));
-        assert!(r.is_ok(), "decode_read_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_read_response panicked on malformed input"
+        );
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_read_back(input));
@@ -40,11 +39,13 @@ fn malformed_bytes_are_refused_without_panic() {
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_health_response(input));
-        assert!(r.is_ok(), "decode_health_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_health_response panicked on malformed input"
+        );
         let _ = r.unwrap();
     }
 }
-
 
 #[test]
 fn out_of_range_is_refused() {
@@ -60,12 +61,8 @@ fn out_of_range_is_refused() {
 #[test]
 fn replayed_frame_does_not_panic() {
     let driver = Dnp3Driver::new();
-    let app = dnp3_codec::encode_application_response(
-        0x81,
-        0,
-        (30, 1, 0x01, &[0u8, 0u8]),
-        &[1u8, 0u8],
-    );
+    let app =
+        dnp3_codec::encode_application_response(0x81, 0, (30, 1, 0x01, &[0u8, 0u8]), &[1u8, 0u8]);
     let th = dnp3_codec::transport_header(0, true, true);
     let mut payload = vec![th];
     payload.extend_from_slice(&app);
@@ -84,12 +81,8 @@ fn replayed_frame_does_not_panic() {
 fn wrong_authority_does_not_panic() {
     let driver = Dnp3Driver::new();
     // Frame with bad CRC (wrong authority) still must not panic.
-    let app = dnp3_codec::encode_application_response(
-        0x81,
-        0,
-        (30, 1, 0x01, &[0u8, 0u8]),
-        &[0u8, 0u8],
-    );
+    let app =
+        dnp3_codec::encode_application_response(0x81, 0, (30, 1, 0x01, &[0u8, 0u8]), &[0u8, 0u8]);
     let th = dnp3_codec::transport_header(0, true, true);
     let mut payload = vec![th];
     payload.extend_from_slice(&app);
@@ -116,16 +109,10 @@ fn wrong_authority_does_not_panic() {
 #[test]
 fn no_panic_on_garbage_bytes() {
     let driver = Dnp3Driver::new();
-    let inputs: &[&[u8]] = &[
-        b"",
-        b"\x00\x01\x02",
-        b"\x05\x64",
-        b"\xff\xfe",
-    ];
+    let inputs: &[&[u8]] = &[b"", b"\x00\x01\x02", b"\x05\x64", b"\xff\xfe"];
     for input in inputs {
         let _ = catch_unwind(|| driver.decode_read_response(input));
         let _ = catch_unwind(|| driver.decode_read_back(input));
         let _ = catch_unwind(|| driver.decode_health_response(input));
     }
 }
-

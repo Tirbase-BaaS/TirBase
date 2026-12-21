@@ -11,7 +11,11 @@ use tirbase_drivers::DriverTrait;
 #[test]
 fn malformed_messages_are_refused_without_panic() {
     let bad_inputs: &[&[u8]] = &[
-        &[], &[0x00], &[0x4F, 0x50, 0x43, 0x55], &[0xFF; 64], b"garbage",
+        &[],
+        &[0x00],
+        &[0x4F, 0x50, 0x43, 0x55],
+        &[0xFF; 64],
+        b"garbage",
     ];
     for input in bad_inputs {
         let r = catch_unwind(|| opcua_codec::decode_message(input));
@@ -32,11 +36,18 @@ fn malformed_messages_are_refused_without_panic() {
 fn malformed_bytes_are_refused_without_panic() {
     let driver = OpcUaDriver::new();
     let bad_inputs: &[&[u8]] = &[
-        &[], &[0x00], &[0xFF, 0xFE, 0xFD], b"not opcua", b"\x4f\x50\x43\x55\x01",
+        &[],
+        &[0x00],
+        &[0xFF, 0xFE, 0xFD],
+        b"not opcua",
+        b"\x4f\x50\x43\x55\x01",
     ];
     for input in bad_inputs {
         let r = catch_unwind(|| driver.decode_read_response(input));
-        assert!(r.is_ok(), "decode_read_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_read_response panicked on malformed input"
+        );
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_read_back(input));
@@ -44,7 +55,10 @@ fn malformed_bytes_are_refused_without_panic() {
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_health_response(input));
-        assert!(r.is_ok(), "decode_health_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_health_response panicked on malformed input"
+        );
         let _ = r.unwrap();
     }
 }
@@ -131,12 +145,7 @@ fn wrong_authority_does_not_panic() {
 #[test]
 fn no_panic_on_garbage_bytes() {
     let driver = OpcUaDriver::new();
-    let inputs: &[&[u8]] = &[
-        b"",
-        b"\x00\x01\x02",
-        b"\x4f\x50\x43\x55",
-        b"\xff\xfe",
-    ];
+    let inputs: &[&[u8]] = &[b"", b"\x00\x01\x02", b"\x4f\x50\x43\x55", b"\xff\xfe"];
     for input in inputs {
         let _ = catch_unwind(|| driver.decode_read_response(input));
         let _ = catch_unwind(|| driver.decode_read_back(input));

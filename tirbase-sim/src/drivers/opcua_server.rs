@@ -79,11 +79,7 @@ impl OpcUaSimServer {
                 }
             }
         });
-        Ok(OpcUaSimServerHandle {
-            addr,
-            stop,
-            faults,
-        })
+        Ok(OpcUaSimServerHandle { addr, stop, faults })
     }
 }
 
@@ -183,7 +179,9 @@ fn handle_conn(
         }
 
         if f.reorder {
-            stream.set_read_timeout(Some(Duration::from_millis(300))).ok();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(300)))
+                .ok();
             let mut batch: Vec<Vec<u8>> = vec![resp.clone()];
             if let Ok(Some(f2frame)) = read_one_message(&mut stream) {
                 let f2 = faults.lock().unwrap().clone();
@@ -191,7 +189,9 @@ fn handle_conn(
                     batch.push(make_response(&f2frame, f2.wrong_confirmation));
                 }
             }
-            stream.set_read_timeout(Some(Duration::from_millis(200))).ok();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(200)))
+                .ok();
             batch.reverse();
             for r in &batch {
                 if f.duplicate_responses {

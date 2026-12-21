@@ -96,11 +96,7 @@ impl ActuationPermit {
 /// This is the single source of truth for the bytes that may be written to the
 /// device for an admitted command (NS-9.3). `DriverProxy::dispatch` compares
 /// the supplied frame against this value and rejects any mismatch.
-pub fn derived_frame(
-    target_id: &str,
-    param: &str,
-    value: &FixedPointValue,
-) -> Vec<u8> {
+pub fn derived_frame(target_id: &str, param: &str, value: &FixedPointValue) -> Vec<u8> {
     format!(
         "PERMIT:{}:{}:{}:{}:{}",
         target_id, param, value.mantissa, value.exponent, value.unit_id

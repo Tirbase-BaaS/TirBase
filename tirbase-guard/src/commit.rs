@@ -384,7 +384,8 @@ pub fn commit_dispatch_finalize_supervised<S>(
 where
     S: Stage16Store + ?Sized,
 {
-    let original = serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id)}).to_string();
+    let original =
+        serde_json::json!({"status":"accepted","entry_id":hex_entry(&ctx.entry_id)}).to_string();
     let req = Stage16Request {
         cmd,
         entry_id: ctx.entry_id,
@@ -398,7 +399,12 @@ where
     };
     match store.commit_actuating(&req) {
         Err(Stage16Error::LeaseHeld { holder }) => {
-            let mut v = stage17_rejection(cmd, AdmitRejection::TargetBusy, &format!("lease held by {holder}"), false);
+            let mut v = stage17_rejection(
+                cmd,
+                AdmitRejection::TargetBusy,
+                &format!("lease held by {holder}"),
+                false,
+            );
             v["code"] = serde_json::json!(CoarseRejection::LeaseHeld.as_str());
             v["admitted"] = serde_json::json!(true);
             v["durably_recorded"] = serde_json::json!(false);
@@ -407,7 +413,8 @@ where
             v
         }
         Err(Stage16Error::AntiReplay) => {
-            let mut v = stage17_rejection(cmd, AdmitRejection::CommitConflict, "anti-replay", false);
+            let mut v =
+                stage17_rejection(cmd, AdmitRejection::CommitConflict, "anti-replay", false);
             v["code"] = serde_json::json!(CoarseRejection::AntiReplay.as_str());
             v["admitted"] = serde_json::json!(true);
             v["durably_recorded"] = serde_json::json!(false);
@@ -437,12 +444,15 @@ where
             match driver.dispatch(permit, frame) {
                 Ok(_) => {
                     let mut buf = [0u8; 128];
-                    let n = driver.receive_with_timeout(&mut buf, Duration::from_secs(30)).unwrap_or(0);
+                    let n = driver
+                        .receive_with_timeout(&mut buf, Duration::from_secs(30))
+                        .unwrap_or(0);
                     let terminal = if n > 0 {
                         let s = String::from_utf8_lossy(&buf[..n]).to_ascii_uppercase();
                         if s.contains("OK") || s.contains("COMPLETE") || s.contains("SUCCESS") {
                             EffectTerminalState::Complete
-                        } else if s.contains("FAIL") || s.contains("ERROR") || s.contains("REJECT") {
+                        } else if s.contains("FAIL") || s.contains("ERROR") || s.contains("REJECT")
+                        {
                             EffectTerminalState::Failed
                         } else {
                             EffectTerminalState::Unknown

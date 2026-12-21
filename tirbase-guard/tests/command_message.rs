@@ -180,13 +180,21 @@ fn mismatched_frame_bytes_are_rejected() {
     let mut wire = Vec::new();
     let mut proxy = DriverProxy::new(&mut wire);
     let err = guard
-        .admit(&cmd, IngressSource::Mesh, &mut proxy, b"NOT-THE-DERIVED-FRAME")
+        .admit(
+            &cmd,
+            IngressSource::Mesh,
+            &mut proxy,
+            b"NOT-THE-DERIVED-FRAME",
+        )
         .unwrap_err();
     assert!(
         matches!(err, AdmitError::Dispatch(_)),
         "mismatched frame must be rejected at dispatch: {err:?}"
     );
-    assert!(wire.is_empty(), "mismatched frame must not reach the device");
+    assert!(
+        wire.is_empty(),
+        "mismatched frame must not reach the device"
+    );
 }
 
 #[test]

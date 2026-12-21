@@ -26,9 +26,11 @@ use tirbase_guard::admit::AdmitPipelineState;
 use tirbase_guard::epoch::{EpochRegistry, InMemoryEpochStore};
 use tirbase_guard::node_mode::NodeModeState;
 use tirbase_guard::time::{TimeRatchet, TimeRatchetConfig, TimeRatchetStore};
-use tirbase_guard::{sign_command, single_target_guard, CommandGuard, GuardConfig, TargetAdmission};
-use tirbase_types::envelope::EnvelopeProfile;
+use tirbase_guard::{
+    sign_command, single_target_guard, CommandGuard, GuardConfig, TargetAdmission,
+};
 use tirbase_types::command::CommandMessage;
+use tirbase_types::envelope::EnvelopeProfile;
 use tirbase_types::{CommandRole, DeviceSignature, Did, FixedPointValue, TargetId, UNIT_PERCENT};
 
 fn signed_command(issuer: &InMemoryKeyProvider, seq: u64) -> CommandMessage {
@@ -55,17 +57,29 @@ fn signed_command(issuer: &InMemoryKeyProvider, seq: u64) -> CommandMessage {
 #[derive(Debug)]
 struct T(u64);
 impl TimeSource for T {
-    fn monotonic_now(&self) -> u64 { self.0 }
-    fn wall_hint(&self) -> Option<i64> { Some((self.0 / 1_000_000) as i64) }
-    fn boot_id(&self) -> u64 { 1 }
+    fn monotonic_now(&self) -> u64 {
+        self.0
+    }
+    fn wall_hint(&self) -> Option<i64> {
+        Some((self.0 / 1_000_000) as i64)
+    }
+    fn boot_id(&self) -> u64 {
+        1
+    }
 }
 #[derive(Debug, Default)]
 struct S(std::sync::Mutex<Option<tirbase_guard::time::TimeRatchetRecord>>);
 impl TimeRatchetStore for S {
-    fn load(&self) -> Result<Option<tirbase_guard::time::TimeRatchetRecord>, tirbase_guard::time::TimeRatchetError> {
+    fn load(
+        &self,
+    ) -> Result<Option<tirbase_guard::time::TimeRatchetRecord>, tirbase_guard::time::TimeRatchetError>
+    {
         Ok(*self.0.lock().unwrap())
     }
-    fn save(&self, r: &tirbase_guard::time::TimeRatchetRecord) -> Result<(), tirbase_guard::time::TimeRatchetError> {
+    fn save(
+        &self,
+        r: &tirbase_guard::time::TimeRatchetRecord,
+    ) -> Result<(), tirbase_guard::time::TimeRatchetError> {
         *self.0.lock().unwrap() = Some(*r);
         Ok(())
     }
@@ -78,7 +92,12 @@ fn mk_guard(ca: &InMemoryKeyProvider) -> (Arc<CommandGuard>, Arc<AdmitPipelineSt
     let epochs = Arc::new(EpochRegistry::new(Arc::new(InMemoryEpochStore::default())));
     epochs.ensure_enrolled("dev1", 1_000_000).unwrap();
     let mut targets = BTreeMap::new();
-    targets.insert(target.clone(), TargetAdmission { device_id: "dev1".into() });
+    targets.insert(
+        target.clone(),
+        TargetAdmission {
+            device_id: "dev1".into(),
+        },
+    );
     let mut pm = BTreeMap::new();
     let profile = EnvelopeProfile {
         profile_id: [1; 16],
@@ -88,7 +107,10 @@ fn mk_guard(ca: &InMemoryKeyProvider) -> (Arc<CommandGuard>, Arc<AdmitPipelineSt
             name: "speed".into(),
             unit_id: tirbase_types::UNIT_PERCENT,
             canonical_exponent: -1,
-            kind: tirbase_types::envelope::ParameterKind::Range { min: fpv(0), max: fpv(1000) },
+            kind: tirbase_types::envelope::ParameterKind::Range {
+                min: fpv(0),
+                max: fpv(1000),
+            },
             max_rate_per_sec: fpv(10000),
             dwell_secs: 0,
             min_off_secs: 0,
@@ -107,14 +129,33 @@ fn mk_guard(ca: &InMemoryKeyProvider) -> (Arc<CommandGuard>, Arc<AdmitPipelineSt
     };
     pm.insert(target.clone(), Arc::new(ArcSwap::from_pointee(profile)));
     let ts: Arc<dyn TimeSource> = Arc::new(T(1_000_000_000));
-    let ratchet = Arc::new(std::sync::Mutex::new(TimeRatchet::open(Arc::new(S::default()), TimeRatchetConfig::default()).unwrap()));
-    let reg = Arc::new(RwLock::new(RootCaRegistry::new(vec![ca.public_key_bytes().try_into().unwrap()])));
-    let pipeline = Arc::new(AdmitPipelineState::new(Arc::new(pm.clone()), Arc::new(ArcSwap::from_pointee(None)), reg, ratchet, ts));
+    let ratchet = Arc::new(std::sync::Mutex::new(
+        TimeRatchet::open(Arc::new(S::default()), TimeRatchetConfig::default()).unwrap(),
+    ));
+    let reg = Arc::new(RwLock::new(RootCaRegistry::new(vec![ca
+        .public_key_bytes()
+        .try_into()
+        .unwrap()])));
+    let pipeline = Arc::new(AdmitPipelineState::new(
+        Arc::new(pm.clone()),
+        Arc::new(ArcSwap::from_pointee(None)),
+        reg,
+        ratchet,
+        ts,
+    ));
     pipeline.set_pre_auth_rps(1000);
     pipeline.set_issuer_rps(1000);
     pipeline.set_max_ttl_secs(10_000_000_000);
-    let guard = CommandGuard::with_mode(epochs, GuardConfig { targets }, NodeModeState::new(tirbase_guard::node_mode::NodeMode::Normal))
-        .with_pipeline(pipeline.clone(), Arc::new(pm), Arc::new(ArcSwap::from_pointee(None)));
+    let guard = CommandGuard::with_mode(
+        epochs,
+        GuardConfig { targets },
+        NodeModeState::new(tirbase_guard::node_mode::NodeMode::Normal),
+    )
+    .with_pipeline(
+        pipeline.clone(),
+        Arc::new(pm),
+        Arc::new(ArcSwap::from_pointee(None)),
+    );
     (Arc::new(guard), pipeline)
 }
 
@@ -194,7 +235,6 @@ async fn mesh_command_receiver_runs_every_command_through_admission() {
         .expect("receiver must exit cleanly");
 }
 
-
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn mesh_missing_token_rejected_at_stage3() {
     let ca = InMemoryKeyProvider::generate().unwrap();
@@ -204,8 +244,10 @@ async fn mesh_missing_token_rejected_at_stage3() {
     cmd.target_id = tirbase_types::TargetId::new("pump-1");
     cmd.authorization_token = Vec::new();
     // fix issuer did? signed_command uses issuer; guard targets pump-1. ok.
-    let stage16 = Arc::new(SqliteStage16Store::open(&tmpdb("mesh-missing-token")).expect("open stage16"));
-    let v = tirbase_gateway::command_ingress::mesh::process_mesh_command(cmd, guard, stage16, None).await;
+    let stage16 =
+        Arc::new(SqliteStage16Store::open(&tmpdb("mesh-missing-token")).expect("open stage16"));
+    let v = tirbase_gateway::command_ingress::mesh::process_mesh_command(cmd, guard, stage16, None)
+        .await;
     let status = v.get("status").and_then(|x| x.as_str()).unwrap_or("");
     assert_eq!(status, "rejected", "missing token must be rejected: {v}");
     // Stage-3 rejection surfaces as an unauthorized rejection.
@@ -217,12 +259,23 @@ async fn mesh_invalid_token_rejected_at_stage3() {
     let ca2 = InMemoryKeyProvider::generate().unwrap();
     let issuer = InMemoryKeyProvider::generate().unwrap();
     let (guard, _) = mk_guard(&ca);
-    let tok = create_command_token(issuer.did(), "CommandIssuer", 3600, "pump-1", "speed", &[], &ca2.secret_seed()).unwrap();
+    let tok = create_command_token(
+        issuer.did(),
+        "CommandIssuer",
+        3600,
+        "pump-1",
+        "speed",
+        &[],
+        &ca2.secret_seed(),
+    )
+    .unwrap();
     let mut cmd = signed_command(&issuer, 11);
     cmd.target_id = tirbase_types::TargetId::new("pump-1");
     cmd.authorization_token = tok;
-    let stage16 = Arc::new(SqliteStage16Store::open(&tmpdb("mesh-invalid-token")).expect("open stage16"));
-    let v = tirbase_gateway::command_ingress::mesh::process_mesh_command(cmd, guard, stage16, None).await;
+    let stage16 =
+        Arc::new(SqliteStage16Store::open(&tmpdb("mesh-invalid-token")).expect("open stage16"));
+    let v = tirbase_gateway::command_ingress::mesh::process_mesh_command(cmd, guard, stage16, None)
+        .await;
     let status = v.get("status").and_then(|x| x.as_str()).unwrap_or("");
     assert_eq!(status, "rejected", "invalid token must be rejected: {v}");
 }
@@ -232,18 +285,35 @@ async fn mesh_valid_token_admitted() {
     let ca = InMemoryKeyProvider::generate().unwrap();
     let issuer = InMemoryKeyProvider::generate().unwrap();
     let (guard, _) = mk_guard(&ca);
-    let tok = create_command_token(issuer.did(), "CommandIssuer", 3600, "pump-1", "speed", &[], &ca.secret_seed()).unwrap();
+    let tok = create_command_token(
+        issuer.did(),
+        "CommandIssuer",
+        3600,
+        "pump-1",
+        "speed",
+        &[],
+        &ca.secret_seed(),
+    )
+    .unwrap();
     let mut cmd = signed_command(&issuer, 12);
     cmd.target_id = tirbase_types::TargetId::new("pump-1");
     cmd.authorization_token = tok;
-    let stage16 = Arc::new(SqliteStage16Store::open(&tmpdb("mesh-valid-token")).expect("open stage16"));
-    let v = tirbase_gateway::command_ingress::mesh::process_mesh_command(cmd, guard, stage16, None).await;
+    let stage16 =
+        Arc::new(SqliteStage16Store::open(&tmpdb("mesh-valid-token")).expect("open stage16"));
+    let v = tirbase_gateway::command_ingress::mesh::process_mesh_command(cmd, guard, stage16, None)
+        .await;
     // Admission passes Stage 3; dispatch may be unavailable without a wired driver.
     let status = v.get("status").and_then(|x| x.as_str()).unwrap_or("");
-    assert!(status == "rejected" || status == "accepted", "unexpected status: {v}");
+    assert!(
+        status == "rejected" || status == "accepted",
+        "unexpected status: {v}"
+    );
     if status == "rejected" {
         let detail = v.get("detail").and_then(|x| x.as_str()).unwrap_or("");
         let code = v.get("code").and_then(|x| x.as_str()).unwrap_or("");
-        assert!(code == "DRIVER_UNAVAILABLE" || detail.contains("driver"), "expected driver-unavailable after admission, got {v}");
+        assert!(
+            code == "DRIVER_UNAVAILABLE" || detail.contains("driver"),
+            "expected driver-unavailable after admission, got {v}"
+        );
     }
 }

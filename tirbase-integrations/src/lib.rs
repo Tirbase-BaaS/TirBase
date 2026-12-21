@@ -70,8 +70,11 @@ pub use mapping::{Mapping, MappingError};
 pub use mock::{MockRequest, MockVendorConfig, MockVendorServer};
 pub use observability::{HealthResponse, HealthSnapshot, HealthStatus, LogRecord};
 pub use outbox::{DeadLetter, Outbox, OutboxRecord, RecordState};
+pub use plumbing::{
+    idempotency_key, HttpRequest, HttpResponse, ReplayLedger, ReqwestTransport, Sandbox, Transport,
+    TransportError,
+};
 pub use retry::RetryPolicy;
-pub use plumbing::{HttpRequest, HttpResponse, ReqwestTransport, Transport, TransportError, idempotency_key, ReplayLedger, Sandbox};
 
 /// Crate version from the manifest.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

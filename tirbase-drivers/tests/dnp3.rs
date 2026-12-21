@@ -2,10 +2,10 @@
 
 #![allow(deprecated)]
 
-use tirbase_drivers::dnp3::Dnp3Driver;
-use tirbase_drivers::{ActuationPermitRef, DriverTrait};
 use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
 use tirbase_driver_api::dnp3_codec;
+use tirbase_drivers::dnp3::Dnp3Driver;
+use tirbase_drivers::{ActuationPermitRef, DriverTrait};
 use tirbase_types::{FixedPointValue, TargetId};
 
 fn wall_clock() -> impl Fn() -> u64 {
@@ -16,12 +16,8 @@ fn wall_clock() -> impl Fn() -> u64 {
 #[test]
 fn dnp3_driver_passes_conformance() {
     let driver = Dnp3Driver::new();
-    let app = dnp3_codec::encode_application_response(
-        0x81,
-        0,
-        (30, 1, 0x01, &[0u8, 0u8]),
-        &[42u8, 0u8],
-    );
+    let app =
+        dnp3_codec::encode_application_response(0x81, 0, (30, 1, 0x01, &[0u8, 0u8]), &[42u8, 0u8]);
     let th = dnp3_codec::transport_header(0, true, true);
     let mut payload = vec![th];
     payload.extend_from_slice(&app);
@@ -74,5 +70,8 @@ fn dnp3_driver_passes_conformance() {
 fn dnp3_missing_confirmation_is_not_complete() {
     let driver = Dnp3Driver::new();
     let res = driver.decode_read_back(&[]);
-    assert!(res.is_err(), "missing confirmation must not be reported as Complete");
+    assert!(
+        res.is_err(),
+        "missing confirmation must not be reported as Complete"
+    );
 }

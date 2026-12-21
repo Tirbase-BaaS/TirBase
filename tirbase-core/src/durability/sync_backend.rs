@@ -146,7 +146,12 @@ pub trait SyncBackend: Send + Sync {
         presence: SyncPeerPresence,
     ) -> Result<(), SyncBackendError>;
 
-    fn live_peers(&self, tenant: &str, now_unix: u64, ttl_secs: u64) -> Result<Vec<SyncPeerPresence>, SyncBackendError>;
+    fn live_peers(
+        &self,
+        tenant: &str,
+        now_unix: u64,
+        ttl_secs: u64,
+    ) -> Result<Vec<SyncPeerPresence>, SyncBackendError>;
 
     // ── Fragment reassembly ───────────────────────────────────────────────
 
@@ -192,7 +197,10 @@ impl SyncBackend for LocalSyncBackend {
     }
 
     fn is_committed(&self, tenant: &str, delta_id: &str) -> Result<bool, SyncBackendError> {
-        let state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         Ok(state
             .committed
             .get(tenant)
@@ -201,7 +209,10 @@ impl SyncBackend for LocalSyncBackend {
     }
 
     fn mark_committed(&self, tenant: &str, delta_id: &str) -> Result<(), SyncBackendError> {
-        let mut state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let mut state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         state
             .committed
             .entry(tenant.to_string())
@@ -211,7 +222,10 @@ impl SyncBackend for LocalSyncBackend {
     }
 
     fn committed_ids(&self, tenant: &str) -> Result<Vec<String>, SyncBackendError> {
-        let state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         Ok(state
             .committed
             .get(tenant)
@@ -220,7 +234,10 @@ impl SyncBackend for LocalSyncBackend {
     }
 
     fn enqueue(&self, tenant: &str, entry: SyncQueueEntry) -> Result<(), SyncBackendError> {
-        let mut state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let mut state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         let queue = state.queues.entry(tenant.to_string()).or_default();
         // Idempotent enqueue: a Delta already queued is not duplicated.
         if queue.iter().any(|e| e.delta_id == entry.delta_id) {
@@ -231,7 +248,10 @@ impl SyncBackend for LocalSyncBackend {
     }
 
     fn acknowledge(&self, tenant: &str, delta_id: &str) -> Result<(), SyncBackendError> {
-        let mut state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let mut state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         if let Some(queue) = state.queues.get_mut(tenant) {
             queue.retain(|e| e.delta_id != delta_id);
         }
@@ -243,13 +263,19 @@ impl SyncBackend for LocalSyncBackend {
         tenant: &str,
         limit: usize,
     ) -> Result<Vec<SyncQueueEntry>, SyncBackendError> {
-        let state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         let queue = state.queues.get(tenant).cloned().unwrap_or_default();
         Ok(queue.into_iter().take(limit).collect())
     }
 
     fn queue_depth(&self, tenant: &str) -> Result<usize, SyncBackendError> {
-        let state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         Ok(state.queues.get(tenant).map(|q| q.len()).unwrap_or(0))
     }
 
@@ -258,7 +284,10 @@ impl SyncBackend for LocalSyncBackend {
         tenant: &str,
         presence: SyncPeerPresence,
     ) -> Result<(), SyncBackendError> {
-        let mut state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let mut state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         state
             .presence
             .entry(tenant.to_string())
@@ -273,7 +302,10 @@ impl SyncBackend for LocalSyncBackend {
         now_unix: u64,
         ttl_secs: u64,
     ) -> Result<Vec<SyncPeerPresence>, SyncBackendError> {
-        let state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         let cutoff = now_unix.saturating_sub(ttl_secs);
         Ok(state
             .presence
@@ -293,7 +325,10 @@ impl SyncBackend for LocalSyncBackend {
         delta_id: &str,
         fragment: SyncFragment,
     ) -> Result<(), SyncBackendError> {
-        let mut state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let mut state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         state
             .fragments
             .entry(tenant.to_string())
@@ -309,7 +344,10 @@ impl SyncBackend for LocalSyncBackend {
         tenant: &str,
         delta_id: &str,
     ) -> Result<Vec<SyncFragment>, SyncBackendError> {
-        let mut state = self.inner.lock().expect("local sync backend mutex poisoned");
+        let mut state = self
+            .inner
+            .lock()
+            .expect("local sync backend mutex poisoned");
         Ok(state
             .fragments
             .get_mut(tenant)

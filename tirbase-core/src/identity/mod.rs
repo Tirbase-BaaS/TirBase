@@ -387,9 +387,9 @@ mod zeroize_registry_tests {
 
     use super::did::StoredIdentity;
     use super::file_key_provider::{FileKeyProvider, InMemoryKeyProvider};
+    use crate::crdt::CrdtEngine;
     use crate::keys::custodian::CustodialKey;
     use crate::operator_auth::service::OperatorAuthService;
-    use crate::crdt::CrdtEngine;
     use crate::transport::MeshTransport;
 
     /// Every type in `tirbase-core` / `tirbase-guard` known to hold raw key

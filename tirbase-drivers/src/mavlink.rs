@@ -9,7 +9,7 @@ use tirbase_driver_api::driver_trait::{
     ParameterDescriptor,
 };
 use tirbase_driver_api::mavlink_codec::{
-    build_frame, encode_frame, parse_frame, MavlinkMessage, Heartbeat, CommandLong,
+    build_frame, encode_frame, parse_frame, CommandLong, Heartbeat, MavlinkMessage,
 };
 use tirbase_types::FixedPointValue;
 
@@ -57,11 +57,11 @@ impl MavlinkDriver {
 
     fn command_id(name: &str) -> Option<u16> {
         match name {
-            "arm" | "disarm" => Some(400),   // MAV_CMD_COMPONENT_ARM_DISARM
-            "takeoff" => Some(22),            // MAV_CMD_NAV_TAKEOFF
-            "land" => Some(21),               // MAV_CMD_NAV_LAND
-            "rtl" => Some(20),                // MAV_CMD_NAV_RETURN_TO_LAUNCH
-            "hold" => Some(19),               // MAV_CMD_NAV_LOITER_UNLIM
+            "arm" | "disarm" => Some(400), // MAV_CMD_COMPONENT_ARM_DISARM
+            "takeoff" => Some(22),         // MAV_CMD_NAV_TAKEOFF
+            "land" => Some(21),            // MAV_CMD_NAV_LAND
+            "rtl" => Some(20),             // MAV_CMD_NAV_RETURN_TO_LAUNCH
+            "hold" => Some(19),            // MAV_CMD_NAV_LOITER_UNLIM
             _ => None,
         }
     }
@@ -76,7 +76,10 @@ impl DriverTrait for MavlinkDriver {
                     name: "heartbeat_status".into(),
                     unit_id: 0,
                     unit_label: "enum".into(),
-                    range: [FixedPointValue::new(0, 0, 0), FixedPointValue::new(255, 0, 0)],
+                    range: [
+                        FixedPointValue::new(0, 0, 0),
+                        FixedPointValue::new(255, 0, 0),
+                    ],
                     writable: false,
                 },
                 ParameterDescriptor {
@@ -135,7 +138,11 @@ impl DriverTrait for MavlinkDriver {
         let arm = if permit.param == "arm" { 1.0 } else { 0.0 };
         let cl = CommandLong {
             param1: if permit.param == "arm" || permit.param == "disarm" {
-                if permit.param == "arm" { 1.0 } else { 0.0 }
+                if permit.param == "arm" {
+                    1.0
+                } else {
+                    0.0
+                }
             } else {
                 arm
             },

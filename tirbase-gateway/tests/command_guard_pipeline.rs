@@ -347,8 +347,9 @@ fn claim_14_7_revoked_issuer_14_8_epoch_14_9_expiry_14_11_envelope_14_13_bounds(
         challenge_nonce: None,
         co_signatures: vec![],
         signature: DeviceSignature::Ed25519([0; 64]),
-    
-    authorization_token: Vec::new(),};
+
+        authorization_token: Vec::new(),
+    };
     sign_command(&mut cmd, &issuer).unwrap();
     let mut out = Vec::new();
     let mut proxy = DriverProxy::new(Cursor::new(&mut out));
@@ -461,12 +462,22 @@ fn claim_14_11_decided_outcome_cache_returns_cached_without_second_actuation() {
     let mut out = Vec::new();
     let mut proxy = DriverProxy::new(Cursor::new(&mut out));
     guard
-        .admit_with_context(&cmd, &ctx, &mut proxy, &tirbase_guard::derived_frame_for_command(&cmd))
+        .admit_with_context(
+            &cmd,
+            &ctx,
+            &mut proxy,
+            &tirbase_guard::derived_frame_for_command(&cmd),
+        )
         .unwrap();
     let mut out2 = Vec::new();
     let mut proxy2 = DriverProxy::new(Cursor::new(&mut out2));
     let r = guard
-        .admit_with_context(&cmd, &ctx, &mut proxy2, &tirbase_guard::derived_frame_for_command(&cmd))
+        .admit_with_context(
+            &cmd,
+            &ctx,
+            &mut proxy2,
+            &tirbase_guard::derived_frame_for_command(&cmd),
+        )
         .unwrap();
     // cached path still dispatches in this simplified impl? decision is Accepted cache hit; admit_with_context dispatches on Accepted.
     assert!(!out2.is_empty() || r.permit_ref.target_id.as_str() == "pump-1");

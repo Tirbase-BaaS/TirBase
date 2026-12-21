@@ -106,7 +106,10 @@ fn anti_replay_window_not_lowered_on_upgrade() {
             |r| r.get::<_, i64>(0).map(|v| v as u64),
         )
         .unwrap();
-    assert_eq!(after_epoch, before_epoch, "security epoch lowered on upgrade");
+    assert_eq!(
+        after_epoch, before_epoch,
+        "security epoch lowered on upgrade"
+    );
 
     // Re-open / re-apply must not lower highest_seen.
     let before_hs: u64 = conn

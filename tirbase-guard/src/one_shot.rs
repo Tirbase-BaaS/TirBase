@@ -76,8 +76,10 @@ impl OneShotRegistry {
                 return Err(OneShotError::AlreadyArmed);
             }
         }
-        self.entries
-            .insert(key, OneShotCommand::new(target_id, param, now_mono_ms, ttl_ms));
+        self.entries.insert(
+            key,
+            OneShotCommand::new(target_id, param, now_mono_ms, ttl_ms),
+        );
         Ok(())
     }
 

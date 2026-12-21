@@ -8,7 +8,8 @@
 use std::sync::Arc;
 
 use tirbase_core::operator_auth::service::{
-    AcceptingMfaHook, AuthorizationRequest, LockoutPolicy, OidcClaims as CoreOidcClaims, OidcVerifier as CoreOidcVerifier, OperatorAuthService, SessionPolicy,
+    AcceptingMfaHook, AuthorizationRequest, LockoutPolicy, OidcClaims as CoreOidcClaims,
+    OidcVerifier as CoreOidcVerifier, OperatorAuthService, SessionPolicy,
 };
 use tirbase_core::operator_auth::store::OperatorIdentityStore;
 use tirbase_oidc::config::OidcConfig as OidcAdapterConfig;
@@ -50,7 +51,8 @@ pub struct OidcVerifierAdapter {
 
 impl std::fmt::Debug for OidcVerifierAdapter {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("OidcVerifierAdapter").finish_non_exhaustive()
+        f.debug_struct("OidcVerifierAdapter")
+            .finish_non_exhaustive()
     }
 }
 
@@ -62,7 +64,11 @@ impl OidcVerifierAdapter {
 }
 
 impl CoreOidcVerifier for OidcVerifierAdapter {
-    fn verify(&self, token: &str, now_secs: i64) -> Result<CoreOidcClaims, tirbase_core::errors::TirBaseError> {
+    fn verify(
+        &self,
+        token: &str,
+        now_secs: i64,
+    ) -> Result<CoreOidcClaims, tirbase_core::errors::TirBaseError> {
         let claims = self.inner.verify(token, now_secs).map_err(|e| {
             tirbase_core::errors::TirBaseError::AuthorisationFailed {
                 reason: format!("oidc verify failed: {e}"),
@@ -297,10 +303,10 @@ mod tests {
         use tirbase_core::operator_auth::store::{
             MfaSetting, OidcIdentity, OperatorIdentityStore, OperatorPrincipalRecord,
         };
+        use tirbase_oidc::config::OidcConfig;
         use tirbase_types::identity::{
             AuthMethod, PrincipalId, PrincipalKind, TenantLevel, TenantPath, TenantSegment,
         };
-        use tirbase_oidc::config::OidcConfig;
 
         const N: &str = "njoXxW_f3LxG20ul83QXxUkoXv-w41Kkgygzshkom3oVwuihOuW9yZybZldCURfye5Ug_XnYTV4Avn1yKGq5Dy4oztP7zKQB7AwNDBVfewcVytHAijWoj1mtkZ6dkd_0613LCMwDXj1R0XvzcpjiE4lA-VJQqlaxkP8s9_SJfe5Va5SgRojQJY2GEyAwWcotU0se6C1PlA6Fia02VtLEM5E1kSPZ1cbn8Io2SqRFlvrY168B4Y_CC3pXA7zYHCPFGRkheRWjARSYTDPp6ilyZRwM85fZ3bXDXQulK9kex8D6wdGLg7KgMkE_F7qImcLU-0zfH1D7VQUuYYJ2eyd5pw";
         const E: &str = "AQAB";
@@ -316,7 +322,10 @@ mod tests {
                 let body = if req.contains("/.well-known/openid-configuration") {
                     r#"{"jwks_uri":"http://127.0.0.1:8123/jwks"}"#.to_string()
                 } else {
-                    format!(r#"{{"keys":[{{"kty":"RSA","kid":"k1","alg":"RS256","n":"{}","e":"{}"}}]}}"#, N, E)
+                    format!(
+                        r#"{{"keys":[{{"kty":"RSA","kid":"k1","alg":"RS256","n":"{}","e":"{}"}}]}}"#,
+                        N, E
+                    )
                 };
                 let resp = format!(
                     "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
@@ -384,4 +393,3 @@ mod tests {
         let _ = std::fs::remove_dir_all(dir);
     }
 }
-

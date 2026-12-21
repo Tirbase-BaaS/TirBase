@@ -2,10 +2,10 @@
 
 #![allow(deprecated)]
 
-use tirbase_drivers::opcua::OpcUaDriver;
-use tirbase_drivers::{ActuationPermitRef, DriverTrait};
 use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
 use tirbase_driver_api::opcua_codec::{self, OpcUaValue, STATUS_GOOD};
+use tirbase_drivers::opcua::OpcUaDriver;
+use tirbase_drivers::{ActuationPermitRef, DriverTrait};
 use tirbase_types::{FixedPointValue, TargetId};
 
 fn wall_clock() -> impl Fn() -> u64 {
@@ -73,7 +73,10 @@ fn opcua_driver_passes_conformance() {
 fn opcua_missing_confirmation_is_not_complete() {
     let driver = OpcUaDriver::new();
     let res = driver.decode_read_back(&[]);
-    assert!(res.is_err(), "missing confirmation must not be reported as Complete");
+    assert!(
+        res.is_err(),
+        "missing confirmation must not be reported as Complete"
+    );
 }
 
 #[test]

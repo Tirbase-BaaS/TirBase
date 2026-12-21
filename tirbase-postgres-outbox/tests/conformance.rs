@@ -3,9 +3,9 @@
 use std::sync::Arc;
 
 use tirbase_integrations::conformance::certify;
-use tirbase_integrations::Connector;
 use tirbase_integrations::connector::{DeliveryOutcome, DeliveryRequest, IntegrationEvent};
 use tirbase_integrations::engine::DeliveryEngine;
+use tirbase_integrations::Connector;
 use tirbase_postgres_outbox::config::PostgresOutboxConfig;
 use tirbase_postgres_outbox::connector::PostgresOutboxConnector;
 use tirbase_postgres_outbox::sink::{InMemoryOutboxSink, OutboxSink};
@@ -30,7 +30,13 @@ fn certifies() {
 fn idempotent_delivery() {
     let config = PostgresOutboxConfig::from_toml(CONFIG).unwrap();
     let connector = PostgresOutboxConnector::in_memory(config);
-    let ev = IntegrationEvent::new("e-1", "reading.recorded", "acme", 1, serde_json::json!({"v": 1}));
+    let ev = IntegrationEvent::new(
+        "e-1",
+        "reading.recorded",
+        "acme",
+        1,
+        serde_json::json!({"v": 1}),
+    );
     let req = DeliveryRequest::new(&ev, "pg-outbox", 1, 1);
     let first = connector.deliver(&req);
     let second = connector.deliver(&req);
@@ -45,7 +51,13 @@ fn engine_replay_idempotent() {
     let sink: Arc<dyn OutboxSink> = Arc::new(InMemoryOutboxSink::new());
     let connector = PostgresOutboxConnector::new(config, Arc::clone(&sink));
     let mut engine = DeliveryEngine::new(Box::new(connector));
-    let ev = IntegrationEvent::new("e-2", "reading.recorded", "acme", 1, serde_json::json!({"v": 2}));
+    let ev = IntegrationEvent::new(
+        "e-2",
+        "reading.recorded",
+        "acme",
+        1,
+        serde_json::json!({"v": 2}),
+    );
     engine.submit(&ev, 1).unwrap();
     let report = engine.flush(2);
     assert_eq!(report.delivered, 1);
@@ -95,7 +107,10 @@ authoritative_source = "external"
     };
     let outcome = connector.apply_update(&conflicting).unwrap();
     assert_eq!(outcome, tirbase_postgres_outbox::ConflictOutcome::Ignored);
-    assert_eq!(sink.get("key-1").unwrap().payload, serde_json::json!({"v": 1}));
+    assert_eq!(
+        sink.get("key-1").unwrap().payload,
+        serde_json::json!({"v": 1})
+    );
 }
 
 #[test]
@@ -131,7 +146,10 @@ authoritative_source = "tirbase"
     };
     let outcome = connector.apply_update(&conflicting).unwrap();
     assert_eq!(outcome, tirbase_postgres_outbox::ConflictOutcome::Applied);
-    assert_eq!(sink.get("key-2").unwrap().payload, serde_json::json!({"v": 2}));
+    assert_eq!(
+        sink.get("key-2").unwrap().payload,
+        serde_json::json!({"v": 2})
+    );
 }
 
 #[test]

@@ -108,7 +108,10 @@ impl Default for InMemoryOutboxSink {
 
 impl OutboxSink for InMemoryOutboxSink {
     fn insert(&self, row: &OutboxRow) -> Result<InsertOutcome, SinkError> {
-        let mut rows = self.rows.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        let mut rows = self
+            .rows
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
         if rows.contains_key(&row.idempotency_key) {
             return Ok(InsertOutcome::Duplicate);
         }
@@ -125,7 +128,10 @@ impl OutboxSink for InMemoryOutboxSink {
     }
 
     fn update(&self, row: &OutboxRow) -> Result<UpdateOutcome, SinkError> {
-        let mut rows = self.rows.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        let mut rows = self
+            .rows
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
         if !rows.contains_key(&row.idempotency_key) {
             return Ok(UpdateOutcome::Missing);
         }

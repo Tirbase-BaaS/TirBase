@@ -2,11 +2,11 @@
 
 #![allow(deprecated)]
 
-use tirbase_drivers::ccsds::CcsdsDriver;
-use tirbase_drivers::DriverTrait;
-use tirbase_drivers::ActuationPermitRef;
-use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
 use tirbase_driver_api::ccsds_codec;
+use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
+use tirbase_drivers::ccsds::CcsdsDriver;
+use tirbase_drivers::ActuationPermitRef;
+use tirbase_drivers::DriverTrait;
 use tirbase_types::{FixedPointValue, TargetId};
 
 fn wall_clock() -> impl Fn() -> u64 {
@@ -74,5 +74,8 @@ fn ccsds_driver_passes_conformance() {
 fn ccsds_missing_confirmation_is_not_complete() {
     let driver = CcsdsDriver::new();
     let res = driver.decode_read_back(&[]);
-    assert!(res.is_err(), "missing confirmation must not be reported as Complete");
+    assert!(
+        res.is_err(),
+        "missing confirmation must not be reported as Complete"
+    );
 }

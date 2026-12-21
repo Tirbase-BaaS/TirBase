@@ -82,8 +82,8 @@ pub enum OcppMessage {
 
 /// Decode a JSON string into an [`OcppMessage`].
 pub fn decode_message(input: &str) -> Result<OcppMessage, OcppError> {
-    let v: Value = serde_json::from_str(input)
-        .map_err(|e| OcppError::InvalidFrame(e.to_string()))?;
+    let v: Value =
+        serde_json::from_str(input).map_err(|e| OcppError::InvalidFrame(e.to_string()))?;
     let arr = v
         .as_array()
         .ok_or_else(|| OcppError::InvalidFrame("expected JSON array".into()))?;
@@ -97,9 +97,7 @@ pub fn decode_message(input: &str) -> Result<OcppMessage, OcppError> {
     match msg_type {
         OCPP_CALL => {
             if arr.len() != 4 {
-                return Err(OcppError::InvalidFrame(
-                    "CALL must have 4 elements".into(),
-                ));
+                return Err(OcppError::InvalidFrame("CALL must have 4 elements".into()));
             }
             let id = arr[1]
                 .as_str()
@@ -111,7 +109,9 @@ pub fn decode_message(input: &str) -> Result<OcppMessage, OcppError> {
                 .to_string();
             let payload = arr[3].clone();
             if !payload.is_object() {
-                return Err(OcppError::InvalidFrame("CALL payload must be an object".into()));
+                return Err(OcppError::InvalidFrame(
+                    "CALL payload must be an object".into(),
+                ));
             }
             Ok(OcppMessage::Call {
                 id,
@@ -176,7 +176,9 @@ pub fn encode_message(msg: &OcppMessage) -> Result<String, OcppError> {
             payload,
         } => {
             if !payload.is_object() {
-                return Err(OcppError::InvalidFrame("CALL payload must be an object".into()));
+                return Err(OcppError::InvalidFrame(
+                    "CALL payload must be an object".into(),
+                ));
             }
             serde_json::json!([OCPP_CALL, id, action, payload])
         }
@@ -231,7 +233,9 @@ pub fn encode_call_result(id: &str, payload: &Value) -> Result<String, OcppError
 pub fn decode_call_result(input: &str) -> Result<(String, Value), OcppError> {
     match decode_message(input)? {
         OcppMessage::CallResult { id, payload } => Ok((id, payload)),
-        _ => Err(OcppError::InvalidFrame("expected CALLRESULT message".into())),
+        _ => Err(OcppError::InvalidFrame(
+            "expected CALLRESULT message".into(),
+        )),
     }
 }
 
@@ -251,9 +255,7 @@ pub fn encode_call_error(
 }
 
 /// Decode a CALLERROR message.
-pub fn decode_call_error(
-    input: &str,
-) -> Result<(String, String, String, Value), OcppError> {
+pub fn decode_call_error(input: &str) -> Result<(String, String, String, Value), OcppError> {
     match decode_message(input)? {
         OcppMessage::CallError {
             id,
@@ -413,7 +415,9 @@ pub fn encode_set_charging_profile_request(
     to_value(req)
 }
 
-pub fn decode_set_charging_profile_request(v: &Value) -> Result<SetChargingProfileRequest, OcppError> {
+pub fn decode_set_charging_profile_request(
+    v: &Value,
+) -> Result<SetChargingProfileRequest, OcppError> {
     from_value(v)
 }
 
@@ -423,7 +427,9 @@ pub fn encode_set_charging_profile_response(
     to_value(resp)
 }
 
-pub fn decode_set_charging_profile_response(v: &Value) -> Result<SetChargingProfileResponse, OcppError> {
+pub fn decode_set_charging_profile_response(
+    v: &Value,
+) -> Result<SetChargingProfileResponse, OcppError> {
     from_value(v)
 }
 
@@ -433,7 +439,9 @@ pub fn encode_remote_start_transaction_request(
     to_value(req)
 }
 
-pub fn decode_remote_start_transaction_request(v: &Value) -> Result<RemoteStartTransactionRequest, OcppError> {
+pub fn decode_remote_start_transaction_request(
+    v: &Value,
+) -> Result<RemoteStartTransactionRequest, OcppError> {
     from_value(v)
 }
 
@@ -443,7 +451,9 @@ pub fn encode_remote_start_transaction_response(
     to_value(resp)
 }
 
-pub fn decode_remote_start_transaction_response(v: &Value) -> Result<RemoteStartTransactionResponse, OcppError> {
+pub fn decode_remote_start_transaction_response(
+    v: &Value,
+) -> Result<RemoteStartTransactionResponse, OcppError> {
     from_value(v)
 }
 
@@ -453,7 +463,9 @@ pub fn encode_remote_stop_transaction_request(
     to_value(req)
 }
 
-pub fn decode_remote_stop_transaction_request(v: &Value) -> Result<RemoteStopTransactionRequest, OcppError> {
+pub fn decode_remote_stop_transaction_request(
+    v: &Value,
+) -> Result<RemoteStopTransactionRequest, OcppError> {
     from_value(v)
 }
 
@@ -463,7 +475,9 @@ pub fn encode_remote_stop_transaction_response(
     to_value(resp)
 }
 
-pub fn decode_remote_stop_transaction_response(v: &Value) -> Result<RemoteStopTransactionResponse, OcppError> {
+pub fn decode_remote_stop_transaction_response(
+    v: &Value,
+) -> Result<RemoteStopTransactionResponse, OcppError> {
     from_value(v)
 }
 
@@ -483,9 +497,7 @@ pub fn decode_reset_response(v: &Value) -> Result<ResetResponse, OcppError> {
     from_value(v)
 }
 
-pub fn encode_update_firmware_request(
-    req: &UpdateFirmwareRequest,
-) -> Result<Value, OcppError> {
+pub fn encode_update_firmware_request(req: &UpdateFirmwareRequest) -> Result<Value, OcppError> {
     to_value(req)
 }
 
@@ -493,9 +505,7 @@ pub fn decode_update_firmware_request(v: &Value) -> Result<UpdateFirmwareRequest
     from_value(v)
 }
 
-pub fn encode_update_firmware_response(
-    resp: &UpdateFirmwareResponse,
-) -> Result<Value, OcppError> {
+pub fn encode_update_firmware_response(resp: &UpdateFirmwareResponse) -> Result<Value, OcppError> {
     to_value(resp)
 }
 
@@ -565,7 +575,9 @@ mod tests {
 
     #[test]
     fn no_panic_on_garbage() {
-        for input in ["", "null", "42", "\"str\"", "[]", "[", "{", "]]]", "\x00\x01"] {
+        for input in [
+            "", "null", "42", "\"str\"", "[]", "[", "{", "]]]", "\x00\x01",
+        ] {
             let _ = decode_message(input);
         }
     }

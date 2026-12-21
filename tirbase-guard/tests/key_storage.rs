@@ -35,14 +35,9 @@ fn software_key_storage_mints_token_without_exposing_raw_key() {
 #[test]
 fn mock_key_storage_proves_guard_needs_no_raw_key() {
     let (priv_key, _pub_key) = tirbase_core::identity::keypair::generate_keypair().unwrap();
-    let canned = tirbase_core::auth::biscuit::create_token(
-        "did:key:zMock",
-        "admin",
-        3600,
-        &priv_key,
-        false,
-    )
-    .expect("token");
+    let canned =
+        tirbase_core::auth::biscuit::create_token("did:key:zMock", "admin", 3600, &priv_key, false)
+            .expect("token");
 
     let mock = MockKeyStorage::new()
         .with_public_key(vec![0u8; 32])

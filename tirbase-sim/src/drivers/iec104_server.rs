@@ -11,7 +11,9 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
-use tirbase_driver_api::iec104_codec::{self, Iec104Apdu, Iec104Asdu, Iec104InformationObject, Iec104Value, ReadOnlyValue};
+use tirbase_driver_api::iec104_codec::{
+    self, Iec104Apdu, Iec104Asdu, Iec104InformationObject, Iec104Value, ReadOnlyValue,
+};
 
 /// Fault configuration for the IEC 104 simulator.
 #[derive(Debug, Clone, Default)]
@@ -79,11 +81,7 @@ impl Iec104SimServer {
                 }
             }
         });
-        Ok(Iec104SimServerHandle {
-            addr,
-            stop,
-            faults,
-        })
+        Ok(Iec104SimServerHandle { addr, stop, faults })
     }
 }
 
@@ -131,10 +129,7 @@ fn make_response(wrong: bool) -> Vec<u8> {
         common_address: 1,
         objects: vec![Iec104InformationObject {
             address: 10,
-            value: Iec104Value::ReadOnly(ReadOnlyValue::MeasuredNormalized {
-                value,
-                quality: 0,
-            }),
+            value: Iec104Value::ReadOnly(ReadOnlyValue::MeasuredNormalized { value, quality: 0 }),
         }],
     };
     let apdu = Iec104Apdu::I {
@@ -180,7 +175,9 @@ fn handle_conn(
         }
 
         if f.reorder {
-            stream.set_read_timeout(Some(Duration::from_millis(300))).ok();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(300)))
+                .ok();
             let mut batch: Vec<Vec<u8>> = vec![resp.clone()];
             if let Ok(Some(_)) = read_one_message(&mut stream) {
                 let f2 = faults.lock().unwrap().clone();
@@ -188,7 +185,9 @@ fn handle_conn(
                     batch.push(make_response(f2.wrong_confirmation));
                 }
             }
-            stream.set_read_timeout(Some(Duration::from_millis(200))).ok();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(200)))
+                .ok();
             batch.reverse();
             for r in &batch {
                 if f.duplicate_responses {

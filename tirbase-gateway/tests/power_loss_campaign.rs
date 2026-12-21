@@ -12,8 +12,8 @@
 use std::sync::{Mutex, OnceLock};
 
 use rusqlite::params;
-use tirbase_gateway::db::{anti_replay_windows, decided_outcomes, migrations};
 use tirbase_gateway::db::decided_outcomes::DecidedOutcomeRow;
+use tirbase_gateway::db::{anti_replay_windows, decided_outcomes, migrations};
 
 fn failpoint_lock() -> &'static Mutex<()> {
     static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
@@ -51,7 +51,8 @@ fn power_loss_campaign_10000_iterations() {
             )
             .unwrap();
             let tx = conn.unchecked_transaction().unwrap();
-            anti_replay_windows::upsert_window_tx(&tx, "did:key:i", "target", 0, 5, 0u64, 0).unwrap();
+            anti_replay_windows::upsert_window_tx(&tx, "did:key:i", "target", 0, 5, 0u64, 0)
+                .unwrap();
             tx.commit().unwrap();
         }
 
@@ -80,7 +81,15 @@ fn power_loss_campaign_10000_iterations() {
                 });
             } else {
                 let tx = conn.unchecked_transaction().unwrap();
-                let _ = anti_replay_windows::upsert_window_tx(&tx, "did:key:i", "target", 0, 999, 0u64, 0);
+                let _ = anti_replay_windows::upsert_window_tx(
+                    &tx,
+                    "did:key:i",
+                    "target",
+                    0,
+                    999,
+                    0u64,
+                    0,
+                );
                 let _ = tx.commit();
             }
         }
@@ -91,7 +100,9 @@ fn power_loss_campaign_10000_iterations() {
 
         // Restart: reopen and check invariants.
         let conn = rusqlite::Connection::open(db_path()).unwrap();
-        let integrity: String = conn.query_row("PRAGMA integrity_check", [], |r| r.get(0)).unwrap();
+        let integrity: String = conn
+            .query_row("PRAGMA integrity_check", [], |r| r.get(0))
+            .unwrap();
         let committed_count: i64 = conn
             .query_row(
                 "SELECT COUNT(*) FROM decided_outcomes WHERE issuer_did='did:key:i' AND sequence_number=1",
@@ -124,8 +135,7 @@ fn power_loss_campaign_10000_iterations() {
     }
 
     // Write evidence file.
-    let evidence_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../docs/evidence");
+    let evidence_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../docs/evidence");
     let _ = std::fs::create_dir_all(&evidence_dir);
     let report_path = evidence_dir.join("power-loss.md");
     let mut report = String::new();

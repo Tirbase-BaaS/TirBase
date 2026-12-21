@@ -214,7 +214,9 @@ fn run_s13_inner(seed: u64, db_path: &std::path::Path) -> Result<(), String> {
 /// crash/reconciliation guarantees are identical.
 pub fn run_s13_mavlink(seed: u64) -> Result<(), String> {
     // MAVLink 2 frame round-trip must not panic or corrupt the payload.
-    use tirbase_driver_api::mavlink_codec::{compute_crc, encode_frame, parse_frame, MavlinkFrame, MavlinkHeader};
+    use tirbase_driver_api::mavlink_codec::{
+        compute_crc, encode_frame, parse_frame, MavlinkFrame, MavlinkHeader,
+    };
     let header = MavlinkHeader {
         payload_len: 0,
         incompat_flags: 0,

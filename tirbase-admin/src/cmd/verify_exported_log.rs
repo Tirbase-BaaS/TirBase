@@ -23,7 +23,9 @@ impl VerifyExportedLogArgs {
     }
 }
 
-pub fn run(args: &VerifyExportedLogArgs) -> Result<tirbase_gateway::security_log_export::VerifyReport> {
+pub fn run(
+    args: &VerifyExportedLogArgs,
+) -> Result<tirbase_gateway::security_log_export::VerifyReport> {
     let p = args
         .resolved_path()
         .ok_or_else(|| anyhow::anyhow!("input path required"))?;
@@ -41,9 +43,15 @@ pub fn print_report(
     } else if report.ok {
         println!("OK: {} ({} events checked)", report.message, report.checked);
     } else {
-        println!("FAILED: {} ({} events checked)", report.message, report.checked);
+        println!(
+            "FAILED: {} ({} events checked)",
+            report.message, report.checked
+        );
         for r in &report.broken_ranges {
-            println!("  broken range seq {}..{}: {}", r.start_seq, r.end_seq, r.reason);
+            println!(
+                "  broken range seq {}..{}: {}",
+                r.start_seq, r.end_seq, r.reason
+            );
         }
     }
     Ok(report.ok)

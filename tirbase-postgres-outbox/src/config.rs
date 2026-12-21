@@ -107,7 +107,12 @@ pub struct PostgresOutboxConfig {
     #[serde(default = "default_authority")]
     pub authoritative_source: String,
     /// How a conflict between TirBase and the external system is resolved.
-    #[serde(default, alias = "merge_rule", alias = "conflict_policy", alias = "conflict_rule")]
+    #[serde(
+        default,
+        alias = "merge_rule",
+        alias = "conflict_policy",
+        alias = "conflict_rule"
+    )]
     pub conflict_resolution: ConflictResolution,
     /// Direction in which data is synchronised.
     #[serde(default, alias = "direction", alias = "sync")]
@@ -147,7 +152,11 @@ impl ConfigError {
 
 impl std::fmt::Display for ConfigError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "invalid postgres outbox config {}: {}", self.field, self.detail)
+        write!(
+            f,
+            "invalid postgres outbox config {}: {}",
+            self.field, self.detail
+        )
     }
 }
 
@@ -156,9 +165,8 @@ impl std::error::Error for ConfigError {}
 impl PostgresOutboxConfig {
     /// Parse and validate a TOML document.
     pub fn from_toml(text: &str) -> Result<Self, ConfigError> {
-        let config: PostgresOutboxConfig = toml::from_str(text).map_err(|error| {
-            ConfigError::new("document", format!("cannot parse: {error}"))
-        })?;
+        let config: PostgresOutboxConfig = toml::from_str(text)
+            .map_err(|error| ConfigError::new("document", format!("cannot parse: {error}")))?;
         config.validate()?;
         Ok(config)
     }

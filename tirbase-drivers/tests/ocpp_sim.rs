@@ -55,7 +55,9 @@ fn ocpp_driver_passes_against_simulator() {
     let text = String::from_utf8_lossy(&buf);
     let line = text.lines().next().unwrap_or("").trim();
     assert!(!line.is_empty(), "expected a response");
-    let v = driver.decode_read_response(line.as_bytes()).expect("decode");
+    let v = driver
+        .decode_read_response(line.as_bytes())
+        .expect("decode");
     // Any well-formed response decodes to a healthy value.
     let _ = v;
 
@@ -126,7 +128,10 @@ fn ocpp_delayed_response_arrives() {
         }
     }
     let elapsed = start.elapsed();
-    assert!(elapsed >= Duration::from_millis(100), "delayed response must take >=100ms");
+    assert!(
+        elapsed >= Duration::from_millis(100),
+        "delayed response must take >=100ms"
+    );
     let text = String::from_utf8_lossy(&buf);
     let line = text.lines().next().unwrap_or("").trim();
     if !line.is_empty() {

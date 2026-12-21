@@ -11,15 +11,15 @@
 
 use std::sync::Arc;
 
-use tirbase_driver_api::iec104_codec;
-use tirbase_driver_api::iec104_codec::{
-    Iec104Apdu, Iec104Asdu, Iec104InformationObject, Iec104Value, ReadOnlyValue, SetpointCommand,
-    SetpointValue, SingleCommand, DoubleCommand, TI_INTERROGATION, TI_MEASURED_NORMALIZED,
-    TI_MEASURED_SCALED, TI_SETPOINT_NORMALIZED, TI_SINGLE_COMMAND, TI_DOUBLE_COMMAND,
-};
 use tirbase_driver_api::driver_trait::{
     ActuationPermitRef, DeviceModel, DriverError, DriverHealth, DriverResult, DriverTrait, Frame,
     ParameterDescriptor,
+};
+use tirbase_driver_api::iec104_codec;
+use tirbase_driver_api::iec104_codec::{
+    DoubleCommand, Iec104Apdu, Iec104Asdu, Iec104InformationObject, Iec104Value, ReadOnlyValue,
+    SetpointCommand, SetpointValue, SingleCommand, TI_DOUBLE_COMMAND, TI_INTERROGATION,
+    TI_MEASURED_NORMALIZED, TI_MEASURED_SCALED, TI_SETPOINT_NORMALIZED, TI_SINGLE_COMMAND,
 };
 use tirbase_types::{FixedPointValue, UnitId};
 
@@ -233,7 +233,11 @@ impl DriverTrait for Iec104Driver {
         let healthy = iec104_codec::decode_apdu(frame).is_ok();
         Ok(DriverHealth {
             healthy,
-            detail: if healthy { "ok".into() } else { "invalid".into() },
+            detail: if healthy {
+                "ok".into()
+            } else {
+                "invalid".into()
+            },
         })
     }
 }

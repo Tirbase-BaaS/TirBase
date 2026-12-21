@@ -2,11 +2,11 @@
 
 #![allow(deprecated)]
 
-use tirbase_drivers::iec104::Iec104Driver;
-use tirbase_drivers::DriverTrait;
-use tirbase_drivers::ActuationPermitRef;
 use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
 use tirbase_driver_api::iec104_codec;
+use tirbase_drivers::iec104::Iec104Driver;
+use tirbase_drivers::ActuationPermitRef;
+use tirbase_drivers::DriverTrait;
 use tirbase_types::{FixedPointValue, TargetId};
 
 fn wall_clock() -> impl Fn() -> u64 {
@@ -87,5 +87,8 @@ fn iec104_driver_passes_conformance() {
 fn iec104_missing_confirmation_is_not_complete() {
     let driver = Iec104Driver::new();
     let res = driver.decode_read_back(&[]);
-    assert!(res.is_err(), "missing confirmation must not be reported as Complete");
+    assert!(
+        res.is_err(),
+        "missing confirmation must not be reported as Complete"
+    );
 }

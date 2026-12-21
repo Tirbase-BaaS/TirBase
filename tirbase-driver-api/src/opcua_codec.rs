@@ -47,10 +47,7 @@ pub enum OpcUaError {
     /// Unknown message type.
     BadMessageType(u8),
     /// A length field exceeds the available bytes.
-    BadLength {
-        declared: usize,
-        available: usize,
-    },
+    BadLength { declared: usize, available: usize },
     /// A field has the wrong type or value.
     InvalidField(String),
     /// UTF-8 decoding failed.
@@ -60,10 +57,7 @@ pub enum OpcUaError {
     /// A value type is not supported.
     UnsupportedValue(u8),
     /// Request id mismatch.
-    RequestIdMismatch {
-        expected: u32,
-        got: u32,
-    },
+    RequestIdMismatch { expected: u32, got: u32 },
 }
 
 impl fmt::Display for OpcUaError {
@@ -81,7 +75,10 @@ impl fmt::Display for OpcUaError {
             Self::UnsupportedNodeId(t) => write!(f, "opcua unsupported node id type {t}"),
             Self::UnsupportedValue(t) => write!(f, "opcua unsupported value type {t}"),
             Self::RequestIdMismatch { expected, got } => {
-                write!(f, "opcua request id mismatch: expected {expected}, got {got}")
+                write!(
+                    f,
+                    "opcua request id mismatch: expected {expected}, got {got}"
+                )
             }
         }
     }
@@ -240,8 +237,8 @@ fn decode_node_id(input: &[u8], pos: &mut usize) -> Result<NodeId, OpcUaError> {
                     available: input.len() - *pos,
                 });
             }
-            let s = std::str::from_utf8(&input[*pos..*pos + len])
-                .map_err(|_| OpcUaError::BadUtf8)?;
+            let s =
+                std::str::from_utf8(&input[*pos..*pos + len]).map_err(|_| OpcUaError::BadUtf8)?;
             *pos += len;
             Ok(NodeId::String {
                 namespace,
@@ -350,8 +347,8 @@ fn decode_value(input: &[u8], pos: &mut usize) -> Result<OpcUaValue, OpcUaError>
                     available: input.len() - *pos,
                 });
             }
-            let s = std::str::from_utf8(&input[*pos..*pos + len])
-                .map_err(|_| OpcUaError::BadUtf8)?;
+            let s =
+                std::str::from_utf8(&input[*pos..*pos + len]).map_err(|_| OpcUaError::BadUtf8)?;
             *pos += len;
             Ok(OpcUaValue::String(s.to_string()))
         }
@@ -369,7 +366,12 @@ fn read_u32(input: &[u8], pos: &mut usize) -> Result<u32, OpcUaError> {
     if *pos + 4 > input.len() {
         return Err(OpcUaError::Truncated);
     }
-    let v = u32::from_le_bytes([input[*pos], input[*pos + 1], input[*pos + 2], input[*pos + 3]]);
+    let v = u32::from_le_bytes([
+        input[*pos],
+        input[*pos + 1],
+        input[*pos + 2],
+        input[*pos + 3],
+    ]);
     *pos += 4;
     Ok(v)
 }
@@ -672,10 +674,7 @@ pub fn decode_read_request(input: &[u8]) -> Result<(u32, Vec<NodeId>), OpcUaErro
     }
 }
 
-pub fn encode_read_response(
-    request_id: u32,
-    results: &[DataValue],
-) -> Result<Vec<u8>, OpcUaError> {
+pub fn encode_read_response(request_id: u32, results: &[DataValue]) -> Result<Vec<u8>, OpcUaError> {
     encode_message(&OpcUaMessage::ReadResponse {
         request_id,
         results: results.to_vec(),
@@ -684,7 +683,10 @@ pub fn encode_read_response(
 
 pub fn decode_read_response(input: &[u8]) -> Result<(u32, Vec<DataValue>), OpcUaError> {
     match decode_message(input)? {
-        OpcUaMessage::ReadResponse { request_id, results } => Ok((request_id, results)),
+        OpcUaMessage::ReadResponse {
+            request_id,
+            results,
+        } => Ok((request_id, results)),
         _ => Err(OpcUaError::InvalidField("expected ReadResponse".into())),
     }
 }
@@ -695,10 +697,7 @@ mod tests {
 
     #[test]
     fn node_id_round_trip() {
-        let nodes = [
-            NodeId::numeric(2, 1001),
-            NodeId::string(3, "Temperature"),
-        ];
+        let nodes = [NodeId::numeric(2, 1001), NodeId::string(3, "Temperature")];
         for node in &nodes {
             let mut buf = Vec::new();
             encode_node_id(&mut buf, node);
@@ -769,7 +768,10 @@ mod tests {
         .unwrap();
         let msg = decode_message(&frame).unwrap();
         match msg {
-            OpcUaMessage::WriteRequest { request_id, items: dec } => {
+            OpcUaMessage::WriteRequest {
+                request_id,
+                items: dec,
+            } => {
                 assert_eq!(request_id, 9);
                 assert_eq!(dec, items);
             }
@@ -813,10 +815,7 @@ mod tests {
         let msg = decode_message(&frame).unwrap();
         assert!(matches!(
             msg,
-            OpcUaMessage::CreateSubscriptionRequest {
-                request_id: 1,
-                ..
-            }
+            OpcUaMessage::CreateSubscriptionRequest { request_id: 1, .. }
         ));
 
         let frame = encode_message(&OpcUaMessage::Publish {
@@ -825,7 +824,13 @@ mod tests {
         })
         .unwrap();
         let msg = decode_message(&frame).unwrap();
-        assert!(matches!(msg, OpcUaMessage::Publish { subscription_id: 3, .. }));
+        assert!(matches!(
+            msg,
+            OpcUaMessage::Publish {
+                subscription_id: 3,
+                ..
+            }
+        ));
     }
 
     #[test]

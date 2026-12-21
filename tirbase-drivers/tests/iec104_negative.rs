@@ -10,9 +10,7 @@ use tirbase_drivers::DriverTrait;
 
 #[test]
 fn malformed_messages_are_refused_without_panic() {
-    let bad_inputs: &[&[u8]] = &[
-        &[], &[0x00], &[0x68, 0x04], &[0xFF; 64], b"garbage",
-    ];
+    let bad_inputs: &[&[u8]] = &[&[], &[0x00], &[0x68, 0x04], &[0xFF; 64], b"garbage"];
     for input in bad_inputs {
         let r = catch_unwind(|| iec104_codec::decode_apdu(input));
         assert!(r.is_ok(), "decode_apdu panicked on malformed input");
@@ -28,11 +26,18 @@ fn malformed_messages_are_refused_without_panic() {
 fn malformed_bytes_are_refused_without_panic() {
     let driver = Iec104Driver::new();
     let bad_inputs: &[&[u8]] = &[
-        &[], &[0x00], &[0x68, 0x04, 0x07, 0x00], &[0xFF; 8], b"not iec104",
+        &[],
+        &[0x00],
+        &[0x68, 0x04, 0x07, 0x00],
+        &[0xFF; 8],
+        b"not iec104",
     ];
     for input in bad_inputs {
         let r = catch_unwind(|| driver.decode_read_response(input));
-        assert!(r.is_ok(), "decode_read_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_read_response panicked on malformed input"
+        );
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_read_back(input));
@@ -40,7 +45,10 @@ fn malformed_bytes_are_refused_without_panic() {
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_health_response(input));
-        assert!(r.is_ok(), "decode_health_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_health_response panicked on malformed input"
+        );
         let _ = r.unwrap();
     }
 }
@@ -67,7 +75,10 @@ fn replayed_frame_does_not_panic() {
         objects: vec![iec104_codec::Iec104InformationObject {
             address: 10,
             value: iec104_codec::Iec104Value::ReadOnly(
-                iec104_codec::ReadOnlyValue::MeasuredNormalized { value: 1, quality: 0 },
+                iec104_codec::ReadOnlyValue::MeasuredNormalized {
+                    value: 1,
+                    quality: 0,
+                },
             ),
         }],
     };
@@ -99,7 +110,10 @@ fn wrong_authority_does_not_panic() {
         objects: vec![iec104_codec::Iec104InformationObject {
             address: 10,
             value: iec104_codec::Iec104Value::ReadOnly(
-                iec104_codec::ReadOnlyValue::MeasuredNormalized { value: 0, quality: 0 },
+                iec104_codec::ReadOnlyValue::MeasuredNormalized {
+                    value: 0,
+                    quality: 0,
+                },
             ),
         }],
     };

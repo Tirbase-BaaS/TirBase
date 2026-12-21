@@ -2,10 +2,10 @@
 
 #![allow(deprecated)]
 
+use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
+use tirbase_driver_api::mavlink_codec::{build_frame, encode_frame, Heartbeat, MavlinkMessage};
 use tirbase_drivers::mavlink::MavlinkDriver;
 use tirbase_drivers::{ActuationPermitRef, DriverTrait};
-use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
-use tirbase_driver_api::mavlink_codec::{build_frame, encode_frame, MavlinkMessage, Heartbeat};
 use tirbase_types::{FixedPointValue, TargetId};
 
 fn heartbeat_frame(system_status: u8) -> Vec<u8> {

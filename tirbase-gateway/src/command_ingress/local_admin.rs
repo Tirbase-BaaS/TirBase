@@ -88,7 +88,9 @@ pub async fn run_local_admin_command_listener(
         let stage16 = stage16.clone();
         let driver_handle = driver_handle.clone();
         tokio::spawn(async move {
-            if let Err(error) = serve_local_admin_command(stream, guard, stage16, driver_handle).await {
+            if let Err(error) =
+                serve_local_admin_command(stream, guard, stage16, driver_handle).await
+            {
                 tracing::warn!(%error, "local-admin command connection failed");
             }
         });
@@ -111,7 +113,13 @@ async fn serve_local_admin_command(
         }
         let response = match serde_json::from_str::<LocalAdminCommandRequest>(&line) {
             Ok(request) => {
-                process_local_admin_request(request, guard.clone(), stage16.clone(), driver_handle.clone()).await
+                process_local_admin_request(
+                    request,
+                    guard.clone(),
+                    stage16.clone(),
+                    driver_handle.clone(),
+                )
+                .await
             }
             Err(error) => serde_json::json!({
                 "status": "bad_request",
@@ -145,8 +153,7 @@ async fn process_local_admin_request(
     // NS-9.3: the actuation frame is derived from the validated permit. A
     // caller-supplied `frame_hex` is accepted only when it byte-for-byte matches
     // the permit-derived frame.
-    let expected_frame =
-        tirbase_guard::derived_frame_for_command(&request.command);
+    let expected_frame = tirbase_guard::derived_frame_for_command(&request.command);
     let frame = match request.frame_hex.as_deref() {
         Some(hex_frame) => match hex::decode(hex_frame.trim()) {
             Ok(decoded) if decoded == expected_frame => expected_frame.clone(),

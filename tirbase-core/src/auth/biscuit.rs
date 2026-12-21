@@ -720,7 +720,10 @@ mod tests {
         assert!(bad.is_err(), "critical lease above cap should be rejected");
         // Below min: rejected.
         let short = create_critical_command_token("did:key:z6MkCrit", "admin", 3599, &priv_key);
-        assert!(short.is_err(), "critical lease below min should be rejected");
+        assert!(
+            short.is_err(),
+            "critical lease below min should be rejected"
+        );
     }
 
     #[test]

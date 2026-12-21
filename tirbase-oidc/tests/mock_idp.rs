@@ -26,7 +26,10 @@ fn verifies_against_mock_idp() {
             let body = if req.contains("/.well-known/openid-configuration") {
                 r#"{"jwks_uri":"http://127.0.0.1:8123/jwks"}"#.to_string()
             } else {
-                format!(r#"{{"keys":[{{"kty":"RSA","kid":"k1","alg":"RS256","n":"{}","e":"{}"}}]}}"#, N, E)
+                format!(
+                    r#"{{"keys":[{{"kty":"RSA","kid":"k1","alg":"RS256","n":"{}","e":"{}"}}]}}"#,
+                    N, E
+                )
             };
             let resp = format!(
                 "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
@@ -81,7 +84,10 @@ fn rejects_expired_and_wrong_audience() {
             let body = if req.contains("/.well-known/openid-configuration") {
                 r#"{"jwks_uri":"http://127.0.0.1:8124/jwks"}"#.to_string()
             } else {
-                format!(r#"{{"keys":[{{"kty":"RSA","kid":"k1","alg":"RS256","n":"{}","e":"{}"}}]}}"#, N, E)
+                format!(
+                    r#"{{"keys":[{{"kty":"RSA","kid":"k1","alg":"RS256","n":"{}","e":"{}"}}]}}"#,
+                    N, E
+                )
             };
             let resp = format!(
                 "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",

@@ -107,7 +107,8 @@ impl CloudOutbox {
                 std::fs::create_dir_all(parent).map_err(|e| format!("create {parent:?}: {e}"))?;
             }
         }
-        let conn = rusqlite::Connection::open(path).map_err(|e| format!("open cloud outbox db: {e}"))?;
+        let conn =
+            rusqlite::Connection::open(path).map_err(|e| format!("open cloud outbox db: {e}"))?;
         conn.execute_batch(
             "CREATE TABLE IF NOT EXISTS cloud_outbox (\
                 seq INTEGER PRIMARY KEY, \
@@ -123,7 +124,9 @@ impl CloudOutbox {
             .prepare("SELECT seq, body FROM cloud_outbox WHERE acked = 0 ORDER BY seq")
             .map_err(|e| format!("prepare reload: {e}"))?;
         let rows = stmt
-            .query_map([], |r| Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?)))
+            .query_map([], |r| {
+                Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?))
+            })
             .map_err(|e| format!("query reload: {e}"))?;
         for row in rows {
             let (seq, body) = row.map_err(|e| format!("row reload: {e}"))?;
@@ -131,7 +134,9 @@ impl CloudOutbox {
         }
         drop(stmt);
         let max_seq: u64 = conn
-            .query_row("SELECT COALESCE(MAX(seq), 0) FROM cloud_outbox", [], |r| r.get::<_, i64>(0))
+            .query_row("SELECT COALESCE(MAX(seq), 0) FROM cloud_outbox", [], |r| {
+                r.get::<_, i64>(0)
+            })
             .unwrap_or(0) as u64;
         Ok(Self {
             max_depth: max_depth.max(1),
@@ -156,12 +161,18 @@ impl CloudOutbox {
                 self.dropped.fetch_add(1, Ordering::Relaxed);
                 if let Some(conn) = &self.conn {
                     if let Ok(c) = conn.lock() {
-                        let _ = c.execute("DELETE FROM cloud_outbox WHERE seq = ?1", rusqlite::params![old.seq as i64]);
+                        let _ = c.execute(
+                            "DELETE FROM cloud_outbox WHERE seq = ?1",
+                            rusqlite::params![old.seq as i64],
+                        );
                     }
                 }
             }
         }
-        queue.push_back(QueuedCloudMessage { seq, body: body.clone() });
+        queue.push_back(QueuedCloudMessage {
+            seq,
+            body: body.clone(),
+        });
         if let Some(conn) = &self.conn {
             if let Ok(c) = conn.lock() {
                 let _ = c.execute(
@@ -295,7 +306,6 @@ struct CloudCommandMessage {
     #[serde(default)]
     frame_hex: Option<String>,
 }
-
 
 #[derive(Debug, Clone, Deserialize)]
 struct CloudChallengeRequest {
@@ -660,9 +670,7 @@ impl CloudClient {
                         dispatched: false,
                         device_confirmed: false,
                         code: Some("FRAME_MISMATCH".to_string()),
-                        detail: Some(
-                            "frame_hex does not match permit-derived frame".to_string(),
-                        ),
+                        detail: Some("frame_hex does not match permit-derived frame".to_string()),
                     };
                 }
                 Err(error) => {
@@ -762,7 +770,9 @@ impl CloudClient {
         let device_confirmed = decision
             .get("device_confirmed")
             .and_then(|v| v.as_bool())
-            .unwrap_or(terminal_state == "Complete" || status == "complete" || status == "completed");
+            .unwrap_or(
+                terminal_state == "Complete" || status == "complete" || status == "completed",
+            );
         // `accepted` tracks confirmed actuation, not mere admission.
         let accepted = device_confirmed;
         let code = decision

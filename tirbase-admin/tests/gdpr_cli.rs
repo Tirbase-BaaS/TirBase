@@ -185,8 +185,7 @@ fn verify_exported_log_binary_exits_zero_intact_and_nonzero_tampered() {
     let ok = Command::new(&bin).arg(&out).status().expect("verify");
     assert!(ok.success(), "intact exported log must exit 0");
     // tamper signature
-    let mut v: serde_json::Value =
-        serde_json::from_slice(&std::fs::read(&out).unwrap()).unwrap();
+    let mut v: serde_json::Value = serde_json::from_slice(&std::fs::read(&out).unwrap()).unwrap();
     v["signature_hex"] = serde_json::json!("00".repeat(64));
     std::fs::write(&out, serde_json::to_vec_pretty(&v).unwrap()).unwrap();
     let bad = Command::new(&bin).arg(&out).status().expect("verify");

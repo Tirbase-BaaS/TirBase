@@ -52,11 +52,17 @@ impl IntegrationService {
     }
 
     pub fn outbox_count(&self) -> usize {
-        self.engine.lock().map(|e| e.outbox().records().len()).unwrap_or(0)
+        self.engine
+            .lock()
+            .map(|e| e.outbox().records().len())
+            .unwrap_or(0)
     }
 
     pub fn dead_letter_count(&self) -> usize {
-        self.engine.lock().map(|e| e.outbox().dead_letters().len()).unwrap_or(0)
+        self.engine
+            .lock()
+            .map(|e| e.outbox().dead_letters().len())
+            .unwrap_or(0)
     }
 
     pub fn replay(&self, dlq_id: &str, now_est: i64) -> Result<u64, String> {

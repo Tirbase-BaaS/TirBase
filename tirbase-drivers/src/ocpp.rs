@@ -76,21 +76,30 @@ impl DriverTrait for OcppDriver {
                     name: "heartbeat".into(),
                     unit_id: self.unit_type_id,
                     unit_label: "status".into(),
-                    range: [FixedPointValue::new(0, 0, self.unit_type_id), FixedPointValue::new(1, 0, self.unit_type_id)],
+                    range: [
+                        FixedPointValue::new(0, 0, self.unit_type_id),
+                        FixedPointValue::new(1, 0, self.unit_type_id),
+                    ],
                     writable: false,
                 },
                 ParameterDescriptor {
                     name: "reset".into(),
                     unit_id: self.unit_type_id,
                     unit_label: "reset".into(),
-                    range: [FixedPointValue::new(0, 0, self.unit_type_id), FixedPointValue::new(1, 0, self.unit_type_id)],
+                    range: [
+                        FixedPointValue::new(0, 0, self.unit_type_id),
+                        FixedPointValue::new(1, 0, self.unit_type_id),
+                    ],
                     writable: true,
                 },
                 ParameterDescriptor {
                     name: "charging_profile".into(),
                     unit_id: self.unit_type_id,
                     unit_label: "limit".into(),
-                    range: [FixedPointValue::new(0, 0, self.unit_type_id), FixedPointValue::new(100, 0, self.unit_type_id)],
+                    range: [
+                        FixedPointValue::new(0, 0, self.unit_type_id),
+                        FixedPointValue::new(100, 0, self.unit_type_id),
+                    ],
                     writable: true,
                 },
             ],
@@ -118,8 +127,8 @@ impl DriverTrait for OcppDriver {
     }
 
     fn decode_read_response(&self, frame: &[u8]) -> DriverResult<FixedPointValue> {
-        let text = std::str::from_utf8(frame)
-            .map_err(|e| DriverError::InvalidFrame(e.to_string()))?;
+        let text =
+            std::str::from_utf8(frame).map_err(|e| DriverError::InvalidFrame(e.to_string()))?;
         // Accept any well-formed OCPP message.
         if ocpp_codec::decode_message(text).is_ok() {
             return Ok(FixedPointValue::new(1, 0, self.unit_type_id));
@@ -152,7 +161,11 @@ impl DriverTrait for OcppDriver {
                 })
             }
             OcppAction::Reset => {
-                let rt = if permit.value.mantissa != 0 { "Hard" } else { "Soft" };
+                let rt = if permit.value.mantissa != 0 {
+                    "Hard"
+                } else {
+                    "Soft"
+                };
                 serde_json::json!({"type": rt})
             }
             OcppAction::UpdateFirmware => {
@@ -164,8 +177,8 @@ impl DriverTrait for OcppDriver {
     }
 
     fn decode_read_back(&self, frame: &[u8]) -> DriverResult<FixedPointValue> {
-        let text = std::str::from_utf8(frame)
-            .map_err(|e| DriverError::InvalidFrame(e.to_string()))?;
+        let text =
+            std::str::from_utf8(frame).map_err(|e| DriverError::InvalidFrame(e.to_string()))?;
         if ocpp_codec::decode_message(text).is_ok() {
             return Ok(FixedPointValue::new(1, 0, self.unit_type_id));
         }
@@ -191,7 +204,11 @@ impl DriverTrait for OcppDriver {
         let healthy = ocpp_codec::decode_message(text).is_ok();
         Ok(DriverHealth {
             healthy,
-            detail: if healthy { "ok".into() } else { "invalid".into() },
+            detail: if healthy {
+                "ok".into()
+            } else {
+                "invalid".into()
+            },
         })
     }
 }

@@ -40,7 +40,9 @@ impl OidcConfig {
                 && (self.issuer.starts_with("http://127.0.0.1")
                     || self.issuer.starts_with("http://localhost")))
         {
-            return Err(OidcError::new("issuer must use https (or loopback http with opt-in)"));
+            return Err(OidcError::new(
+                "issuer must use https (or loopback http with opt-in)",
+            ));
         }
         if self.audience.trim().is_empty() {
             return Err(OidcError::new("audience must not be empty"));

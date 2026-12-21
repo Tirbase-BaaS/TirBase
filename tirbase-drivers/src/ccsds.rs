@@ -119,7 +119,11 @@ impl DriverTrait for CcsdsDriver {
         let healthy = ccsds_codec::decode_frame(frame).is_ok();
         Ok(DriverHealth {
             healthy,
-            detail: if healthy { "ok".into() } else { "invalid".into() },
+            detail: if healthy {
+                "ok".into()
+            } else {
+                "invalid".into()
+            },
         })
     }
 }

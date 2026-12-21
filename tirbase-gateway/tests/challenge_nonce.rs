@@ -172,8 +172,6 @@ fn mk_cmd(issuer: &InMemoryKeyProvider, nonce: Option<[u8; 32]>) -> CommandMessa
     cmd
 }
 
-
-
 #[test]
 fn claim_16_3_admin_challenge_issues_only_for_unverified_critical_param() {
     let (guard, pipeline, _ts, _reg) = mk_guard(true);

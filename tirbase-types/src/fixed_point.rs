@@ -225,8 +225,8 @@ impl FixedPointValue {
     /// # Errors
     /// - [`FixedPointError::UnitMismatch`] — unit IDs differ.
     /// - [`FixedPointError::OverflowOnConversion`] — scale factor does not fit i128
-    /// (can only occur with exponent spans > 38; practically impossible for PV-21
-    /// values which use `i8` exponents spanning at most 255 steps, but safely handled).
+    ///   (can only occur with exponent spans > 38; practically impossible for PV-21
+    ///   values which use `i8` exponents spanning at most 255 steps, but safely handled).
     pub fn compare_with_bounds(
         &self,
         min: &FixedPointValue,

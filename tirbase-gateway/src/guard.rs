@@ -583,7 +583,13 @@ pub async fn admit_and_dispatch_blocking_supervised(
     now_mono_secs: i64,
 ) -> serde_json::Value {
     use tirbase_guard::commit::FinalizeContext;
-    let AdmitRequest { cmd, token, ingress, now_est, simulate } = req;
+    let AdmitRequest {
+        cmd,
+        token,
+        ingress,
+        now_est,
+        simulate,
+    } = req;
     let metrics = crate::metrics::global_metrics();
     let decision_started = std::time::Instant::now();
     if simulate {
@@ -595,17 +601,37 @@ pub async fn admit_and_dispatch_blocking_supervised(
             simulate: true,
         };
         let d = guard.simulate(&cmd, &sim_ctx);
-        let simulated_accept = matches!(&d, tirbase_guard::AdmitDecision::Simulated { would_accept: true, .. });
+        let simulated_accept = matches!(
+            &d,
+            tirbase_guard::AdmitDecision::Simulated {
+                would_accept: true,
+                ..
+            }
+        );
         metrics.inc_guard_decision();
         metrics.observe_guard_decision(decision_started.elapsed());
         return match d {
-            tirbase_guard::AdmitDecision::Simulated { would_accept: true, derived_role, .. } => {
+            tirbase_guard::AdmitDecision::Simulated {
+                would_accept: true,
+                derived_role,
+                ..
+            } => {
                 serde_json::json!({"status":"simulated","would_accept":true,"derived_role":format!("{derived_role:?}")})
             }
-            tirbase_guard::AdmitDecision::Simulated { would_accept: false, rejection, .. } => {
-                let (cat, detail, retry) = rejection.unwrap_or((tirbase_guard::AdmitRejection::Unsupported, "rejected".into(), None));
+            tirbase_guard::AdmitDecision::Simulated {
+                would_accept: false,
+                rejection,
+                ..
+            } => {
+                let (cat, detail, retry) = rejection.unwrap_or((
+                    tirbase_guard::AdmitRejection::Unsupported,
+                    "rejected".into(),
+                    None,
+                ));
                 let mut v = tirbase_guard::stage17_rejection(&cmd, cat, &detail, false);
-                if let Some(r) = retry { v["retry_after_secs"] = serde_json::json!(r); }
+                if let Some(r) = retry {
+                    v["retry_after_secs"] = serde_json::json!(r);
+                }
                 v["simulated"] = serde_json::json!(true);
                 v
             }
@@ -625,16 +651,26 @@ pub async fn admit_and_dispatch_blocking_supervised(
             simulate: false,
         };
         guard2.admit_stages_0_to_15_with_pipeline(&cmd2, &ctx)
-    }).await {
+    })
+    .await
+    {
         Ok(d) => d,
         Err(e) => {
             metrics.inc_guard_decision();
             metrics.observe_guard_decision(decision_started.elapsed());
-            return tirbase_guard::stage17_rejection(&cmd, tirbase_guard::AdmitRejection::Unsupported, &format!("admit join: {e}"), false);
+            return tirbase_guard::stage17_rejection(
+                &cmd,
+                tirbase_guard::AdmitRejection::Unsupported,
+                &format!("admit join: {e}"),
+                false,
+            );
         }
     };
     match decision {
-        tirbase_guard::AdmitDecision::Accepted { idempotency_cache_hit: true, .. } => {
+        tirbase_guard::AdmitDecision::Accepted {
+            idempotency_cache_hit: true,
+            ..
+        } => {
             metrics.inc_guard_decision();
             metrics.observe_guard_decision(decision_started.elapsed());
             serde_json::json!({"status":"accepted","idempotency_cache_hit":true})
@@ -685,14 +721,20 @@ pub async fn admit_and_dispatch_blocking_supervised(
             }
             outcome
         }
-        tirbase_guard::AdmitDecision::Rejected { category, detail, retry_after_secs } => {
+        tirbase_guard::AdmitDecision::Rejected {
+            category,
+            detail,
+            retry_after_secs,
+        } => {
             metrics.inc_guard_decision();
             metrics.observe_guard_decision(decision_started.elapsed());
             if matches!(category, tirbase_guard::AdmitRejection::CommitConflict) {
                 metrics.inc_replay_rejection();
             }
             let mut v = tirbase_guard::stage17_rejection(&cmd, category, &detail, false);
-            if let Some(r) = retry_after_secs { v["retry_after_secs"] = serde_json::json!(r); }
+            if let Some(r) = retry_after_secs {
+                v["retry_after_secs"] = serde_json::json!(r);
+            }
             v
         }
         other => {
@@ -792,7 +834,8 @@ pub fn open_drift_timing_store(
 pub use tirbase_guard::commit_dispatch_finalize_supervised;
 
 #[cfg(unix)]
-pub type SharedDriverHandle = std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>;
+pub type SharedDriverHandle =
+    std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>;
 
 #[cfg(not(unix))]
 pub type SharedDriverHandle = ();

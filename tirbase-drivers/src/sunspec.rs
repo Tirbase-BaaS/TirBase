@@ -18,7 +18,7 @@ use tirbase_driver_api::driver_trait::{
     ParameterDescriptor,
 };
 use tirbase_driver_api::modbus_codec::{
-    decode_read_registers_response, decode_write_multiple_response, parse_tcp_adu, parse_exception,
+    decode_read_registers_response, decode_write_multiple_response, parse_exception, parse_tcp_adu,
 };
 use tirbase_driver_api::sunspec_codec::{self, SunSpecModel};
 use tirbase_types::{FixedPointValue, UnitId};
@@ -213,7 +213,10 @@ impl DriverTrait for SunSpecDriver {
                     name: "sunspec_model".into(),
                     unit_id: self.unit_type_id,
                     unit_label: "model".into(),
-                    range: [FixedPointValue::new(0, 0, self.unit_type_id), FixedPointValue::new(65535, 0, self.unit_type_id)],
+                    range: [
+                        FixedPointValue::new(0, 0, self.unit_type_id),
+                        FixedPointValue::new(65535, 0, self.unit_type_id),
+                    ],
                     writable: false,
                 },
             ],
@@ -226,7 +229,9 @@ impl DriverTrait for SunSpecDriver {
         match param {
             "holding" => Ok(c.build_fc03(self.holding_register, self.quantity)),
             "input" => Ok(c.build_fc04(self.input_register, self.quantity)),
-            "sunspec_model" | "sunspec" | "model" => Ok(c.build_fc03(self.holding_register, self.quantity)),
+            "sunspec_model" | "sunspec" | "model" => {
+                Ok(c.build_fc03(self.holding_register, self.quantity))
+            }
             _ => Err(DriverError::UnsupportedParam(param.into())),
         }
     }

@@ -2,10 +2,10 @@
 
 #![allow(deprecated)]
 
-use tirbase_drivers::sunspec::SunSpecDriver;
-use tirbase_drivers::{ActuationPermitRef, DriverTrait};
 use tirbase_driver_api::conformance::{run_conformance, CodecCase, SourceFile};
 use tirbase_driver_api::sunspec_codec;
+use tirbase_drivers::sunspec::SunSpecDriver;
+use tirbase_drivers::{ActuationPermitRef, DriverTrait};
 use tirbase_types::{FixedPointValue, TargetId};
 
 fn sunspec_response(registers: &[u16]) -> Vec<u8> {
@@ -92,7 +92,10 @@ fn sunspec_missing_confirmation_is_not_complete() {
     let driver = SunSpecDriver::new();
     // Missing/empty read-back must not be reported as Complete.
     let res = driver.decode_read_back(&[]);
-    assert!(res.is_err(), "missing confirmation must not be reported as Complete");
+    assert!(
+        res.is_err(),
+        "missing confirmation must not be reported as Complete"
+    );
 }
 
 #[test]

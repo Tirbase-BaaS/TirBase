@@ -452,7 +452,9 @@ impl ExternalCheckpointAnchor for SoftwareCheckpointAnchor {
     }
     fn verify(&self, seq: u64, checkpoint_hash: [u8; 32]) -> Result<bool, String> {
         let last = self.last.lock().unwrap_or_else(|p| p.into_inner());
-        Ok(last.map(|(s, h)| s == seq && h == checkpoint_hash).unwrap_or(false))
+        Ok(last
+            .map(|(s, h)| s == seq && h == checkpoint_hash)
+            .unwrap_or(false))
     }
 }
 
@@ -2396,7 +2398,6 @@ mod tests {
         }
     }
 
-
     #[test]
     fn external_checkpoint_anchor_round_trip() {
         let log = SecurityEventLog::new_memory();
@@ -2415,7 +2416,9 @@ mod tests {
     #[test]
     fn remote_audit_sink_receives_checkpoint() {
         #[derive(Debug)]
-        struct Sink { called: std::sync::Mutex<bool> }
+        struct Sink {
+            called: std::sync::Mutex<bool>,
+        }
         impl RemoteAuditSink for Sink {
             fn publish_checkpoint(&self, _seq: u64, _hash: [u8; 32]) -> Result<(), String> {
                 *self.called.lock().unwrap() = true;
@@ -2423,7 +2426,9 @@ mod tests {
             }
         }
         let log = SecurityEventLog::new_memory();
-        let sink = Arc::new(Sink { called: std::sync::Mutex::new(false) });
+        let sink = Arc::new(Sink {
+            called: std::sync::Mutex::new(false),
+        });
         log.set_remote_audit_sink(sink.clone());
         let _ = log.anchor_latest_checkpoint();
         assert!(*sink.called.lock().unwrap());

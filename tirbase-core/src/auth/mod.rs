@@ -13,8 +13,8 @@ pub mod root_ca;
 pub mod trust;
 
 pub use revocation::{
-    DeviceRevocationStatus, ManagerRoster, ManagerSignature, PendingRevocationStore, RevocationDelta,
-    RevocationStatus, RevocationSubsystem,
+    DeviceRevocationStatus, ManagerRoster, ManagerSignature, PendingRevocationStore,
+    RevocationDelta, RevocationStatus, RevocationSubsystem,
 };
 
 use crate::api::types::{TrustLevel, UnverifiedWarning};

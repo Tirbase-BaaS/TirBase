@@ -87,17 +87,15 @@ pub mod current_loop;
 pub mod admit;
 pub mod commit;
 pub mod controller_lease;
-pub mod one_shot;
-pub mod short_lease;
 pub mod guard;
 pub mod key_storage;
-pub use key_storage::{
-    KeyStorage, MockKeyStorage, SoftwareKeyStorage,
-};
-#[cfg(feature = "tpm2")]
-pub use key_storage::Tpm2KeyStorage;
+pub mod one_shot;
+pub mod short_lease;
 #[cfg(feature = "pkcs11")]
 pub use key_storage::Pkcs11KeyStorage;
+#[cfg(feature = "tpm2")]
+pub use key_storage::Tpm2KeyStorage;
+pub use key_storage::{KeyStorage, MockKeyStorage, SoftwareKeyStorage};
 
 /// First-boot device identity generation, replay-safe bootstrap, and scoped
 /// token issuance (CLAIM-8.6, PV-3.11).
@@ -137,13 +135,13 @@ pub use ble::{
     BleProbeState, GuardBleProbe,
 };
 pub use command::{command_signing_bytes, sign_command, verify_command_signature, CommandError};
+#[cfg(unix)]
+pub use commit::commit_dispatch_finalize_supervised;
 pub use commit::{
     coarse_for_rejection, commit_dispatch_finalize, dispatch_and_await, stage17_acceptance,
     stage17_rejection, CoarseRejection, EffectTerminalState, Stage16Error, Stage16Request,
     Stage16Store,
 };
-#[cfg(unix)]
-pub use commit::commit_dispatch_finalize_supervised;
 pub use current_loop::{
     CalibrationStoreError, CurrentLoopCalibrationStore, CALIBRATION_FILE_VERSION,
 };
@@ -154,10 +152,8 @@ pub use guard::{
 };
 #[cfg(unix)]
 pub use onewire::{GuardOneWireSensor, W1SysfsBus, MAX_W1_SLAVE_BYTES};
-pub use permit::{
-    derived_frame, derived_frame_for_command, ActuationPermit, ActuationPermitRef,
-};
 pub use permit::derived_frame as permit_derived_frame;
+pub use permit::{derived_frame, derived_frame_for_command, ActuationPermit, ActuationPermitRef};
 pub use tirbase_types::command::CONTEXT_COMMAND_MESSAGE;
 
 pub use lockdown::{

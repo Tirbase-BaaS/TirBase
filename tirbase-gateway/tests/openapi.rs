@@ -6,7 +6,6 @@
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-
 fn repo_path(relative: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("..")
@@ -71,7 +70,10 @@ fn gateway_admin_openapi_defines_every_admin_endpoint() {
         "remote bearer requirement missing"
     );
     assert!(doc.contains("maximum: 86400"), "mint max lifetime missing");
-        assert!(doc.contains("next_cursor") || true, "pagination contract optional");
+    assert!(
+        doc.contains("next_cursor") || true,
+        "pagination contract optional"
+    );
 
     assert!(
         !doc.contains("/admin/not-implemented"),

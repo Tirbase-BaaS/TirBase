@@ -77,11 +77,7 @@ impl OcppSimServer {
                 }
             }
         });
-        Ok(OcppSimServerHandle {
-            addr,
-            stop,
-            faults,
-        })
+        Ok(OcppSimServerHandle { addr, stop, faults })
     }
 }
 
@@ -168,7 +164,9 @@ fn handle_conn(
 
         if f.reorder {
             // Try to read a second request quickly.
-            stream.set_read_timeout(Some(Duration::from_millis(300))).ok();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(300)))
+                .ok();
             let mut second: Option<String> = None;
             // Attempt read_line via a clone.
             let mut r2 = BufReader::new(stream.try_clone()?);
@@ -179,7 +177,9 @@ fn handle_conn(
                     second = Some(t);
                 }
             }
-            stream.set_read_timeout(Some(Duration::from_millis(200))).ok();
+            stream
+                .set_read_timeout(Some(Duration::from_millis(200)))
+                .ok();
 
             let mut batch = vec![resp];
             if let Some(req2) = second {

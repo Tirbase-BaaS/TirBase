@@ -46,7 +46,10 @@ fn malformed_frames_are_refused_without_panic() {
     ];
     for input in bad_inputs {
         let r = catch_unwind(|| driver.decode_read_response(input));
-        assert!(r.is_ok(), "decode_read_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_read_response panicked on malformed input"
+        );
         // Must be an error (or at least not panic); malformed inputs are refused.
         // (Some truncated frames may still parse; accept either, but no panic.)
         let _ = r.unwrap();
@@ -75,7 +78,10 @@ fn malformed_health_response_is_refused_without_panic() {
     let bad_inputs: &[&[u8]] = &[&[], &[0x00], &[0xFF; 4]];
     for input in bad_inputs {
         let r = catch_unwind(|| driver.decode_health_response(input));
-        assert!(r.is_ok(), "decode_health_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_health_response panicked on malformed input"
+        );
         let _ = r.unwrap();
     }
 }

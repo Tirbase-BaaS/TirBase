@@ -61,7 +61,10 @@ impl fmt::Display for Iec104Error {
         match self {
             Self::Truncated => write!(f, "iec104 frame truncated"),
             Self::BadStart => write!(f, "iec104 bad start byte"),
-            Self::BadLength { declared, available } => {
+            Self::BadLength {
+                declared,
+                available,
+            } => {
                 write!(f, "iec104 bad length {declared} > {available}")
             }
             Self::BadFormat => write!(f, "iec104 bad apdu format"),
@@ -251,48 +254,44 @@ fn encode_value(out: &mut Vec<u8>, type_id: u8, value: &Iec104Value) -> Result<(
             out.push(encode_dco(cmd));
             Ok(())
         }
-        (TI_SETPOINT_NORMALIZED, Iec104Value::Setpoint(cmd)) => {
-            match &cmd.value {
-                SetpointValue::Normalized(v) => {
-                    out.extend_from_slice(&v.to_le_bytes());
-                    let mut qos = cmd.qualifier & 0x7F;
-                    if cmd.select {
-                        qos |= 0x80;
-                    }
-                    out.push(qos);
-                    Ok(())
+        (TI_SETPOINT_NORMALIZED, Iec104Value::Setpoint(cmd)) => match &cmd.value {
+            SetpointValue::Normalized(v) => {
+                out.extend_from_slice(&v.to_le_bytes());
+                let mut qos = cmd.qualifier & 0x7F;
+                if cmd.select {
+                    qos |= 0x80;
                 }
-                _ => Err(Iec104Error::InvalidField("expected normalized setpoint".into())),
+                out.push(qos);
+                Ok(())
             }
-        }
-        (TI_SETPOINT_SCALED, Iec104Value::Setpoint(cmd)) => {
-            match &cmd.value {
-                SetpointValue::Scaled(v) => {
-                    out.extend_from_slice(&v.to_le_bytes());
-                    let mut qos = cmd.qualifier & 0x7F;
-                    if cmd.select {
-                        qos |= 0x80;
-                    }
-                    out.push(qos);
-                    Ok(())
+            _ => Err(Iec104Error::InvalidField(
+                "expected normalized setpoint".into(),
+            )),
+        },
+        (TI_SETPOINT_SCALED, Iec104Value::Setpoint(cmd)) => match &cmd.value {
+            SetpointValue::Scaled(v) => {
+                out.extend_from_slice(&v.to_le_bytes());
+                let mut qos = cmd.qualifier & 0x7F;
+                if cmd.select {
+                    qos |= 0x80;
                 }
-                _ => Err(Iec104Error::InvalidField("expected scaled setpoint".into())),
+                out.push(qos);
+                Ok(())
             }
-        }
-        (TI_SETPOINT_FLOAT, Iec104Value::Setpoint(cmd)) => {
-            match &cmd.value {
-                SetpointValue::Float(v) => {
-                    out.extend_from_slice(&v.to_le_bytes());
-                    let mut qos = cmd.qualifier & 0x7F;
-                    if cmd.select {
-                        qos |= 0x80;
-                    }
-                    out.push(qos);
-                    Ok(())
+            _ => Err(Iec104Error::InvalidField("expected scaled setpoint".into())),
+        },
+        (TI_SETPOINT_FLOAT, Iec104Value::Setpoint(cmd)) => match &cmd.value {
+            SetpointValue::Float(v) => {
+                out.extend_from_slice(&v.to_le_bytes());
+                let mut qos = cmd.qualifier & 0x7F;
+                if cmd.select {
+                    qos |= 0x80;
                 }
-                _ => Err(Iec104Error::InvalidField("expected float setpoint".into())),
+                out.push(qos);
+                Ok(())
             }
-        }
+            _ => Err(Iec104Error::InvalidField("expected float setpoint".into())),
+        },
         (TI_SINGLE_POINT, Iec104Value::ReadOnly(ReadOnlyValue::SinglePoint { value, quality })) => {
             let mut b = if *value { 0x01 } else { 0x00 };
             b |= quality & 0xFE;
@@ -305,12 +304,18 @@ fn encode_value(out: &mut Vec<u8>, type_id: u8, value: &Iec104Value) -> Result<(
             out.push(b);
             Ok(())
         }
-        (TI_MEASURED_NORMALIZED, Iec104Value::ReadOnly(ReadOnlyValue::MeasuredNormalized { value, quality })) => {
+        (
+            TI_MEASURED_NORMALIZED,
+            Iec104Value::ReadOnly(ReadOnlyValue::MeasuredNormalized { value, quality }),
+        ) => {
             out.extend_from_slice(&value.to_le_bytes());
             out.push(*quality);
             Ok(())
         }
-        (TI_MEASURED_SCALED, Iec104Value::ReadOnly(ReadOnlyValue::MeasuredScaled { value, quality })) => {
+        (
+            TI_MEASURED_SCALED,
+            Iec104Value::ReadOnly(ReadOnlyValue::MeasuredScaled { value, quality }),
+        ) => {
             out.extend_from_slice(&value.to_le_bytes());
             out.push(*quality);
             Ok(())
@@ -630,7 +635,9 @@ mod tests {
 
     #[test]
     fn u_frame_round_trip() {
-        let apdu = Iec104Apdu::U { control: U_STARTDT_ACT };
+        let apdu = Iec104Apdu::U {
+            control: U_STARTDT_ACT,
+        };
         let frame = encode_apdu(&apdu).unwrap();
         assert_eq!(frame, vec![0x68, 0x04, 0x07, 0x00, 0x00, 0x00]);
         let parsed = decode_apdu(&frame).unwrap();
@@ -750,7 +757,10 @@ mod tests {
         assert!(decode_apdu(&[]).is_err());
         assert!(decode_apdu(b"garbage").is_err());
         assert!(decode_apdu(&[0x68, 0x04, 0x07, 0x00, 0x00]).is_err());
-        let mut bad = encode_apdu(&Iec104Apdu::U { control: U_STARTDT_ACT }).unwrap();
+        let mut bad = encode_apdu(&Iec104Apdu::U {
+            control: U_STARTDT_ACT,
+        })
+        .unwrap();
         bad[0] ^= 0xFF;
         assert!(decode_apdu(&bad).is_err());
     }

@@ -37,17 +37,17 @@ pub mod ble;
 
 pub mod cold_room_sim;
 pub mod dnp3;
-pub mod iec61850;
 pub mod iec104;
+pub mod iec61850;
 pub mod isolation;
 pub mod lifecycle;
-pub mod modbus;
 pub mod mavlink;
+pub mod modbus;
 pub mod mqtt;
-pub mod onewire;
-pub mod sunspec;
 pub mod ocpp;
+pub mod onewire;
 pub mod opcua;
+pub mod sunspec;
 /// Compatibility alias for the SunSpec driver module.
 pub mod sunspec_driver {
     pub use super::sunspec::*;
@@ -148,16 +148,16 @@ pub use mqtt::{
     PayloadError, ReplayError, TlsTcpStream, TlsValidatedEndpoint,
 };
 
+pub use ccsds::{Ccsds, CcsdsDriver};
+pub use dnp3::{Dnp3, Dnp3Codec, Dnp3Driver};
+pub use iec104::{Iec104, Iec104Driver};
+pub use iec61850::{Iec61850, Iec61850Driver};
+pub use ocpp::{Ocpp, OcppCodec, OcppDriver};
 pub use onewire::{
     Ds18b20Bus, Ds18b20Codec, Ds18b20Fault, Ds18b20Health, Ds18b20Sensor, OneWireError,
 };
-pub use sunspec::{SunSpec, SunSpecCodec, SunSpecDriver};
-pub use ocpp::{Ocpp, OcppCodec, OcppDriver};
 pub use opcua::{OpcUa, OpcUaCodec, OpcUaDriver};
-pub use dnp3::{Dnp3, Dnp3Codec, Dnp3Driver};
-pub use iec61850::{Iec61850, Iec61850Driver};
-pub use iec104::{Iec104, Iec104Driver};
-pub use ccsds::{Ccsds, CcsdsDriver};
+pub use sunspec::{SunSpec, SunSpecCodec, SunSpecDriver};
 /// Compatibility alias exposing both the driver and the Apache-2.0 codec.
 pub mod opcua_codec {
     pub use super::opcua::*;

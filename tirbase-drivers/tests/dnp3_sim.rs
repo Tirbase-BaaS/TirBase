@@ -98,7 +98,10 @@ fn dnp3_delayed_response_arrives() {
     let start = Instant::now();
     let buf = read_one_frame(&mut stream, start + Duration::from_secs(2));
     let elapsed = start.elapsed();
-    assert!(elapsed >= Duration::from_millis(100), "delayed response must take >=100ms");
+    assert!(
+        elapsed >= Duration::from_millis(100),
+        "delayed response must take >=100ms"
+    );
     if !buf.is_empty() {
         let _ = driver.decode_read_response(&buf);
     }
@@ -146,7 +149,11 @@ fn dnp3_duplicated_response_sends_two_frames() {
         off += 3 + len;
         count += 1;
     }
-    assert!(count >= 2, "duplicated response must send at least 2 frames, got {}", count);
+    assert!(
+        count >= 2,
+        "duplicated response must send at least 2 frames, got {}",
+        count
+    );
     let _ = driver;
     server.stop();
 }

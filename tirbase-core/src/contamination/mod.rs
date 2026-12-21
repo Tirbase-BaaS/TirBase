@@ -428,12 +428,12 @@ impl CausalContaminationEngine {
         // in a single transaction so a failure rolls back (no partial state,
         // NS-11.3).
         let affected_rows = {
-            let mut conn_guard = self
-                .conn
-                .lock()
-                .map_err(|e| TirBaseError::LocalStoreWriteFailed {
-                    reason: format!("CCE mutex poisoned: {e}"),
-                })?;
+            let mut conn_guard =
+                self.conn
+                    .lock()
+                    .map_err(|e| TirBaseError::LocalStoreWriteFailed {
+                        reason: format!("CCE mutex poisoned: {e}"),
+                    })?;
             let tx = conn_guard
                 .transaction()
                 .map_err(|e| TirBaseError::LocalStoreWriteFailed {
@@ -454,16 +454,13 @@ impl CausalContaminationEngine {
 
             let rows = taint::resolve_affected_rows(&tx, &descendants, root_delta_id)?;
             for row in &rows {
-                crate::store::projection::mark_row_contaminated(
-                    &tx,
-                    &row.table,
-                    &row.row_key,
-                )?;
+                crate::store::projection::mark_row_contaminated(&tx, &row.table, &row.row_key)?;
             }
 
-            tx.commit().map_err(|e| TirBaseError::LocalStoreWriteFailed {
-                reason: format!("cce tag tx commit: {e}"),
-            })?;
+            tx.commit()
+                .map_err(|e| TirBaseError::LocalStoreWriteFailed {
+                    reason: format!("cce tag tx commit: {e}"),
+                })?;
             rows
         };
 

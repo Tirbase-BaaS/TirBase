@@ -317,7 +317,10 @@ pub fn dispatch_http_request(
                 Err(e) => return (500, serde_json::json!({"status":500,"error":e}).to_string()),
             }
         }
-        return (404, serde_json::json!({"status":404,"code":"NOT_FOUND"}).to_string());
+        return (
+            404,
+            serde_json::json!({"status":404,"code":"NOT_FOUND"}).to_string(),
+        );
     }
     if path_only == "/admin/reporting" || path_only.starts_with("/admin/reporting/") {
         return dispatch_reporting_http(method, path_only, query, state, now_est, caller);

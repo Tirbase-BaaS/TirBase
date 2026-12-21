@@ -134,21 +134,25 @@ mod tests {
     #[test]
     fn split_brain_two_holders_claim() {
         let mut reg = ControllerLeaseRegistry::new();
-        reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000).unwrap();
+        reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000)
+            .unwrap();
         // B tries with equal/lower counter -> rejected
         assert!(reg
             .handoff("t1", "B", vec!["read".into()], 1, 0, 1000)
             .is_err());
         // B with higher counter succeeds
-        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000).unwrap();
+        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000)
+            .unwrap();
         assert_eq!(reg.current("t1").unwrap().holder, "B");
     }
 
     #[test]
     fn replayed_old_handoff_rejected() {
         let mut reg = ControllerLeaseRegistry::new();
-        reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000).unwrap();
-        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000).unwrap();
+        reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000)
+            .unwrap();
+        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000)
+            .unwrap();
         // replay old counter 1
         assert!(matches!(
             reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000),
@@ -159,15 +163,16 @@ mod tests {
     #[test]
     fn handoff_then_restart_rejects_old_holder() {
         let mut reg = ControllerLeaseRegistry::new();
-        reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000).unwrap();
-        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000).unwrap();
+        reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000)
+            .unwrap();
+        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000)
+            .unwrap();
         // simulate restart: new registry seeded with persisted counter 2
         let mut reg2 = ControllerLeaseRegistry::new();
-        reg2.handoff("t1", "B", vec!["read".into()], 2, 0, 1000).unwrap();
+        reg2.handoff("t1", "B", vec!["read".into()], 2, 0, 1000)
+            .unwrap();
         // old holder A with counter 1 rejected
-        assert!(reg2
-            .accept_command("t1", "A", 1, 10)
-            .is_err());
+        assert!(reg2.accept_command("t1", "A", 1, 10).is_err());
     }
 
     #[test]
@@ -176,7 +181,8 @@ mod tests {
         reg.handoff("t1", "A", vec!["read".into(), "write".into()], 1, 0, 1000)
             .unwrap();
         // partition: B gets handoff with higher counter
-        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000).unwrap();
+        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000)
+            .unwrap();
         // after reconnect, A's stale command rejected
         assert!(reg.accept_command("t1", "A", 1, 10).is_err());
         // B accepted
@@ -186,8 +192,10 @@ mod tests {
     #[test]
     fn old_holder_delayed_command_arriving_late() {
         let mut reg = ControllerLeaseRegistry::new();
-        reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000).unwrap();
-        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000).unwrap();
+        reg.handoff("t1", "A", vec!["read".into()], 1, 0, 1000)
+            .unwrap();
+        reg.handoff("t1", "B", vec!["read".into()], 2, 0, 1000)
+            .unwrap();
         // delayed command from A arrives late
         assert!(matches!(
             reg.accept_command("t1", "A", 1, 10),

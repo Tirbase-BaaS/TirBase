@@ -274,13 +274,15 @@ mod tests {
         assert!(!result.unwrap(), "one over fraction boundary should fail");
     }
 
-
     #[test]
     fn degradation_is_explicitly_recorded() {
         let mut t = make_tracker(&[Some("sq-a"), Some("sq-a")]);
         let _ = t.satisfies_diversity(3, 0.5, 2).unwrap();
         assert!(t.is_degraded(), "fallback must set degraded flag");
-        assert!(!t.degradation_log().is_empty(), "degradation log must be non-empty");
+        assert!(
+            !t.degradation_log().is_empty(),
+            "degradation log must be non-empty"
+        );
     }
 
     #[test]

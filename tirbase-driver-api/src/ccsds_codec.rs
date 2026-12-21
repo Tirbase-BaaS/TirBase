@@ -44,11 +44,17 @@ impl fmt::Display for CcsdsError {
         match self {
             Self::Truncated => write!(f, "ccsds frame truncated"),
             Self::BadSync => write!(f, "ccsds bad sync marker"),
-            Self::BadLength { declared, available } => {
+            Self::BadLength {
+                declared,
+                available,
+            } => {
                 write!(f, "ccsds bad length {declared} > {available}")
             }
             Self::BadCrc { expected, found } => {
-                write!(f, "ccsds crc mismatch expected {expected:#06x} found {found:#06x}")
+                write!(
+                    f,
+                    "ccsds crc mismatch expected {expected:#06x} found {found:#06x}"
+                )
             }
             Self::BadMessageType(t) => write!(f, "ccsds unknown message type {t}"),
             Self::InvalidField(s) => write!(f, "ccsds invalid field: {s}"),
@@ -116,7 +122,12 @@ fn read_u32_be(input: &[u8], pos: &mut usize) -> Result<u32, CcsdsError> {
     if *pos + 4 > input.len() {
         return Err(CcsdsError::Truncated);
     }
-    let v = u32::from_be_bytes([input[*pos], input[*pos + 1], input[*pos + 2], input[*pos + 3]]);
+    let v = u32::from_be_bytes([
+        input[*pos],
+        input[*pos + 1],
+        input[*pos + 2],
+        input[*pos + 3],
+    ]);
     *pos += 4;
     Ok(v)
 }
@@ -263,7 +274,10 @@ mod tests {
         let mut frame = encode_frame(&sample()).unwrap();
         let last = frame.len() - 1;
         frame[last] ^= 0xFF;
-        assert!(matches!(decode_frame(&frame), Err(CcsdsError::BadCrc { .. })));
+        assert!(matches!(
+            decode_frame(&frame),
+            Err(CcsdsError::BadCrc { .. })
+        ));
     }
 
     #[test]
@@ -294,7 +308,10 @@ mod tests {
     fn bad_message_type_refused() {
         let mut cmd = sample();
         cmd.message_type = 99;
-        assert!(matches!(encode_frame(&cmd), Err(CcsdsError::BadMessageType(_))));
+        assert!(matches!(
+            encode_frame(&cmd),
+            Err(CcsdsError::BadMessageType(_))
+        ));
         let mut frame = encode_frame(&sample()).unwrap();
         frame[4] = 99;
         // recompute crc not needed; type check happens before crc

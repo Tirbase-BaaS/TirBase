@@ -4,7 +4,9 @@ use std::io::Cursor;
 
 use tirbase_core::identity::file_key_provider::InMemoryKeyProvider;
 use tirbase_core::traits::KeyProvider;
-use tirbase_guard::commit::{commit_dispatch_finalize, EffectTerminalState, FinalizeContext, Stage16Store};
+use tirbase_guard::commit::{
+    commit_dispatch_finalize, EffectTerminalState, FinalizeContext, Stage16Store,
+};
 use tirbase_guard::driver_proxy::DriverProxy;
 use tirbase_guard::epoch::{EpochRegistry, InMemoryEpochStore};
 use tirbase_guard::{sign_command, single_target_guard};
@@ -21,7 +23,10 @@ struct MemStore {
 }
 
 impl Stage16Store for MemStore {
-    fn commit_actuating(&self, req: &tirbase_guard::commit::Stage16Request<'_>) -> Result<(), tirbase_guard::commit::Stage16Error> {
+    fn commit_actuating(
+        &self,
+        req: &tirbase_guard::commit::Stage16Request<'_>,
+    ) -> Result<(), tirbase_guard::commit::Stage16Error> {
         let cmd = req.cmd;
         let mut leases = self.leases.lock().unwrap();
         if let Some(h) = leases.get(cmd.target_id.as_str()) {
@@ -29,7 +34,10 @@ impl Stage16Store for MemStore {
                 return Err(tirbase_guard::commit::Stage16Error::LeaseHeld { holder: h.clone() });
             }
         }
-        leases.insert(cmd.target_id.as_str().to_string(), cmd.issuer_did.as_str().to_string());
+        leases.insert(
+            cmd.target_id.as_str().to_string(),
+            cmd.issuer_did.as_str().to_string(),
+        );
         drop(leases);
         self.effects.lock().unwrap().insert(req.entry_id);
         Ok(())
@@ -53,7 +61,9 @@ fn ns92_signed_command_to_complete() {
     let issuer = InMemoryKeyProvider::generate().unwrap();
     let target = TargetId::new("pump-1");
     let device_id = "did:key:zDeviceLocal".to_string();
-    let registry = std::sync::Arc::new(EpochRegistry::new(std::sync::Arc::new(InMemoryEpochStore::default())));
+    let registry = std::sync::Arc::new(EpochRegistry::new(std::sync::Arc::new(
+        InMemoryEpochStore::default(),
+    )));
     registry.ensure_enrolled(&device_id, 1_000).unwrap();
     let _guard = single_target_guard(registry, target.clone(), device_id);
 
@@ -71,8 +81,9 @@ fn ns92_signed_command_to_complete() {
         challenge_nonce: None,
         co_signatures: Vec::new(),
         signature: DeviceSignature::Ed25519([0u8; 64]),
-    
-    authorization_token: Vec::new(),};
+
+        authorization_token: Vec::new(),
+    };
     sign_command(&mut cmd, &issuer).unwrap();
 
     let frame = tirbase_guard::derived_frame_for_command(&cmd);
@@ -91,9 +102,14 @@ fn ns92_signed_command_to_complete() {
     };
 
     let v = commit_dispatch_finalize(&store, &cmd, ctx, &mut proxy, &frame, &mut reader);
-    assert_eq!(wire, frame, "driver adapter must receive permit-derived frame");
     assert_eq!(
-        v.get("terminal_state").and_then(|x| x.as_str()).unwrap_or(""),
+        wire, frame,
+        "driver adapter must receive permit-derived frame"
+    );
+    assert_eq!(
+        v.get("terminal_state")
+            .and_then(|x| x.as_str())
+            .unwrap_or(""),
         "Complete"
     );
 }

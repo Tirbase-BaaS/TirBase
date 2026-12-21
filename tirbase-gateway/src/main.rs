@@ -165,8 +165,9 @@ fn try_reference_cli(args: &[String]) -> Option<Result<()>> {
 }
 
 #[cfg(unix)]
-static DRIVER_HANDLE: std::sync::OnceLock<std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>> =
-    std::sync::OnceLock::new();
+static DRIVER_HANDLE: std::sync::OnceLock<
+    std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>,
+> = std::sync::OnceLock::new();
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -1163,7 +1164,10 @@ async fn main() -> Result<()> {
             tokio::spawn(async move {
                 if let Err(error) =
                     tirbase_gateway::command_ingress::mesh::run_mesh_command_receiver(
-                        core, guard, stage16, driver_handle.clone(),
+                        core,
+                        guard,
+                        stage16,
+                        driver_handle.clone(),
                     )
                     .await
                 {
@@ -1414,7 +1418,9 @@ impl tirbase_drivers::lifecycle::DriverCrashSupervisor for GatewayDriverCrashSup
 }
 
 #[cfg(unix)]
-fn driver_supervision_loop(handle: std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>) {
+fn driver_supervision_loop(
+    handle: std::sync::Arc<std::sync::Mutex<Option<tirbase_guard::driver_proxy::SupervisedDriver>>>,
+) {
     use tirbase_drivers::lifecycle::DriverRestartDecision;
 
     let supervisor = GatewayDriverCrashSupervisor;

@@ -39,12 +39,15 @@ impl OpcUaDriver {
 
     fn node_for_param(param: &str) -> NodeId {
         // Map a parameter name to a node id namespace 2.
-        NodeId::numeric(2, match param {
-            "value" | "read_value" | "temperature" => 1001,
-            "write_value" | "setpoint" => 1002,
-            "method" | "call_method" => 1003,
-            _ => 0,
-        })
+        NodeId::numeric(
+            2,
+            match param {
+                "value" | "read_value" | "temperature" => 1001,
+                "write_value" | "setpoint" => 1002,
+                "method" | "call_method" => 1003,
+                _ => 0,
+            },
+        )
     }
 
     fn value_to_fpv(v: &OpcUaValue, unit: UnitId) -> FixedPointValue {
@@ -126,7 +129,9 @@ impl DriverTrait for OpcUaDriver {
         if opcua_codec::decode_message(frame).is_ok() {
             return Ok(FixedPointValue::new(1, 0, self.unit_type_id));
         }
-        Err(DriverError::InvalidFrame("not a valid OPC UA message".into()))
+        Err(DriverError::InvalidFrame(
+            "not a valid OPC UA message".into(),
+        ))
     }
 
     fn encode_actuation(&self, permit: &ActuationPermitRef) -> DriverResult<Frame> {
@@ -161,7 +166,9 @@ impl DriverTrait for OpcUaDriver {
         if opcua_codec::decode_message(frame).is_ok() {
             return Ok(FixedPointValue::new(1, 0, self.unit_type_id));
         }
-        Err(DriverError::InvalidFrame("not a valid OPC UA message".into()))
+        Err(DriverError::InvalidFrame(
+            "not a valid OPC UA message".into(),
+        ))
     }
 
     fn encode_health_check(&self) -> DriverResult<Frame> {
@@ -177,7 +184,11 @@ impl DriverTrait for OpcUaDriver {
         let healthy = opcua_codec::decode_message(frame).is_ok();
         Ok(DriverHealth {
             healthy,
-            detail: if healthy { "ok".into() } else { "invalid".into() },
+            detail: if healthy {
+                "ok".into()
+            } else {
+                "invalid".into()
+            },
         })
     }
 }

@@ -12,10 +12,10 @@
 use std::sync::Arc;
 
 use tirbase_driver_api::dnp3_codec::{
-    Dnp3Frame, build_analog_output_16, build_crob, encode_application_request, encode_frame,
-    parse_frame, transport_header, FUNC_DIRECT_OPERATE, FUNC_OPERATE, FUNC_READ, FUNC_SELECT,
-    GROUP_ANALOG_OUTPUT_BLOCK, GROUP_CROB, QUAL_1_OCTET_COUNT, VAR_ANALOG_OUTPUT_BLOCK_16, VAR_CROB,
-    LINK_USER_DATA,
+    build_analog_output_16, build_crob, encode_application_request, encode_frame, parse_frame,
+    transport_header, Dnp3Frame, FUNC_DIRECT_OPERATE, FUNC_OPERATE, FUNC_READ, FUNC_SELECT,
+    GROUP_ANALOG_OUTPUT_BLOCK, GROUP_CROB, LINK_USER_DATA, QUAL_1_OCTET_COUNT,
+    VAR_ANALOG_OUTPUT_BLOCK_16, VAR_CROB,
 };
 use tirbase_driver_api::driver_trait::{
     ActuationPermitRef, DeviceModel, DriverError, DriverHealth, DriverResult, DriverTrait, Frame,
@@ -125,7 +125,8 @@ impl DriverTrait for Dnp3Driver {
     }
 
     fn decode_read_response(&self, frame: &[u8]) -> DriverResult<FixedPointValue> {
-        let parsed: Dnp3Frame = parse_frame(frame).map_err(|e| DriverError::InvalidFrame(e.to_string()))?;
+        let parsed: Dnp3Frame =
+            parse_frame(frame).map_err(|e| DriverError::InvalidFrame(e.to_string()))?;
         let payload = &parsed.payload;
         if payload.is_empty() {
             return Err(DriverError::InvalidFrame("empty dnp3 payload".into()));
@@ -133,11 +134,15 @@ impl DriverTrait for Dnp3Driver {
         // Skip the transport-fragment header byte.
         let app = &payload[1..];
         if app.len() < 7 {
-            return Err(DriverError::InvalidFrame("short dnp3 application response".into()));
+            return Err(DriverError::InvalidFrame(
+                "short dnp3 application response".into(),
+            ));
         }
         let function = app[1];
         if function != 0x81 {
-            return Err(DriverError::InvalidFrame(format!("unexpected function 0x{function:02x}")));
+            return Err(DriverError::InvalidFrame(format!(
+                "unexpected function 0x{function:02x}"
+            )));
         }
         let qualifier = app[6];
         let range_len = match qualifier {
@@ -145,7 +150,11 @@ impl DriverTrait for Dnp3Driver {
             0x01 | 0x04 => 2,
             0x02 | 0x05 => 4,
             0x03 => 8,
-            _ => return Err(DriverError::InvalidFrame(format!("unsupported qualifier 0x{qualifier:02x}"))),
+            _ => {
+                return Err(DriverError::InvalidFrame(format!(
+                    "unsupported qualifier 0x{qualifier:02x}"
+                )))
+            }
         };
         let data_start = 7 + range_len;
         if app.len() < data_start + 2 {
@@ -160,12 +169,21 @@ impl DriverTrait for Dnp3Driver {
         let seq = c.alloc_seq();
         let th = transport_header(seq, true, true);
         let (function, object_data) = if permit.param == "relay" {
-            let crob = build_crob(0x81, 1, permit.value.mantissa as u8, permit.value.mantissa as u8, 0);
-            (if permit.value.mantissa != 0 {
-                FUNC_SELECT
-            } else {
-                FUNC_DIRECT_OPERATE
-            }, crob.to_vec())
+            let crob = build_crob(
+                0x81,
+                1,
+                permit.value.mantissa as u8,
+                permit.value.mantissa as u8,
+                0,
+            );
+            (
+                if permit.value.mantissa != 0 {
+                    FUNC_SELECT
+                } else {
+                    FUNC_DIRECT_OPERATE
+                },
+                crob.to_vec(),
+            )
         } else {
             let ao = build_analog_output_16(permit.value.mantissa as i16, 0);
             (FUNC_DIRECT_OPERATE, ao)
@@ -218,7 +236,11 @@ impl DriverTrait for Dnp3Driver {
         let healthy = parse_frame(frame).is_ok();
         Ok(DriverHealth {
             healthy,
-            detail: if healthy { "ok".into() } else { "invalid".into() },
+            detail: if healthy {
+                "ok".into()
+            } else {
+                "invalid".into()
+            },
         })
     }
 }

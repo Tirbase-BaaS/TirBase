@@ -10,8 +10,8 @@
 
 use std::sync::Arc;
 
-use tirbase_guard::time::{TimeRatchet, TimeRatchetConfig, TimeRatchetRecord, TimeRatchetStore};
 use super::common::{FixedTimeSource, MemoryRatchetStore};
+use tirbase_guard::time::{TimeRatchet, TimeRatchetConfig, TimeRatchetRecord, TimeRatchetStore};
 
 const BASE_WALL: i64 = 1_800_000_000;
 

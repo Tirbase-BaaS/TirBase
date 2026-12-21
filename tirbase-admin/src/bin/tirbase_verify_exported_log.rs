@@ -16,14 +16,10 @@ fn main() -> Result<()> {
             "--input" | "--path" | "--file" => input = args.next(),
             "--json" => json = true,
             "-h" | "--help" => {
-                eprintln!(
-                    "Usage: tirbase-verify-exported-log <exported-log-file> [--json]"
-                );
+                eprintln!("Usage: tirbase-verify-exported-log <exported-log-file> [--json]");
                 return Ok(());
             }
-            other if input.is_none() && !other.starts_with('-') => {
-                input = Some(other.to_string())
-            }
+            other if input.is_none() && !other.starts_with('-') => input = Some(other.to_string()),
             _ => {}
         }
     }

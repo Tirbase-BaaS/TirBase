@@ -363,8 +363,6 @@ fn command(
     cmd
 }
 
-
-
 fn mechanism_for(rejection: AdmitRejection) -> &'static str {
     match rejection {
         AdmitRejection::EnvelopeViolation => "envelope",

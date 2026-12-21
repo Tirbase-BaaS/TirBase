@@ -40,8 +40,9 @@ fn setup() -> (tirbase_guard::CommandGuard, CommandMessage) {
         challenge_nonce: None,
         co_signatures: Vec::new(),
         signature: DeviceSignature::Ed25519([0u8; 64]),
-    
-    authorization_token: Vec::new(),};
+
+        authorization_token: Vec::new(),
+    };
     sign_command(&mut cmd, &issuer).unwrap();
     (guard, cmd)
 }
@@ -87,8 +88,9 @@ fn every_ingress_rejects_unsigned_command_before_proxy_dispatch() {
         challenge_nonce: None,
         co_signatures: Vec::new(),
         signature: DeviceSignature::Ed25519([0u8; 64]),
-    
-    authorization_token: Vec::new(),};
+
+        authorization_token: Vec::new(),
+    };
 
     for ingress in [
         IngressSource::Mesh,

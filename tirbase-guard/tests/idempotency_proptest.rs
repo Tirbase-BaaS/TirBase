@@ -143,7 +143,7 @@ proptest! {
             challenge_nonce: None,
             co_signatures: vec![],
             signature: DeviceSignature::Ed25519([0; 64]),
-        
+
         authorization_token: Vec::new(),};
         sign_command(&mut cmd, &issuer).unwrap();
         let store = MemStore::default();

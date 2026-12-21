@@ -5,9 +5,9 @@
 use std::io::{Read, Write};
 use std::time::{Duration, Instant};
 
+use tirbase_driver_api::sunspec_codec;
 use tirbase_drivers::sunspec::SunSpecDriver;
 use tirbase_drivers::{DriverTrait, ModbusTcpClient};
-use tirbase_driver_api::sunspec_codec;
 use tirbase_sim::drivers::{SunSpecFaults, SunSpecSimServer};
 use tirbase_types::FixedPointValue;
 
@@ -185,7 +185,12 @@ fn sunspec_reordered_responses_change_order() {
     stream.write_all(&req_b).expect("write b");
     stream.flush().ok();
     let frames = collect_frames(&mut stream, Duration::from_millis(2000));
-    assert_eq!(frames.len(), 2, "expected two responses, got {}", frames.len());
+    assert_eq!(
+        frames.len(),
+        2,
+        "expected two responses, got {}",
+        frames.len()
+    );
     // In normal order, big (req_a) would come first. Reversed means small first.
     let first_len = frames[0].len();
     let second_len = frames[1].len();
@@ -218,4 +223,3 @@ fn sunspec_wrong_confirmation_differs() {
     assert_eq!(regs[0], 42);
     server.stop();
 }
-

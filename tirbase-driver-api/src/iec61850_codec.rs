@@ -51,10 +51,7 @@ pub enum Iec61850Error {
     /// Unknown message type.
     BadMessageType(u8),
     /// A length field exceeds the available bytes.
-    BadLength {
-        declared: usize,
-        available: usize,
-    },
+    BadLength { declared: usize, available: usize },
     /// A field has the wrong type or value.
     InvalidField(String),
     /// UTF-8 decoding failed.
@@ -169,7 +166,12 @@ fn read_u32(input: &[u8], pos: &mut usize) -> Result<u32, Iec61850Error> {
     if *pos + 4 > input.len() {
         return Err(Iec61850Error::Truncated);
     }
-    let v = u32::from_le_bytes([input[*pos], input[*pos + 1], input[*pos + 2], input[*pos + 3]]);
+    let v = u32::from_le_bytes([
+        input[*pos],
+        input[*pos + 1],
+        input[*pos + 2],
+        input[*pos + 3],
+    ]);
     *pos += 4;
     Ok(v)
 }
@@ -235,7 +237,12 @@ fn decode_value(input: &[u8], pos: &mut usize) -> Result<Iec61850Value, Iec61850
             if *pos + 4 > input.len() {
                 return Err(Iec61850Error::Truncated);
             }
-            let v = i32::from_le_bytes([input[*pos], input[*pos + 1], input[*pos + 2], input[*pos + 3]]);
+            let v = i32::from_le_bytes([
+                input[*pos],
+                input[*pos + 1],
+                input[*pos + 2],
+                input[*pos + 3],
+            ]);
             *pos += 4;
             Ok(Iec61850Value::Int32(v))
         }
@@ -252,7 +259,9 @@ fn decode_value(input: &[u8], pos: &mut usize) -> Result<Iec61850Value, Iec61850
             let s = decode_string(input, pos)?;
             Ok(Iec61850Value::String(s))
         }
-        other => Err(Iec61850Error::InvalidField(format!("unsupported value tag {other}"))),
+        other => Err(Iec61850Error::InvalidField(format!(
+            "unsupported value tag {other}"
+        ))),
     }
 }
 
@@ -292,10 +301,7 @@ pub fn encode_message(msg: &Iec61850Message) -> Result<Vec<u8>, Iec61850Error> {
             encode_string(&mut payload, object_ref);
             MSG_CONTROL_SELECT_REQUEST
         }
-        Iec61850Message::ControlSelectResponse {
-            request_id,
-            status,
-        } => {
+        Iec61850Message::ControlSelectResponse { request_id, status } => {
             payload.extend_from_slice(&request_id.to_le_bytes());
             payload.extend_from_slice(&status.to_le_bytes());
             MSG_CONTROL_SELECT_RESPONSE
@@ -310,10 +316,7 @@ pub fn encode_message(msg: &Iec61850Message) -> Result<Vec<u8>, Iec61850Error> {
             encode_value(&mut payload, value);
             MSG_CONTROL_OPERATE_REQUEST
         }
-        Iec61850Message::ControlOperateResponse {
-            request_id,
-            status,
-        } => {
+        Iec61850Message::ControlOperateResponse { request_id, status } => {
             payload.extend_from_slice(&request_id.to_le_bytes());
             payload.extend_from_slice(&status.to_le_bytes());
             MSG_CONTROL_OPERATE_RESPONSE
@@ -326,10 +329,7 @@ pub fn encode_message(msg: &Iec61850Message) -> Result<Vec<u8>, Iec61850Error> {
             encode_string(&mut payload, object_ref);
             MSG_CONTROL_CANCEL_REQUEST
         }
-        Iec61850Message::ControlCancelResponse {
-            request_id,
-            status,
-        } => {
+        Iec61850Message::ControlCancelResponse { request_id, status } => {
             payload.extend_from_slice(&request_id.to_le_bytes());
             payload.extend_from_slice(&status.to_le_bytes());
             MSG_CONTROL_CANCEL_RESPONSE
@@ -344,10 +344,7 @@ pub fn encode_message(msg: &Iec61850Message) -> Result<Vec<u8>, Iec61850Error> {
             encode_value(&mut payload, value);
             MSG_CONTROL_SELECT_OPERATE_REQUEST
         }
-        Iec61850Message::ControlSelectOperateResponse {
-            request_id,
-            status,
-        } => {
+        Iec61850Message::ControlSelectOperateResponse { request_id, status } => {
             payload.extend_from_slice(&request_id.to_le_bytes());
             payload.extend_from_slice(&status.to_le_bytes());
             MSG_CONTROL_SELECT_OPERATE_RESPONSE
@@ -365,10 +362,7 @@ pub fn encode_message(msg: &Iec61850Message) -> Result<Vec<u8>, Iec61850Error> {
             payload.extend_from_slice(token);
             MSG_CONTROL_ENHANCED_OPERATE_REQUEST
         }
-        Iec61850Message::ControlEnhancedOperateResponse {
-            request_id,
-            status,
-        } => {
+        Iec61850Message::ControlEnhancedOperateResponse { request_id, status } => {
             payload.extend_from_slice(&request_id.to_le_bytes());
             payload.extend_from_slice(&status.to_le_bytes());
             MSG_CONTROL_ENHANCED_OPERATE_RESPONSE
@@ -552,7 +546,10 @@ pub fn decode_message(input: &[u8]) -> Result<Iec61850Message, Iec61850Error> {
 
 // ---- convenience helpers ----
 
-pub fn encode_read_request(request_id: u32, object_refs: &[String]) -> Result<Vec<u8>, Iec61850Error> {
+pub fn encode_read_request(
+    request_id: u32,
+    object_refs: &[String],
+) -> Result<Vec<u8>, Iec61850Error> {
     encode_message(&Iec61850Message::ReadRequest {
         request_id,
         object_refs: object_refs.to_vec(),
@@ -579,9 +576,7 @@ pub fn encode_read_response(
     })
 }
 
-pub fn decode_read_response(
-    input: &[u8],
-) -> Result<(u32, Vec<Iec61850DataValue>), Iec61850Error> {
+pub fn decode_read_response(input: &[u8]) -> Result<(u32, Vec<Iec61850DataValue>), Iec61850Error> {
     match decode_message(input)? {
         Iec61850Message::ReadResponse {
             request_id,
@@ -631,7 +626,12 @@ mod tests {
 
     #[test]
     fn no_panic_on_garbage() {
-        for input in [b"".as_slice(), b"\x00", b"\x49\x45\x43\x36", b"\xff".repeat(64).as_slice()] {
+        for input in [
+            b"".as_slice(),
+            b"\x00",
+            b"\x49\x45\x43\x36",
+            b"\xff".repeat(64).as_slice(),
+        ] {
             let _ = decode_message(input);
             let _ = Iec61850Error::Truncated.to_string();
         }

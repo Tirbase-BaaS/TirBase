@@ -75,7 +75,9 @@ async fn tag_contamination_root_fails_closed_on_write_error() {
         // No partial tag state: dag node should have no Contaminated tag.
         let tags = cce.test_read_tags(root_delta_id);
         assert!(
-            !tags.iter().any(|t| matches!(t, tirbase_core::crdt::delta::DeltaTag::Contaminated { .. })),
+            !tags
+                .iter()
+                .any(|t| matches!(t, tirbase_core::crdt::delta::DeltaTag::Contaminated { .. })),
             "no partial contaminated tag should remain after failed write"
         );
     }

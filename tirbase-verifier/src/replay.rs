@@ -94,8 +94,7 @@ pub fn load(flash: &[u8; FLASH_SIZE]) -> Option<ReplayState> {
                 None => best = Some(st),
                 Some(b) => {
                     if st.highest_seen > b.highest_seen
-                        || (st.highest_seen == b.highest_seen
-                            && st.write_count > b.write_count)
+                        || (st.highest_seen == b.highest_seen && st.write_count > b.write_count)
                     {
                         best = Some(st);
                     }
@@ -169,11 +168,7 @@ pub fn commit(flash: &mut [u8; FLASH_SIZE], state: &ReplayState) -> usize {
 }
 
 /// Simulated power cut during commit: write only `cut_after` bytes of the slot.
-pub fn commit_cut(
-    flash: &mut [u8; FLASH_SIZE],
-    state: &ReplayState,
-    cut_after: usize,
-) -> usize {
+pub fn commit_cut(flash: &mut [u8; FLASH_SIZE], state: &ReplayState, cut_after: usize) -> usize {
     let idx = choose_slot(flash);
     let start = idx * SLOT_SIZE;
     for b in &mut flash[start..start + SLOT_SIZE] {

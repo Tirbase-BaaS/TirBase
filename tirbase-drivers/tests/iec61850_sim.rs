@@ -98,7 +98,10 @@ fn iec61850_delayed_response_arrives() {
     let start = Instant::now();
     let buf = read_one_frame(&mut stream, start + Duration::from_secs(2));
     let elapsed = start.elapsed();
-    assert!(elapsed >= Duration::from_millis(100), "delayed response must take >=100ms");
+    assert!(
+        elapsed >= Duration::from_millis(100),
+        "delayed response must take >=100ms"
+    );
     if !buf.is_empty() {
         let _ = driver.decode_read_response(&buf);
     }
@@ -139,14 +142,19 @@ fn iec61850_duplicated_response_sends_two_frames() {
     let mut off = 0usize;
     let mut count = 0usize;
     while off + 9 <= buf.len() {
-        let len = u32::from_le_bytes([buf[off + 5], buf[off + 6], buf[off + 7], buf[off + 8]]) as usize;
+        let len =
+            u32::from_le_bytes([buf[off + 5], buf[off + 6], buf[off + 7], buf[off + 8]]) as usize;
         if off + 9 + len > buf.len() {
             break;
         }
         off += 9 + len;
         count += 1;
     }
-    assert!(count >= 2, "duplicated response must send at least 2 frames, got {}", count);
+    assert!(
+        count >= 2,
+        "duplicated response must send at least 2 frames, got {}",
+        count
+    );
     let _ = driver;
     server.stop();
 }

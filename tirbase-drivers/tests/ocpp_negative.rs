@@ -59,7 +59,10 @@ fn malformed_bytes_are_refused_without_panic() {
     ];
     for input in bad_inputs {
         let r = catch_unwind(|| driver.decode_read_response(input));
-        assert!(r.is_ok(), "decode_read_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_read_response panicked on malformed input"
+        );
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_read_back(input));
@@ -67,7 +70,10 @@ fn malformed_bytes_are_refused_without_panic() {
         let _ = r.unwrap();
 
         let r = catch_unwind(|| driver.decode_health_response(input));
-        assert!(r.is_ok(), "decode_health_response panicked on malformed input");
+        assert!(
+            r.is_ok(),
+            "decode_health_response panicked on malformed input"
+        );
         let _ = r.unwrap();
     }
 }
@@ -127,13 +133,7 @@ fn wrong_authority_does_not_panic() {
 #[test]
 fn no_panic_on_garbage_bytes() {
     let driver = OcppDriver::new();
-    let inputs: &[&[u8]] = &[
-        b"",
-        b"\x00\x01\x02",
-        b"[[[[",
-        b"null",
-        b"\xff\xfe",
-    ];
+    let inputs: &[&[u8]] = &[b"", b"\x00\x01\x02", b"[[[[", b"null", b"\xff\xfe"];
     for input in inputs {
         let _ = catch_unwind(|| driver.decode_read_response(input));
         let _ = catch_unwind(|| driver.decode_read_back(input));
@@ -143,7 +143,9 @@ fn no_panic_on_garbage_bytes() {
 
 #[test]
 fn no_panic_on_garbage_strings() {
-    let inputs = ["", "null", "42", "\"str\"", "[]", "[", "{", "]]]", "\x00\x01"];
+    let inputs = [
+        "", "null", "42", "\"str\"", "[]", "[", "{", "]]]", "\x00\x01",
+    ];
     for input in inputs {
         let _ = catch_unwind(|| ocpp_codec::decode_message(input));
         let _ = catch_unwind(|| ocpp_codec::decode_call(input));
