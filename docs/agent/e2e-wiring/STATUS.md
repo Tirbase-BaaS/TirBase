@@ -152,7 +152,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 | B2 | Reusable real-mesh harness extracted from `real_mesh_tests` (`init_mesh_handle`, `connect_peers`, `wait_for_data`, …) | `tirbase-core/src/api/mesh_harness.rs`, `api/mod.rs` | `api::real_mesh_tests` 12/12, no behaviour change |
 | B3 | Production-path projection over a real mesh with a **JSON-envelope** signed Delta; binary Automerge projection already covered | `api/mod.rs` (`json_envelope_delta_over_real_mesh_projects_to_peer_store`) | 12/12 real-mesh tests |
 | B4 | Source-driven API parity instead of hard-coded lists: parses `impl CoreHandle`, `#[wasm_bindgen]` exports in `lib.rs`, and the TS `WasmCore` interface + `required('core_*')` calls, with an explicit documented exclusion policy | `tirbase-core/src/tests/api_parity.rs` | 6/6 pass; injected rename → 2 tests fail, exit 101, file restored |
-| B5 | Mandatory CI gates in the `test` job (no `continue-on-error`, no ` &#124; &#124; true`, no`--ignored`): real-mesh suite, projection (binary + JSON), API parity — alongside the pre-existing real-WASM build + SDK tests | `.github/workflows/ci.yml` | local equivalents green (steps 1–8) |
+| B5 | Mandatory CI gates in the `test` job (no `continue-on-error`, no `&#124; &#124; true`, no`--ignored`): real-mesh suite, projection (binary + JSON), API parity — alongside the pre-existing real-WASM build + SDK tests | `.github/workflows/ci.yml` | local equivalents green (steps 1–8) |
 
 ## 3.1 WS2 — TypeScript manager ops + gateway admin SDK (PROMPT 2 of 8)
 
@@ -785,8 +785,8 @@ Commit for this workstream: the commit that adds this section
   documents, table-scoped compaction, production DRR counters with measured 70/20/10 floors, spare
   flow, the LOW 10-epoch bound, the queue bound/no-drop path and a byte-identical Tier-1 re-fetch; see §3.10.
 - **CI workflow YAML was invalid until the prompt-1 repair (commit `47eb494`, `ci: restore valid
-  workflow YAML and re-apply e2e gates`).** Before it, `.github/workflows/{ci,hil,nightly-mutants,
-  reproducibility,sbom,sign,traceability}.yml` did not parse (plus `.github/actionlint.yaml`), so
+  workflow YAML and re-apply e2e gates`).** Before it,`.github/workflows/{ci,hil,nightly-mutants,
+  reproducibility,sbom,sign,traceability}.yml`did not parse (plus`.github/actionlint.yaml`), so
   **no** job or step cited anywhere in this ledger or in `docs/audits/e2e-wiring-ws8-closeout.md`
   could have executed. The repair restored all eight files and re-applied the e2e gates; every CI
   step cited below now exists verbatim in the repaired `ci.yml` (verified by grep, not assumed).
@@ -816,7 +816,7 @@ Commit for this workstream: the commit that adds this section
     `./scripts/cross-build-parity.sh` → `OK: native and WASM parity hashes match
     (32bacbc1c6e475c936ae96da4e50f33370665a5ea2948ebf9c6b426d63017d8e)`, exit 0;
     `bash scripts/check-claims.sh` → `OK: All 373 Proven claim(s) … 718 cited identifier
-    reference(s) resolve`, exit 0. `cargo test -p tirbase-core --features native` and the real-mesh
+    reference(s) resolve`, exit 0.`cargo test -p tirbase-core --features native` and the real-mesh
     suites were **not** re-run in this pass; their CI steps are the ones named in §3 and in the
     closeout audit. The STATUS/audit edits themselves are uncommitted (no SHA).
   - Residual limits: the parity probe runs one fixed canonical sequence rather than arbitrary

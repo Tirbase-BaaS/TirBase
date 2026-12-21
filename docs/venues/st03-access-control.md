@@ -33,7 +33,7 @@ for logging or storage.
 ## OSDP
 
 * **Frames**: `SOM 0x53 | ADDR | LEN(whole packet, LE) | CTRL | payload |
-  CRC-16(LE)`. `CTRL` bits: 0–1 sequence, 2 CRC present, 3 security block
+  CRC-16(LE)`.`CTRL` bits: 0–1 sequence, 2 CRC present, 3 security block
   present. The 8-bit checksum form is refused (`UnsupportedChecksum`) — CRC is
   mandatory.
 * **CRC**: poly `0x1021`, init `0x1FFF`, no reflection, no final XOR. Test

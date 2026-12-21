@@ -136,7 +136,7 @@ bundle itself:
 | unknown `event_type` values | reported on stderr and in `MappedBundle::unsupported`, excluded from `eventList` so output stays valid |
 
 Document-level context is `["https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld",
-{"tirbase": "https://tirbase.example/vocab/"}]`; no `tirbase:` term is used by
+{"tirbase": "https://tirbase.example/vocab/"}]`; no`tirbase:` term is used by
 any emitted field, so the prefix is a placeholder for downstream extensions and
 nothing in the output depends on it.
 

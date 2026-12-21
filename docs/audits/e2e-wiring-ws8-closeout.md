@@ -47,7 +47,7 @@ Not re-run in this pass: `cargo test -p tirbase-core --features native`, the rea
 
 Method: a detached scratch worktree (`git worktree add ../tribase-regression HEAD` at `47eb494`), one
 target at a time — break production code only, never the test; run the named test; `git checkout --
-<file>` to restore; re-run to confirm the pass. The worktree finished clean (`git status
+<file>`to restore; re-run to confirm the pass. The worktree finished clean (`git status
 --porcelain` empty) and no breakage was committed. Restore-and-rerun was done for every row, not
 inferred.
 

@@ -112,7 +112,7 @@ integration tests from running. These were introduced by the commit
 behind a syntax error (missing closing brace):
 
 1. **Missing closing brace** (`api/mod.rs:988`): The `if let Ok(mut t) =
- transport_arc.lock` block inside the `ConnectionEstablished` match arm
+ transport_arc.lock`block inside the`ConnectionEstablished` match arm
  was missing its closing `}`. Only one `}` followed the `tokio::spawn`
  block where two were needed (one for `if let`, one for the match arm).
 
@@ -142,7 +142,7 @@ behind a syntax error (missing closing brace):
 5. **Test missing `.await` and `stream` parameter** (`transport/session.rs:786`):
  The `full_ik_handshake_and_key_rotation_in_place` test called
  `full_ik_handshake` with 5 arguments instead of 6 (missing the `stream:
- Option<&mut dyn AsyncNoiseStream>` parameter) and was missing `.await`
+ Option<&mut dyn AsyncNoiseStream>`parameter) and was missing`.await`
  before `.expect`. Added `None` for the `stream` parameter and `.await`
  before `.expect`.
 

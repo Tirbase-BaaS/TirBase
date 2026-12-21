@@ -166,10 +166,10 @@ ages, drawer counts and shift times therefore follow the operator's chosen zone.
 | The UI never bundles AGPL code | `npm run build` then `npm run check:licence` (SPDX headers, import allow-list, `tirbase-pos` reference rule, dist marker scan) |
 
 Splitting and transfer are covered by `a check is split and transferred from the
-floor`; conflict prompts by `a transfer to an occupied table asks before moving`
+floor`; conflict prompts by`a transfer to an occupied table asks before moving`
 and `a rejected queued sale surfaces a conflict that can be discarded`; touch,
 keyboard and labelling by `touch targets and keyboard entry meet the tablet
-floor`; localization by `the terminal is localized and timestamps follow the
+floor`; localization by`the terminal is localized and timestamps follow the
 chosen zone`.
 
 ## 10. Limitations
