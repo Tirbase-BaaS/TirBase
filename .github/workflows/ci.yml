@@ -661,7 +661,7 @@ jobs:
           fi
 
       - name: Install ChromeDriver
-        uses: nanasess/setup-chromedriver@v2
+        uses: nanasess/setup-chromedriver@v3
 
       - name: cargo test (WASM, headless Chrome) — IndexedDB store + WASM inbound
         run: ./scripts/wasm-test.sh
