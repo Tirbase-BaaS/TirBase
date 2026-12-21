@@ -14,8 +14,8 @@ Agent/contributor guidance and the pre-PR checklist are in [`AGENTS.md`](AGENTS.
 
 ## Table of Contents
 
-1. [Contributor Licence Agreement (CLA)](#contributor-licence-agreement)
-2. [Developer Certificate of Origin (DCO)](#developer-certificate-of-origin)
+1. [Contributor Licence Agreement (CLA)](#contributor-licence-agreement-cla)
+2. [Developer Certificate of Origin (DCO)](#developer-certificate-of-origin-dco)
 3. [Contribution Workflow](#contribution-workflow)
 4. [Issue Templates](#issue-templates)
 5. [Coding Guidelines](#coding-guidelines)
@@ -44,7 +44,7 @@ To sign, comment on your first pull request with:
 
 ```text
 I have read the TirBase CLA and I hereby sign the CLA.
-```text
+```
 
 Corporate contributors must arrange an entity-level CLA with the maintainers
 before opening a pull request. See [CLA.md](CLA.md) for the full text and the
@@ -96,7 +96,7 @@ By making a contribution to this project, I certify that:
     personal information I submit with it, including my sign-off) is
     maintained indefinitely and may be redistributed consistent with
     this project or the open source license(s) involved.
-```text
+```
 
 ### How to Sign Off
 
@@ -105,25 +105,25 @@ e-mail address associated with your identity:
 
 ```text
 Signed-off-by: Jane Doe <jane.doe@example.com>
-```text
+```
 
 The easiest way is to pass `-s` (or `--signoff`) to `git commit`:
 
 ```bash
 git commit -s -m "feat(guard): add rate-of-change check"
-```text
+```
 
 If you forget to sign off on a commit that has not yet been pushed, you can amend it:
 
 ```bash
 git commit --amend -s
-```text
+```
 
 For a series of commits that have not yet been pushed you can rebase:
 
 ```bash
 git rebase --signoff HEAD~<N>
-```text
+```
 
 > **Note:** Commits that arrive in a pull request without a `Signed-off-by` trailer will
 > be asked to add one before the PR can be merged.
@@ -141,13 +141,13 @@ git rebase --signoff HEAD~<N>
    ```bash
    git clone https://github.com/<your-username>/TriBase.git
    cd TriBase
-   ```text
+   ```
 
 3. **Create a feature branch.** Branch off `main` with a short descriptive name:
 
    ```bash
    git switch -c feat/my-change
-   ```text
+   ```
 
 4. **Make your changes.** Follow the [Coding Guidelines](#coding-guidelines) below.
 
