@@ -31,7 +31,7 @@ jobs:
         run: cargo test -p tirbase-sim --test soak virtual_time_soak_runs_72h_with_fault_injection_within_budget -- --nocapture
       - name: Upload report placeholder
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: soak-nightly-${{ github.run_id }}
           path: |

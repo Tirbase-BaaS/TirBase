@@ -128,7 +128,7 @@ jobs:
       - name: Save new geiger baseline artifact
         # Only runs if the comparison step passed (no net increase).
         # This artifact is downloaded by the NEXT run to serve as the baseline.
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: geiger-baseline
           path: geiger-report.json
@@ -542,7 +542,7 @@ jobs:
 
       - name: Upload PR mutants artifact
         if: always() && env.SKIP_MUTANTS != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mutants-pr-diff
           path: mutants.out/
@@ -791,7 +791,7 @@ jobs:
         run: python3 scripts/check-mutants-threshold.sh --timeout 120
       - name: Upload mutants gate artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mutants-gate-outcomes
           path: mutants.out/
@@ -880,7 +880,7 @@ jobs:
           cargo test -p tirbase-core --lib migration::wasm_sandbox::tests::deterministic_cross_arch_hash_vector -- --nocapture
 
       - name: Upload x86_64 digest artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: migration-digest-x86_64
           path: ${{ runner.temp }}/migration-digest.txt
@@ -918,7 +918,7 @@ jobs:
           cargo test -p tirbase-core --lib migration::wasm_sandbox::tests::deterministic_cross_arch_hash_vector -- --nocapture
 
       - name: Upload aarch64 digest artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: migration-digest-aarch64
           path: ${{ runner.temp }}/migration-digest.txt
@@ -986,7 +986,7 @@ jobs:
           cargo test -p tirbase-sim --test determinism emit_cross_arch_digest -- --nocapture
 
       - name: Upload x86_64 sim digest artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sim-digest-x86_64
           path: ${{ runner.temp }}/sim-digest.txt
@@ -1019,7 +1019,7 @@ jobs:
           cargo test -p tirbase-sim --test determinism emit_cross_arch_digest -- --nocapture
 
       - name: Upload aarch64 sim digest artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sim-digest-aarch64
           path: ${{ runner.temp }}/sim-digest.txt
@@ -1134,7 +1134,7 @@ jobs:
         run: bash scripts/check-size-budget.sh binary-size "target/${{ matrix.target }}/release/tirbase-gateway" "${{ matrix.target }}"
 
       - name: Upload cross-compiled binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gateway-${{ matrix.target }}
           path: target/${{ matrix.target }}/release/tirbase-gateway
@@ -1226,7 +1226,7 @@ jobs:
           '
 
       - name: Upload the .deb
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tirbase-gateway-deb
           path: target/debian/tirbase-gateway_*.deb

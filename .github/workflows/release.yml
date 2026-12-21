@@ -28,12 +28,12 @@ jobs:
         id: subjects
         run: echo "value=$(sha256sum release-artifacts/* | base64 -w0)" >> "$GITHUB_OUTPUT"
       - name: Upload release notes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-notes
           path: release-notes.md
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-artifacts
           path: release-artifacts/
@@ -58,7 +58,7 @@ jobs:
             cosign sign-blob --yes "$f" --output-signature "$f.sig" --output-certificate "$f.cert" || true
           done
       - name: Upload signed artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-artifacts-signed
           path: release-artifacts/
