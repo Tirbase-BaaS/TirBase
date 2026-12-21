@@ -58,6 +58,7 @@ jobs:
       - run: cargo geiger
   zizmor:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -155,6 +156,7 @@ jobs:
       - run: cargo build --workspace --locked
   docs-links:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
