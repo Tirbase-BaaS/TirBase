@@ -1,3 +1,4 @@
+#![allow(clippy::not_unsafe_ptr_arg_deref)]
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! C ABI for TirBase firmware integration (design note: docs/design-notes/c-abi.md).
@@ -53,7 +54,7 @@ pub struct TirbaseBuffer {
 }
 
 thread_local! {
-    static LAST_ERROR: std::cell::RefCell<String> = std::cell::RefCell::new(String::new());
+    static LAST_ERROR: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
 }
 
 fn set_last_error(msg: &str) {

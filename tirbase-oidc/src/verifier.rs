@@ -3,7 +3,6 @@
 //! OIDC verifier.
 
 use std::sync::Mutex;
-use std::time::{SystemTime, UNIX_EPOCH};
 
 use base64::Engine as _;
 use ring::signature;
@@ -239,11 +238,3 @@ fn b64url_decode(input: &str) -> Result<Vec<u8>, OidcError> {
         .map_err(|e| OidcError::new(format!("base64: {e}")))
 }
 
-// Avoid unused import warning for SystemTime.
-#[allow(dead_code)]
-fn _now() -> i64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs() as i64)
-        .unwrap_or(0)
-}

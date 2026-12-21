@@ -70,6 +70,7 @@ fn decode_slot(slot: &[u8]) -> Option<ReplayState> {
     })
 }
 
+#[allow(dead_code)]
 fn encode_slot(state: &ReplayState, slot: &mut [u8]) {
     // payload first
     slot[4..20].copy_from_slice(&state.issuer_id);
@@ -188,9 +189,7 @@ pub fn commit_cut(flash: &mut [u8; FLASH_SIZE], state: &ReplayState, cut_after: 
     buf[0..4].copy_from_slice(&MAGIC.to_le_bytes());
 
     let n = cut_after.min(SLOT_SIZE);
-    for i in 0..n {
-        flash[start + i] = buf[i];
-    }
+    flash[start..(n + start)].copy_from_slice(&buf[..n]);
     n
 }
 

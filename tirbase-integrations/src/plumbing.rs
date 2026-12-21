@@ -33,7 +33,7 @@ impl HttpRequest {
             method: "POST".to_string(),
             url: url.into(),
             headers,
-            body: body.into(),
+            body,
         }
     }
 
@@ -65,10 +65,11 @@ impl HttpRequest {
 
 impl HttpResponse {
     /// Create a response.
-    pub fn new(status: u16, body: impl Into<String>) -> Self {
+    pub fn new(status: u16, body: impl AsRef<str>) -> Self {
+        let body = body.as_ref().to_string();
         Self {
             status,
-            body: body.into(),
+            body,
             retry_after_secs: None,
         }
     }
