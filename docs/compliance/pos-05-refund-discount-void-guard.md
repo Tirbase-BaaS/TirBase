@@ -74,7 +74,7 @@ Absolute amount discounts must match the guard currency and must not be
 negative. The requested and existing totals may not exceed the base.
 
 Cap breaches may be overridden by a matching `Discount` approval. Stacking
-policy denials are structural and are not overrideable. If an approval is
+policy denials are structural and are not overridable. If an approval is
 supplied for a below-cap discount, it is validated and consumed; an approval is
 single-use whenever it is presented.
 

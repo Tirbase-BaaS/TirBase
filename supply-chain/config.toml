@@ -2320,7 +2320,7 @@ criteria = "safe-to-run"
 version = "0.57.1"
 criteria = "safe-to-deploy"
 
-[[exemptions.writeable]]
+[[exemptions.writable]]
 version = "0.6.4"
 criteria = "safe-to-deploy"
 
