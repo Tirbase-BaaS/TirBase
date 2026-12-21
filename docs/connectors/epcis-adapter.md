@@ -155,7 +155,7 @@ cargo clippy -p tirbase-epcis --all-targets
 ```text
 
 `tests/fixtures/{excursion,quarantine,disposition,packing,split}/bundle.json`
-are CC-14-format bundles; `tests/fixtures/expected/<case>.json|xml` are their
+are CC-14-format bundles; `tests/fixtures/expected/<case>.json&#124;xml` are their
 committed outputs. `tests/golden.rs` compares both renderings byte for byte,
 validates every document against the official schema, maps each bundle twice to
 prove determinism, and checks that an unknown event type is reported rather than

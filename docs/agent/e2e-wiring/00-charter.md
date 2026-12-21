@@ -22,7 +22,7 @@ A feature is **wired** only when **all five** conditions hold:
    assertion. Test doubles may exist elsewhere; they may not carry the proof.
 3. **A failing-before test.** An executable test fails on current HEAD (or fails when the wiring is
    disabled) and passes after the change. "It compiles" and "the code exists" are not evidence.
-4. **Runs in CI.** The test runs in a mandatory CI job with no `continue-on-error`, no `|| true`,
+4. **Runs in CI.** The test runs in a mandatory CI job with no `continue-on-error`, no `&#124;&#124; true`,
    and no `#[ignore]`.
 5. **Docs follow proof.** `README.md`, `CLAIMS.md`, `docs/architecture/traceability-matrix.md`,
    `tirbase-core/tests/README.md` and `properties.rs` annotations are updated only after the test

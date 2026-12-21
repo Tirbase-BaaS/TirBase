@@ -93,9 +93,9 @@ SesAuthENCKey = CMAC(Kx, SV1)
 SesAuthMACKey = CMAC(Kx, SV2)
 ```text
 
-Command MAC: `CMAC(SesAuthMACKey, 0x00 || Cmd || CmdCtr || Data)` truncated to 8;
-response MAC: `CMAC(SesAuthMACKey, 0x00 || Cmd || CmdCtr || Status || Data)`.
-Data IV: `AES-ECB(SesAuthENCKey, A55A || TI || CmdCtr || 0^8)`. Command counter
+Command MAC: `CMAC(SesAuthMACKey, 0x00 &#124;&#124; Cmd &#124;&#124; CmdCtr &#124;&#124; Data)` truncated to 8;
+response MAC: `CMAC(SesAuthMACKey, 0x00 &#124;&#124; Cmd &#124;&#124; CmdCtr &#124;&#124; Status &#124;&#124; Data)`.
+Data IV: `AES-ECB(SesAuthENCKey, A55A &#124;&#124; TI &#124;&#124; CmdCtr &#124;&#124; 0^8)`. Command counter
 starts at 0 and increments before each command.
 
 No `ChangeKey`, `WriteData`, `DeleteFile`, `Format` or configuration command is

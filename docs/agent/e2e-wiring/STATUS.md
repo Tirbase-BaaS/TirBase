@@ -110,7 +110,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 | ID | Annotation | Current state | Evidence | WS |
 | ---- | ------------ | --------------- | ---------- | ---- |
 | INV-39 | Property 2 `PARTIAL` (cross-device acceptance, not final state) | `stale-docs` for LWW/RGA (final state now proven over the mesh); `under-proven` for arbitrary-order commutativity | `two_devices_concurrent_scalar_write_lww_wins_over_real_mesh` and `two_devices_concurrent_list_insertions_preserved_over_real_mesh` assert both peers converge on identical final state; `prop_02_crdt_causal_commutativity` remains count-based (INV-47) | 8 |
-| INV-40 | Property 14 `PARTIAL` (Tier-1 only single device) | `stale-docs` | `two_devices_reach_tier1_durability_via_genuine_receipt_exchange`; `three_peers_reach_tier1_via_genuine_receipt_exchange` (K=3 over 4 real Swarms) and the negative quorum/diversity suite in §3.6 | 1/3 | WS3 |
+| INV-40 | Property 14 `PARTIAL` (Tier-1 only single device) | `stale-docs` | `two_devices_reach_tier1_durability_via_genuine_receipt_exchange`; `three_peers_reach_tier1_via_genuine_receipt_exchange` (K=3 over 4 real Swarms) and the negative quorum/diversity suite in §3.6 | WS3 |
 | INV-41 | Item 7 `PARTIAL` (projection gap over real mesh) | `stale-docs` (closed by WS1) | `json_envelope_delta_over_real_mesh_projects_to_peer_store` + existing binary projection test | 1 |
 | INV-42 | Cross-Device Mesh `PARTIAL` | `stale-docs` (partly) | Delta projection, Tier-1 and MTU now real; revocation/migration/cloud over the wire remain (WS3/WS4/WS6) | 1 |
 | INV-43 | Single-process harness limitation note | `under-proven` | each test uses one process with two Swarms; no cross-process/multi-host run | 3 |
@@ -119,16 +119,16 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 
 | ID | Gap | Current state | WS |
 | ---- | ----- | --------------- | ---- |
-| INV-44 | Property 1: no shared cross-build harness | `wired` (closed by WS8) | `scripts/cross-build-parity.sh` drives one canonical sequence through both builds (`parity_probe::canonical_state_hash`, `core_cross_build_parity_hash`); CI step `Cross-build parity (native vs real WASM state hash, Property 1)` | 8 |
-| INV-45 | Properties 5/14: Tier-1 quorum only single-device | `wired` (gap comment reconciled) | live K-of-N proved by `api::real_mesh_tests::three_peers_reach_tier1_via_genuine_receipt_exchange` plus the negative receipt cases; the `properties.rs` gap note was replaced with the Proven coverage in `ec509f4`. Limit: single-process loopback (§3.6, INV-43). | 8 |
-| INV-46 | Property 20: runtime saturate expiry not exercised in engine | `wired` | `api::tests::saturate_runtime_lease_expiry_auto_demotes_without_renewal` plus `tests::properties::prop_20_sequence_covers_renewal_and_termination_events` (activation → renewal → M-of-N termination → expiry) and the real-mesh saturate cases | 8 |
-| INV-47 | Properties 2/3/4: multi-device commutativity / RGA | `wired` for 3/4; `under-proven` for 2 | `prop_03_lww_scalar_conflict_resolution` + `two_devices_concurrent_scalar_write_lww_wins_over_real_mesh`; `prop_04_rga_sequence_merge_completeness` + `two_devices_concurrent_list_insertions_preserved_over_real_mesh`. `prop_02_crdt_causal_commutativity` still compares merge counts, so arbitrary-order final-state commutativity stays open. | 8 |
+| INV-44 | Property 1: no shared cross-build harness | `wired` (closed by WS8) `scripts/cross-build-parity.sh` drives one canonical sequence through both builds (`parity_probe::canonical_state_hash`, `core_cross_build_parity_hash`); CI step `Cross-build parity (native vs real WASM state hash, Property 1)` | 8 |
+| INV-45 | Properties 5/14: Tier-1 quorum only single-device `wired` (gap comment reconciled) | live K-of-N proved by `api::real_mesh_tests::three_peers_reach_tier1_via_genuine_receipt_exchange` plus the negative receipt cases; the `properties.rs` gap note was replaced with the Proven coverage in `ec509f4`. Limit: single-process loopback (§3.6, INV-43). | 8 |
+| INV-46 | Property 20: runtime saturate expiry not exercised in engine | `wired` `api::tests::saturate_runtime_lease_expiry_auto_demotes_without_renewal` plus `tests::properties::prop_20_sequence_covers_renewal_and_termination_events` (activation → renewal → M-of-N termination → expiry) and the real-mesh saturate cases | 8 |
+| INV-47 | Properties 2/3/4: multi-device commutativity / RGA | `wired` for 3/4; `under-proven` for 2 `prop_03_lww_scalar_conflict_resolution` + `two_devices_concurrent_scalar_write_lww_wins_over_real_mesh`; `prop_04_rga_sequence_merge_completeness` + `two_devices_concurrent_list_insertions_preserved_over_real_mesh`. `prop_02_crdt_causal_commutativity` still compares merge counts, so arbitrary-order final-state commutativity stays open. | 8 |
 
 ### 2.5 `CLAIMS.md` `Planned` rows
 
 | ID | Claim | Current state | Evidence | WS |
 | ---- | ------- | --------------- | ---------- | ---- |
-| INV-48 | CLAIM-2.5 nightly `cargo-mutants` job | `wired` (claim row flipped to Proven) | `.github/workflows/nightly-mutants.yml` — job `cargo-mutants-nightly` (`cargo-mutants (guard, ledger, CRDT-validation)`), cron `0 2 * * *`, steps `Run cargo-mutants on tirbase-guard (CLAIM-2.5)` (`--package tirbase-guard`, incl. the Applied Effects Ledger) and `Run cargo-mutants on tirbase-core (CRDT modules) (CLAIM-2.5)` (`--file tirbase-core/src/crdt/`), each failing on surviving mutants and uploading the `mutants.out/` report as a 30-day artifact. `CLAIMS.md` CLAIM-2.5 now records this gate and `check-claims.sh` passes at 374 Proven rows. | 8 | WS8 |
+| INV-48 | CLAIM-2.5 nightly `cargo-mutants` job | `wired` (claim row flipped to Proven) | `.github/workflows/nightly-mutants.yml` — job `cargo-mutants-nightly` (`cargo-mutants (guard, ledger, CRDT-validation)`), cron `0 2 * * *`, steps `Run cargo-mutants on tirbase-guard (CLAIM-2.5)` (`--package tirbase-guard`, incl. the Applied Effects Ledger) and `Run cargo-mutants on tirbase-core (CRDT modules) (CLAIM-2.5)` (`--file tirbase-core/src/crdt/`), each failing on surviving mutants and uploading the `mutants.out/` report as a 30-day artifact. `CLAIMS.md` CLAIM-2.5 now records this gate and `check-claims.sh` passes at 374 Proven rows. | 8 |
 | INV-49 | CLAIM-3.4/3.8/3.9/3.10/3.12 (threat model, invariants, event catalog, unit registry, freshness) | `stale-docs` | the files and their CI checks exist (`docs/security/THREAT_MODEL.md`, `system-invariants.md`, `security-event-catalog.md`, `unit-registry.md`, `freshness-policy.md`); status not updated | 8 |
 | INV-50 | CLAIM-4.2/4.5 `FixedPointValue` implementation + property tests | `stale-docs` | `tirbase-types/src/fixed_point.rs` + its property suite exist and run | 8 |
 | INV-51 | CLAIM-32.4 WAL checkpoint cadence untested | `under-proven` | constants + `spawn_wal_checkpoint_loop` exist; no cadence test | 4 |
@@ -152,7 +152,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 | B2 | Reusable real-mesh harness extracted from `real_mesh_tests` (`init_mesh_handle`, `connect_peers`, `wait_for_data`, …) | `tirbase-core/src/api/mesh_harness.rs`, `api/mod.rs` | `api::real_mesh_tests` 12/12, no behaviour change |
 | B3 | Production-path projection over a real mesh with a **JSON-envelope** signed Delta; binary Automerge projection already covered | `api/mod.rs` (`json_envelope_delta_over_real_mesh_projects_to_peer_store`) | 12/12 real-mesh tests |
 | B4 | Source-driven API parity instead of hard-coded lists: parses `impl CoreHandle`, `#[wasm_bindgen]` exports in `lib.rs`, and the TS `WasmCore` interface + `required('core_*')` calls, with an explicit documented exclusion policy | `tirbase-core/src/tests/api_parity.rs` | 6/6 pass; injected rename → 2 tests fail, exit 101, file restored |
-| B5 | Mandatory CI gates in the `test` job (no `continue-on-error`, no ` | | true`, no`--ignored`): real-mesh suite, projection (binary + JSON), API parity — alongside the pre-existing real-WASM build + SDK tests | `.github/workflows/ci.yml` | local equivalents green (steps 1–8) |
+| B5 | Mandatory CI gates in the `test` job (no `continue-on-error`, no ` &#124; &#124; true`, no`--ignored`): real-mesh suite, projection (binary + JSON), API parity — alongside the pre-existing real-WASM build + SDK tests | `.github/workflows/ci.yml` | local equivalents green (steps 1–8) |
 
 ## 3.1 WS2 — TypeScript manager ops + gateway admin SDK (PROMPT 2 of 8)
 
@@ -509,7 +509,7 @@ CI: a named mandatory gate was added to the `test` job —
 `CCE + Side-Car e2e (revocation taint, composite ICO, replay/recovery)` runs
 `cargo test -p tirbase-core --features native --lib api::contamination_mesh_tests -- --test-threads=1`
 (no `#[ignore]`, no `continue-on-error`), and the job's full `cargo test --features native` step covers it too.
-**Caveat:** `.github/workflows/ci.yml` does not parse as YAML even at HEAD — its block scalars (`run: |`)
+**Caveat:** `.github/workflows/ci.yml` does not parse as YAML even at HEAD — its block scalars (`run: &#124;`)
 are written at the same indentation as the `run:` key, so `ruby -ryaml`/`js-yaml` reject the file at line 25
 (a pre-existing condition from earlier CI edits, not introduced here). The new step follows the file's
 existing style; whether GitHub executes the workflow could not be verified locally.
@@ -695,7 +695,7 @@ INV-22/INV-23/INV-24/INV-25/INV-26.
 
 CI: a mandatory step — `WS7 e2e (DRR floors, spare capacity, LOW bound, compaction, queue)` running
 `cargo test -p tirbase-core --features native --lib api::drr_compaction_queue_tests -- --test-threads=1`
-— was added to the `test` job (no `continue-on-error`, no `|| true`, no `--ignored`). The job's full
+— was added to the `test` job (no `continue-on-error`, no `&#124;&#124; true`, no `--ignored`). The job's full
 `cargo test --features native` step covers it as well. The pre-existing caveat that
 `.github/workflows/ci.yml` does not parse as YAML (block scalars at the same indentation as `run:`)
 still applies; the new step follows the file's existing style.

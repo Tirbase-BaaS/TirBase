@@ -520,7 +520,7 @@ Two production caller levels are recorded:
 | --- | --- |
 | Function | `MeshTransport::new(TransportConfig { root_ca_public_key, saturate_termination_threshold_m, saturate_lease_duration_secs, ... })` |
 | Location | `tirbase-core/src/api/mod.rs:801` |
-| Key wiring | `root_ca_public_key: config.deployment.root_ca_keys.first.map( | k | k.to_vec).unwrap_or_default` at `api/mod.rs:811–816` |
+| Key wiring | `root_ca_public_key: config.deployment.root_ca_keys.first.map( &#124; k &#124; k.to_vec).unwrap_or_default` at `api/mod.rs:811–816` |
 | Threshold wiring | `saturate_termination_threshold_m: config.deployment.revocation_m.max(1)` at `api/mod.rs:810` |
 | Downstream | `SaturateModeStateMachine::new(threshold_m, root_ca_public_key, lease_duration_secs)` in `transport/mod.rs:276–280` |
 | Effect | The `SaturateModeStateMachine` held in `MeshTransport::saturate` is configured with the deployment CA key and M threshold; subsequent calls to `activate_saturate_mode` verify disaster-alert Biscuit tokens against this key |
@@ -664,7 +664,7 @@ Two tests in `tirbase-core/src/api/mod.rs`, module `cloud_sync_wiring_tests`:
 2. Write 3 rows via the production `write` path — each registers a Delta in the Durability Subsystem's cloud outbound queue
 3. Assert `cloud_queue_depth == 3` — send path is registered and waiting
 4. Construct `MockEndpointConn` (call counter + real `CloudLedger` backend)
-5. Call `cloud_sync_loop(queue_mut, &mut mock_conn, &|_,_| None)` — the **identical function** `run_cloud_sync_cycle` invokes; this is the send path
+5. Call `cloud_sync_loop(queue_mut, &mut mock_conn, &&#124;_,_&#124; None)` — the **identical function** `run_cloud_sync_cycle` invokes; this is the send path
 6. Assert `MockEndpointConn::calls == 3` — **send path proven**: the mock's `send_delta` was invoked once per Delta
 7. Assert `mock_conn.ledger.committed_count == 3` and all Delta IDs are in the committed set — **receive path proven**: `CloudLedger::receive_delta` ran for each Delta
 8. Assert `cloud_queue_depth == 0` — acknowledged Deltas are removed from the queue (Req 16.3)
@@ -898,7 +898,7 @@ test to fail (PV-1.13 wired definition).
 | Function | `SchemaMigrationEngine::record_corrupted_window_write(...)` |
 | Location | `tirbase-core/src/migration/mod.rs:783` |
 | Calls into | `SideCarLedger::record(...)` at `tirbase-core/src/migration/sidecar.rs` |
-| Called from | `CoreHandle::write` at `tirbase-core/src/api/mod.rs:1668` — inside the side-car capture block, via `.and_then( | mut mig | mig.record_corrupted_window_write(table, delta_bytes, delta.created_at))` |
+| Called from | `CoreHandle::write` at `tirbase-core/src/api/mod.rs:1668` — inside the side-car capture block, via `.and_then( &#124; mut mig &#124; mig.record_corrupted_window_write(table, delta_bytes, delta.created_at))` |
 | Trigger | `SchemaMigrationEngine::active_corruption_migration` returns `Some(migration_id)` — meaning the device's current schema is under an active corruption window opened by a revoked migration (Req 19.1/19.2) |
 | Effect | Write operation preserved byte-for-byte in the `sidecar_ledger` SQLite table, scoped to the corrupting migration ID, for replay against the corrected projection (Req 19.2) |
 | Feature gate | `#[cfg(feature = "native")]` on the capture block |

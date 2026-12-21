@@ -93,7 +93,7 @@ gap; re-applying an old version reports `AlreadyApplied`.
 `GateAdmission::admit(ticket, gate, at, ring)` evaluates, in order:
 
 1. payload shape and ST-05 signature/key state (`Ticket(Denial)`);
-2. the ticket's validity window (`Ticket(NotYetValid | Expired)`);
+2. the ticket's validity window (`Ticket(NotYetValid &#124; Expired)`);
 3. revocation-list freshness — a version 0 ledger is
    `RevocationListMissing`, an expiry at or before `at` is
    `RevocationListExpired`;
@@ -101,7 +101,7 @@ gap; re-applying an old version reports `AlreadyApplied`.
 5. single use (`Duplicate`, `CrossGate`, `AlreadyUsed`).
 
 Both stale-list modes refuse the ticket. `StalePolicy::Alarm` also records a
-`RevocationAlarm { reason: Missing | Expired, version, expires_at, detected_at }`
+`RevocationAlarm { reason: Missing &#124; Expired, version, expires_at, detected_at }`
 readable with `take_alarm()`; `FailClosed` refuses silently. There is no
 "accept anyway" mode.
 

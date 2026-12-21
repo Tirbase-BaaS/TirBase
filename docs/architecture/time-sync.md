@@ -119,7 +119,7 @@ carry `TimeEvidence`:
 ```text
 
 `SignedTimeEvidence` signs
-`"TirBase/v1/TimeEvidence" || 0x00 || SHA-256(JSON(evidence))` with the
+`"TirBase/v1/TimeEvidence" &#124;&#124; 0x00 &#124;&#124; SHA-256(JSON(evidence))` with the
 export/audit key. A verifier checks the signature and that the signer DID
 derives from the supplied public key. Tampering with any field, including the
 confidence marker, breaks verification.

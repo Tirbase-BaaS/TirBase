@@ -10,7 +10,7 @@ This directory contains executable protocol models and proof spikes referenced b
 - `command_freshness.tla` / `command_freshness.cfg` — anti-replay sliding window and enrollment-epoch binding.
 - Safety: no `(issuer,target,epoch,seq)` accepted twice; epoch binding preserved.
 - Liveness: in-window fresh sequences can eventually be accepted.
-- `ledger_recovery.tla` / `ledger_recovery.cfg` — `Actuating -> Complete|Failed|Unknown` crash recovery.
+- `ledger_recovery.tla` / `ledger_recovery.cfg` — `Actuating -> Complete&#124;Failed&#124;Unknown` crash recovery.
 - Safety: durable-first-state/unknown-is-durable invariants.
 - Liveness: crash leads to reconciliation; no stuck `Actuating` after recovery.
 - `single_writer_lease.tla` / `single_writer_lease.cfg` — acquisition, renewal cap/cooldown, revocation release, preemption.

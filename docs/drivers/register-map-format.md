@@ -23,7 +23,7 @@ driver packs and parsed by `tirbase_driver_api::ModbusRegisterMap`
 | 06 | Write Single Register | write | single 16-bit writable register |
 | 16 | Write Multiple Registers | write | multi-register/compound writable values |
 
-`function` must be `3|4|6|16`. `writable=true` requires `function` `6` or `16`.
+`function` must be `3&#124;4&#124;6&#124;16`. `writable=true` requires `function` `6` or `16`.
 
 ## Data types and signedness
 
@@ -66,7 +66,7 @@ values are normalized as `big_endian`:
 - **RTU request/response framing**: `[unit_id][PDU][CRC16_lo][CRC16_hi]`
  (`build_rtu_frame`/`parse_rtu_frame`, Modbus CRC-16 polynomial 0xA001).
 - **TCP framing**: MBAP header + PDU (`build_tcp_request`/`parse_tcp_response`).
-- **Exception responses**: PDU function code has bit 7 set (`fc | 0x80`) with an
+- **Exception responses**: PDU function code has bit 7 set (`fc &#124; 0x80`) with an
  exception code byte; clients/parsers surface this as a typed driver error.
 - **Timeouts**: real `ModbusTcpClient`/`ModbusRtuClient` accept I/O timeout
  (`Duration`) and return `DriverError::Timeout` on bounded read/write timeout;

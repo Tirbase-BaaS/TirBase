@@ -33,7 +33,7 @@ Consequences:
 
 ## Goals
 
-- G1. A single environment switch selects the backend: `TIRBASE_SYNC_BACKEND=local|redis`.
+- G1. A single environment switch selects the backend: `TIRBASE_SYNC_BACKEND=local&#124;redis`.
 - G2. Default is `local`; no external service is required; offline-first unchanged.
 - G3. The Redis backend is optional and lives in a separate crate
   (`tirbase-sync-redis`) so the open AGPL core never gains a hard dependency on

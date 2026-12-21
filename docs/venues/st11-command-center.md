@@ -119,7 +119,7 @@ JSON with permissive CORS for the separately served console.
 | `GET` | `/api/health` | — |
 | `GET` | `/api/state` | `x-actor`, `x-role` headers |
 | `POST` | `/api/incidents/{id}/actions` | `{action, note?, actor, role}` |
-| `POST` | `/api/lockdown` | `{command: "lockdown"\|"release", scope, reason, approvers, actor, role}` |
+| `POST` | `/api/lockdown` | `{command: "lockdown"\&#124;"release", scope, reason, approvers, actor, role}` |
 | `POST` | `/api/drill/start` | `{actor, role}` |
 | `POST` | `/api/drill/end` | `{actor, role}` → after-action report |
 

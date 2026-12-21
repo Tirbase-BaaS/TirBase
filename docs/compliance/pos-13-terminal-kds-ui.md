@@ -41,7 +41,7 @@ textual reference to `tirbase-pos`:
 - an `AGPL` SPDX header fails the check;
 - an import that escapes the console directory fails;
 - the only permitted bare imports are React and the console's own packages;
-- a `tirbase-(gateway|core|guard|admin|pos)` reference fails;
+- a `tirbase-(gateway&#124;core&#124;guard&#124;admin&#124;pos)` reference fails;
 - built `dist/assets/*.js` is scanned for `AGPL-3.0`, `tirbase-gateway` and
   `tirbase-pos` markers.
 

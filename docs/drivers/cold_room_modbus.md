@@ -18,7 +18,7 @@ Reference pack for the simulated cold-room controller backed by `tirbase-sim`/`t
 | 06 | Write Single Register | `setpoint_c` or `compressor_on` single write | response echoes address/value |
 | 16 | Write Multiple Registers | `setpoint_c` multi-write path | response echoes address/quantity |
 
-Exception responses (`fc | 0x80`, exception code) are surfaced as typed driver errors.
+Exception responses (`fc &#124; 0x80`, exception code) are surfaced as typed driver errors.
 
 ## RTU framing, CRC, timeouts
 

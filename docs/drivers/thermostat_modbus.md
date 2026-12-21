@@ -82,7 +82,7 @@ id. `ThermostatDevice::install` revalidates before doing I/O.
 
 ## Exceptions, timeouts, retries
 
-- Exception PDUs (`FC | 0x80`, exception code) surface as
+- Exception PDUs (`FC &#124; 0x80`, exception code) surface as
   `DriverError::Exception { function_code, exception_code }` on both TCP and
   RTU. RTU reads the response header first, so a 5-byte exception frame is
   decoded instead of waiting for a success-length frame.
