@@ -14,8 +14,8 @@ Agent/contributor guidance and the pre-PR checklist are in [`AGENTS.md`](AGENTS.
 
 ## Table of Contents
 
-1. [Contributor Licence Agreement (CLA)](#contributor-licence-agreement-cla)
-2. [Developer Certificate of Origin (DCO)](#developer-certificate-of-origin-dco)
+1. [Contributor Licence Agreement (CLA)](#contributor-licence-agreement)
+2. [Developer Certificate of Origin (DCO)](#developer-certificate-of-origin)
 3. [Contribution Workflow](#contribution-workflow)
 4. [Issue Templates](#issue-templates)
 5. [Coding Guidelines](#coding-guidelines)

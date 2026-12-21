@@ -86,18 +86,23 @@ slice outright. Device input is never used as a length for an allocation.
 ```text
 print_sale(receipt, tender)
         |
+
         +-- Receipt::validate
-        |     one currency, 1..=256 lines, exact components:
-        |     total = subtotal - discount + tax + tip
+        |     one currency, 1..=256 lines, exact components: |
+        |     total = subtotal - discount + tax + tip |
         |
+
         +-- encode the whole job into the fixed-capacity codec
-        |     (failure here writes nothing)
+        |     (failure here writes nothing) |
         |
+
         +-- query_status(DLE EOT 1) -> fixed 8-byte read
-        |     offline / cover open / paper out / cutter / unrecoverable -> typed error
+        |     offline / cover open / paper out / cutter / unrecoverable -> typed error |
         |
+
         +-- one write_all + flush of the finished job
         |
+
         +-- cash tender: exactly one ESC p pulse
         +-- partial cut
 ```text

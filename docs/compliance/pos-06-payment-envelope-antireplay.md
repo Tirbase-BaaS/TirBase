@@ -160,12 +160,15 @@ consume a second approval.
 ```text
 PaymentDesk::refund(&envelope, at)
         |
+
         +-- check(envelope, Refund)
-        |     amounts -> actors -> epoch -> nonce/counter
-        |     -> intent binding -> approval binding -> intent state
+        |     amounts -> actors -> epoch -> nonce/counter |
+        |     -> intent binding -> approval binding -> intent state |
         |
+
         +-- Replay? -> return recorded intent (no guard, no intent write)
         |
+
         +-- ApprovalGuard::authorize_refund(...)
         +-- PaymentIntentStore::refund(...)
         +-- record(nonce, counter, intent snapshot)

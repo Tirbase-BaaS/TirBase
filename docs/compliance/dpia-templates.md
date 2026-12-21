@@ -24,9 +24,11 @@
 ```text
 [Field devices / drivers] --frames--> [Gateway (guarded ingress)]
         |                                    |
+
         v                                    v
   [Local persistence: SQLite WAL] <---> [Applied effects / security log (PrimaryLedger)]
         |                                    |
+
         +--> [Optional cloud anchor/sync (mTLS)] --> [Operator cloud/Vendor]
         +--> [Admin API / console (mTLS + Bearer)] --> [Operator/Auditor UI]
         +--> [Exports] --> [Auditor / regulator handoff (controlled)]

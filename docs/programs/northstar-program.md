@@ -73,7 +73,7 @@ updated to reference it.
 | NS-3 | Wire integration framework into gateway + one reference adapter | NS-3 | §3, §5.3, §6C | P1 | Unassigned | NS-7a, NS-1 | M3 | Done | Gateway delivery/outbox e2e + restart test; reference adapter + conformance |
 | NS-4 | Production OIDC verifier/adapter | NS-4 | §3, §5.3 | P2 | Unassigned | NS-3 | M3 | Done | Local mock IdP e2e; explicit offline failure behavior |
 | NS-8 | Explicit source-of-truth ownership contract for adapters | NS-8 | §5.4 | P3 | Unassigned | NS-3 | M3 | Done | Both ownership modes tested in reference adapter |
-| NS-5 | Redesign public `@tirbase/sdk` surface | NS-5 | §5.2 | P2 | Unassigned | — | M4 | Done | Stable public surface + adapter layer + export guard (`docs/design-notes/ts-sdk-public-surface.md`); internal bridge/mechanism types private
+| NS-5 | Redesign public `@tirbase/sdk` surface | NS-5 | §5.2 | P2 | Unassigned | — | M4 | Done | Stable public surface + adapter layer + export guard (`docs/design-notes/ts-sdk-public-surface.md`); internal bridge/mechanism types private |
 | NS-6 | Implement SDK language coverage decision | NS-6 | §5.2 | P2 | Unassigned | D-2 | M4 | Done | Roadmap revision: §5.2 status-marked table + ADR `docs/design-notes/sdk-language-coverage.md` (no Go/Kotlin SDK shipped) |
 | NS-7b | Post-removal boundary gates (integration caller, SDK exports) | NS-7 (stage 2) | §5.1, §6, §8 | P2 | Unassigned | NS-3, NS-5 | M4 | Done | Gate fails on synthetic regression for each new rule (NS-7b) |
 

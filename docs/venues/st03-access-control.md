@@ -41,12 +41,12 @@ for logging or storage.
 * **Secure channel**: SCS12 (AES-128, 4-byte CMAC) and SCS13 (AES-256, 8-byte
   CMAC).
 
-  ```text
+```text
   S-ENC = CMAC(K, 0x01 || RND.C || RND.PD)
   S-MAC = CMAC(K, 0x02 || RND.C || RND.PD)
   C-MAC = CMAC(S-MAC, RND.C || RND.PD)[..8]
   R-MAC = CMAC(S-MAC, RND.PD || RND.C)
-  ```text
+```text
 
   Handshake: `CHLNG` → `CCRYPT` (verify R-MAC) → `SCRYPT` (C-MAC) → `RMAC_I`
   (starts the chain). Secure blocks carry the SCS code and a SID (`0` clear,
