@@ -6,7 +6,6 @@
   ],
   "config": {
     "MD013": false,
-    "MD033": false,
     "MD041": false,
     "MD060": {
       "style": "compact"
@@ -16,6 +15,26 @@
     },
     "MD024": {
       "siblings_only": true
+    },
+    "MD033": {
+      "allowed_elements": [
+        "DeviceSignature",
+        "EnvelopeProfile",
+        "EpochBump",
+        "PolicyBundle",
+        "SignatureEntry",
+        "T",
+        "UTC",
+        "br",
+        "file",
+        "i64",
+        "scope",
+        "severity",
+        "short",
+        "status",
+        "steps",
+        "u8"
+      ]
     }
   }
 }
