@@ -2153,9 +2153,6 @@ impl SecurityEventLog {
 
 impl SecurityEventSink for SecurityEventLog {
     fn emit(&self, event: SecurityEventPayload) {
-        // Real decision-point metrics (CLAIM-35.5): every security event that
-        // reaches the gateway sink increments its severity counter, and Delta
-        // quarantine events increment the quarantine-entry counter.
         let metrics = crate::metrics::global_metrics();
         metrics.inc_security_event(event.severity.as_str());
         if matches!(event.reason_code, ReasonCode::DeltaQuarantined) {

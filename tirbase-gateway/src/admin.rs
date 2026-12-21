@@ -1510,6 +1510,7 @@ struct TimeResetRequest {
 }
 
 fn dispatch_time_reset(command: &str, state: Option<&AdminState>, _now_est: i64) -> String {
+    println!("DISPATCH time-reset ENTER");
     let Some(state) = state else {
         return not_configured("time-reset", "admin runtime state");
     };
@@ -1539,17 +1540,42 @@ fn dispatch_time_reset(command: &str, state: Option<&AdminState>, _now_est: i64)
             .and_then(|policy| policy.authorized_signers.iter().find(|s| s.did == did))
             .map(|signer| signer.public_key.clone())
     };
-    let mut guard = match ratchet.lock() {
-        Ok(g) => g,
-        Err(p) => p.into_inner(),
+    let fr_result = {
+        let mut guard = match ratchet.lock() {
+            Ok(g) => g,
+            Err(p) => p.into_inner(),
+        };
+        let r = guard.force_reset(
+            &request.operation,
+            &request.payload,
+            time_source.as_ref(),
+            resolve,
+            required_m,
+        );
+        r
     };
-    match guard.force_reset(
-        &request.operation,
-        &request.payload,
-        time_source.as_ref(),
-        resolve,
-        required_m,
-    ) {
+    // Emit the audit event only after the ratchet mutex has been released,
+    // so the security-event sink (which reads the ratchet for time evidence)
+    // cannot deadlock on the same lock.
+    if let Ok(record) = &fr_result {
+        let verified = request
+            .operation
+            .signatures
+            .iter()
+            .map(|e| &e.signer_did)
+            .collect::<std::collections::BTreeSet<_>>()
+            .len();
+        tirbase_core::events::emit(tirbase_core::events::SecurityEvent::new(
+            tirbase_core::events::SecurityEventCategory::TimeRatchet,
+            tirbase_core::events::Severity::High,
+            tirbase_core::events::ReasonCode::BeaconAccepted,
+        )
+        .with_detail(format!(
+            "operator time reset installed floor {} ({} anchor signature(s), reason: {})",
+            record.persisted_floor, verified, request.payload.reason
+        )));
+    }
+    match fr_result {
         Ok(record) => serde_json::json!({
             "status": 200,
             "endpoint": "time-reset",

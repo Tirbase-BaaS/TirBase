@@ -576,16 +576,6 @@ impl TimeRatchet {
         self.persisted_floor = record.persisted_floor;
         self.beacon_boot_id = record.beacon_boot_id;
         self.updated_at_mono = record.updated_at_mono;
-        self.emit(
-            Severity::High,
-            ReasonCode::BeaconAccepted,
-            format!(
-                "operator time reset installed floor {} ({} anchor signature(s), reason: {})",
-                record.persisted_floor,
-                verified.len(),
-                payload.reason
-            ),
-        );
         Ok(record)
     }
 
