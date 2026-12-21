@@ -80,7 +80,8 @@ Candidate libraries (licence verdict):
 - `ocpp-client` (flowionab): pure Rust, licence Apache-2.0. **Compatible**, but
   focuses on client transport; less suited to a terminating intermediary.
 - `ocpp-types` (flowionab): pure Rust, `no_std`, licence not stated clearly.
-  **Verdict pending.**
+
+## Verdict pending
 
 Licence verdict: use `ocpp-kit` (MIT or Apache-2.0) as the primary candidate. It
 is pure Rust, has no C dependency, and its licence is compatible with both the

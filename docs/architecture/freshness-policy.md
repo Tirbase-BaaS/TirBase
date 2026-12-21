@@ -45,13 +45,13 @@ Three policy options were evaluated for handling non-critical commands (i.e., co
 **Behaviour:** While `FreshnessState::Unverified`, the Guard rejects every command regardless of
 the parameter's criticality level.
 
-**Pros:**
+## Pros
 
 - Simplest implementation; no timer tracking required.
 - No actuation occurs when time is uncertain.
 - Easiest to audit: the policy has no parameterization.
 
-**Cons:**
+## Cons
 
 - Unacceptable for cold-chain, energy-edge, or building-automation deployments where devices must
  remain operational during intermittent NTS/Roughtime/Galileo outages.
@@ -65,12 +65,12 @@ the parameter's criticality level.
 enforces a tighter envelope (e.g., ±5 % of the normal bounds). A `FreshnessUnverified` SecurityEvent
 (Medium severity) is emitted for each allowed command.
 
-**Pros:**
+## Pros
 
 - Keeps the system operational with a visible safety margin.
 - Envelope narrowing provides a bounded degradation guarantee.
 
-**Cons:**
+## Cons
 
 - Requires a second set of narrowed envelope parameters per profile, doubling the policy surface.
 - Operators must manage and update both normal and narrowed bounds per device class.
@@ -87,7 +87,7 @@ expires, non-critical commands are rejected with the same `ChallengeMissing` rej
 for critical parameters. A `FreshnessUnverified` SecurityEvent (Medium severity) is emitted for
 every command that is accepted while the window is open.
 
-**Pros:**
+## Pros
 
 - Decouples short intermittent beacon gaps from hard command rejection.
 - A concrete, auditable decision boundary: allowed for N seconds, then rejected.
@@ -96,7 +96,7 @@ every command that is accepted while the window is open.
 - The threshold parameter (`beacon_signal_loss_threshold_secs`) already exists in the design's
  `DeploymentConfig`.
 
-**Cons:**
+## Cons
 
 - Commands accepted near the end of the tolerance window use an increasingly stale time estimate.
 - A brief `Verified → Unverified → Verified` flicker (e.g., NTS reconnect mid-command) may cause
@@ -265,7 +265,7 @@ of the verification for CLAIM-3.12 and PV-22.3.
 
 ### Scenario: `freshness_policy_non_critical_tolerance_window`
 
-**Setup:**
+## Setup
 
 1. Initialize the simulator with a fully enrolled device, a valid `EnvelopeProfile` containing:
 
@@ -276,12 +276,12 @@ of the verification for CLAIM-3.12 and PV-22.3.
  `Verified`.
 2. Set `beacon_signal_loss_threshold_secs = 300` in `DeploymentConfig`.
 
-**Step 1 — Baseline in Verified state:**
+## Step 1 — Baseline in Verified state
 
 - At `T=10s` (no beacon gap), send a non-critical command (`temperature_setpoint`).
 - **Expected:** Command accepted. No `FreshnessUnverified` SecurityEvent. `FreshnessState::Verified`.
 
-**Step 2 — Advance clock to within the tolerance window (T=290s, elapsed=290s < 300s):**
+## Step 2 — Advance clock to within the tolerance window (T=290s, elapsed=290s < 300s)
 
 - Stop issuing beacons. Advance the mock monotonic clock by 290 seconds so that
  `mono_now - mono_at_beacon = 290`.
@@ -296,7 +296,7 @@ of the verification for CLAIM-3.12 and PV-22.3.
 - One `FreshnessUnverified` SecurityEvent emitted with `elapsed_secs ≈ 290`, `threshold_secs = 300`.
 - `simulate` called with the same command returns `Simulated { would_accept: true, rejection_reason: None }`.
 
-**Step 3 — Advance clock past the tolerance window (T=310s, elapsed=310s > 300s):**
+## Step 3 — Advance clock past the tolerance window (T=310s, elapsed=310s > 300s)
 
 - Advance the mock monotonic clock by an additional 20 seconds (total elapsed = 310s).
 - `FreshnessState::Unverified` (still no beacon).
@@ -307,19 +307,19 @@ of the verification for CLAIM-3.12 and PV-22.3.
 - No `FreshnessUnverified` SecurityEvent (command was rejected before Stage 17).
 - `simulate` returns `Simulated { would_accept: false, rejection_reason: Some(ChallengeMissing) }`.
 
-**Step 4 — Critical parameter rejects throughout (T=10s, Verified state):**
+## Step 4 — Critical parameter rejects throughout (T=10s, Verified state)
 
 - Reset to `T=10s` (fresh beacon at `T=0`, `FreshnessState::Verified`).
 - Send a critical command (`emergency_shutoff`) **without** a challenge nonce.
 - **Expected:** Command **rejected** with `ChallengeMissing`. (Critical params always need a nonce in Unverified; in Verified state they follow the normal quorum path — for this test, send in Verified state to confirm Stage 15 quorum, not Stage 9 freshness.)
 
-**Step 4b — Critical parameter rejects in Unverified state without a nonce:**
+## Step 4b — Critical parameter rejects in Unverified state without a nonce
 
 - With `FreshnessState::Unverified` and elapsed = 10s (within the 300s window for non-critical),
  send a critical command (`emergency_shutoff`) **without** a challenge nonce.
 - **Expected:** Command **rejected** with `ChallengeMissing`. The tolerance window does not apply.
 
-**Step 5 — Cross-boot: tolerance window expired immediately:**
+## Step 5 — Cross-boot: tolerance window expired immediately
 
 - Simulate a reboot: increment the `boot_id` of the mock `TimeSource` without issuing a new beacon.
 - `TimeRatchet` detects `current_boot_id != beacon_boot_id`; freshness is `Unverified`.

@@ -1,8 +1,8 @@
 # TirBase — Product & Engineering North Star
 
-**Distributed Trust and Execution Infrastructure**
+## Distributed Trust and Execution Infrastructure
 
-*Internal product, architecture, and engineering doctrine*
+## *Internal product, architecture, and engineering doctrine*
 
 ---
 
@@ -20,7 +20,7 @@ TirBase should be usable across industrial, commercial, logistics, energy, defen
 
 TirBase is not another BaaS, database, application framework, or replacement synchronization engine.
 
-**TirBase is a distributed trust and execution infrastructure platform.**
+## TirBase is a distributed trust and execution infrastructure platform
 
 Its responsibilities include:
 
@@ -44,7 +44,7 @@ Organizations have already invested heavily in their technology stacks. They hav
 
 We must not require customers to discard these investments to adopt TirBase.
 
-**TirBase must integrate into existing infrastructure rather than demand ownership of it.**
+## TirBase must integrate into existing infrastructure rather than demand ownership of it
 
 A customer should be able to introduce TirBase into one isolated workflow, receive immediate value, and expand adoption incrementally.
 
@@ -134,7 +134,7 @@ We should evaluate relevant European regulatory and procurement requirements as 
 
 Our positioning must distinguish between what we technically support, what we have independently verified, and what we are formally certified or authorized to provide.
 
-**Sovereignty is an engineering requirement, not a marketing slogan.**
+## Sovereignty is an engineering requirement, not a marketing slogan
 
 ---
 
@@ -432,9 +432,9 @@ A European infrastructure operator should not have to surrender control of criti
 
 They should be able to introduce TirBase, connect it to their existing systems, and gain capabilities that were previously difficult or impossible to achieve.
 
-**We are not building another application platform that organizations must migrate to.**
+## We are not building another application platform that organizations must migrate to
 
-**We are building infrastructure that organizations can build upon.**
+## We are building infrastructure that organizations can build upon
 
 ---
 

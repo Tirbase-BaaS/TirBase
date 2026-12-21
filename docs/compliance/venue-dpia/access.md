@@ -11,7 +11,7 @@ They are used for admission integrity, replay defence, incident investigation
 and audit. Access decisions do not include video, biometrics, payment data or
 special-category data.
 
-**Data flow**
+## Data flow
 
 ```text
 ticket/credential presentation

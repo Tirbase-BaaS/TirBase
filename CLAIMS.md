@@ -5,7 +5,7 @@ codebase. Each row maps a `CLAIM-*` identifier (referenced from source code, tes
 the claim text, its status, the production caller that makes the feature reachable, and the
 integration test or CI gate that proves it.
 
-**Status values (closed vocabulary):**
+## Status values (closed vocabulary)
 
 - `Proven` — the claim is backed by a passing test or CI gate **and** the production caller column
  records where the feature is reachable from production code. A documented docs/CI deliverable is

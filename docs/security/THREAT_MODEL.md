@@ -11,7 +11,7 @@
 This document is the authoritative threat model for **TirBase** — a hardened edge-node runtime
 that makes critical edge nodes safe to command, safe to update, and able to run autonomously.
 
-**Important safety disclaimer (required by PV-20.1):**
+## Important safety disclaimer (required by PV-20.1)
 
 > TirBase makes **no Safety Integrity Level (SIL) claims** of any kind. TirBase is **not** a
 > Programmable Logic Controller (PLC) and is **not** a replacement for safety-instrumented systems.
@@ -80,14 +80,14 @@ delta log.
 
 ### Trusted Actors
 
-**CommandIssuer**
+## CommandIssuer
 
 - Trust level: Authenticated via Biscuit token scoped to specific targets and parameters.
 - Capabilities: Submits desired-state commands (declarative: `target.parameter = value unit`).
  Commands are bounded by the EnvelopeProfile regardless of credential. Critical parameters
  additionally require M-of-N quorum. Cannot modify policy, sign updates, or read state.
 
-**PolicyAuthority**
+## PolicyAuthority
 
 - Trust level: Authenticated via Biscuit token; Enroller sub-role requires PolicyAuthority-signed
  delegation token.
@@ -95,32 +95,32 @@ delta log.
  (Enroller sub-role). Co-signs LOCKDOWN exits and emergency profile activations. Cannot issue
  commands or sign firmware.
 
-**UpdateSigner**
+## UpdateSigner
 
 - Trust level: Authenticated via Biscuit token.
 - Capabilities: Signs migration deltas and firmware manifests. Co-signs migration revocations
  jointly with RevocationManager. Cannot issue commands or modify policy.
 
-**RevocationManager**
+## RevocationManager
 
 - Trust level: Authenticated via Biscuit token; M-of-N quorum required for most revocation actions.
 - Capabilities: Accumulates M-of-N revocation signatures; decommissions devices; co-signs policy
  loosening and LOCKDOWN exits (counts toward M). Cannot issue commands or sign firmware.
 
-**Auditor**
+## Auditor
 
 - Trust level: Authenticated via Biscuit token; read-only.
 - Capabilities: Reads state and security events. No write or command authority. No policy or
  revocation capability.
 
-**TimeAnchor**
+## TimeAnchor
 
 - Trust level: Authenticated via Biscuit token.
 - Capabilities: Submits signed time beacons to update the authenticated-time estimate. Cannot issue
  commands, modify policy, or sign updates. Ratchet resets of more than the configured max forward
  jump require M-of-N TimeAnchor signatures (default M=2).
 
-**Root Keys (offline ceremony keys)**
+## Root Keys (offline ceremony keys)
 
 - Trust level: Highest — used only for root CA rotation ceremonies; stored offline.
 - Capabilities: Threshold k-of-n root key signatures for root CA rotation. Never issued as Biscuit
@@ -128,7 +128,7 @@ delta log.
 
 ### Adversarial Actors
 
-**External attacker**
+## External attacker
 
 - Trust level: None — unauthenticated.
 - Capabilities: May control the network, inject, replay, or drop packets, and forge messages lacking
@@ -136,7 +136,7 @@ delta log.
  the Noise XX peer authentication handshake. Constrained at the per-source token bucket on the
  cloud API before any cryptographic processing.
 
-**Compromised cloud/vendor**
+## Compromised cloud/vendor
 
 - Trust level: Holds one valid role credential; no more.
 - Capabilities: May issue commands within the EnvelopeProfile bounds of their single role. Cannot
@@ -144,14 +144,14 @@ delta log.
  bounds enforcement applies regardless of credential validity; M-of-N quorum required for critical
  parameters even with a valid credential.
 
-**Compromised mesh peer**
+## Compromised mesh peer
 
 - Trust level: Has a legitimate node identity that may have been taken over.
 - Capabilities: Can send signed deltas and attempt CRDT poisoning. Replay of prior valid commands
  is blocked by the anti-replay window. Revocation propagates to all peers within 60 seconds.
  Quarantine ledger captures anomalous deltas with typed reason codes.
 
-**Malicious driver**
+## Malicious driver
 
 - Trust level: Runs as a child process of the gateway; isolated.
 - Capabilities: Receives only encoded frames over an inherited socketpair (`AF_UNIX SOCK_SEQPACKET`).
@@ -159,7 +159,7 @@ delta log.
  Landlock. Cannot communicate outside its sandbox; external socket connections are blocked by the
  seccomp filter.
 
-**Insider with partial key access**
+## Insider with partial key access
 
 - Trust level: Holds some but not all M keys of a threshold quorum.
 - Capabilities: Cannot complete any M-of-N operation alone. Cannot loosen policy, exit LOCKDOWN,
@@ -247,7 +247,7 @@ introduction. This section describes the mitigations for each.
 *Threat: A vendor key is stolen, or a cloud/SCADA system is compromised. The attacker holds a
 valid CommandIssuer (or even PolicyAuthority) credential and issues commands.*
 
-**Mitigations:**
+## Mitigations
 
 - **EnvelopeProfile bounds enforcement** — all commands must fall within the signed per-parameter
  `min`/`max`/rate/dwell limits regardless of credential validity. A compromised credential cannot
@@ -268,7 +268,7 @@ valid CommandIssuer (or even PolicyAuthority) credential and issues commands.*
 *Threat: A malicious actor with UpdateSigner or PolicyAuthority credentials pushes a harmful
 firmware update, migration module, or policy bundle.*
 
-**Mitigations:**
+## Mitigations
 
 - **UpdateSigner credential** required for any firmware manifest or migration delta signature;
  migration revocation requires both UpdateSigner and RevocationManager co-signatures.
@@ -290,7 +290,7 @@ firmware update, migration module, or policy bundle.*
 *Threat: The cloud/SCADA vendor goes offline, a network partition isolates the node, or the
 supplier's infrastructure becomes unavailable.*
 
-**Mitigations:**
+## Mitigations
 
 - **DEGRADED mode** — when communications are lost for longer than `degraded_timeout_secs`
  (configurable, default 60 seconds), the node autonomously maintains the last-safe local loop for
@@ -311,7 +311,7 @@ supplier's infrastructure becomes unavailable.*
 *Threat: A rapid sequence of individually valid commands causes actuators to exceed safe
 operating bounds, or cross-parameter interactions produce a dangerous combined state.*
 
-**Mitigations:**
+## Mitigations
 
 - **EnvelopeProfile rate-of-change limits** — maximum change per second per parameter; the Guard
  evaluates the cumulative drift window against the applied-state history.
@@ -333,7 +333,7 @@ operating bounds, or cross-parameter interactions produce a dangerous combined s
 *Threat: An attacker or infrastructure failure denies network connectivity, preventing commands
 and policy updates from reaching the node.*
 
-**Mitigations:**
+## Mitigations
 
 - **DEGRADED mode** — autonomous operation on last-safe state; see Failure Mode 3.
 - **CRDT-based state** — eventual consistency after reconnect; no central coordinator required.

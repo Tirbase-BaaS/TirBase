@@ -31,7 +31,7 @@ This catalog covers the required failure-injection scenarios for :
 
 **Automated:** Inject `SQLITE_FULL` via error-mapping/action path and assert `SqliteErrorAction::StorageFull` emits `ReasonCode::StorageFull` with `Severity::High` without entering Restricted. Where filesystem-level injection is feasible in CI, run against a small tmpfs backing the DB.
 
-**Manual (lab):**
+## Manual (lab)
 
 1. Create and mount a small tmpfs (e.g. 1–4 MB) as the gateway data directory.
 2. Start gateway with primary/derived DBs on that mount; generate durable writes until `SQLITE_FULL`.
@@ -44,7 +44,7 @@ This catalog covers the required failure-injection scenarios for :
 
 **Automated:** Map injected `SQLITE_IOERR` to `EnterRestrictedIo`, assert Critical `StorageError` and `EnteredRestricted` events and `NodeMode::Restricted`. libfiu-backed execution is enabled when `libfiu` tooling/library is available and `TIRBASE_LIBFIU=1`.
 
-**Manual (libfiu):**
+## Manual (libfiu)
 
 1. Build/run with libfiu fault points enabled on fsync/write syscalls for the DB paths.
 2. Trigger a commit requiring fsync; inject failure.
@@ -56,7 +56,7 @@ This catalog covers the required failure-injection scenarios for :
 
 **Automated:** Use failpoints/kill-at-step tests to abort around durable boundaries and verify logical-dump equivalence for committed state (`db::logical_dump` / reconciliation tests).
 
-**Manual (dm-flaky):**
+## Manual (dm-flaky)
 
 1. Place primary DB storage on a dm-flakey device configured to drop or error writes at configured intervals (commit/fsync-aligned).
 2. Execute write/commit workloads and power-fault or restart across injected windows.
@@ -69,7 +69,7 @@ This catalog covers the required failure-injection scenarios for :
 
 **Automated:** Exercise dispatch/read-back timeout handling (driver read returns timeout / hang simulation) and assert terminal `Unknown`/timeout handling without blocking the guard admission path; supervised lifecycle reports timeout/error as specified.
 
-**Manual:**
+## Manual
 
 1. Launch gateway with a supervised driver child.
 2. Send `SIGSTOP` to the driver process during an actuating operation.
@@ -81,7 +81,7 @@ This catalog covers the required failure-injection scenarios for :
 
 **Automated:** `TimeRatchet` unit/property tests and guard integration tests prove `now_est` does not jump with wall-clock manipulation and remains floored/bounded by persisted/monotonic ratchet state.
 
-**Manual:**
+## Manual
 
 1. On an isolated system (not production), record `now_est`, freshness, and a command near expiry.
 2. Apply large forward/backward `clock_settime` jumps to `CLOCK_REALTIME`.

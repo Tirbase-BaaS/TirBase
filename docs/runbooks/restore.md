@@ -45,12 +45,12 @@ tirbase-admin restore \
  [--delta-log /path/to/reviewed-delta-log.sql]
 ```text
 
-**Notes:**
+## Notes
 
 - `--delta-log` (optional): replays reviewed SQL statements captured after the restore point; restore never synthesizes counters.
 - `--signer-seed-hex`: operator-held seed for the signed epoch-bump audit record; protect as secret material.
 
-**Expected output (stdout/file `restore-report.json`, illustrative):**
+## Expected output (stdout/file `restore-report.json`, illustrative)
 
 ```json
 {

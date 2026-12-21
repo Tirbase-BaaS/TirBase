@@ -2,7 +2,7 @@
 
 > *Named for Tir — the Armenian god of scribes.*
 
-**Distributed trust and execution infrastructure for organizations operating across disconnected, intermittently connected, and independently administered environments.**
+## Distributed trust and execution infrastructure for organizations operating across disconnected, intermittently connected, and independently administered environments
 
 TirBase exists so organizations can authenticate, authorize, durably record, execute, and reconcile critical operations across edge nodes, gateways, and existing systems — without depending on continuous connectivity or surrendering control of their infrastructure.
 

@@ -124,7 +124,7 @@ monotonic time since that beacon was accepted. It is bounded below by the persis
 ratchet floor stored in the monotonic counter store, so it can only advance, never
 retreat — even across reboots (PV-22.1, PV-22.4).
 
-**Clock-rollback defence summary:**
+## Clock-rollback defence summary
 
 | Attack | Defence |
 | --- | --- |

@@ -29,7 +29,7 @@ This document complements:
 
 **Representative assets/flows:** temperature setpoints, door/sensor commands, excursion alerts, cold-chain readings/site records (F-08 vertical API), audit exports for compliance.
 
-**Key threats (examples):**
+## Key threats (examples)
 
 - **Malicious command via legitimate channel:** attacker with stolen `CommandIssuer` tries to raise setpoints above `EnvelopeProfile` bounds or bypass dwell/rate limits → mitigated by B1 bounds, M-of-N for critical params, anti-replay, authenticated expiry, security events.
 - **Bad config/update:** malicious policy/profile widens temperature bounds → requires PolicyAuthority + M-of-N governance per policy rules; tightening floors enforced; profiles signed.
@@ -42,7 +42,7 @@ This document complements:
 
 **Representative assets/flows:** POS orders/lines/resources (F-08), device/terminal commands, payment-adjacent actuation is **out of scope for safety claims** (no SIL), configuration and refund/void policy enforcement via policy + envelope where actuation exists.
 
-**Key threats (examples):**
+## Key threats (examples)
 
 - **Privilege escalation via admin/API:** unauthorized mutations to POS resources → B3 mTLS/`SO_PEERCRED` + role checks on admin/vertical API; audit logging.
 - **Replay/order duplication:** replayed signed operations → anti-replay/idempotency controls at guard and/or application layer; sequence/epoch rules per subsystem.
@@ -54,7 +54,7 @@ This document complements:
 
 **Representative assets/flows:** venue/gate resources (F-08), crowd/entry actuation commands (if any), time-sensitive mode changes.
 
-**Key threats (examples):**
+## Key threats (examples)
 
 - **Partitioned operation abuse:** stale or delayed commands applied unsafely after partition → `now_est`/ratchet, authenticated expiry, lockdown/degraded modes, mesh revocation propagation and recheck at merge.
 - **Mass command injection:** flood of valid-format commands → per-issuer/per-source rate limits (B1, B5), quotas, security events.
@@ -153,7 +153,7 @@ Root mirrors under `fuzz/` are validated by the same script.
 
 **Device parsers (drivers):** covered by the three targets above. Any new driver MUST add a fuzz target before merging if it parses untrusted bytes/frames/files.
 
-**File/structured parsers (non-exhaustive; extend when adding code):**
+## File/structured parsers (non-exhaustive; extend when adding code)
 
 - Gateway `config.rs`: TOML config load, JSON trust-root/profile fixtures — **recommend** fuzz targets `gateway_config_toml_parse`, `gateway_trust_root_json_parse` (or split) with seed corpora; currently **not** in `check-fuzz-targets.sh`.
 - `tirbase-gateway/src/ota.rs`: `read_json` of `boot.json` / manifests — **recommend** `ota_boot_state_json_parse`, `ota_manifest_json_parse`.
@@ -231,7 +231,7 @@ Root mirrors under `fuzz/` are validated by the same script.
 
 ### 6.1 Secrets management
 
-**Principles:**
+## Principles
 
 - **No secrets in git:** private keys, tokens, passwords, `.env` with credentials MUST NOT be committed. Use `.gitignore` and secret scanning in CI where available.
 - **Signing keys:** root/offline ceremony keys per `docs/security/root-ceremony.md`; OTA/update signer keys stored in HSM or secured vault; access logged. Runtime nodes use provisioned keys/material per `docs/runbooks/key-management.md`.

@@ -49,7 +49,7 @@
 
 **Data-flow notes:** sensors → gateway → local DB → optional exports to compliance systems. Ensure site/operator identifiers are pseudonymized where possible.
 
-**DPIA prompts:**
+## DPIA prompts
 
 - Are operator identities stored on the edge node? If yes, list fields, purpose, retention.
 - Who receives excursion reports/exports? (processors/subprocessors list)
@@ -61,7 +61,7 @@
 
 **Data-flow notes:** POS client → gateway/admin API or vertical API → SQLite; exports for accounting/audit.
 
-**DPIA prompts:**
+## DPIA prompts
 
 - Inventory every field that could identify a natural person (even indirectly).
 - Payment card data: **must not** be stored in TirBase unless explicitly designed and PCI-scoped (out of default scope) — document exception or prohibition.
@@ -85,7 +85,7 @@ per-domain baselines and the field register:
 
 **Data-flow notes:** gate controllers/scanners → gateway → event logs; potential sync to venue management systems. CCTV is metadata-only in TirBase; video, if used, remains in the venue VMS under a separate DPIA.
 
-**DPIA prompts:**
+## DPIA prompts
 
 - Biometric or facial recognition: if any, **do not** process in TirBase without a separate high-risk DPIA and legal basis review (explicitly call out).
 - Video is out of scope for this runtime; document the VMS/video controller boundary.

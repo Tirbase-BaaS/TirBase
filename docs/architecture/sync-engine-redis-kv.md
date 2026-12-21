@@ -31,7 +31,7 @@ Consequences:
 
 ## 2. Goals and non-goals
 
-**Goals**
+## Goals
 
 - G1. A single environment switch selects the backend: `TIRBASE_SYNC_BACKEND=local|redis`.
 - G2. Default is `local`; no external service is required; offline-first unchanged.
@@ -46,7 +46,7 @@ Consequences:
 - G6. The local backend reproduces today's behaviour byte-for-byte (no
   regression, no new latency on the hot path beyond a mutex).
 
-**Non-goals**
+## Non-goals
 
 - N1. Replacing SQLite. The CRDT store, schema and receipts stay in SQLite; only
   sync *coordination* state moves.

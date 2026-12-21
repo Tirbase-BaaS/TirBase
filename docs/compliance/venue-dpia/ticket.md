@@ -11,7 +11,7 @@ uses the ticket and scan metadata; names and emails are removed before any
 connector delivery. Ticket data is not used for CCTV analytics, biometrics or
 payment processing.
 
-**Data flow**
+## Data flow
 
 ```text
 ticket issuer / scanner

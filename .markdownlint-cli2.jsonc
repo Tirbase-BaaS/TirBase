@@ -11,14 +11,11 @@
     "MD060": {
       "style": "compact"
     },
-    "MD024": {
-      "siblings_only": true
-    },
+    "MD024": false,
     "MD055": {
       "style": "any"
     },
-    "MD036": false,
-    "MD051": false,
-    "MD056": false
+    "MD056": false,
+    "MD051": false
   }
 }

@@ -82,7 +82,7 @@ All 9 tests in `real_mesh_tests` pass.
 **Criterion:** Removing the production caller (`transport.start` call in
 `CoreHandle::init`) must cause at least one integration test to fail.
 
-**Analysis:**
+## Analysis
 
 If `transport.start` is removed or commented out:
 
@@ -212,7 +212,7 @@ production inbound path (`receive_inbound` → `apply_incoming_delta` →
 `receive_inbound`'s `InboundDelta` arm) must cause at least one integration test
 to fail.
 
-**Analysis:**
+## Analysis
 
 If the `apply_incoming_delta(&mut crdt, &delta)?` call at `api/mod.rs:2569` is
 replaced with a no-op that returns `MergeOutcome::Merged { new_lamport: 0 }`
@@ -361,7 +361,7 @@ No mocks are used: the test drives the real production path
 `CapabilityManager::new` call or the runtime `register_root_ca_key` method)
 must cause at least one test to fail.
 
-**Analysis — Init-time path:**
+## Analysis — Init-time path
 
 If `CapabilityManager::new(config.deployment.root_ca_keys.clone, ...)` at
 `api/mod.rs:450` were replaced with `CapabilityManager::new(vec![], ...)` (keys
@@ -380,7 +380,7 @@ from config discarded):
 
 **Failing test:** `init_registers_root_ca_keys_and_biscuit_verifies`
 
-**Analysis — Runtime path:**
+## Analysis — Runtime path
 
 If `CoreHandle::register_root_ca_key` at `api/mod.rs:1987` were a no-op (the
 `CapabilityManager::register_root_ca_key` call removed):
@@ -466,7 +466,7 @@ least one test to fail.
 from `CrdtEngine::apply` must cause `revoked_author_mesh_delta_rejected_at_apply_incoming_delta`
 to fail.
 
-**Analysis:**
+## Analysis
 
 If the revocation gate in `CrdtEngine::apply` is removed (the `if revoked_dids.contains(...)` block
 deleted):
@@ -592,7 +592,7 @@ SignatureVerificationFailed { reason: "DISASTER_ALERT token verification failed:
 Authorisation error: invalid root CA public key: invalid key size" }
 ```text
 
-**Analysis:**
+## Analysis
 
 When `root_ca_public_key: vec![]` is passed to `SaturateModeStateMachine::new`,
 the state machine holds a zero-length CA key. The `CoreHandle::verify_disaster_alert_token`
@@ -928,7 +928,7 @@ Both tests live in `tirbase-core/src/api/mod.rs`, module `quarantine_sidecar_wir
 7. Assert `migration.quarantined_entries.len == 1` — production caller wrote to the ledger
 8. Assert entry raw bytes, sender DID, and schema hash match the injected Delta
 
-**Wiring mutation check (executed 2025-07-14):**
+## Wiring mutation check (executed 2025-07-14)
 
 The `quarantine_incoming` call in the `Quarantined` arm (`api/mod.rs:2760`) was
 replaced with a no-op (`let _ = raw_bytes; let _ = reason;`). With no production
@@ -967,7 +967,7 @@ Call restored; test passes again (verified 2025-07-14).
 6. Call `handle_b.write("sidecar_wiring", "probe-row", json!({ "captured": true }))` — the production write path at `api/mod.rs:1668` detects the active corruption window and calls `record_corrupted_window_write`
 7. Assert `mig.sidecar_entries(&bad_migration_id).len >= 1` — production caller wrote to the sidecar ledger
 
-**Wiring mutation check (executed 2025-07-14):**
+## Wiring mutation check (executed 2025-07-14)
 
 The `record_corrupted_window_write` call in `CoreHandle::write` (`api/mod.rs:1668`) was
 replaced with `let _ = delta_bytes;`. With no production write call:
@@ -1070,7 +1070,7 @@ cause `migration_mid_flight_revocation_two_core_handle_instances` to fail.
 // if self.revocation_registry.is_revoked(migration_id) { … }
 ```text
 
-**Analysis:**
+## Analysis
 
 Without the re-check, `finish_migration` falls through to the `match result`
 block regardless of whether the migration was revoked. Because the WASM transform

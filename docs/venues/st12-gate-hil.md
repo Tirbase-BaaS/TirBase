@@ -1,6 +1,7 @@
 # ST-12 — Gate HIL, safety, power and network
 
-**Status:** complete (software bench and evidence pack). **Licence:**
+## Status:**complete (software bench and evidence pack).**Licence
+
 AGPL-3.0-only tests and bench. Physical safety assessment is commercial.
 **Crate:** `tirbase-venue-hil`. **Depends on:** ST-03 (`tirbase-venue-access`),
 ST-04 (`tirbase-venue-gate`), F-13 lab procedure.

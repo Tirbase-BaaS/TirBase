@@ -305,7 +305,7 @@ This is why the ceremony requires `k >= 2` for production deployments.
 
 ## 10. Operational checklist
 
-**Before the ceremony**
+## Before the ceremony
 
 - [ ] Quorum `k`/`n` chosen and recorded.
 - [ ] Air-gap verified; no network interfaces on the ceremony host.
@@ -314,7 +314,7 @@ This is why the ceremony requires `k >= 2` for production deployments.
 - [ ] `expiry_est` calculated from authenticated time.
 - [ ] Role registry DIDs reviewed against the current authorisation matrix.
 
-**During the ceremony**
+## During the ceremony
 
 - [ ] Every root key generated on the air-gapped host.
 - [ ] Seeds never written to the transcript or gateway configuration.
@@ -324,7 +324,7 @@ This is why the ceremony requires `k >= 2` for production deployments.
  active keys.
 - [ ] Signed record copied to read-only media; hash verified out-of-band.
 
-**After installation**
+## After installation
 
 - [ ] Boot log shows `trust root installed with rollback protection`.
 - [ ] `threshold_k` matches the ceremony record; a `k=1` warning is expected

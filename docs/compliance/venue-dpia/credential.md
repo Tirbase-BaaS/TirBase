@@ -11,7 +11,7 @@ material and lifecycle state. It does not store the holder's private key, raw
 biometric template, name, email or payment data. Revocation prevents further
 admission and is retained for audit.
 
-**Data flow**
+## Data flow
 
 ```text
 enrolment (operator / issuer)

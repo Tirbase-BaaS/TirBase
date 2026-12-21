@@ -39,7 +39,7 @@ Or via the npm script from the `tirbase-sdk/` directory:
 npm run build:wasm
 ```text
 
-**Prerequisites:**
+## Prerequisites
 
 - Rust stable toolchain with the `wasm32-unknown-unknown` target (`rustup target add wasm32-unknown-unknown`)
 - [`wasm-pack`](https://rustwasm.github.io/wasm-pack/installer/) 0.15.0 or newer

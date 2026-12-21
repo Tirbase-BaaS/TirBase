@@ -82,7 +82,7 @@ When instruction counts are recorded, CI enforces regressions > threshold (defau
 - [ ] Flash-write budget tracker validated on reference storage
 
 ---
-_Committed measure-first baseline record for PV-15.2/CLAIM-44.2. Replace provisional entries with reference-hardware measurements._
+## Committed measure-first baseline record for PV-15.2/CLAIM-44.2. Replace provisional entries with reference-hardware measurements.
 
 ## F-14 latency/throughput budgets (provisional)
 

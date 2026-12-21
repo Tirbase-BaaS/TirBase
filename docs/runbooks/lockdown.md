@@ -20,7 +20,7 @@
 
 ### 1. Confirm LOCKDOWN and capture diagnostics
 
-**Local admin (Unix socket, kernel-attested):**
+## Local admin (Unix socket, kernel-attested)
 
 ```bash
 # Mode/status
@@ -29,7 +29,7 @@ printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
 printf '%s\n' '{"cmd":"status","payload":{"issuer_did":"<issuer-did>"}}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
 ```text
 
-**Expected output (illustrative):**
+## Expected output (illustrative)
 
 ```json
 {"status":200,"mode":"Lockdown","allows_commands":false,"allows_mesh_sync":false,"allows_log_export":false,"lockdown_persisted":true}
@@ -64,7 +64,7 @@ printf '%s\n' '{
 }' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
 ```text
 
-**Expected output (success):**
+## Expected output (success)
 
 ```json
 {"status":200,"mode":"Normal","outcome":"lockdown_exit_applied"}

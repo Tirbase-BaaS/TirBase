@@ -1274,7 +1274,7 @@ drives the full production path end-to-end through `CoreHandle::init` →
  with `DeltaTag::ContaminatedByHumanReaction` and registered in an active OPEN ICO
  (production caller: `CoreHandle::write` at api/mod.rs:1219–1223).
 
-**Production callers verified:**
+## Production callers verified
 
 - `CoreHandle::write` (api/mod.rs:1219–1223) calls `cce.is_row_contaminated` and
  `is_row_contaminated` + `active_incident_for_row` for human-reaction auto-tagging.

@@ -1,6 +1,6 @@
 # Safe-Default Enforcement on Guard Death (CLAIM-13.5, PV-4.15, PV-23.1)
 
-**Chosen approach: (a) proactive controller watchdog/fallback register programming.**
+## Chosen approach: (a) proactive controller watchdog/fallback register programming
 
 ## Problem
 

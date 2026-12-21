@@ -46,7 +46,7 @@ retention detail, access rule and deletion method.
                                            └─ legal hold report + audit record
 ```text
 
-**Boundaries**
+## Boundaries
 
 - No raw video enters TirBase. `CctvEvent` has no frame/clip/thumbnail/embedding
   field; media and biometric markers are refused. A VMS remains the video

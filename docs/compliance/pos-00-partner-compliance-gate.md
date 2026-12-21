@@ -7,7 +7,9 @@
 **Record ID:** POS-00-GATE-0001
 **Opened (UTC):** 2026-11-16
 **Superseded (UTC):** 2026-11-16
-**Decision:** **SUPERSEDED — commercial/compliance gate deferred by the repository owner**
+
+## Decision:****SUPERSEDED — commercial/compliance gate deferred by the repository owner
+
 **Gate owner:** Product (repository owner)
 
 ## 1. Decision

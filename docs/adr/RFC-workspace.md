@@ -80,19 +80,19 @@ graph TD
 
 ### Rationale for Key Edges
 
-**`tirbase-drivers` → `tirbase-types` only**
+## `tirbase-drivers` → `tirbase-types` only
 
 Drivers are pure codecs: they receive frames on a socket, decode them, encode responses, and send them back. The device file descriptor never crosses the process boundary — the parent guard process owns it. Because drivers are pure codecs that operate on frames, they need only the shared type definitions in `tirbase-types`. They must not import `tirbase-guard` (no guard policy bypass path at compile time) and must not import `tirbase-core` (no CRDT, no auth, no schema). This is the central safety property of the workspace layout.
 
-**`tirbase-guard` → `tirbase-core, tirbase-types`**
+## `tirbase-guard` → `tirbase-core, tirbase-types`
 
 The guard evaluates commands against policy (from `tirbase-guard`) using CRDT/auth/identity state (from `tirbase-core`) and shared value types (from `tirbase-types`). The guard does NOT depend on `tirbase-drivers`, ensuring that guard logic is independent of device codec details.
 
-**`tirbase-gateway` → all three**
+## `tirbase-gateway` → all three
 
 The gateway binary is the integration point. It wires the guard pipeline to driver processes and exposes the admin API. It is the only crate that legitimately imports all three of `tirbase-core`, `tirbase-guard`, and `tirbase-drivers`.
 
-**`tirbase-types` → (no deps)**
+## `tirbase-types` → (no deps)
 
 The leaf crate. `no_std`-compatible and depends only on `serde`. This makes shared types available to any target, including bare-metal firmware or WASM sandboxes, without pulling in `std` or any TirBase subsystem.
 
@@ -204,7 +204,7 @@ The guard crate is entirely new. No existing `tirbase-core` modules are relocate
 
 ## Merge Gate
 
-**Reference: PV-2.9**
+## Reference: PV-2.9
 
 > IF the workspace restructure RFC at `docs/adr/RFC-workspace.md` has not been committed to the main branch, THEN no workspace-restructuring changes SHALL be merged.
 

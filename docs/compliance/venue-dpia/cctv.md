@@ -12,7 +12,7 @@ forward or expose video frames, clips, thumbnails, face embeddings or biometric
 templates. A VMS may remain the video controller; TirBase receives a metadata
 event or a metadata-only camera-context request.
 
-**Data flow**
+## Data flow
 
 ```text
 camera / VMS / alarm                         (video stays in the VMS)

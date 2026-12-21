@@ -15,7 +15,7 @@
 - New chain segment opened from next valid boundary on interior break; node remains in `Restricted` until signed recovery.
 - `tirbase-verify-log` / `tirbase-admin verify-log` reports chain status and broken sequence(s).
 
-**Example (integrity check):**
+## Example (integrity check)
 
 ```bash
 tirbase-admin verify-log --db-path /var/lib/tirbase/primary.db
@@ -71,7 +71,7 @@ printf '%s\n' '{
 }' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
 ```text
 
-**Expected output (success):**
+## Expected output (success)
 
 ```json
 {"status":200,"mode":"Normal","outcome":"chain_recovery_applied","new_segment_id":<u64>}

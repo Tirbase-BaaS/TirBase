@@ -14,7 +14,7 @@ Escalate to **security** immediately if: unauthorized admin access suspected, si
 
 **Subject:** [TirBase Incident] <short title> — <severity> — <site/customer ID if applicable>
 
-**Body template:**
+## Body template
 
 - **Time detected (UTC):**
 - **Detected by:**
