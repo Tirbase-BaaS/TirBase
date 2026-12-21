@@ -46,7 +46,7 @@ Recorded vectors:
 ```text
 text stable gross:  53 54 2C 47 53 2C 2B 30 30 31 2E 32 33 34 2C 6B 67 0D 0A
 binary stable net:  02 03 2B 30 30 31 32 33 34 30 03 1F
-```
+```text
 
 `Weight` stores thousandths of the display unit and converts through exact
 integer nanograms. Gram, kilogram and pound factors are exact; ounce is rounded
@@ -78,7 +78,7 @@ payload over 256 bytes is rejected. Recorded XOR vector:
 
 ```text
 payload ABC123 -> 02 41 42 43 31 32 33 70 03
-```
+```text
 
 `HidScanner` accumulates printable ASCII characters from a keyboard wedge until
 Enter/Tab, bounded by a caller-supplied payload limit and 256 keys. Non-ASCII
@@ -121,7 +121,7 @@ S 7
 L line-1 2000 grill queued Burger%20one
 L line-2 1000 cold queued Salad
 END
-```
+```text
 
 `END` is mandatory, so a truncated ticket is rejected. Fields must appear once,
 line IDs must be unique, quantities are positive thousandths, and names are
@@ -131,7 +131,7 @@ status is derived from its lines. Acknowledgements use:
 
 ```text
 ACK ticket-1 7
-```
+```text
 
 `KdsEndpoint` owns the transport and a ticket journal:
 

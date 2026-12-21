@@ -6,9 +6,9 @@ available in CI, so the example is UNVERIFIED.
 
 ## Build
 
-```
+```text
 cargo build -p no-std-verifier-example --target thumbv7em-none-eabihf --release
-```
+```text
 
 ## What is missing
 

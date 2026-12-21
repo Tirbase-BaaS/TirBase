@@ -39,7 +39,7 @@ It is deliberately narrower than a general surveillance platform:
 ```bash
 cargo test -p tirbase-venue-privacy
 python3 scripts/check-venue-privacy.py
-```
+```text
 
 `cargo test` proves the enforcement (retention, hold, access, subject rights,
 no-media refusal). The Python gate checks the register, DPIAs, schedule,

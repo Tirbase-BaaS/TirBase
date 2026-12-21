@@ -73,7 +73,7 @@ label = "Cold-room lot rejected"
 lot_kind = "lot"              # lot | batch | repack
 uom = "kg"
 label_prefix = "CR"
-```
+```text
 
 ### Units
 
@@ -113,7 +113,7 @@ Errors look like:
 ```text
 workflow config field 'thresholds.band_max_c': must use unit_id 1 (degC), found 2
 workflow config field 'windows.reporting_interval_secs': must be at least windows.sampling_interval_secs
-```
+```text
 
 ## Changing a threshold without recompiling
 
@@ -125,14 +125,14 @@ workflow config field 'windows.reporting_interval_secs': must be at least window
 
    ```toml
    band_max_c = { mantissa = 90, exponent = -1, unit_id = 1 }   # was 80
-   ```
+   ```text
 
 3. **Validate before restarting.** The Apache structural suite validates all
    three committed packs and every field rule:
 
    ```bash
    cargo test -p tirbase-demo --test workflow_config
-   ```
+   ```text
 
    For a site copy, point a scratch pack at it and run the same test, or start the
    gateway: an invalid document fails start-up with the field-level error above

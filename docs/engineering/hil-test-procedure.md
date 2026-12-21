@@ -110,7 +110,7 @@ Reproduce the deterministic software bench with:
 cargo test -p tirbase-venue-hil
 cargo run -p tirbase-venue-hil --bin venue-hil-campaign -- \
   --out docs/evidence/hil/st12-venue-gate-safety
-```
+```text
 
 It composes the production ST-04 gate controller and ST-03 access path with a
 reader link, turnstile watchdog, 24 V supply and monotonic safety clock. The

@@ -41,12 +41,12 @@ for logging or storage.
 * **Secure channel**: SCS12 (AES-128, 4-byte CMAC) and SCS13 (AES-256, 8-byte
   CMAC).
 
-  ```
+  ```text
   S-ENC = CMAC(K, 0x01 || RND.C || RND.PD)
   S-MAC = CMAC(K, 0x02 || RND.C || RND.PD)
   C-MAC = CMAC(S-MAC, RND.C || RND.PD)[..8]
   R-MAC = CMAC(S-MAC, RND.PD || RND.C)
-  ```
+  ```text
 
   Handshake: `CHLNG` → `CCRYPT` (verify R-MAC) → `SCRYPT` (C-MAC) → `RMAC_I`
   (starts the chain). Secure blocks carry the SCS code and a SID (`0` clear,
@@ -86,12 +86,12 @@ Field layout: 26-bit = 1 parity + 8 facility + 16 card + 1 parity; 34-bit =
 Read-only subset: `AuthenticateEV2First` (`0x71`, additional frame `0xAF`) and
 `ReadData` (`0xBD`) in `CommMode.Full`. EV3 is wire-compatible with this path.
 
-```
+```text
 SV1 = 0x01 || RndA[0..2] || RndB[0..8] || RndA[2..8] || RndB[8..16]
 SV2 = 0x02 || RndA[0..2] || RndB[0..8] || RndA[2..8] || RndB[8..16]
 SesAuthENCKey = CMAC(Kx, SV1)
 SesAuthMACKey = CMAC(Kx, SV2)
-```
+```text
 
 Command MAC: `CMAC(SesAuthMACKey, 0x00 || Cmd || CmdCtr || Data)` truncated to 8;
 response MAC: `CMAC(SesAuthMACKey, 0x00 || Cmd || CmdCtr || Status || Data)`.

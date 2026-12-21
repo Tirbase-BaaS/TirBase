@@ -23,7 +23,7 @@ fails CI if a behaviour change moves that digest without regenerating this pack.
 cargo test -p tirbase-venue-hil
 cargo run -p tirbase-venue-hil --bin venue-hil-campaign -- \
   --out docs/evidence/hil/st12-venue-gate-safety
-```
+```text
 
 The campaign is deterministic: all time is supplied explicitly, all cards are
 fixtures, and no wall clock or random source is read. Regenerating on the same

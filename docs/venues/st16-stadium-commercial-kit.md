@@ -45,7 +45,7 @@ In this repository:
 
 ```bash
 python3 scripts/check-commercial-boundary.py   # the kit is not here
-```
+```text
 
 In the private `Tirbase-BaaS/tirbase-commercial-venue` repository
 (`stadium-kit/`, with `TIRBASE_OPEN_REPO` pointing at this checkout):
@@ -55,7 +55,7 @@ python3 gates/check-stadium-kit.py            # draft gate
 python3 gates/check-stadium-kit.py --release  # fails while a review is pending
 python3 gates/package-stadium-kit.py          # watermarked draft archive
 python3 gates/package-stadium-kit.py --release  # refuses without both approvals
-```
+```text
 
 The gate checks required files, purity (no code, binary, media, executable bit,
 symlink, private key, API key or customer email), hazard completeness and

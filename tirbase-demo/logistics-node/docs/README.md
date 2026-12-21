@@ -22,7 +22,7 @@ revoked-author rejection and partition/rejoin convergence (CLAIM-48.3, PV-16.2).
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

@@ -20,7 +20,7 @@ This document tracks findings from the external cryptographic review (`docs/secu
 ## Findings log
 
 | ID | Source | Component / area | Severity (C/H/M/L/I) | Status (Open / In progress / Resolved / Accepted risk) | Summary | Affected claims / PV | Remediation | Verification / evidence | Owner | Target date |
-|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | _None recorded_ | — | — | — | — | No external findings recorded (engagements pending). | — | — | — | — | — |
 
 ## Severity and status definitions

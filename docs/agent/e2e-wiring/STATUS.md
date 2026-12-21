@@ -175,7 +175,7 @@ Scope: `tirbase-sdk/` manager operations and `sdk/typescript/` only. Rows INV-12
 ### Tests added (fail-before / pass-after)
 
 | Suite | File | Cases |
-|-------|------|-------|
+| ------- | ------ | ------- |
 | Real-WASM manager operations | `tirbase-sdk/src/__tests__/tirbase-manager-ops.wasm.test.ts` | 12 |
 | Real-gateway admin SDK | `sdk/typescript/test/gateway-admin.e2e.test.mjs` | 8 |
 
@@ -284,7 +284,7 @@ Browsers still cannot attach a client certificate from JavaScript: they select o
 the handshake, so provisioning is out of band. That limitation is documented in the package README, not worked around.
 
 | Evidence | Result |
-|----------|--------|
+| ---------- | -------- |
 | `cd sdk/typescript && npm test` | **10 passed**: the e2e drives the real gateway through the shipped `createMtlsFetch`, and `test/client-options.test.mjs` pins the `fetchInit` merge and that transport fields cannot override the request the client owns |
 | `bash scripts/check-gateway-sdk-generated.sh` | OK — the new `caveat` field and `fetchInit` are generator output, not hand edits |
 
@@ -324,7 +324,7 @@ receipt/quorum path in `src/api/mod.rs`, and the real-mesh tests. Rows INV-18/IN
 ### What was actually unwired (found, not assumed)
 
 | # | Defect | Fix |
-|---|--------|-----|
+| --- | -------- | ----- |
 | 1 | Every receipt a real device issued carried `spatial_tag: None` (the issue path hard-coded it), so `SpatialDiversityTracker` always saw zero distinct tags and `satisfies_diversity` always took the Req 14.5 flat-K-of-N fallback. Spatial diversity could not be enforced, let alone proven, over a real mesh. | Devices now declare their squad/tunnel_sector: `CoreHandle::set_local_spatial_tag` (deployment provisioning on both targets), and `issue_durability_receipt` stamps the configured tag onto every receipt. Blank tags normalise to `None` (untagged). |
 | 2 | A validated revocation did not touch the durability subsystem: a REVOKED device's receipts already counted toward Quorum kept counting, and new ones were accepted — the quorum path had no revocation check at all. | `DurabilitySubsystem::mark_issuer_revoked` records the DID, withdraws every receipt it contributed (`Tier1QuorumTracker::remove_issuer`, which also rebuilds the diversity tallies) and drops it from cloud-queue re-fetch holder lists. `receive_receipt` rejects any later receipt from that issuer with `AuthorisationFailed`. Wired from the native **and** WASM inbound `RevocationDelta` `Applied` arms and from `initiate_revocation`'s applied branch. |
 | 3 | The mesh harness had no way to configure quorum K/N, diversity, revocation thresholds, schema or a device's sector — every test ran K=1/N=1. | `mesh_harness::{mesh_deployment, mesh_config_with, init_mesh_handle_with_deployment, connect_peers_until}`. |
@@ -400,7 +400,7 @@ Scope: `tirbase-core/src/auth/revocation.rs`, `tirbase-core/src/transport/satura
 ### What was actually unwired (found, not assumed)
 
 | # | Defect | Fix |
-|---|--------|-----|
+| --- | -------- | ----- |
 | 1 | **Gossiped RevocationDeltas never crossed the native mesh.** `enqueue_revocation_gossip` publishes a synthetic `Delta` with `author_did == "tirbase/revocation"` whose `automerge_bytes` holds a `GossipMessage::InboundRevocationDelta`, but `receive_inbound`'s `InboundDelta` arm only unwrapped the **fleet** envelope. On the receiving peer the wrapper fell into `apply_incoming_delta`, which rejected it (unsigned synthetic Delta from an unresolvable author), so only the initiating device's local bookkeeping ever saw a signature. | The `tirbase/revocation` envelope is unwrapped before the merge gate and dispatched to `handle_inbound_revocation_delta` — the direct-variant arm was extracted into that one method, so both wire framings run the same implementation. |
 | 2 | **Below-threshold deltas were gossiped exactly once, at initiation.** A Manager that produced its partial delta while partitioned never got its signature to peers after reconnection (the production scheduler drained it once, with no subscribers, and dropped it). | `PendingRevocationStore::pending_partial_deltas` / `RevocationSubsystem::build_pending_partial_deltas` expose accumulations still below M; `spawn_scheduler_tick_loop` re-enqueues them at HIGH priority once per epoch (at most one per pending target per epoch, and it stops the moment M is met — once applied the target is excluded). |
 | 3 | **M-of-N Saturate termination had no mesh path at all.** `terminate_saturate_mode` only accepted co-signatures collected out of band; there was no message, no canonical lease binding and no collection state. | Canonical lease-bound termination message (`TERMINATION_MESSAGE_PREFIX`; epoch = lease activation timestamp, plus expiry window and activating manager DID), `SaturateModeStateMachine::{canonical_termination_message, build_termination_message, parse_termination_message, validate_termination_message, is_current_termination_message, record_termination_signature, collected_termination_signatures, collected_termination_signature_count, has_termination_signature, terminate_with_collected}`, `CoreHandle::{saturate_termination_message, saturate_termination_signature_count, request_saturate_termination}`, and the HIGH-priority `GossipMessage::SaturateTerminationCoSignature` envelope (synthetic `tirbase/saturate` framing on native, its own variant on WASM). Receivers verify signature + canonical shape + a live lease window, co-sign once themselves, re-broadcast, and terminate when M distinct valid signatures are collected. Activation, renewal, expiry and termination all clear the collected set, so a signature set can never outlive its lease epoch. |

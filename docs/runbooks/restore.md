@@ -28,7 +28,7 @@
 ```bash
 sqlite3 /path/to/backup.db "PRAGMA quick_check;"
 # Inspect backup provenance and ensure it is the intended restore point.
-```
+```text
 
 If `quick_check` fails, do not restore from this image.
 
@@ -43,7 +43,7 @@ tirbase-admin restore \
  --signer-seed-hex <32-byte-ed25519-seed-hex> \
  --output /var/lib/tirbase/restore-report.json \
  [--delta-log /path/to/reviewed-delta-log.sql]
-```
+```text
 
 **Notes:**
 
@@ -65,7 +65,7 @@ tirbase-admin restore \
  "counters_silently_updated": false,
  "post_restore_logical_dump_sha256": "<hex>"
 }
-```
+```text
 
 **Required checks:** `quick_check_ok=true`, `lockdown_entered=true`, `counters_silently_updated=false`, `new_enrollment_epoch > previous_enrollment_epoch`.
 
@@ -73,7 +73,7 @@ tirbase-admin restore \
 
 ```bash
 printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
-```
+```text
 
 Expect `Lockdown` with persistence indicators set. Confirm prior-epoch commands are rejected and peers observing regression emit `EpochRegression` (operational monitoring).
 

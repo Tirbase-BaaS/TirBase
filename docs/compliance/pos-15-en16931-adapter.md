@@ -164,7 +164,7 @@ en16931 export --input batch.json --output out --format both
 en16931 validate --input batch.json
 en16931 validate --xml out/GOLDEN-TAX-1.ubl.xml --syntax ubl --input batch.json --number GOLDEN-TAX-1
 en16931 version
-```
+```text
 
 Exit status is 0 when every document is valid, 1 when one is not, and 2 for a
 usage error.
@@ -184,7 +184,7 @@ yield the same files and the same manifest — both asserted by tests.
 cargo fmt -p tirbase-en16931 --check
 cargo clippy -p tirbase-en16931 --all-targets -- -D warnings
 cargo test -p tirbase-en16931
-```
+```text
 
 The test suite is the crate's unit tests (model arithmetic and dates, XML writer
 and reader, discount apportionment, both serializers, profile registration,

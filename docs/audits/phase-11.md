@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 41.1 | Create docs/adr/RFC-verifier.md with all six required sections: Motivation, Scope and Exclusions, Trusted-Core Int… | PV-13 | `docs/adr/RFC-verifier.md:8` | — | TRACED-ARTIFACT |
 
 ## Gaps and open items

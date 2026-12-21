@@ -59,7 +59,7 @@ is always exactly the canonical rebuild of the operations it stores.
 
 ```text
 (lamport, actor terminal id, operation id)
-```
+```text
 
 All three components are caller-supplied or derived identifiers; the crate never
 reads a clock. Because the order is total and independent of arrival order,

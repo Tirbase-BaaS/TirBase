@@ -55,7 +55,7 @@ closed access / BMS / CCTV / PA connector (proprietary, sold per product)
         │
         └── (no edge to) tirbase-venue*, tirbase-gateway, tirbase-core, …
                               AGPL-3.0-only venue/runtime crates
-```
+```text
 
 ## Verification
 
@@ -63,7 +63,7 @@ In this repository:
 
 ```bash
 python3 scripts/check-commercial-boundary.py        # no connector source here
-```
+```text
 
 In the private `Tirbase-BaaS/tirbase-commercial-venue` repository
 (`venue-operations/`, with `TIRBASE_OPEN_REPO` pointing at this checkout):
@@ -72,7 +72,7 @@ In the private `Tirbase-BaaS/tirbase-commercial-venue` repository
 python3 gates/check-venue-operations.py            # repository gate
 python3 gates/check-venue-operations.py --test     # + closed suite, seven certifications
 python3 gates/package-venue-operations.py          # refuses to package unless the gate passes
-```
+```text
 
 On this development machine the closed suite reports 26 tests passing, one ignored
 vendor-sandbox test per vendor family (they need customer credentials), and a

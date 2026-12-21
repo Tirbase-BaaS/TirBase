@@ -47,7 +47,7 @@ session, collect card data or call a processor itself.
   Created ───────────────► Authorized ──────► Captured ─────────► Refunded
      │                         │                 │
      └───────── void ──────────┴───── void ──────┴──── void ─────► Voided
-```
+```text
 
 | From | Request | To | Behaviour |
 | --- | --- | --- | --- |

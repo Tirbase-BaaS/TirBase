@@ -43,4 +43,4 @@ use tirbase_postgres_outbox::connector::PostgresOutboxConnector;
 let config = PostgresOutboxConfig::from_toml(include_str!("outbox.toml")).unwrap();
 let connector = PostgresOutboxConnector::in_memory(config); // replace with a real sink
 let mut engine = DeliveryEngine::new(Box::new(connector));
-```
+```text

@@ -147,7 +147,6 @@ set, and that last-known trust state is reported as possibly stale. Doctrine is 
 
 NS-10.3 implements and tests this policy in code/config. Until then, this record is the
 authoritative definition and the runtime retains its current (permissive) behaviour
----
 
 ## 6. Partitioned device revocation bound (P024)
 

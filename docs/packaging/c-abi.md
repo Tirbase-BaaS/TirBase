@@ -15,21 +15,21 @@ This note describes how to build and package the C ABI on a clean machine.
 2. Clone the repository.
 3. Build the crate:
 
-   ```
+   ```text
    cargo build -p tirbase-ffi --release
-   ```
+   ```text
 
 4. (Optional) Regenerate the header:
 
-   ```
+   ```text
    cbindgen --crate tirbase-ffi --lang c --output tirbase-ffi/tirbase_ffi.h
-   ```
+   ```text
 
 5. Package:
 
-   ```
+   ```text
    ./scripts/package-c-abi.sh
-   ```
+   ```text
 
    The archive is written to `dist/tirbase-c-abi.tar.gz`.
 
@@ -47,8 +47,8 @@ This note describes how to build and package the C ABI on a clean machine.
 
 After packaging, compile the example against the packaged files:
 
-```
+```text
 cd examples/c-device
 make
 ./c-device
-```
+```text

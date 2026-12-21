@@ -33,7 +33,7 @@ closed Ticketmaster / Eventim connector (proprietary, sold per product)
         │
         └── (no edge to) tirbase-venue*, tirbase-gateway, tirbase-core, …
                               AGPL-3.0-only venue/runtime crates
-```
+```text
 
 `gates/check-venue-ticketing.py` in the private
 `Tirbase-BaaS/tirbase-commercial-venue` repository reads the closed `Cargo.lock`
@@ -46,7 +46,7 @@ In this repository:
 
 ```bash
 python3 scripts/check-commercial-boundary.py        # no connector source here
-```
+```text
 
 In the private `Tirbase-BaaS/tirbase-commercial-venue` repository
 (`venue-ticketing/`, with `TIRBASE_OPEN_REPO` pointing at this checkout):
@@ -55,7 +55,7 @@ In the private `Tirbase-BaaS/tirbase-commercial-venue` repository
 python3 gates/check-venue-ticketing.py            # repository gate
 python3 gates/check-venue-ticketing.py --test     # + closed suite and both certifications
 python3 gates/package-venue-ticketing.py          # refuses to package unless the gate passes
-```
+```text
 
 On this development machine the closed suite reports 20 tests passing and two
 ignored vendor-sandbox tests (they need customer credentials). The three done

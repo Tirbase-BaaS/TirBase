@@ -46,7 +46,7 @@ No workspace-restructuring changes (moving modules between crates, introducing n
 
 ### Table
 
-```
+```text
 tirbase-types → (no deps; no_std, serde only)
 tirbase-core → tirbase-types
 tirbase-guard → tirbase-core, tirbase-types
@@ -55,7 +55,7 @@ tirbase-gateway → tirbase-core, tirbase-guard, tirbase-drivers
 tirbase-admin → tirbase-core, tirbase-guard
 tirbase-sim → tirbase-core, tirbase-guard, tirbase-drivers
 tirbase-demo → tirbase-gateway, tirbase-sim
-```
+```text
 
 ### Mermaid Diagram
 
@@ -76,7 +76,7 @@ graph TD
  S --> D
  DM[tirbase-demo] --> GW
  DM --> S
-```
+```text
 
 ### Rationale for Key Edges
 
@@ -104,9 +104,9 @@ Two dependency invariants are enforced as blocking CI steps (see also, CLAIM-1.3
 
 ### Invariant 1: tirbase-core isolation
 
-```
+```text
 cargo check -p tirbase-core
-```
+```text
 
 This check must pass without any `tirbase-guard` or `tirbase-drivers` symbol being imported. If `tirbase-core`'s `Cargo.toml` lists either crate as a dependency, the step fails immediately. A grep-based scan of `tirbase-core/src/` for `tirbase_guard::` or `tirbase_drivers::` token imports is also run as a belt-and-suspenders check.
 
@@ -114,9 +114,9 @@ This check must pass without any `tirbase-guard` or `tirbase-drivers` symbol bei
 
 ### Invariant 2: tirbase-drivers isolation
 
-```
+```text
 cargo check -p tirbase-drivers
-```
+```text
 
 This check must pass without any `tirbase-guard` or `tirbase-core` symbol being imported. The CI step fails if `tirbase-drivers/Cargo.toml` lists either crate, and a source scan for `tirbase_guard::` or `tirbase_core::` is also run.
 
@@ -138,7 +138,7 @@ The `.github/workflows/ci.yml` file must include these steps:
  run: |
  cargo check -p tirbase-drivers
  ! grep -r "tirbase_guard\|tirbase_core" tirbase-drivers/src/
-```
+```text
 
 ---
 
@@ -225,7 +225,7 @@ if git diff --name-only origin/main...HEAD | grep -qE '^(Cargo\.toml|[^/]+/Cargo
  exit 1
  fi
 fi
-```
+```text
 
 ---
 

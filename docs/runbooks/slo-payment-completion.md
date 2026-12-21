@@ -18,9 +18,10 @@ reconciliation or duplicate-charge risk is SEV-1; involve finance immediately.
    sum(rate(tirbase_payment_intents_total{outcome="completed"}[5m]))
    /
    sum(rate(tirbase_payment_intents_total{outcome=~"completed|failed"}[5m]))
-   ```
+   ```text
 
 2. Inspect POS orders stuck in a non-terminal `payment_status`. Use the admin
+
    API with tenant scoping; do not export full order payloads.
 3. Check the downstream payment provider status page, API latency and error
    codes. Distinguish provider outage, credential expiry and gateway-local

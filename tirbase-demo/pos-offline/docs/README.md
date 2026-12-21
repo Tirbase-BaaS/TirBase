@@ -26,7 +26,7 @@ sim/config.toml           declarative terminal/time configuration
 run.sh                    the only executable
 docs/README.md            this file
 docs/non-goals.md         explicit non-goals
-```
+```text
 
 Each scenario declares:
 
@@ -51,20 +51,20 @@ From the repository root:
 
 ```sh
 tirbase-demo/pos-offline/run.sh
-```
+```text
 
 The script prints the pack summary and runs:
 
 ```sh
 cargo test -p tirbase-demo --test pos_offline_pack_structure -- --nocapture
 cargo test -p tirbase-gateway --test pos_offline_scenarios -- --nocapture
-```
+```text
 
 The gateway test prints one defended-result line per scenario:
 
 ```text
 PASS double_charge_on_reconnect permit=[accepted, replayed, denied] ledger=[...]
-```
+```text
 
 ## Defended outcomes
 

@@ -15,7 +15,7 @@ struct, regenerate it and commit the result:
 
 ```bash
 python3 scripts/state_inventory_scan.py --write
-```
+```text
 
 ## Persisted / reconstructible state of record
 
@@ -51,7 +51,7 @@ source roots must appear here.  Regenerate with:
 
 ```bash
 python3 scripts/state_inventory_scan.py --write
-```
+```text
 
 | Structure | Location | Classification |
 | --- | --- | --- |

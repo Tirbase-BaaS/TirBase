@@ -42,7 +42,7 @@ Use the privacy officer role:
 venue-privacy --state /var/lib/tirbase/venue-privacy.json \
   --actor dpo-1 --role privacy_officer --venue venue-1 \
   export <pseudonymous-subject-ref>
-```
+```text
 
 The export contains:
 
@@ -71,7 +71,7 @@ Use the privacy officer role:
 venue-privacy --state /var/lib/tirbase/venue-privacy.json \
   --actor dpo-1 --role privacy_officer --venue venue-1 \
   delete <pseudonymous-subject-ref> <request-id>
-```
+```text
 
 The result reports:
 

@@ -120,14 +120,14 @@ This section is a structured checklist (not a substitute for a full formal model
 ### 2.6 Adapters and integrations
 
 | Concern | STRIDE focus | LINDDUN focus | Controls / evidence |
-|---------|--------------|---------------|---------------------|
+| --------- | -------------- | --------------- | --------------------- |
 | Cloud HTTP/anchor endpoints | Spoofing, Tampering, Repudiation | — | mTLS, signed envelopes, per-source rate limits (B5). |
 | External tooling / reference CLI | Tampering | — | `reference_cli.rs` parses fixtures (test/tooling); treat fixture parsing as trusted-input class in most cases, but fuzz only if fed untrusted data in production paths. |
 
 ### 2.7 UI (operator surfaces: gateway admin HTTP, console)
 
 | Concern | STRIDE focus | LINDDUN focus | Controls / evidence |
-|---------|--------------|---------------|---------------------|
+| --------- | -------------- | --------------- | --------------------- |
 | Admin HTTP API surface | Spoofing, Elevation of privilege, Information disclosure | — | Authn/authz at boundary; avoid verbose errors leaking internals; CSP/headers responsibility of deployment (`docs/engineering/packaging.md`, console build). |
 | Console app (`console/`) | XSS, CSRF (if cookie-based) | Tracking/telemetry | Prefer token-based auth, avoid `eval`; dependency review via npm lockfiles and `console/scripts/check-licence.mjs` in CI where present. |
 

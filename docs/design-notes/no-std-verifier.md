@@ -41,7 +41,7 @@ survive power loss.
 
 ## Replay state layout (target)
 
-```
+```text
 Offset  Size  Field
 0       4     magic (0x54495242)
 4       16    issuer_id
@@ -50,7 +50,7 @@ Offset  Size  Field
 32      2     crc16
 34      2     reserved (0x00)
 Total: 36 bytes per slot
-```
+```text
 
 Two slots: 72 bytes total, plus one flash sector for alignment.
 

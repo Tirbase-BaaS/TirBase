@@ -30,7 +30,7 @@ Topics are **exact strings** by default. The conventional layout is:
 
 ```text
 tirbase/devices/<device-id>/reading
-```
+```text
 
 - `<device-id>` is the same identifier that appears in the payload `device`
   field (`[A-Za-z0-9._:-]`, 1–64 bytes).
@@ -59,7 +59,7 @@ let exact = MqttTopicAllowlist::exact(["tirbase/devices/coldroom-1/reading"])?;
 // the broker can then inject readings for that topic family.
 let wild = MqttTopicAllowlist::with_wildcards(["tirbase/devices/+/reading"])?;
 # Ok::<(), tirbase_drivers::mqtt::MqttBridgeError>(())
-```
+```text
 
 Malformed filters such as `tirbase/de#vices`, `tirbase/#/reading`, and
 `tirbase/dev+ices` are rejected in both modes.
@@ -70,7 +70,7 @@ Six ASCII `key=value` fields separated by `;`, in any order:
 
 ```text
 v=1;device=coldroom-1;seq=17;ts=1763200000000;temp_mc=4512;rh_cp=5560
-```
+```text
 
 | Field | Meaning | Constraint |
 | --- | --- | --- |
@@ -192,7 +192,7 @@ thread with the bridge, so an MQTT broker outage cannot stall them.
 ```toml
 # Cargo.toml — the bridge is always compiled (no extra feature)
 tirbase-drivers = { version = "0.1" }
-```
+```text
 
 ```rust
 use std::sync::Arc;
@@ -223,7 +223,7 @@ let mut bridge = MqttBridgeClient::connect(&config, &trust, clock)?;
 let reading = bridge.read_reading()?;
 println!("{}: {} @ {}", reading.device_id, reading.temperature.mantissa, reading.timestamp_ms);
 # Ok::<(), tirbase_drivers::mqtt::MqttBridgeError>(())
-```
+```text
 
 Credentials print as `<redacted>` in `Debug` and are only written into the
 CONNECT packet.

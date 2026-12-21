@@ -30,7 +30,7 @@ const client = new GatewayAdminClient({
     ca: fs.readFileSync('ca.pem'),
   }),
 });
-```
+```text
 
 `createMtlsFetch` verifies the server against `ca` by default
 (`rejectUnauthorized: true`) and sends an explicit `Content-Length`, which the
@@ -49,7 +49,7 @@ new GatewayAdminClient({
   token: biscuitTokenHex,
   fetchInit: { credentials: 'include' }, // when the cert is session-selected
 });
-```
+```text
 
 Mutual TLS must be provisioned out of band (certificate imported into the
 browser profile or pushed by device management); the SDK cannot attach a
@@ -69,7 +69,7 @@ new GatewayAdminClient({
   token: biscuitTokenHex,
   fetchInit: { dispatcher: new Agent({ connect: { cert, key, ca } }) },
 });
-```
+```text
 
 ## DISASTER_ALERT tokens
 
@@ -85,4 +85,4 @@ const { data } = await client.mint({
   caveat: 'disaster-alert',
 });
 // data.token_hex is the credential `activateSaturateMode` expects
-```
+```text

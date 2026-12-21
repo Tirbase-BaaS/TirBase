@@ -41,7 +41,7 @@ Decoded engineering value (integer fixed-point units at `scale_exponent`):
 
 ```text
 scaled = raw * scale_mantissa * 10^scale_exponent + offset_mantissa * 10^offset_exponent
-```
+```text
 
 Parser helpers in `tirbase_driver_api::ModbusRegisterMap`:
 
@@ -92,7 +92,7 @@ word_order = "big_endian"
 unit_id = 1 # docs/architecture/unit-registry.md (1 = degC)
 writable = false
 quantity = 1 # number of 16-bit registers
-```
+```text
 
 ## Example (cold room)
 

@@ -21,7 +21,7 @@
 
 ### 2.2 Data-flow map (shared)
 
-```
+```text
 [Field devices / drivers] --frames--> [Gateway (guarded ingress)]
         |                                    |
         v                                    v
@@ -30,7 +30,7 @@
         +--> [Optional cloud anchor/sync (mTLS)] --> [Operator cloud/Vendor]
         +--> [Admin API / console (mTLS + Bearer)] --> [Operator/Auditor UI]
         +--> [Exports] --> [Auditor / regulator handoff (controlled)]
-```
+```text
 
 ### 2.3 DPIA checklist (shared)
 

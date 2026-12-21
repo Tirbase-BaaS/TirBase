@@ -74,7 +74,7 @@ category and rate in basis points, and the payment that settled the sale.
     }
   ]
 }
-```
+```text
 
 Fields:
 
@@ -109,7 +109,7 @@ $ cargo run -p tirbase-en16931 --bin en16931 -- export \
 
 wrote 1 document(s), 2 file(s), 14914 bytes into out
 manifest: out/manifest.json (14914 bytes)
-```
+```text
 
 `--format` is `ubl`, `cii` or `both` (default `both`). The output directory gets
 `<number>.ubl.xml` and `<number>.cii.xml` — characters outside `A-Za-z0-9.-_`
@@ -136,7 +136,7 @@ become `-` — plus `manifest.json`:
   ],
   "failures": []
 }
-```
+```text
 
 A document that fails mapping or validation is listed under `failures` with its
 reasons and is **not** written. The manifest has no timestamp and every list is
@@ -149,7 +149,7 @@ $ en16931 validate --input batch.json
 UBL 2.1 INV-2026-0001 ubl: valid
 CII D16B INV-2026-0001 cii: valid
 2 document(s) checked, 0 invalid
-```
+```text
 
 Validating a file someone else sent, against the invoice it must represent:
 
@@ -157,7 +157,7 @@ Validating a file someone else sent, against the invoice it must represent:
 $ en16931 validate --xml out/INV-2026-0001.ubl.xml --syntax ubl \
     --input batch.json --number INV-2026-0001
 UBL 2.1 INV-2026-0001: valid
-```
+```text
 
 Exit status: `0` all valid, `1` at least one invalid document or refused invoice,
 `2` usage error.
@@ -180,7 +180,7 @@ fn export(path: &str) -> Result<(), Box<dyn std::error::Error>> {
     assert!(report.complete());
     Ok(())
 }
-```
+```text
 
 Mapping one invoice without touching the filesystem:
 
@@ -194,7 +194,7 @@ let invoice = file.invoices[0].to_invoice().expect("mapped");
 let document = ubl::serialize(&invoice);
 let report = validate_document(&document, &invoice, Syntax::Ubl);
 assert!(report.valid, "{}", report.render());
-```
+```text
 
 Rules and their identifiers are available without a document:
 `invoice.validate()` and `tirbase_en16931::validate::validate_model(&invoice)` return
@@ -243,7 +243,7 @@ profiles::register(&NATIONAL).expect("registered once");
 let extended = tirbase_en16931::ubl::serialize_with(&invoice, &NATIONAL)?;
 // CII: BT-24 is replaced and `wrap` gets the last pass.
 let document = tirbase_en16931::cii::serialize_with(&invoice, &NATIONAL)?;
-```
+```text
 
 On the command line, a registered profile is selected by identifier:
 `en16931 export --input batch.json --output out --profile national`. The profile's

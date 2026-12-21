@@ -56,7 +56,7 @@ silently.
 ## Current exceptions
 
 | ID | Owner | Scope | Expires |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `r-efi-lgpl-2.1` | `@tirbase-maintainers` | Transitive UEFI-target dependency of `getrandom`; never distributed | 2027-06-30 |
 
 ### `r-efi-lgpl-2.1`

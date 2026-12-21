@@ -56,7 +56,7 @@ match probe.poll(now_ms) {
     Ok(None) => {} // still inside a backoff window
     Err(error) => report(error),
 }
-```
+```text
 
 A step performs at most one scan, one connect, and one temperature/humidity
 read pair. On success the probe remains connected and the next step reads
@@ -110,7 +110,7 @@ Run locally:
 cargo test -p tirbase-driver-api --lib ble_gatt
 cargo test -p tirbase-guard --test ble_probe
 cargo check -p tirbase-guard --features ble-radio
-```
+```text
 
 ## Status of the native radio adapter
 

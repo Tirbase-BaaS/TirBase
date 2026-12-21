@@ -74,7 +74,7 @@ flowchart LR
     DISP --> CONF["Device confirmation"]
     CONF --> DONE["Complete / Failed"]
     DISP -. "timeout or missing confirmation" .-> UNKNOWN["Unknown — never reported as confirmed actuation"]
-```
+```text
 
 Every command converges on guarded admission before dispatch. **[Status: Implemented and wired]** The pipeline keeps receipt, authentication, authorization, durable recording, dispatch, and device confirmation distinct, and represents an unconfirmed physical outcome as `Unknown` rather than success. **[Status: Implemented and wired]**
 
@@ -147,7 +147,7 @@ bash scripts/check-claims.sh CLAIMS.md
 bash scripts/check-docs-claims.sh
 bash scripts/check-northstar.sh
 python3 scripts/check-commercial-boundary.py
-```
+```text
 
 ---
 

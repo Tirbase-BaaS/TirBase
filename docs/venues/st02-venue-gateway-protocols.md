@@ -78,4 +78,4 @@ Run them with:
 
 ```sh
 cargo test -p tirbase-venue-gateway --all-features
-```
+```text

@@ -748,7 +748,7 @@ bash scripts/check-claims.sh CLAIMS.md
 bash scripts/check-docs-claims.sh
 python3 scripts/check-commercial-boundary.py
 python3 scripts/check-licence-matrix.py
-```
+```text
 
 ---
 

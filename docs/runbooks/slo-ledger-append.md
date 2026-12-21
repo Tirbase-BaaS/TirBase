@@ -25,7 +25,7 @@ a gateway that answers health checks but cannot append is unsafe.
    ```promql
    histogram_quantile(0.99, sum by (le) (rate(tirbase_ledger_append_seconds_bucket[5m])))
    sum(rate(tirbase_ledger_append_seconds_count[5m]))
-   ```
+   ```text
 
 2. Check disk health and fsync latency on the `primary.db` volume:
 
@@ -33,10 +33,11 @@ a gateway that answers health checks but cannot append is unsafe.
    df -h /var/lib/tirbase
    iostat -x 1 5
    sqlite3 /var/lib/tirbase/primary.db 'PRAGMA quick_check; PRAGMA wal_checkpoint(PASSIVE);'
-   ```
+   ```text
 
    Do not run `VACUUM` or destructive maintenance during an incident.
 3. Inspect gateway logs for `SQLITE_IOERR`, `SQLITE_FULL`, `database is locked`,
+
    WAL checkpoint errors, or filesystem read-only errors. Any of these can
    require Restricted-mode handling; see `docs/runbooks/lockdown.md` and use
    `docs/runbooks/restore.md` for corruption.

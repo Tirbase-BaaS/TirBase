@@ -20,7 +20,7 @@ ticket issuer / scanner
        → scan records (30 days) + access decisions (90 days)
        → privacy preparation: name/email removed, holder_ref pseudonymised
        → ticketing connector (if enabled) / venue audit
-```
+```text
 
 ## 2. Necessity and proportionality
 

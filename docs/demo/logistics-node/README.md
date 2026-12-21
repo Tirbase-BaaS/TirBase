@@ -26,7 +26,7 @@ From `tirbase-demo/logistics-node/`:
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

@@ -11,4 +11,4 @@ Run:
 
 ```sh
 cd tirbase-demo/energy-edge && ./run.sh
-```
+```text

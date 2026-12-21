@@ -24,13 +24,13 @@ This record covers, for the release above:
 ## Direct dependencies
 
 | Crate | Version | Purpose | Security-relevant (crypto/auth/network/unsafe) | Notes |
-|---|---:|---|---|---|
+| --- | ---: | --- | --- | --- |
 | _populate from `cargo metadata` / `Cargo.toml` at release time_ | | | | |
 
 ## Transitive dependencies with CVE/advisory history
 
 | Crate | Version | Advisory/CVE | Status (fixed/ignored/mitigated) | Rationale / tracking |
-|---|---:|---|---|---|
+| --- | ---: | --- | --- | --- |
 | _populate from `cargo audit`/`cargo deny` and SBOM at release time_ | | | | |
 
 > Any advisory ignored in `deny.toml` or `audit.toml` MUST be listed here with an explicit rationale and, where applicable, an upstream tracking reference.
@@ -44,13 +44,13 @@ This record covers, for the release above:
 - New/changed unsafe relative to previous release: `<fill>` (review required)
 
 | Crate | Unsafe usage (summary) | Workspace/direct/transitive | Review notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | _populate from release geiger report_ | | | |
 
 ## Cryptographic, authentication, and network functionality
 
 | Crate | Domain | Direct/transitive | Review notes (algorithm/protocol/config, known risks) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | _e.g. ed25519-dalek, ring/rustls stack, biscuit-auth, libp2p, tokio-rustls, etc._ | crypto / auth / network | | |
 
 ## Release gate evidence (PV-14)

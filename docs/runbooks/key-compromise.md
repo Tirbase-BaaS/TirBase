@@ -24,7 +24,7 @@
  ```bash
  tirbase-admin export-evidence-bundle --db-path /var/lib/tirbase/primary.db --key-path <device-key.json> --output /secure/evidence-bundle.json
  tirbase-admin verify-log --db-path /var/lib/tirbase/primary.db --json
- ```
+ ```text
 
 ## Revocation procedure
 
@@ -42,7 +42,7 @@
  tirbase-admin rotate --key-path /var/lib/tirbase/device-key.json
  # Inspect identities (public material only)
  tirbase-admin inspect-identities --identity /var/lib/tirbase/device-key.json --identity /var/lib/tirbase/device-key.json.bak
- ```
+ ```text
 
  Re-enroll/re-mint scoped tokens only after trust root/role registries and epoch posture are correct (`tirbase-admin enroll`, `tirbase-admin mint` within TTL limits).
 5. **If root/trust material or epoch integrity is impacted:** follow `docs/runbooks/restore.md` (epoch bump + LOCKDOWN re-entry) and `docs/security/root-ceremony.md` processes; do not silently rewind counters.

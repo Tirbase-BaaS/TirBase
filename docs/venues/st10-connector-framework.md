@@ -22,7 +22,7 @@ closed venue connector (proprietary, any licence)
         │
         └── (no edge to) tirbase-venue*, tirbase-gateway, tirbase-core, …
                               AGPL-3.0-only venue/runtime crates
-```
+```text
 
 `tirbase-venue-connectors/tests/agpl_free.rs` walks `Cargo.lock` from this crate,
 refuses any AGPL first-party dependency and asserts that no `tirbase-venue*`
@@ -77,7 +77,7 @@ fn domains(&self) -> &[VenueDomain];
 fn capabilities(&self) -> VenueCapabilities; // default
 fn health(&self) -> ConnectorHealth;
 fn deliver(&self, event: &VenueEvent) -> DeliveryResult;
-```
+```text
 
 and opts into the family traits it supports. Their typed methods default to
 `deliver`, so there is one dispatch path:
@@ -129,7 +129,7 @@ required = true
 target = "scan.ticket"
 source = "payload.ticket_id"
 required = true
-```
+```text
 
 Validation rejects an unsupported schema version, a malformed name, a non-HTTPS
 endpoint (plain HTTP is allowed only for a loopback fixture with

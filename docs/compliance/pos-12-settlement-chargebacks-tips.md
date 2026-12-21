@@ -67,7 +67,7 @@ index with exact integer arithmetic, and rejects an impossible date such as
 
 ```text
 net = captures − refunds − chargebacks + chargeback_reversals
-```
+```text
 
 `adjustments` (fees and corrections) and `tips` are reported beside `net`, never
 folded into it, so a processor fee cannot silently change a captured total.
@@ -128,7 +128,7 @@ is not persisted in this crate; a deployment is responsible for storing it.
 Opened ──► UnderReview ──► Won
    │            │
    └────────────┴────────► Lost ──► Paid
-```
+```text
 
 - `Won` requires at least one attached evidence link (`EvidenceRequired`) and is
   not a debit.
@@ -168,7 +168,7 @@ The split guarantees both identities:
 total      = Σ settled tips
 Σ payouts  = total
 Σ contributed = total
-```
+```text
 
 The allocation uses the largest-remainder method over `i128` intermediates:
 each member gets the floor of their weighted share, then the leftover minor

@@ -21,7 +21,7 @@ camera / VMS / alarm                         (video stays in the VMS)
        → role-scoped read / audit access log
        → purge at 7 / 30 / 90 days unless a legal hold applies
        → subject export or deletion by privacy officer
-```
+```text
 
 ## 2. Necessity and proportionality
 

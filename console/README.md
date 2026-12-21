@@ -15,7 +15,7 @@ npm --prefix sdk/typescript run build
 
 npm --prefix console ci
 npm --prefix console run dev
-```
+```text
 
 Open `http://127.0.0.1:4173`. Enter the gateway base URL (empty when the console
 is served from the same origin), the tenant and a scoped Bearer token.
@@ -33,7 +33,7 @@ npm run typecheck
 npm run build
 npm run check:licence
 npm run test:e2e
-```
+```text
 
 Playwright boots the Vite server and intercepts `/admin/**` with an in-memory
 gateway. Every request is checked against the OpenAPI `ADMIN_PATHS`; the suite

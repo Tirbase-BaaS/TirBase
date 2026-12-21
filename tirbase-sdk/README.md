@@ -11,7 +11,7 @@ stay private behind the adapter layer (NS-5).
 
 ```bash
 npm install @tirbase/sdk
-```
+```text
 
 `@tirbase/sdk` is the Apache-2.0 TypeScript wrapper. It depends on
 `@tirbase/core-wasm`, which is the AGPL-3.0-only `tirbase-core` compiled to
@@ -31,13 +31,13 @@ wasm-pack build \
   --out-dir ../tirbase-sdk/wasm \
   tirbase-core \
   --no-default-features --features wasm
-```
+```text
 
 Or via the npm script from the `tirbase-sdk/` directory:
 
 ```bash
 npm run build:wasm
-```
+```text
 
 **Prerequisites:**
 
@@ -72,7 +72,7 @@ const level = db.trustLevel; // 'VERIFIED' | 'UNVERIFIED' | 'REVOKED'
 
 // Mesh status (synchronous)
 const mesh = db.meshStatus; // { status: 'connected' | 'connecting' | 'disconnected', peerCount: number }
-```
+```text
 
 ## Events
 
@@ -83,7 +83,7 @@ db.on('incident-created', (ico) => showContaminationBanner(ico));
 db.on('incident-updated', (ico) => updateContaminationBanner(ico));
 db.on('incident-closed', (ico) => dismissContaminationBanner(ico.id));
 db.on('durability-tier-changed', (e) => console.log('Durability:', e.newTier));
-```
+```text
 
 ## Manager Operations
 
@@ -108,13 +108,13 @@ await db.terminateSaturateMode({
   terminationMessageHex: '7361747572617465',
   coManagerSignatures: [{ did: 'did:key:z6Mk...', signatureHex: '...' }],
 });
-```
+```text
 
 ## Running Tests
 
 ```bash
 npm test
-```
+```text
 
 `pretest` builds both WASM targets: the browser bundle in `wasm/` and a
 `--target nodejs` artefact in `wasm-test/` that Jest loads directly. The

@@ -11,6 +11,6 @@ Run:
 
 ```sh
 cd tirbase-demo/cold-chain && ./run.sh
-```
+```text
 
 Non-goals and out-of-scope protections are documented in the demo README.

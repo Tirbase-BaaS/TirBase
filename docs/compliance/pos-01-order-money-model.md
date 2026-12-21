@@ -70,25 +70,25 @@ the actor recorded on every audit event. Employee roles are coarse data
 
 ### Per-line calculation order
 
-```
+```text
 effective_unit_price = unit_price + Σ modifier.price_delta   (must be ≥ 0)
 base                 = round(quantity × effective_unit_price)
 discount             = fixed amount, or round(base × rate)
 taxable_base         = base − discount                       (discount ≤ base)
 tax                  = round(taxable_base × tax_rate)
 line_total           = taxable_base + tax
-```
+```text
 
 ### Check totals (exact integer identities)
 
-```
+```text
 subtotal       = Σ line.base
 discount_total = Σ line.discount
 tax_total      = Σ line.tax = Σ tax_line.tax
 grand_total    = subtotal − discount_total + tax_total + tip
 net_paid       = paid_total − refunded_total
 amount_due     = grand_total − net_paid
-```
+```text
 
 Tax lines group per distinct rate in ascending rate order. Their `taxable_base`
 and `tax` amounts are sums of the per-line values; there is no group-level

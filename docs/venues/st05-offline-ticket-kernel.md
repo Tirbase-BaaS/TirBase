@@ -29,12 +29,12 @@ stable machine code (`code()`) for gateway events and guard-console grouping.
 The payload is encoded by hand, not by serde, so the signature covers exactly
 the bytes the issuer produced:
 
-```
+```text
 "TirBase/v1/VenueTicket" 0x00 || key_id || version ||
 ticket_id || event_id || venue_id || gate_id || zone_id ||
 valid_from (LE i64) || valid_until (LE i64) || nonce (LE u64) ||
 holder_present (0|1) [ || holder_kind (u8) || holder_digest ]
-```
+```text
 
 Every string is `u16` length-prefixed and length-bounded (`MAX_ID_LEN`,
 `MAX_HOLDER_LEN`). Ticket JSON exists for transport only; signatures never

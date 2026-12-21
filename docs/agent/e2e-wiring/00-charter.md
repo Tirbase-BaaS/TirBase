@@ -48,13 +48,13 @@ A feature that runs in production but lacks condition 3 is **under-proven**, not
 
 Every row in `STATUS.md` and every commit message must cite evidence in this shape:
 
-```
+```text
 <item> — <classification>
   path:    <public boundary> → <production caller> → <observable effect>
   test:    <module::test_name>  (command that runs it)
   result:  <exact pass/fail counts on this machine>
   limits:  <what the test does NOT prove>
-```
+```text
 
 Classifications: `wired`, `under-proven`, `genuinely-unwired`, `stale-docs`,
 `hardware-blocked`.

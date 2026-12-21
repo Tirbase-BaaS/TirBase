@@ -26,7 +26,7 @@ the flagship vertical demo (PV-16.1, CLAIM-47.1–47.4).
 
 ```sh
 ./run.sh
-```
+```text
 
 The script runs the cold-chain S1/S2/S3 defences and prints observable
 ACCEPT/REJECT outcomes for each defended attack.

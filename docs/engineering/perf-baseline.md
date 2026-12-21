@@ -41,7 +41,7 @@ cargo bench -p tirbase-core --bench core_bench
 # iai-callgrind (instruction counts; requires valgrind + iai-callgrind-runner)
 cargo bench -p tirbase-guard --bench guard_iai
 cargo bench -p tirbase-core --bench core_iai
-```
+```text
 
 ### Provisional results table (fill with measured values)
 

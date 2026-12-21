@@ -21,9 +21,10 @@
    curl -fsS http://127.0.0.1:9090/metrics | head
    systemctl status tirbase-gateway
    journalctl -u tirbase-gateway --since '-15 min' --no-pager
-   ```
+   ```text
 
 2. If `/health` fails, treat as a process outage: check exit status, OOM,
+
    disk full, watchdog timeout, config validation failure and certificate
    expiry. Do **not** bypass LOCKDOWN to restore liveness.
 3. If `/health` succeeds but Prometheus marks the target down, inspect the

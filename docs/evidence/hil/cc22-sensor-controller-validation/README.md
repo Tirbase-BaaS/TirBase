@@ -19,7 +19,7 @@ deliberately.
 
 ```bash
 cargo test -p tirbase-sim --test hil_campaign -- --nocapture
-```
+```text
 
 The suite writes `target/hil-evidence/cc22/{campaign.json,campaign.md,power-cut.json}`.
 Campaign seed `22` is the reference run; `run_campaign(seed)` is byte-identical for a

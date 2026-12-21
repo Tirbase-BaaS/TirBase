@@ -91,7 +91,7 @@ are appended as one JSON object per line:
 
 ```json
 {"timestamp_unix_ms":1770000000000,"trace_id":"...","span_id":"...","parent_span_id":"...","name":"vertical_api.dispatch","duration_ms":3.2,"status":"ok","attributes":{"vertical":"cold-chain"},"resource":{"service.name":"tirbase-gateway","service.version":"0.1.0"}}
-```
+```text
 
 Remote admin accepts an incoming `traceparent` header and preserves its trace
 id. The vertical API exposes `dispatch_with_trace` for HTTP surfaces that parse
@@ -128,7 +128,7 @@ Deploy it as a Deployment (or systemd unit) next to Prometheus:
 node ops/canary/vertical-canary.mjs --serve --port 9101 \
   --base-url "$TIRBASE_CANARY_BASE_URL" \
   --token-file /run/secrets/tirbase-canary-token
-```
+```text
 
 It exposes `/metrics` and runs every 30 seconds. One-shot mode writes a
 node_exporter textfile and exits non-zero on failure:
@@ -138,7 +138,7 @@ node ops/canary/vertical-canary.mjs --vertical all \
   --base-url "$TIRBASE_CANARY_BASE_URL" \
   --token-file /run/secrets/tirbase-canary-token \
   --output /var/lib/node_exporter/textfile/tirbase-canary.prom
-```
+```text
 
 Use a dedicated canary principal scoped to the three verticals and their
 canary tenants. The token is read from a file or environment; it is never
@@ -158,7 +158,7 @@ cargo test -p tirbase-gateway telemetry::tests
 cargo test -p tirbase-gateway metrics::tests
 node --test ops/canary/vertical-canary.test.mjs
 node scripts/check-observability.mjs
-```
+```text
 
 The CI job `observability` runs the canary contract test and the SLO/runbook
 mapping check. A real Prometheus `promtool check rules` is recommended where

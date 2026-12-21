@@ -30,7 +30,7 @@ From the pack directory (`tirbase-demo/cold-chain/`):
 
 ```sh
 ./run.sh
-```
+```text
 
 The script runs the cold-chain S1/S2/S3 defences and prints observable
 ACCEPT/REJECT outcomes for each defended attack.

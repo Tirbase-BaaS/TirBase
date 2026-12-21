@@ -10,7 +10,7 @@ vendored official schema.
 tirbase-epcis --bundle DIR|bundle.json [--signature FILE] [--out DIR]
               [--format json|xml|both] [--creation-est N]
               [--verify --trusted-key HEX] [--fail-on-unsupported]
-```
+```text
 
 | Flag | Meaning |
 | --- | --- |
@@ -38,7 +38,7 @@ let rendered = to_json(&mapped.document);
 let document: serde_json::Value = serde_json::from_str(&rendered)?;
 assert!(validate_document(&document).is_empty());
 # Ok::<(), tirbase_epcis::AdapterError>(())
-```
+```text
 
 ## Field mapping
 
@@ -152,7 +152,7 @@ vendored GS1 schema keeps its own terms and is not relicensed.
 ```sh
 cargo test -p tirbase-epcis
 cargo clippy -p tirbase-epcis --all-targets
-```
+```text
 
 `tests/fixtures/{excursion,quarantine,disposition,packing,split}/bundle.json`
 are CC-14-format bundles; `tests/fixtures/expected/<case>.json|xml` are their

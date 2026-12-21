@@ -11,4 +11,4 @@ Run:
 
 ```sh
 cd tirbase-demo/buildings-bms && ./run.sh
-```
+```text

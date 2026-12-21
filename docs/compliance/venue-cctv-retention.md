@@ -49,7 +49,7 @@ CctvStore::delete_subject(officer, subject, request_id, now)
   ├─ unheld events → delete
   ├─ held events → retain and report hold ids
   └─ write deletion audit record
-```
+```text
 
 The operational caller is `venue-privacy purge` (and the library API for a
 command-center/HTTP integration). It persists events, holds and the access log
@@ -109,7 +109,7 @@ restricted audit and is itself subject to legal hold.
 ```bash
 cargo test -p tirbase-venue-privacy
 python3 scripts/check-venue-privacy.py
-```
+```text
 
 The first proves enforcement and legal-hold behavior; the second checks the
 embedded register, retention codes, DPIA pack, sign-off record and kit.

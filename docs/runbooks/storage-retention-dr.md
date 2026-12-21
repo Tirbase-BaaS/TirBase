@@ -32,7 +32,7 @@ tirbase-admin retention --db-path /var/lib/tirbase/primary.db \
 # Release it only after written confirmation
 tirbase-admin retention --db-path /var/lib/tirbase/primary.db \
   --key-path /etc/tirbase/device.key --release-hold hold-<timestamp>-audit
-```
+```text
 
 Verify the hold took effect by checking that the report lists the class under
 `blocked_by_legal_hold`, and that the audit log contains the corresponding
@@ -49,7 +49,7 @@ gateway migration framework (`apply_migrations`, `rollback_migrations`).
 # Test a rollback on a copy, never on the live DB
 cp /var/lib/tirbase/primary.db /tmp/primary.test.db
 # library/API: rollback_migrations(&conn, DbKind::Primary, primary_migrations(), target)
-```
+```text
 
 Before any schema change: take a signed backup (below), run the migration on a
 copy, and verify `quick_check` plus the ledger root hash.
@@ -61,7 +61,7 @@ tirbase-admin backup \
   --db-path /var/lib/tirbase/primary.db \
   --out-dir /backup/site-a/2026-11-14 \
   --key-path /etc/tirbase/device.key
-```
+```text
 
 The output contains `ledger.db` (a consistent SQLite snapshot) and a signed
 `manifest.json` with:
@@ -79,7 +79,7 @@ stopping the gateway.
 tirbase-admin restore-backup \
   --backup-dir /backup/site-a/2026-11-14 \
   --target-db /var/lib/tirbase/primary.restored.db
-```
+```text
 
 The restore verifies the manifest signature, `quick_check`, and that the
 reproduced logical dump hashes to the manifest's `ledger_root_hash`. A mismatch
@@ -97,7 +97,7 @@ tirbase-admin pitr \
   --delta-log /backup/site-a/2026-11-14.delta.jsonl \
   --target-db /var/lib/tirbase/primary.pitr.db \
   --expected-root <live-ledger-root-hash>
-```
+```text
 
 PITR replays `security_events` rows with `INSERT OR IGNORE`, so a retried run is
 idempotent. The command fails closed unless the recovered root hash equals the
@@ -111,7 +111,7 @@ tirbase-admin dr-drill \
   --work-dir /tmp/tirbase-drill \
   --key-path /etc/tirbase/device.key \
   --delta-log /backup/site-a/2026-11-14.delta.jsonl
-```
+```text
 
 The drill creates and verifies a signed backup, restores it, replays the delta,
 and compares the recovered root hash with the live database. Archive the JSON
@@ -129,7 +129,7 @@ tirbase-admin encrypt-export --key-path /etc/tirbase/device.key \
 
 tirbase-admin decrypt-export --key-path /etc/tirbase/device.key \
   --input export.sealed.json --output export.json --aad "tenant=site-a;range=1..42"
-```
+```text
 
 The sealed envelope carries a nonce, the AEAD tag, the signer DID and a
 plaintext SHA-256. Wrong AAD, wrong device key, or any ciphertext change fails
@@ -141,7 +141,7 @@ by itself; only the retention path deletes, and it archives first.
 ```bash
 tirbase-admin storage-budget --data-dir /var/lib/tirbase \
   --ledger-bytes 8589934592 --archive-bytes 34359738368
-```
+```text
 
 `gateway.toml` sets `ledger_storage_budget_bytes` and
 `archive_storage_budget_bytes`; exceeding either is logged at boot as a warning

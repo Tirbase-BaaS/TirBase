@@ -20,11 +20,11 @@ window `[requested_at, expires_at)`, plus its own M:
 Each approver signs domain-separated canonical bytes
 (`TirBase/v1/VenueCommand`) covering:
 
-```
+```text
 key_id, request_id, action (tag + scope + headroom),
 approvals_required, requested_by, reason, requested_at, expires_at,
 approver identity, approved_at
-```
+```text
 
 That is **exact-action binding**: an approval for a venue lockdown cannot
 authorise a release, another scope, a different headroom, a longer window or a

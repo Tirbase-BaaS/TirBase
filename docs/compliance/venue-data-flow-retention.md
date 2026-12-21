@@ -44,7 +44,7 @@ retention detail, access rule and deletion method.
 
  Subject request ──▶ privacy officer ──▶ field-scoped export / deletion
                                            └─ legal hold report + audit record
-```
+```text
 
 **Boundaries**
 

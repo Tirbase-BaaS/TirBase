@@ -111,13 +111,13 @@ AGPL integration tests (`tirbase-venue-scenario-runner/tests/st09_scenarios.rs`)
 scripts/run-venue-scenarios.sh              # all six, defended output
 scripts/run-venue-scenarios.sh --list       # ids and titles
 scripts/run-venue-scenarios.sh --scenario gate-replay
-```
+```text
 
 Or directly:
 
 ```sh
 cargo run -p tirbase-venue-scenario-runner --bin venue-scenarios
-```
+```text
 
 The script exits 0 only when every selected scenario defended its invariant;
 1 means at least one scenario ran but did not defend; 2 means the pack failed to

@@ -575,22 +575,22 @@ root_ca_public_key: config
  .first
  .map(|k| k.to_vec)
  .unwrap_or_default,
-```
+```text
 
 with:
 
 ```rust
 root_ca_public_key: vec![],
-```
+```text
 
 **Result:** Test `saturate_mode_wiring_two_core_handle_instances_activate_via_production_caller`
 panicked with:
 
-```
+```text
 a valid disaster-alert token must activate Saturate_Mode through the production caller:
 SignatureVerificationFailed { reason: "DISASTER_ALERT token verification failed:
 Authorisation error: invalid root CA public key: invalid key size" }
-```
+```text
 
 **Analysis:**
 
@@ -938,12 +938,12 @@ write call:
 - But `quarantine_incoming` is never called — the ledger stays empty
 - `assert_eq!(entries.len, 1)` **failed** with:
 
- ```
+ ```text
  assertion `left == right` failed: quarantine_ledger: exactly one entry must be
  stored by the production quarantine_incoming caller at api/mod.rs:2760 (CLAIM-G1.8)
  left: 0
  right: 1
- ```
+ ```text
 
 Call restored; test passes again (verified 2025-07-14).
 
@@ -976,11 +976,11 @@ replaced with `let _ = delta_bytes;`. With no production write call:
 - But `record_corrupted_window_write` was never called — the sidecar ledger stays empty
 - `assert!(sidecar_count >= 1)` **failed** with:
 
- ```
+ ```text
  sidecar_ledger: at least one entry must be stored by the production
  record_corrupted_window_write caller at api/mod.rs:1668 (CLAIM-G1.8);
  actual count: 0
- ```
+ ```text
 
 Call restored; test passes again (verified 2025-07-14).
 
@@ -1068,7 +1068,7 @@ cause `migration_mid_flight_revocation_two_core_handle_instances` to fail.
 ```rust
 // REMOVED: the CLAIM-G1.9 revocation re-check
 // if self.revocation_registry.is_revoked(migration_id) { … }
-```
+```text
 
 **Analysis:**
 

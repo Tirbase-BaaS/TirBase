@@ -20,7 +20,7 @@ ticket/credential presentation
        → operator attribution (365 days restricted audit)
        → privacy preparation for connectors
        → subject access / deletion request (privacy officer)
-```
+```text
 
 ## 2. Necessity and proportionality
 

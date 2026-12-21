@@ -22,7 +22,7 @@ Demonstrates TirBase defending a simulated pumping station controller
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

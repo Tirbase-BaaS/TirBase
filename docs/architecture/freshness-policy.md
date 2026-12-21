@@ -128,7 +128,7 @@ available by setting `beacon_signal_loss_threshold_secs = 0` in the deployment c
 ### 4.1 `beacon_signal_loss_threshold_secs` (default: 300 s)
 
 | Parameter | Type | Default | Min | Max |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `beacon_signal_loss_threshold_secs` | `u32` | `300` | `0` | `86400` |
 
 Defined in `DeploymentConfig`. Setting this to `0` makes the policy equivalent to option (a):
@@ -157,9 +157,9 @@ error; the Guard SHALL emit a startup diagnostic warning in that case.
 
 The elapsed time since the last beacon is computed using the monotonic clock only:
 
-```
+```text
 elapsed_secs = mono_now - mono_at_beacon
-```
+```text
 
 - If `current_boot_id != beacon_boot_id` (post-reboot cross-boot case), `mono_at_beacon` is from a
  different boot session and the subtraction is invalid. In this case `elapsed_secs` is treated as
@@ -250,7 +250,7 @@ match freshness {
  }
  }
 }
-```
+```text
 
 Note: `simulate` returns the exact `RejectionCategory` that would be used without performing any
 actuation, SecurityEvent emission, or nonce consumption (per the `simulate` contract in
@@ -379,7 +379,7 @@ staleness_window_secs = 3600
 # Default: 300 seconds (5 minutes). Set to 0 to reject all non-critical commands immediately
 # (equivalent to option (a)).
 beacon_signal_loss_threshold_secs = 300
-```
+```text
 
 If `beacon_signal_loss_threshold_secs > staleness_window_secs`, the Guard emits a startup
 diagnostic warning `FreshnessThresholdExceedsStalenessWindow` because the tolerance window would
@@ -390,5 +390,5 @@ never be reached — `FreshnessState` would remain `Verified` for the entire thr
 ## Changelog
 
 | Revision | Date | Changes |
-|---|---|---|
+| --- | --- | --- |
 | 1.0 | 2025-07-14 | Initial policy document. Defines option (c) with ±300s default, Stage 9 pseudocode, tirbase-sim test scenario, INV-10 reference, and configuration reference. |

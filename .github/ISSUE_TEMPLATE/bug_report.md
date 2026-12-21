@@ -27,9 +27,9 @@ assignees: ''
 
 <!-- What actually happened? Include any error messages, panic output, or log lines. -->
 
-```
+```text
 <paste output here>
-```
+```text
 
 ## Environment
 

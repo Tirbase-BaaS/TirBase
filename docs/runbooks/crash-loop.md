@@ -20,7 +20,7 @@
 
  ```bash
  printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
- ```
+ ```text
 
  Expect `Lockdown` when escalated; confirm indicators/logs.
 2. **Collect diagnostics (no secret material):**

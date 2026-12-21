@@ -15,7 +15,7 @@ Pack source: `tirbase-demo/remote-ops-mesh/`.
 ## Defended scenarios
 
 | ID | Attack / condition | Expected TirBase response |
-|---|---|---|
+| --- | --- | --- |
 | S12 | Network partition and rejoin | Independent writes converge to identical state after heal |
 
 ## Running
@@ -24,7 +24,7 @@ From `tirbase-demo/remote-ops-mesh/`:
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

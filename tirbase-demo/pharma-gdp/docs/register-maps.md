@@ -9,7 +9,7 @@ Scaling for every register:
 ```text
 engineering_value = (raw * scale_mantissa * 10^scale_exponent)
                   + (offset_mantissa * 10^offset_exponent)
-```
+```text
 
 Units follow `docs/architecture/unit-registry.md`: `1 = degC`, `6 = percent`, `7 = boolean`.
 Boolean registers accept `data_type = "bool"` (any non-zero raw value reads as 1)

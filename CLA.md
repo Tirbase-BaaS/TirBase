@@ -94,7 +94,7 @@ For an individual contribution, comment on your first pull request with:
 
 ```text
 I have read the TirBase CLA and I hereby sign the CLA.
-```
+```text
 
 Include your full legal name and, if different from your commit identity, the
 e-mail address you use for contributions. The maintainers will record the

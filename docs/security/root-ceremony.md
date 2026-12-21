@@ -81,7 +81,7 @@ let (seed, public_key) = keypair::generate_keypair?;
 // seed: [u8; 32], public_key: [u8; 32]
 // Store the seed in the HSM/offline medium. Record the public key and DID:
 let did = tirbase_core::identity::did::derive_did(&public_key);
-```
+```text
 
 Record for each holder:
 
@@ -90,7 +90,7 @@ holder: <name / custody ID>
 did: did:key:z6Mk...
 public_key: <64 hex characters>
 seed location: <HSM slot / sealed envelope ID>
-```
+```text
 
 Do **not** write the seed to `gateway.toml`, a log, shell history, or the
 ceremony transcript. The gateway only needs public keys.
@@ -134,7 +134,7 @@ Create the unsigned body of the record. The schema is
  "revoked_root_ca_keys": [],
  "signatures": []
 }
-```
+```text
 
 Rules enforced by `TrustRootRecord::validate` and
 `verify_threshold_signatures`:
@@ -168,7 +168,7 @@ The bytes signed by each root key are domain-separated:
 
 ```text
 "TirBase/v1/TrustRootRecord" || 0x00 || SHA-256( CBOR(unsigned body) )
-```
+```text
 
 where the unsigned body is every field except `signatures`. The exact
 construction is `TrustRootRecord::signing_bytes`.
@@ -181,7 +181,7 @@ collects one `TrustRootSignature` per holder:
  "signer_did": "did:key:z6Mk...",
  "signature": { "Ed25519": [/* 64 bytes */] }
 }
-```
+```text
 
 Requirements:
 
@@ -206,7 +206,7 @@ installed.
 
  ```toml
  trust_root_path = "/etc/tirbase/trust-root.json"
- ```
+ ```text
 
 1. Boot the gateway. The boot path:
 
@@ -224,7 +224,7 @@ installed.
 
  ```text
  trust root installed with rollback protection version=… committed_version=… threshold_k=…
- ```
+ ```text
 
 1. Run the optional root CA self-test (`root_ca_self_test_token_path`). The
  gateway proves a token fails before the root keys are registered and
@@ -266,7 +266,7 @@ Procedure:
 
  ```text
  trust root rotated; revoked root keys are no longer accepted version=… committed_version=… revoked_root_keys=…
- ```
+ ```text
 
 1. Destroy the old root key material according to custody policy, unless it is
  retained for audit under a documented hold.

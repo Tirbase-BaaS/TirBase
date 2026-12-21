@@ -39,7 +39,7 @@ process:
 
 ```text
 cargo test -p tirbase-core --test memory_budget_gate -- --ignored --nocapture
-```
+```text
 
 `tests/memory_budget_gate.rs` allocates and page-touches every cap in the table,
 records the bytes through the production `MemoryBudgetCaches` metrics handles,

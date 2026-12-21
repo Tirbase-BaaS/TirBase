@@ -12,7 +12,7 @@ from tirbase_gateway_client import GatewayAdminClient
 client = GatewayAdminClient("https://gateway.example:8443", token="<biscuit-hex>")
 mode = client.mode()
 print(mode)
-```
+```text
 
 The client uses only the Python standard library. It sends
 `Authorization: Bearer <token>` and raises `AdminError` for non-2xx responses.

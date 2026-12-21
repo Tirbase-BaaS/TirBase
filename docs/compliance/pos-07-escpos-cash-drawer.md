@@ -100,7 +100,7 @@ print_sale(receipt, tender)
         |
         +-- cash tender: exactly one ESC p pulse
         +-- partial cut
-```
+```text
 
 `ReceiptPrinter` keeps the transport private. There is no public getter that
 would let a caller write arbitrary bytes, skip the status check or bypass the

@@ -10,4 +10,4 @@ Run:
 
 ```sh
 cd tirbase-demo/remote-ops-mesh && ./run.sh
-```
+```text

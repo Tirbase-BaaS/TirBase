@@ -131,7 +131,7 @@ schema_version = 1
 target = "payment.amount_minor"
 source = "payload.amount_minor"
 required = true
-```
+```text
 
 `ConnectorConfig::from_toml` rejects: an unsupported schema version, a missing or
 duplicate family, a non-`https` endpoint (plain HTTP only for a loopback host with
@@ -161,7 +161,7 @@ let submission = runtime.submit(operation, now_est)?;
 let report = runtime.flush(now_est);          // attempt everything due
 let letter = &runtime.dead_letters()[0];      // permanent failure or exhausted budget
 runtime.replay(&letter.dlq_id, now_est + 60)?; // same key, no duplicate downstream
-```
+```text
 
 Behaviour you can rely on:
 
@@ -182,7 +182,7 @@ Implement `ReconciliationSource` over the vendor's settlement report:
 impl ReconciliationSource for AcmePos {
     fn settlements(&self, tenant: &str) -> Vec<RemoteSettlement> { /* … */ }
 }
-```
+```text
 
 Then either call `runtime.reconcile(tenant, &connector, &policy, now)` or the pure
 `reconcile(tenant, &local, &remote, &policy, now)` with your own local lines.
@@ -217,7 +217,7 @@ use tirbase_integrations::pos::certify_pos;
 let report = certify_pos(&connector, now_est);
 assert!(report.certified, "{:?}", report.failures());
 println!("{}", report.summary());
-```
+```text
 
 Point the suite at the mocks while you develop and at the vendor sandbox before
 you ship. It checks, per family you declare:

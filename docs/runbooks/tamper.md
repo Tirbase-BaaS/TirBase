@@ -21,7 +21,7 @@
 tirbase-admin verify-log --db-path /var/lib/tirbase/primary.db
 # or JSON
 tirbase-admin verify-log --db-path /var/lib/tirbase/primary.db --json
-```
+```text
 
 **Expected output (intact):** exit code 0 and report indicating chain intact. **On break/tamper:** non-zero exit and report naming affected sequence/range.
 
@@ -33,14 +33,14 @@ tirbase-admin verify-log --db-path /var/lib/tirbase/primary.db --json
  sqlite3 /var/lib/tirbase/primary.db "PRAGMA quick_check;"
  tirbase-admin export-evidence-bundle --db-path /var/lib/tirbase/primary.db --key-path <device-key.json> --output /secure/evidence-bundle.json
  tirbase-admin export-log --db-path /var/lib/tirbase/primary.db --key-path <device-key.json> --output /secure/security-log.json --format json
- ```
+ ```text
 
 1. **Do not** delete or rewrite security events in place.
 2. Confirm `Restricted`:
 
  ```bash
  printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
- ```
+ ```text
 
 ## Recovery procedure (signed chain-recovery)
 
@@ -69,13 +69,13 @@ printf '%s\n' '{
  }
  }
 }' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
-```
+```text
 
 **Expected output (success):**
 
 ```json
 {"status":200,"mode":"Normal","outcome":"chain_recovery_applied","new_segment_id":<u64>}
-```
+```text
 
 **Expected output (failure):** `409` with typed authorization/signature/payload error; node remains `Restricted`.
 

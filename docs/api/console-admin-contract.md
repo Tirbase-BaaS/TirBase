@@ -29,9 +29,9 @@ without a version bump:
 
 Every response on the contract carries the header:
 
-```
+```text
 X-TirBase-Admin-Version: <info.version>
-```
+```text
 
 The console sends the same header on requests to declare the contract
 version it was built against. A mismatch is a contract violation and the

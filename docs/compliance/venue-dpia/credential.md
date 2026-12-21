@@ -20,7 +20,7 @@ enrolment (operator / issuer)
        → status / revocation event
        → audit record (365 days for revocation reason)
        → credential metadata purge 30 days after revocation or expiry
-```
+```text
 
 ## 2. Necessity and proportionality
 

@@ -20,7 +20,7 @@ operations (CLAIM-48.5, PV-16.2).
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

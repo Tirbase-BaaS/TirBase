@@ -27,13 +27,13 @@
 printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
 # If configured, inspect status (Auditor/PolicyAuthority credential required remotely)
 printf '%s\n' '{"cmd":"status","payload":{"issuer_did":"<issuer-did>"}}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
-```
+```text
 
 **Expected output (illustrative):**
 
 ```json
 {"status":200,"mode":"Lockdown","allows_commands":false,"allows_mesh_sync":false,"allows_log_export":false,"lockdown_persisted":true}
-```
+```text
 
 Record: reason/events in security log (`ReasonCode::EnteredLockdown` / mode transition), and whether persistence is DB-backed.
 
@@ -48,7 +48,7 @@ Build `payload`:
  "reason": "<operator reason>",
  "envelope_profile_id": [/* 16 bytes matching installed profile.profile_id */]
 }
-```
+```text
 
 Wrap as `SignedOperation<LockdownExitPayload>` (context `TirBase/v1/LockdownExit`) and collect co-signatures from **at least two distinct roles** (e.g. `PolicyAuthority` + `RevocationManager`). Single-role or M<2 must be rejected.
 
@@ -62,13 +62,13 @@ printf '%s\n' '{
  "payload": <LockdownExitPayload JSON>
  }
 }' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
-```
+```text
 
 **Expected output (success):**
 
 ```json
 {"status":200,"mode":"Normal","outcome":"lockdown_exit_applied"}
-```
+```text
 
 **Expected output (rejection examples):** `409` with `error` such as threshold/role/distinct-role failure, missing or mismatched `EnvelopeProfile`, or invalid signatures (typed `LockdownError` / trust-root errors).
 
@@ -76,7 +76,7 @@ printf '%s\n' '{
 
 ```bash
 printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
-```
+```text
 
 - `mode` is `Normal` (or expected post-exit mode), `lockdown_persisted` cleared, DB key and `/var/lib/tirbase/lockdown` indicator removed by store.
 - Confirm security event `LockdownExitApplied` emitted; monitor for re-entry (crash-loop or new guard decision).

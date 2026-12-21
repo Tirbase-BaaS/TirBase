@@ -27,7 +27,7 @@ curl -s http://localhost:8000/api/v1/health # → "OK"
 
 # Stop Kellnr
 docker compose -f .kellnr/docker-compose.yml down
-```
+```text
 
 The Web UI is available at **<http://localhost:8000>** (default: `admin` / `admin`).
 **Change the password immediately after first start.**
@@ -44,7 +44,7 @@ replace-with = "kellnr"
 
 [source.kellnr]
 registry = "sparse+http://localhost:8000/api/v1/cratesio/"
-```
+```text
 
 This tells Cargo to fetch all crates from Kellnr's crates.io proxy endpoint instead
 of reaching out to crates.io directly. The crate bytes are identical (Kellnr verifies
@@ -59,7 +59,7 @@ pre-warm the cache for the full workspace:
 
 ```bash
 cargo fetch # downloads all locked deps through Kellnr
-```
+```text
 
 ---
 
@@ -83,14 +83,14 @@ cargo login --registry kellnr http://localhost:8000
 
 # Publish a workspace crate
 cargo publish --registry kellnr -p tirbase-types
-```
+```text
 
 Internal crates published to Kellnr can be used in `Cargo.toml` as:
 
 ```toml
 [dependencies]
 tirbase-types = { version = "0.1", registry = "kellnr" }
-```
+```text
 
 ---
 

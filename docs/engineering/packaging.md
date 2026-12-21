@@ -51,7 +51,7 @@ Local build:
 cross build --release -p tirbase-gateway --target x86_64-unknown-linux-gnu
 cargo install cargo-deb --locked
 cargo deb -p tirbase-gateway --target x86_64-unknown-linux-gnu --no-build --output target/debian/
-```
+```text
 
 ## 3. OCI container image (CLAIM-37.3)
 
@@ -77,7 +77,7 @@ enforces them:
 scripts/check-size-budget.sh binary-size <path> <target>
 scripts/check-size-budget.sh rss <peak_kib>
 scripts/check-size-budget.sh --self-test
-```
+```text
 
 PV-15.7 defers every numerical budget to the measure-first task (44.2), so all
 committed values are `0` — the gate records the measurement and passes. When

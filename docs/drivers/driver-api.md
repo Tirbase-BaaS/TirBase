@@ -43,7 +43,7 @@ Verify the boundary locally:
 cargo test -p tirbase-driver-api
 cargo tree -p tirbase-driver-api          # must contain no AGPL crate
 python3 scripts/check-agpl-free.py
-```
+```text
 
 ## Semver policy
 
@@ -98,7 +98,7 @@ let report = run_conformance(
     &clock,                 // caller-supplied monotonic milliseconds
 );
 report.assert_ok();
-```
+```text
 
 The no-I/O guard is lexical: it catches imports and call sites, not
 dynamically constructed API names. Process isolation and the guard-owned

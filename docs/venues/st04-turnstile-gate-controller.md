@@ -29,7 +29,7 @@ Normal flow:
 
 ```rust
 pub enum FailMode { FailSafe, FailSecure }
-```
+```text
 
 `FailMode` has **no default**: both `GateConfig::new` and `serde` deserialization
 require it. A configuration document without `fail_mode` is rejected.

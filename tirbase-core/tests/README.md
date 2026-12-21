@@ -403,7 +403,7 @@ manual build pipeline instead:
 cargo build --no-default-features --features wasm --target wasm32-unknown-unknown --release
 wasm-bindgen target/wasm32-unknown-unknown/release/tirbase_core.wasm \
  --out-dir tirbase-sdk/wasm --target web
-```
+```text
 
 Subphase 6.3: the WASM `LocalStore` is now IndexedDB-backed (see Item 21), so
 `cargo check` also validates the `web-sys` IndexedDB bindings used by

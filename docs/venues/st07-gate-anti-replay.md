@@ -10,11 +10,11 @@ verification keys.
 
 A presentation is keyed as `ticket id + nonce + gate id + epoch`:
 
-```
+```text
 ReplayKey { ticket_id, nonce, gate_id, epoch }
 key()        -> "<ticket>#<nonce>@<gate>@<epoch>"
 ticket_key() -> "<ticket>#<nonce>"
-```
+```text
 
 `EpochPolicy { epoch_len_us }` buckets the presentation time; accepted lengths
 are 1 s to 24 h, default 15 minutes. The exact key catches a retried delivery
@@ -45,12 +45,12 @@ delta.
 
 Signatures cover deterministic, domain-separated bytes:
 
-```
+```text
 "TirBase/v1/VenueRevocationDelta" 0x00 || key_id ||
 base_version || version || issued_at || expires_at ||
 approvals_required || emergency ||
 count+added ids || count+removed ids
-```
+```text
 
 Each approver signs with their own key, so the delta carries a list of
 `DeltaSignature { key_id, signature }`. `SignedRevocationDelta::verify`:

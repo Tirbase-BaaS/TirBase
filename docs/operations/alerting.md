@@ -114,7 +114,7 @@ level = 2
 start_est = 1770000000
 period_secs = 604800
 members = ["lead@example.com"]
-```
+```text
 
 Secrets are files under `secrets_dir`, one per reference name (for example
 `/etc/tirbase/secrets/smtp/alerting`). `FileSecretStore` rejects absolute names,
@@ -145,7 +145,7 @@ router.run_due(now_est)?;         // retries + escalations, on a timer
 router.acknowledge("alert-1", "ana", now_est)?;
 router.dead_letters()?;           // what stopped trying, and why
 router.audit("alert-1")?;         // raised, queued, delivered, retry, dead_letter, escalated, acknowledged, unrouted
-```
+```text
 
 The engine never reads a clock: `raise` uses the alert's `occurred_est` and
 `run_due` takes the current time from its caller, so decisions are reproducible
@@ -156,7 +156,7 @@ from stored state and testable without sleeping.
 ```sh
 cargo test -p tirbase-notify        # connectors, secrets, backoff, on-call maths
 cargo test -p tirbase-gateway --test alerts
-```
+```text
 
 `tirbase-gateway/tests/alerts.rs` covers the three acceptance conditions
 directly: raising the same event twice pages once (including a different alert id

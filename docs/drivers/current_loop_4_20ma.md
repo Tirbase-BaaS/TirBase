@@ -16,7 +16,7 @@ the CC-01 driver split and extends the F-13 simulator catalogue.
 
 ```text
 ADC counts --calibration points--> loop current (µA) --engineering span--> FixedPointValue
-```
+```text
 
 All arithmetic is integer (`i128` intermediates) and deterministic; there is no
 I/O and no clock in the conversion path.
@@ -85,7 +85,7 @@ let mut sensor = CurrentLoopSensor::new(calibration)?;
 
 let reading = sensor.read(adc_counts);
 // reading.current_ua, reading.engineering (FixedPointValue), reading.fault
-```
+```text
 
 ## Calibration persistence
 
@@ -111,7 +111,7 @@ if let Some(drift) = store.detect_drift(&fresh, 60)? {
         report_drift(&drift); // max_abs_delta_ua, per-point deltas
     }
 }
-```
+```text
 
 Drift compares the measured calibration at its own ADC points against the
 reference interpolation, so the two tables need not share an identical point
@@ -145,4 +145,4 @@ Run locally:
 ```sh
 cargo test -p tirbase-driver-api --lib current_loop
 cargo test -p tirbase-guard current_loop
-```
+```text

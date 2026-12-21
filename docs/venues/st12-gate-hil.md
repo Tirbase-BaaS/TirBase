@@ -33,7 +33,7 @@ commercial engagement with a competent assessor. No SIL/ASIL/PL claim is made.
                                        safety state audit/event
 
  SafetyClock: wall jumps are logged; gate decisions use monotonic time only.
-```
+```text
 
 The controller is the production `GateController`; no duplicated decision or
 transition logic exists in the bench. The physical models add the parts the
@@ -90,7 +90,7 @@ The committed pack is
 cargo test -p tirbase-venue-hil
 cargo run -p tirbase-venue-hil --bin venue-hil-campaign -- \
   --out docs/evidence/hil/st12-venue-gate-safety
-```
+```text
 
 The second command rewrites `campaign.json` and `campaign.md`. The test
 `committed_evidence_matches_a_fresh_run` recomputes the campaign and fails CI if

@@ -20,7 +20,7 @@ command(#target_id)
 scope(#param_name)
 role("CommandIssuer")
 exp(unix_timestamp)
-```
+```text
 
 ### Fact semantics
 
@@ -52,7 +52,7 @@ check if role("CommandIssuer")
 
 // Envelope arithmetic (bounds, rate-of-change, drift) runs in Rust (Stage 11), NOT here:
 // deny if envelope_violated($t, $p, $value)
-```
+```text
 
 The authorizer is evaluated by the Biscuit library. All `check if` rules must pass; any
 failing check causes `authorize` to return an error and the token is rejected.
@@ -110,7 +110,7 @@ this fact to `now_est` — the authenticated-time estimate produced by
 let now = time_ratchet.now_est(&*time_source);
 authorizer.set_time(now); // sets the Biscuit time ambient fact
 authorizer.authorize(&token)?;
-```
+```text
 
 ### Why `now_est` and not the system clock
 
@@ -160,7 +160,7 @@ original caveats plus the new ones.
  // Attenuated block 1 (appended by delegating operator):
  check if role("CommandIssuer")
  check if command("target_cold_room_3")
- ```
+ ```text
 
 - **Scope-narrowing example.** A fleet-wide `CommandIssuer` token can be attenuated to
  a single parameter:
@@ -168,7 +168,7 @@ original caveats plus the new ones.
  ```biscuit
  // block 1 (attenuation caveat):
  check if scope("setpoint_degC")
- ```
+ ```text
 
 - **Guard behaviour.** The guard always evaluates the full Datalog authorizer against
  all token blocks. An attenuated token that fails any caveat from any block is rejected

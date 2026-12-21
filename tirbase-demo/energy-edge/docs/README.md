@@ -22,7 +22,7 @@ Demonstrates TirBase defending a simulated inverter/battery edge controller
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

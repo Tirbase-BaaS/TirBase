@@ -23,7 +23,7 @@ Run all four with TLC via the checked-in script (used by the `formal-models` CI 
 curl -fsSL -o tla2tools.jar \
  https://github.com/tlaplus/tlaplus/releases/download/v1.7.1/tla2tools.jar
 bash ../scripts/check-formal-models.sh tla2tools.jar
-```
+```text
 
 The script exits non-zero if TLC reports a violation **or if TLC cannot start**, so a
 missing JVM is a failure rather than a silent pass.

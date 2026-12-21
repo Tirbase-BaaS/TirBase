@@ -21,7 +21,7 @@ tirbase-venue-command-center           AGPL-3.0-only  ← this task
         ├── tirbase-venue-capacity     AGPL-3.0-only
         ├── tirbase-venue-ticket       AGPL-3.0-only  Ed25519 command signers
         └── tirbase-venue              AGPL-3.0-only
-```
+```text
 
 The UI carries an Apache-2.0 SPDX header on every source file and contains no
 AGPL import, reference or linked runtime. The backend crate declares
@@ -142,7 +142,7 @@ python3 -m http.server 4191 --bind 127.0.0.1 --directory console/venue-command-c
 
 # Playwright journeys (starts both servers itself)
 npm --prefix console run test:command-center
-```
+```text
 
 The UI defaults to `http://127.0.0.1:4190`; override with
 `window.TIRBASE_COMMAND_CENTER_API`.

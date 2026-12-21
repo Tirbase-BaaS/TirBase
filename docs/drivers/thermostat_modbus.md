@@ -73,7 +73,7 @@ let reading = thermostat.read_all()?;
 thermostat.write_setpoint(&FixedPointValue::new(195, -1, UNIT_DEG_C))?;
 thermostat.write_mode(ThermostatMode::Auto)?;
 thermostat.write_fan(ThermostatFan::High)?;
-```
+```text
 
 `ThermostatProfile::parse` accepts the documented register-map subset, and
 `ThermostatProfile::new` validates that all six fields exist, have the right

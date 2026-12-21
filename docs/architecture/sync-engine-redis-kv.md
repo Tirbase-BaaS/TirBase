@@ -79,7 +79,7 @@ pub trait SyncBackend: Send + Sync {
     fn store_fragment(&self, tenant, delta_id, fragment) -> Result<(), SyncBackendError>;
     fn take_fragments(&self, tenant, delta_id) -> Result<Vec<SyncFragment>, SyncBackendError>;
 }
-```
+```text
 
 `LocalSyncBackend` implements it with `Arc<Mutex<LocalState>>` and reproduces the
 current in-memory semantics, including idempotent enqueue and tenant isolation.

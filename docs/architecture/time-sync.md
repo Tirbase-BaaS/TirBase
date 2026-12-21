@@ -20,7 +20,7 @@ token, trust-root and approval expiry use `now_est` from `TimeRatchet`:
 ```text
 now_est = last_beacon_time + (mono_now − mono_at_beacon)     (same boot)
 now_est = persisted_floor                                   (after reboot)
-```
+```text
 
 `persisted_floor` is the highest accepted beacon time ever committed and never
 decreases except through the M-of-N `TimeAnchor` operator reset.
@@ -54,7 +54,7 @@ Offline confidence uses `DriftBound`:
 
 ```text
 uncertainty_ms(elapsed) = 250 + elapsed_secs × 50 / 1000
-```
+```text
 
 That is **+50 ms per 1 000 s** (about +4.32 s/day). A record captured offline
 carries this bound in its `TimeConfidence::Offline` marker. Calibrated
@@ -116,7 +116,7 @@ carry `TimeEvidence`:
   "ratchet_floor_secs": 1800000000,
   "confidence": { "state": "offline", "elapsed_since_anchor_secs": 3600, "drift_bound_ms": 430 }
 }
-```
+```text
 
 `SignedTimeEvidence` signs
 `"TirBase/v1/TimeEvidence" || 0x00 || SHA-256(JSON(evidence))` with the

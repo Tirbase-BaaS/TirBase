@@ -26,7 +26,7 @@ seconds. `TirBaseCanaryFailing` fires on the first failing scrape;
    ```bash
    curl -fsS http://127.0.0.1:9101/metrics | grep tirbase_canary
    journalctl -u tirbase-canary --since '-10 min' --no-pager
-   ```
+   ```text
 
 2. Run the journey manually against the same base URL and token:
 
@@ -35,12 +35,13 @@ seconds. `TirBaseCanaryFailing` fires on the first failing scrape;
      --base-url "$TIRBASE_CANARY_BASE_URL" \
      --token-file /run/secrets/tirbase-canary-token \
      --vertical cold-chain
-   ```
+   ```text
 
    Repeat for `pos` and `venues`. A single vertical failing usually indicates a
    route or data-model regression; all three failing points at gateway
    availability/auth/ingress.
 3. Check `/health`, `up`, and the vertical request metrics. If all verticals
+
    fail, follow `slo-availability.md` first.
 4. Check the token: an expired or revoked canary credential produces 401s on
    every vertical. Rotate through the secret store, never paste the token.

@@ -15,7 +15,7 @@ Pack source: `tirbase-demo/defense-logistics/`.
 ## Defended scenarios
 
 | ID | Attack | Expected TirBase response |
-|---|---|---|
+| --- | --- | --- |
 | S3 | Replay of a previously accepted movement order | Deduplicated (anti-replay/idempotency); no second actuation/effect |
 
 ## Running
@@ -24,7 +24,7 @@ From `tirbase-demo/defense-logistics/`:
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

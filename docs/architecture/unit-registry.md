@@ -68,5 +68,5 @@ Unit IDs are **append-only**:
 ## Changelog
 
 | Version | Change | Requirement |
-|---|---|---|
+| --- | --- | --- |
 | initial | IDs 1–12 defined: degC, Pa, rpm, bar, kW, percent, boolean, kPa, m3h, V, A, Hz | PV-21.1 |

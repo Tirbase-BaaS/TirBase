@@ -20,7 +20,7 @@ defense-logistics context (CLAIM-48.6, PV-16.2).
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

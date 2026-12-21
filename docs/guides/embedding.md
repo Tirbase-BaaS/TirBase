@@ -27,14 +27,14 @@ TirBase is not published to crates.io. Link it from a clone or from Git.
 ```toml
 [dependencies]
 tirbase-driver-api = { path = "/path/to/TirBase/tirbase-driver-api" }
-```
+```text
 
 ### From Git
 
 ```toml
 [dependencies]
 tirbase-driver-api = { git = "https://github.com/pablogutil/TirBase.git", branch = "main" }
-```
+```text
 
 Keep the dependency list to `tirbase-driver-api` (and non-AGPL third-party
 crates). Do not add `tirbase-drivers`, `tirbase-core`, `tirbase-guard`,
@@ -45,7 +45,7 @@ Check the resolved graph:
 ```sh
 cargo tree -p <your-driver-crate>
 python3 scripts/check-agpl-free.py
-```
+```text
 
 The first command must show no AGPL crate. The second command checks every
 Apache-2.0 workspace crate in CI.
@@ -61,7 +61,7 @@ cargo test -p tirbase-driver-api
 
 # Vendor example and its conformance test
 cargo test -p tirbase-example-vendor-driver
-```
+```text
 
 A new driver should add an integration test that calls `run_conformance` and
 then `report.assert_ok()`:
@@ -77,7 +77,7 @@ let report = run_conformance(
     &clock,   // caller-supplied monotonic milliseconds
 );
 report.assert_ok();
-```
+```text
 
 The harness checks encode/decode round-trips, bounded time, typed errors,
 register scaling, word order, and the absence of I/O APIs in driver sources.
@@ -95,14 +95,14 @@ sed -n '1,80p' examples/vendor-driver/Cargo.toml
 sed -n '1,60p' examples/vendor-driver/src/lib.rs
 cat examples/vendor-driver/register-map.toml
 cat examples/vendor-driver/golden/frames.txt
-```
+```text
 
 Build and test it:
 
 ```sh
 cargo build -p tirbase-example-vendor-driver
 cargo test -p tirbase-example-vendor-driver
-```
+```text
 
 The conformance test `driver_passes_conformance_harness` must pass. The test
 `vendor_depends_only_on_the_apache_crate` proves the manifest lists only
@@ -118,4 +118,4 @@ cd TirBase
 cargo test -p tirbase-driver-api
 cargo test -p tirbase-example-vendor-driver
 python3 scripts/check-agpl-free.py
-```
+```text

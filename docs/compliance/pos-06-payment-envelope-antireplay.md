@@ -169,7 +169,7 @@ PaymentDesk::refund(&envelope, at)
         +-- ApprovalGuard::authorize_refund(...)
         +-- PaymentIntentStore::refund(...)
         +-- record(nonce, counter, intent snapshot)
-```
+```text
 
 `capture` and `void` follow the same shape. The only public access to the
 intent store is through the desk's `create_intent`/`authorize_intent` wrappers

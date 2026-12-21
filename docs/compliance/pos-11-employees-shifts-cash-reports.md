@@ -83,7 +83,7 @@ Expected cash is derived, never entered:
 expected = opening_float
          + cash_in − cash_out − safe_drops − cash_refunds
          + cash_sales
-```
+```text
 
 `cash_sales` comes from settled checks; the four movement terms come from
 explicit `CashMovement` values. A sale and a movement are different records, so

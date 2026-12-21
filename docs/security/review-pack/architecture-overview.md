@@ -27,7 +27,7 @@ Crates (all under the repository root):
 Command received -> Authenticate -> Authorize + admit -> Durably record ->
 Dispatch to guard-owned driver -> Device confirmation -> Complete / Failed
                                  (timeout or missing confirmation) -> Unknown
-```
+```text
 
 Admission is never reported as successful physical execution. An unconfirmed
 outcome is `Unknown`, never `Complete`.

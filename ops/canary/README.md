@@ -27,7 +27,7 @@ sudo install -m 0600 ops/canary/tirbase-canary.env.example /etc/tirbase/canary.e
 sudo systemctl daemon-reload
 sudo systemctl enable --now tirbase-canary
 curl -fsS http://127.0.0.1:9101/metrics | grep tirbase_canary
-```
+```text
 
 The token must be a dedicated canary principal scoped to the three verticals.
 Store it in a root-readable file (for example `/run/secrets/tirbase-canary-token`),
@@ -40,7 +40,7 @@ node ops/canary/vertical-canary.mjs --vertical all \
   --base-url "$TIRBASE_CANARY_BASE_URL" \
   --token-file /run/secrets/tirbase-canary-token \
   --output /var/lib/node_exporter/textfile/tirbase-canary.prom
-```
+```text
 
 A failed journey exits 1. `--state-file` preserves the last-success timestamp
 across one-shot runs; without it, the textfile only reflects this run.
@@ -49,7 +49,7 @@ across one-shot runs; without it, the textfile only reflects this run.
 
 ```bash
 node --test ops/canary/vertical-canary.test.mjs
-```
+```text
 
 This serves the route shapes in-process and asserts both a successful journey
 and a failing journey's metric output. It does not replace a real canary against

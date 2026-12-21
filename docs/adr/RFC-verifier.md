@@ -79,7 +79,7 @@ verify_and_check(
  trust: &VerifierTrustRoot, // pinned keys/roots for this profile
  ctx: &VerifierContext // e.g. now_est/freshness inputs supplied by caller
 ) -> Decision { Accept(ReplayState256), Reject(Reason) }
-```
+```text
 
 Exact types are implementation details subject to the equivalence contract and §4 budgets.
 

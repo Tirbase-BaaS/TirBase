@@ -51,7 +51,7 @@ the bridge is a single-datagram, directly addressed reader.
 ```toml
 # Cargo.toml — enables the transport
 tirbase-drivers = { version = "0.1", features = ["bacnet-ip"] }
-```
+```text
 
 ```rust
 use std::sync::Arc;
@@ -80,7 +80,7 @@ let temp = value.to_fixed_point(tirbase_types::UNIT_DEG_C, -1);
 
 // Always Err(BacnetError::WriteRejected { .. }); nothing is sent.
 let _ = client.write_property(target, sensor, PropertyId::PRESENT_VALUE, &value);
-```
+```text
 
 ## Guard wiring and polling
 
@@ -125,7 +125,7 @@ for outcome in poller.poll_due(now_ms) {
         Err(error) => report(outcome.point, error),
     }
 }
-```
+```text
 
 Poll bounds: at most `MAX_BACNET_POINTS` (64) points, interval clamped to
 100 ms–24 h, exponents restricted to `-9..=9`, unique point names, and at least
@@ -157,4 +157,4 @@ Run locally:
 cargo test -p tirbase-driver-api
 cargo test -p tirbase-drivers --features bacnet-ip --test bacnet_ip
 cargo +nightly fuzz run bacnet_ip            # from tirbase-drivers/fuzz
-```
+```text

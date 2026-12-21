@@ -19,17 +19,18 @@ and switch to the manual access procedure immediately.
    sum(rate(tirbase_gate_decisions_total{outcome="accepted"}[5m]))
    /
    sum(rate(tirbase_gate_decisions_total[5m]))
-   ```
+   ```text
 
 2. Check the venue API request latency and error rate, then SQLite health:
 
    ```promql
    histogram_quantile(0.95, sum by (vertical, le) (rate(tirbase_vertical_request_seconds_bucket{vertical="venues"}[5m])))
-   ```
+   ```text
 
    See `slo-ledger-append.md` for disk/lock checks; gate writes share the
    primary database.
 3. Inspect gateway logs for `vertical`/`venues` errors and 5xx responses. Never
+
    log the gate payload or attendee data; use the trace id for correlation.
 4. Check whether a large venue or burst of gate events is saturating a single
    gateway. Validate tenant scoping before assuming a code regression.

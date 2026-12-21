@@ -26,7 +26,7 @@ From `tirbase-demo/energy-edge/`:
 
 ```sh
 ./run.sh
-```
+```text
 
 ## What TirBase does not protect against in this scenario
 

@@ -48,7 +48,7 @@ Reference: [breach id]
 
 6. Attachments
    [timeline, affected field ids from the register, access-log extract]
-```
+```text
 
 **Do not include** raw CCTV video, credential secrets, another subject's data or
 privileged investigation notes. Use field ids and counts.
@@ -76,7 +76,7 @@ Metadata supplied: [event ids / decision ids]
 Video supplied: [none — VMS request must be made separately / VMS reference]
 Withheld/redacted and why: [ ]
 Authorised by: [ ]
-```
+```text
 
 This runtime never supplies raw video. If video exists, route the request to the
 VMS controller and record the referral.
@@ -96,7 +96,7 @@ Response:
 [ ] disclosure logged
 [ ] legal hold/retention updated
 Supplied by: [ ]  Date: [ ]
-```
+```text
 
 ## 5. Fire / health-and-safety serious incident
 
@@ -113,7 +113,7 @@ Immediate preservation:
 [ ] VMS preservation request sent (video is outside this runtime)
 [ ] no deletion or alteration
 Notification made by: [ ]  Date/time: [ ]
-```
+```text
 
 ## 6. Disclosure safeguards
 
