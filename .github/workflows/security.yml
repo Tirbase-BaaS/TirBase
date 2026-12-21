@@ -87,7 +87,6 @@ jobs:
       - uses: raven-actions/actionlint@v2
   markdownlint:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: DavidAnson/markdownlint-cli2-action@v19
@@ -95,7 +94,6 @@ jobs:
           globs: '**/*.md'
   typos:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: crate-ci/typos@master
