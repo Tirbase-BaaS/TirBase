@@ -240,9 +240,9 @@ impl SaturateModeStateMachine {
     /// must supply the same serialised termination payload that was signed).
     ///
     /// - If `signatures.len() >= m` and all signatures are cryptographically
-    /// valid for distinct DIDs → returns `Ok(())` and transitions to NORMAL.
+    ///   valid for distinct DIDs → returns `Ok(())` and transitions to NORMAL.
     /// - If fewer than `m` valid distinct signatures → returns
-    /// `ThresholdNotMet` and preserves the current mode (invariant (b)).
+    ///   `ThresholdNotMet` and preserves the current mode (invariant (b)).
     ///
     /// When not in SATURATE state the call is a no-op and returns `Ok(())`.
     pub fn terminate(
@@ -416,10 +416,10 @@ impl SaturateModeStateMachine {
     /// Fail-closed rules, in order:
     /// 1. this device must itself be in SATURATE with a live lease,
     /// 2. `message` must be canonical and its lease window live at `now_secs`
-    /// (stale/expired/premature windows are rejected),
+    ///   (stale/expired/premature windows are rejected),
     /// 3. the signature must verify against `signer_did` over `message`
-    /// (invalid or wrong-message signatures are rejected before any state
-    /// change).
+    ///   (invalid or wrong-message signatures are rejected before any state
+    ///   change).
     ///
     /// Distinct Manager DIDs are counted once (a duplicate is idempotent, not an
     /// extra vote), and nothing is stored past M. A message different from the
@@ -560,7 +560,7 @@ impl SaturateModeStateMachine {
     ///
     /// A DID is considered valid if:
     /// 1. Its raw public key (the multibase-decoded key material from the
-    /// `did:key:` method) successfully verifies the provided signature.
+    ///   `did:key:` method) successfully verifies the provided signature.
     /// 2. It appears exactly once in the valid set (deduplication).
     ///
     /// Invalid signatures are silently skipped; only valid distinct DIDs count.

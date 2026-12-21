@@ -14,14 +14,14 @@
 //! affect compatibility):
 //!
 //! - **Additive** — the incoming schema differs from the local schema only by
-//! adding tables and/or fields; nothing was removed, renamed, or retyped.
-//! Deltas written under such a schema SHALL merge (Req 17.3).
+//!   adding tables and/or fields; nothing was removed, renamed, or retyped.
+//!   Deltas written under such a schema SHALL merge (Req 17.3).
 //! - **Breaking** — the incoming schema removes, renames (a rename is
-//! structurally a removal plus an addition), or retypes a field that exists
-//! in the local schema, or drops an entire table. Deltas written under such
-//! a schema SHALL be quarantined (Req 17.4).
+//!   structurally a removal plus an addition), or retypes a field that exists
+//!   in the local schema, or drops an entire table. Deltas written under such
+//!   a schema SHALL be quarantined (Req 17.4).
 //! - **Identical** — no structural difference (this implies identical hashes,
-//! so it is normally filtered out before diffing).
+//!   so it is normally filtered out before diffing).
 //!
 //! This is the *only* place additive-vs-breaking is decided. The CRDT engine
 //! (`crdt/mod.rs`) imports [`diff_schemas`] through the schema hash gate.

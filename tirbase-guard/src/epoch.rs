@@ -33,9 +33,7 @@ use std::fmt;
 use std::sync::{Arc, Mutex};
 
 use serde::{Deserialize, Serialize};
-use tirbase_core::crdt::delta::Ed25519Signature;
 use tirbase_core::events::{emit, ReasonCode, SecurityEvent, SecurityEventCategory, Severity};
-use tirbase_core::identity::keypair;
 use tirbase_types::{CommandRole, DeviceSignature};
 
 use crate::signed_operation::{SignedOperation, SignedOperationError, SignedOperationPayload};

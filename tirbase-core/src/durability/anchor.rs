@@ -8,7 +8,7 @@
 //! - Rejects tokens from unrecognised beacons (Req 15.1).
 //! - Uses Lamport epoch ordering to reject stale replay tokens (Req 15.3).
 //! - On beacon signal loss, writes a permanent high-priority Transport Degradation Event
-//! to the append-only log and reverts Spatial_Diversity to squad-tag mode (Req 15.4).
+//!   to the append-only log and reverts Spatial_Diversity to squad-tag mode (Req 15.4).
 
 #![allow(dead_code)]
 

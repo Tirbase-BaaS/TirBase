@@ -6,7 +6,7 @@
 //! its outbox/dead-letter state to SQLite so pending work survives a restart.
 
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex};
+use std::sync::Mutex;
 
 use rusqlite::{params, Connection};
 use serde::{Deserialize, Serialize};

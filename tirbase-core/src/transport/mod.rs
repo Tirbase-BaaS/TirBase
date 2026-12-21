@@ -1152,7 +1152,7 @@ impl MeshTransport {
     /// Build the libp2p Swarm and start listening for connections (Req 5.1).
     ///
     /// - Generates an ephemeral Ed25519 keypair for the Swarm (the TirBase
-    /// identity keypair is separate; used for DID-layer crypto only).
+    ///   identity keypair is separate; used for DID-layer crypto only).
     /// - Configures mDNS for automatic local peer discovery (Req 5.2).
     /// - Configures Gossipsub for Delta propagation.
     #[cfg(feature = "native")]
@@ -1418,17 +1418,17 @@ impl MeshTransport {
     /// `GossipMessage::InboundDeltaFragment` messages. This method:
     ///
     /// - **Fragments**: feeds each `DeltaFragment` into the per-`MeshTransport`
-    /// `ReassemblyBuffer`. If the fragment completes a Delta, the reassembled
-    /// bytes are parsed into a `Delta` and returned as `Some(GossipMessage::InboundDelta)`.
-    /// If reassembly fails (missing/truncated/malformed fragments, or the
-    /// reassembled bytes don't parse as a valid `Delta`), the failure is
-    /// logged with the sender DID and fragment count and `None` is returned —
-    /// the partial Delta is discarded without corrupting any engine state
-    /// (Req 5.8 / Subphase 7.4 acceptance: clean reassembly failure handling).
+    ///   `ReassemblyBuffer`. If the fragment completes a Delta, the reassembled
+    ///   bytes are parsed into a `Delta` and returned as `Some(GossipMessage::InboundDelta)`.
+    ///   If reassembly fails (missing/truncated/malformed fragments, or the
+    ///   reassembled bytes don't parse as a valid `Delta`), the failure is
+    ///   logged with the sender DID and fragment count and `None` is returned —
+    ///   the partial Delta is discarded without corrupting any engine state
+    ///   (Req 5.8 / Subphase 7.4 acceptance: clean reassembly failure handling).
     ///
     /// - **Non-fragments**: passes `InboundDelta`, `InboundDurabilityReceipt`,
-    /// `InboundRevocationDelta`, `InboundMigrationDelta`, and
-    /// `InboundMigrationRevocationDelta` through unchanged.
+    ///   `InboundRevocationDelta`, `InboundMigrationDelta`, and
+    ///   `InboundMigrationRevocationDelta` through unchanged.
     ///
     /// Production caller: the Swarm polling task spawned in
     /// [`crate::api::CoreHandle::init`] calls this for every Gossipsub message

@@ -345,6 +345,7 @@ pub struct DetectionInputs {
     pub samples: Vec<FixedPointValue>,
 }
 
+#[allow(clippy::derivable_impls)]
 impl Default for DetectionInputs {
     fn default() -> Self {
         Self {

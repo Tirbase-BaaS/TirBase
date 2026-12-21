@@ -50,14 +50,14 @@ use std::time::Duration;
 use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
 use tirbase_core::traits::{KeyProvider, TimeSource};
-use tirbase_guard::{CommandGuard, DriverProxy, IngressSource};
+use tirbase_guard::{CommandGuard, IngressSource};
 use tirbase_types::command::CommandMessage;
 use tirbase_types::TargetId;
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::sync::mpsc;
 
 use crate::config::GatewayConfig;
-use crate::guard::{admit_and_dispatch_blocking, AdmitRequest, DispatchTarget, SqliteStage16Store};
+use crate::guard::{AdmitRequest, SqliteStage16Store};
 
 /// Domain separation for the cloud device hello signature.
 pub const CLOUD_DEVICE_HELLO_CONTEXT: &str = "TirBase/v1/CloudDeviceHello";

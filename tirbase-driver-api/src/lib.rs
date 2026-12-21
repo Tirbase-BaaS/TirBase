@@ -1,3 +1,4 @@
+#![allow(ambiguous_glob_reexports)]
 // SPDX-License-Identifier: Apache-2.0
 
 //! TirBase device driver API.

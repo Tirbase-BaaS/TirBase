@@ -43,7 +43,7 @@
 //!   The default policy (documented in the design doc) is **fail loud, never
 //!   silently fall back** — a split-brain committed set is worse than an outage.
 
-use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::sync::{Arc, Mutex};
 
 /// Errors returned by a `SyncBackend`.
@@ -179,10 +179,10 @@ pub struct LocalSyncBackend {
 
 #[derive(Default)]
 struct LocalState {
-    committed: HashMap<String, BTreeSet<String>>,
-    queues: HashMap<String, VecDeque<SyncQueueEntry>>,
-    presence: HashMap<String, HashMap<String, SyncPeerPresence>>,
-    fragments: HashMap<String, HashMap<String, Vec<SyncFragment>>>,
+    committed: BTreeMap<String, BTreeSet<String>>,
+    queues: BTreeMap<String, VecDeque<SyncQueueEntry>>,
+    presence: BTreeMap<String, BTreeMap<String, SyncPeerPresence>>,
+    fragments: BTreeMap<String, BTreeMap<String, Vec<SyncFragment>>>,
 }
 
 impl LocalSyncBackend {

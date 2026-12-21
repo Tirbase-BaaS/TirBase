@@ -51,9 +51,9 @@ pub struct WriteContext {
 ///
 /// Returns:
 /// - `Ok(Some((delta_id, incident_id)))` — a tag was appended; the caller must
-/// call `CausalContaminationEngine::tag_contamination_root` with
-/// `TaintSource::HumanReaction { triggered_by_incident_id: incident_id }` to
-/// register the new Delta in the active ICO and update `affected_rows` (Req 19.5).
+///   call `CausalContaminationEngine::tag_contamination_root` with
+///   `TaintSource::HumanReaction { triggered_by_incident_id: incident_id }` to
+///   register the new Delta in the active ICO and update `affected_rows` (Req 19.5).
 /// - `Ok(None)` — the write context is clean; no tagging was performed.
 /// - `Err(_)` — an unexpected error occurred.
 ///

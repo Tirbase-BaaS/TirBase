@@ -1,3 +1,4 @@
+#![allow(clippy::doc_lazy_continuation)]
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! TirBase device driver framework (CLAIM-33.x, PV-10, PV-4.21, INV-6).

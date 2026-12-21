@@ -125,16 +125,16 @@ impl CapabilityManager {
     /// (Req 8.3, 8.4, 8.8).
     ///
     /// - On success (token valid and not expired): transitions to `Verified` and
-    /// returns `Verified`.
+    ///   returns `Verified`.
     /// - On expiry (signature valid but `check_expiration_date` failed): calls
-    /// `on_token_expired(now_micros)` to transition to `Unverified` and returns
-    /// `Unverified` with a warning (Req 8.4).
+    ///   `on_token_expired(now_micros)` to transition to `Unverified` and returns
+    ///   `Unverified` with a warning (Req 8.4).
     /// - On any other failure (signature mismatch, parse error, etc.): returns
-    /// `Unverified` without a state transition — the device remains at its
-    /// current level but the operation is permitted with an UNVERIFIED warning
-    /// (Req 8.8).
+    ///   `Unverified` without a state transition — the device remains at its
+    ///   current level but the operation is permitted with an UNVERIFIED warning
+    ///   (Req 8.8).
     /// - If `root_ca_keys` is empty: returns `AuthorisationFailed` immediately
-    /// (no keys registered, cannot verify).
+    ///   (no keys registered, cannot verify).
     pub fn present_token(
         &mut self,
         token_bytes: &[u8],

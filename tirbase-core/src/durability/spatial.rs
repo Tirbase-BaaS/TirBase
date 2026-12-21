@@ -59,7 +59,7 @@ impl SpatialDiversityTracker {
     ///
     /// * `min_tags` — minimum number of distinct spatial tags required across the K receipts.
     /// * `max_single_sector_fraction` — no single sector tag may account for more than this
-    /// fraction of `total_receipts` (e.g. `0.6` means no tag has more than 60% of receipts).
+    ///   fraction of `total_receipts` (e.g. `0.6` means no tag has more than 60% of receipts).
     /// * `total_receipts` — total number of verified receipts collected so far.
     ///
     /// # Behaviour
@@ -67,7 +67,7 @@ impl SpatialDiversityTracker {
     /// - If `distinct_tag_count < min_tags`:
     /// - Logs a `SpatialDiversityDegraded` warning (Req 14.5).
     /// - Returns `Ok(true)` — falls back to **flat K-of-N** collection, meaning
-    /// the caller should accept the receipts without diversity enforcement.
+    ///   the caller should accept the receipts without diversity enforcement.
     ///
     /// - Otherwise performs the full diversity check:
     /// - `distinct_tag_count >= min_tags`, AND

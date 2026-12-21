@@ -1790,6 +1790,7 @@ fn ota_not_configured() -> String {
     )
 }
 
+#[allow(dead_code)]
 fn ota_status_value(state: Option<&AdminState>) -> serde_json::Value {
     let Some(slots) = state.and_then(|s| s.ota_slots.as_ref()) else {
         return serde_json::json!({"configured": false});

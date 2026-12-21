@@ -327,7 +327,7 @@ pub fn apply_incoming_delta(
 /// 1. Higher Lamport timestamp wins.
 /// 2. Tie → lexicographically greater `actor_id` wins.
 /// 3. Both concurrent Deltas are recorded as causal parents in the DAG
-/// (handled by [`CrdtEngine::apply`]).
+///   (handled by [`CrdtEngine::apply`]).
 pub(crate) fn merge_lww(
     incoming_lamport: u64,
     incoming_actor_id: &[u8],

@@ -7,15 +7,15 @@
 //! The revocation flow has two layers:
 //!
 //! 1. **`PendingRevocationStore`** — accumulates partial `ManagerSignature` contributions
-//! from mesh gossip until M signatures are collected. Verifies each signature against
-//! the signing Manager's DID-derived public key and rejects signing keys that are
-//! themselves REVOKED. This is a pure accumulation layer with no side-effects.
+//!   from mesh gossip until M signatures are collected. Verifies each signature against
+//!   the signing Manager's DID-derived public key and rejects signing keys that are
+//!   themselves REVOKED. This is a pure accumulation layer with no side-effects.
 //!
 //! 2. **`RevocationSubsystem`** — orchestrates the full workflow: receives incoming
-//! (possibly partial) RevocationDeltas, drives `PendingRevocationStore`, and when M
-//! is reached applies `TrustLevel::Revoked` to the target device and invokes the
-//! `CausalContaminationEngine::tag_contamination_root()` for all Deltas authored
-//! by the revoked DID (Req 10.1).
+//!   (possibly partial) RevocationDeltas, drives `PendingRevocationStore`, and when M
+//!   is reached applies `TrustLevel::Revoked` to the target device and invokes the
+//!   `CausalContaminationEngine::tag_contamination_root()` for all Deltas authored
+//!   by the revoked DID (Req 10.1).
 //!
 //! ## Queryable Status (Req 9.5)
 //!
@@ -181,7 +181,7 @@ impl PendingRevocationStore {
     ///
     /// # Parameters
     /// - `revoked_dids`: The set of DIDs currently known to be REVOKED. Any Manager DID
-    /// present in this set is rejected as a signing key (Req 9.4).
+    ///   present in this set is rejected as a signing key (Req 9.4).
     pub fn add_signature(
         &mut self,
         target_did: Did,
@@ -381,9 +381,9 @@ impl PendingRevocationStore {
 /// 1. Records the device as REVOKED in the device-status map (Req 9.4).
 /// 2. Records the timestamp of the application (Req 9.5).
 /// 3. Invokes the gossip callback to immediately gossip the complete
-/// `RevocationDelta` at HIGH priority (Req 9.2).
+///   `RevocationDelta` at HIGH priority (Req 9.2).
 /// 4. Invokes the CCE callback to tag all Deltas authored by the revoked DID
-/// with `TaintSource::DeviceRevocation` (Req 10.1).
+///   with `TaintSource::DeviceRevocation` (Req 10.1).
 ///
 /// # 30-Second Application Window (Req 9.4)
 ///

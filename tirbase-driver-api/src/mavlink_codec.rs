@@ -269,7 +269,7 @@ pub fn verify_signature(secret_key: &[u8; 32], signed_bytes: &[u8], sig: &Signat
     let mut hasher = Sha256::new();
     hasher.update(secret_key);
     hasher.update(signed_bytes);
-    hasher.update(&prefix);
+    hasher.update(prefix);
     let result = hasher.finalize();
     result[..6] == sig.signature
 }
@@ -389,6 +389,7 @@ impl CommandLong {
         }
         let mut off = 0;
         let mut f = [0f32; 7];
+        #[allow(clippy::needless_range_loop)]
         for i in 0..7 {
             f[i] = f32::from_le_bytes([p[off], p[off + 1], p[off + 2], p[off + 3]]);
             off += 4;
@@ -452,6 +453,7 @@ impl CommandInt {
         }
         let mut off = 0;
         let mut f = [0f32; 4];
+        #[allow(clippy::needless_range_loop)]
         for i in 0..4 {
             f[i] = f32::from_le_bytes([p[off], p[off + 1], p[off + 2], p[off + 3]]);
             off += 4;
@@ -581,6 +583,7 @@ impl MissionItemInt {
         }
         let mut off = 0;
         let mut f = [0f32; 4];
+        #[allow(clippy::needless_range_loop)]
         for i in 0..4 {
             f[i] = f32::from_le_bytes([p[off], p[off + 1], p[off + 2], p[off + 3]]);
             off += 4;

@@ -7,20 +7,16 @@ use serde::{Deserialize, Serialize};
 use crate::sink::SinkError;
 
 /// Source of truth for the exchanged data.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum AuthoritativeSource {
     /// The customer database remains authoritative (TirBase stores only trust/execution records).
+    #[default]
     External,
     /// TirBase is explicitly designated authoritative for the exchanged field.
     Tirbase,
 }
 
-impl Default for AuthoritativeSource {
-    fn default() -> Self {
-        AuthoritativeSource::External
-    }
-}
 
 impl AuthoritativeSource {
     /// Parse a wire name.
@@ -42,10 +38,11 @@ impl AuthoritativeSource {
 }
 
 /// How a conflict between TirBase and the external system is resolved.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum ConflictResolution {
     /// Defer to the declared authoritative source.
+    #[default]
     KeepAuthoritative,
     /// Keep the external system's value.
     KeepExternal,
@@ -59,17 +56,13 @@ pub enum ConflictResolution {
     Merge,
 }
 
-impl Default for ConflictResolution {
-    fn default() -> Self {
-        ConflictResolution::KeepAuthoritative
-    }
-}
 
 /// Direction in which data is synchronised.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum SyncDirection {
     /// TirBase -> external system.
+    #[default]
     TirbaseToExternal,
     /// External system -> TirBase.
     ExternalToTirbase,
@@ -77,11 +70,6 @@ pub enum SyncDirection {
     Bidirectional,
 }
 
-impl Default for SyncDirection {
-    fn default() -> Self {
-        SyncDirection::TirbaseToExternal
-    }
-}
 
 /// Configuration document schema version.
 pub const CONFIG_SCHEMA_VERSION: u32 = 1;

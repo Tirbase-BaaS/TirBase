@@ -495,7 +495,7 @@ impl SessionManager {
     /// 2. Reject if still in handshake-failure backoff (Req 6.6).
     /// 3. Evict expired credential if present (Req 6.2–6.3).
     /// 4. Perform full Noise_IK handshake (production: messages exchanged
-    /// over the supplied `stream`; test: in-process responder).
+    ///   over the supplied `stream`; test: in-process responder).
     ///
     /// `stream` is required in production — it must wrap a real libp2p
     /// substream opened on the established connection. Pass `None` only
@@ -810,13 +810,13 @@ impl SessionManager {
     /// - `local_static_privkey` — the local X25519 private key scalar.
     /// - `remote_static_pubkey` — the remote X25519 public key.
     /// - `responder_privkey_for_test`: if `Some`, builds a matching responder
-    /// in-process so the handshake completes locally (unit tests only). In
-    /// production this is `None`.
+    ///   in-process so the handshake completes locally (unit tests only). In
+    ///   production this is `None`.
     /// - `stream`: optional bidirectional async byte stream for the wire
-    /// exchange. **Required** in production (`responder_privkey_for_test ==
+    ///   exchange. **Required** in production (`responder_privkey_for_test ==
     /// None`); if absent the production path will error with
-    /// `NoiseHandshakeFailed`. When `responder_privkey_for_test` is `Some`
-    /// the stream is ignored (the exchange happens in-process).
+    ///   `NoiseHandshakeFailed`. When `responder_privkey_for_test` is `Some`
+    ///   the stream is ignored (the exchange happens in-process).
     /// - `now_secs` — current wall-clock time for credential timestamping.
     ///
     /// On any failure: records the backoff (Req 6.6) and returns an error.

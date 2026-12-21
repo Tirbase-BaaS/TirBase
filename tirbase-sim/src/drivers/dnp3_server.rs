@@ -104,7 +104,7 @@ fn read_one_message(stream: &mut TcpStream) -> std::io::Result<Option<Vec<u8>>> 
         Err(e) => return Err(e),
     }
     let length = header[2] as usize;
-    if length < 5 || length > 255 {
+    if !(5..=255).contains(&length) {
         return Ok(None);
     }
     let mut frame = Vec::with_capacity(3 + length);

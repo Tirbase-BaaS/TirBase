@@ -163,7 +163,7 @@ impl SchemaMigrationEngine {
     /// - `store`: handle to the local store for sandbox host functions (native only).
     /// - `migration_conn`: dedicated SQLite connection for the quarantine ledger (native only).
     /// - `schema_definitions`: registered schema definitions keyed by hash for
-    /// parser-backed version-path validation (native and WASM).
+    ///   parser-backed version-path validation (native and WASM).
     pub fn new(
         ca_public_key: [u8; 32],
         local_schema_hash: crate::schema::hash::SchemaIdentifierHash,
@@ -417,8 +417,8 @@ impl SchemaMigrationEngine {
     /// 5. source_schema_hash == local current schema.
     /// 6. target_schema_hash == next step in registered version path.
     /// 7. No other transform is currently executing (migrations are strictly
-    /// serialised — each step validates against the device's current
-    /// schema hash, which only advances when the previous step commits).
+    ///   serialised — each step validates against the device's current
+    ///   schema hash, which only advances when the previous step commits).
     ///
     /// On success the migration is marked in-progress and a
     /// [`PreparedMigration`] is returned. The caller then executes the
@@ -709,13 +709,13 @@ impl SchemaMigrationEngine {
     /// Report the outcome of a prepared transform back to the engine.
     ///
     /// - Clears the in-progress marker unconditionally (the migration is no
-    /// longer executing regardless of how it ended).
+    ///   longer executing regardless of how it ended).
     /// - **Re-checks revocation before committing**: if the migration was
-    /// revoked while the transform ran (or between sandbox exit and this
-    /// call), the local schema hash must NOT advance to the target — the
-    /// outcome is returned as [`MigrationResult::Revoked`] instead of
-    /// `Success` (Req 18.6). This is the authoritative commit gate for the
-    /// off-lock execution path.
+    ///   revoked while the transform ran (or between sandbox exit and this
+    ///   call), the local schema hash must NOT advance to the target — the
+    ///   outcome is returned as [`MigrationResult::Revoked`] instead of
+    ///   `Success` (Req 18.6). This is the authoritative commit gate for the
+    ///   off-lock execution path.
     pub(crate) fn finish_migration(
         &mut self,
         migration_id: &MigrationId,

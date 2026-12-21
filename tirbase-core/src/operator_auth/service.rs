@@ -272,7 +272,7 @@ impl OperatorAuthService {
                 self.audit_deny(principal_id, ReasonCode::OperatorAuthFailed, "disabled");
                 return Err(OperatorAuthError::DisabledPrincipal);
             }
-            if !record.allowed_auth.iter().any(|m| *m == AuthMethod::Local) {
+            if !record.allowed_auth.contains(&AuthMethod::Local) {
                 self.audit_deny(
                     principal_id,
                     ReasonCode::OperatorAuthFailed,
@@ -421,7 +421,7 @@ impl OperatorAuthService {
                 self.audit_deny(principal_id, ReasonCode::OperatorAuthFailed, "disabled");
                 return Err(OperatorAuthError::DisabledPrincipal);
             }
-            if !record.allowed_auth.iter().any(|m| *m == AuthMethod::Oidc) {
+            if !record.allowed_auth.contains(&AuthMethod::Oidc) {
                 self.audit_deny(
                     principal_id,
                     ReasonCode::OperatorAuthFailed,
@@ -837,7 +837,7 @@ impl OperatorAuthService {
         }
 
         // Permission present in capability
-        if !req.scope.permissions.iter().any(|p| *p == req.permission) {
+        if !req.scope.permissions.contains(&req.permission) {
             self.audit_deny(
                 &req.principal_id,
                 ReasonCode::OperatorAuthorizationDenied,

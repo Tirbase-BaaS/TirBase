@@ -44,6 +44,7 @@ impl Iec61850Driver {
     }
 }
 
+#[allow(clippy::derivable_impls)]
 impl Default for Iec61850Driver {
     fn default() -> Self {
         Self { unit_type_id: 0 }

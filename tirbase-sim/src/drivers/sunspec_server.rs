@@ -185,10 +185,9 @@ fn handle_conn(
         // Wrong confirmation.
         if f.wrong_confirmation
             && (resp_pdu.first() == Some(&0x06) || resp_pdu.first() == Some(&0x10))
+            && resp_pdu.len() >= 5
         {
-            if resp_pdu.len() >= 5 {
-                resp_pdu[4] = resp_pdu[4].wrapping_add(1);
-            }
+            resp_pdu[4] = resp_pdu[4].wrapping_add(1);
         }
         let out = build_response(&mbap, &resp_pdu);
 
@@ -209,10 +208,9 @@ fn handle_conn(
                     let mut rp = process_pdu(&r2, &bank);
                     if f2.wrong_confirmation
                         && (rp.first() == Some(&0x06) || rp.first() == Some(&0x10))
+                        && rp.len() >= 5
                     {
-                        if rp.len() >= 5 {
-                            rp[4] = rp[4].wrapping_add(1);
-                        }
+                        rp[4] = rp[4].wrapping_add(1);
                     }
                     batch.push(build_response(&m2, &rp));
                 }

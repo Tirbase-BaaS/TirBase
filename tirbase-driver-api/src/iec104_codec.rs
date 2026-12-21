@@ -174,6 +174,7 @@ fn write_u16_le(out: &mut Vec<u8>, v: u16) {
     out.extend_from_slice(&v.to_le_bytes());
 }
 
+#[allow(dead_code)]
 fn read_u16_le(input: &[u8], pos: &mut usize) -> Result<u16, Iec104Error> {
     if *pos + 2 > input.len() {
         return Err(Iec104Error::Truncated);
@@ -455,7 +456,7 @@ fn decode_value(type_id: u8, input: &[u8], pos: &mut usize) -> Result<Iec104Valu
 pub fn encode_asdu(asdu: &Iec104Asdu) -> Result<Vec<u8>, Iec104Error> {
     let mut out = Vec::new();
     out.push(asdu.type_id);
-    let sq: u8 = if asdu.objects.len() > 1 { 0 } else { 0 }; // addressed objects
+    let sq: u8 = 0; // addressed objects
     let count = asdu.objects.len().min(127) as u8;
     out.push(sq | count);
     out.push(asdu.cause);
@@ -540,12 +541,7 @@ pub fn encode_apdu(apdu: &Iec104Apdu) -> Result<Vec<u8>, Iec104Error> {
             Ok(out)
         }
         Iec104Apdu::U { control } => {
-            let mut out = Vec::with_capacity(6);
-            out.push(IEC104_START);
-            out.push(4);
-            out.push(*control);
-            out.push(0x00);
-            out.push(0x00);
+            let mut out = vec![IEC104_START, 4, *control, 0x00, 0x00];
             out.push(0x00);
             Ok(out)
         }

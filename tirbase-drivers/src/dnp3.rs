@@ -42,6 +42,7 @@ impl Dnp3Driver {
         s
     }
 
+    #[allow(dead_code)]
     fn read_frame(&self) -> Frame {
         // A minimal valid DNP3 frame with no application payload.
         encode_frame(1, 2, LINK_USER_DATA, &[])
@@ -59,6 +60,7 @@ impl Dnp3Driver {
     }
 }
 
+#[allow(clippy::derivable_impls)]
 impl Default for Dnp3Driver {
     fn default() -> Self {
         Self {
@@ -228,6 +230,7 @@ impl DriverTrait for Dnp3Driver {
     }
 
     fn encode_health_check(&self) -> DriverResult<Frame> {
+        #[allow(unused_mut)]
         let mut c = self.clone();
         c.encode_read("value")
     }

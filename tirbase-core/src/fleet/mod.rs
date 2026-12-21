@@ -10,15 +10,15 @@
 //! ## Lattice properties
 //!
 //! * **Per-device join:** a revoked entry always dominates a provisioned entry
-//! (revocation is monotonic — a device can never be un-revoked by a stale
-//! peer), and two entries in the same lifecycle keep the greater
-//! `(version, updated_by)` pair. This is a total order, so the join is
-//! commutative, associative, and idempotent.
+//!   (revocation is monotonic — a device can never be un-revoked by a stale
+//!   peer), and two entries in the same lifecycle keep the greater
+//!   `(version, updated_by)` pair. This is a total order, so the join is
+//!   commutative, associative, and idempotent.
 //! * **Clock:** `lamport` is the maximum version ever observed, and a local
-//! mutation writes `lamport + 1`, so a later local change always dominates
-//! the state it was based on.
+//!   mutation writes `lamport + 1`, so a later local change always dominates
+//!   the state it was based on.
 //! * **Determinism:** entries are held in a `BTreeMap`, so iteration and the
-//! snapshot hash are byte-stable across replicas and platforms.
+//!   snapshot hash are byte-stable across replicas and platforms.
 //!
 //! ## Provisioning payload cap
 //!

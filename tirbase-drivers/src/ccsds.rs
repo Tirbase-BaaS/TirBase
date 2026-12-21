@@ -36,6 +36,7 @@ impl CcsdsDriver {
     }
 }
 
+#[allow(clippy::derivable_impls)]
 impl Default for CcsdsDriver {
     fn default() -> Self {
         Self { unit_type_id: 0 }

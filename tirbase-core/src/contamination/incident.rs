@@ -148,8 +148,8 @@ pub struct IncidentEvent {
 ///
 /// Steps:
 /// 1. Create a new `CompositeIncidentInstance` whose `composite_of` lists both
-/// source ICO IDs, and whose `contaminated_deltas` / `contamination_roots` /
-/// `affected_rows` are the deduplicated union of the two sources.
+///   source ICO IDs, and whose `contaminated_deltas` / `contamination_roots` /
+///   `affected_rows` are the deduplicated union of the two sources.
 /// 2. Mark both source ICOs as `IncidentState::SupersededBy(composite_id)`.
 ///
 /// Returns the composite's `IncidentId`.

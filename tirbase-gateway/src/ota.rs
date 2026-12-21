@@ -114,6 +114,7 @@ pub struct ChannelPolicy {
     pub tenant_id: Option<String>,
 }
 
+#[allow(clippy::derivable_impls)]
 impl Default for ChannelPolicy {
     fn default() -> Self {
         Self {
@@ -576,6 +577,7 @@ pub struct RolloutController {
     pub state: Option<RolloutState>,
 }
 
+#[allow(clippy::derivable_impls)]
 impl Default for RolloutController {
     fn default() -> Self {
         Self { state: None }

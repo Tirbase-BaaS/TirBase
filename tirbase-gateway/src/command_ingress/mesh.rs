@@ -6,7 +6,6 @@
 //! guard's `admit()` before actuation — mesh consensus is advisory, not
 //! bypassing.
 
-use std::io::Cursor;
 use std::sync::Arc;
 
 use tirbase_core::api::CoreHandle;
@@ -15,8 +14,8 @@ use tirbase_guard::{AdmitError, AdmittedCommand, CommandGuard, DriverProxy, Ingr
 use tirbase_types::command::CommandMessage;
 
 use crate::guard::{
-    admit_and_dispatch_blocking, admit_and_dispatch_blocking_supervised, AdmitRequest,
-    DispatchTarget, SharedDriverHandle, SqliteStage16Store,
+    admit_and_dispatch_blocking_supervised, AdmitRequest,
+    SharedDriverHandle, SqliteStage16Store,
 };
 
 /// Admit a mesh-delivered command (legacy path).

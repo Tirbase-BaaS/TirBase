@@ -1115,7 +1115,7 @@ impl CoreHandle {
                                                                            match msg {
                                                                                crate::transport::message::GossipMessage::RelayDelta { target_did, delta, hop_count, visited } => {
                                                                                    let target_for_record = target_did.clone();
-                                                                                   let mut visited_for_record = visited.clone();
+                                                                                   let visited_for_record = visited.clone();
                                                                                    let decision = t.relay_decision(target_did, delta, hop_count, visited);
                                                                                    match decision {
                                                                                        crate::transport::RelayDecision::Deliver(m) => Some(m),
@@ -2464,7 +2464,7 @@ impl CoreHandle {
     /// - Valid token → `Verified`
     /// - Expired token → `Unverified` (via `on_token_expired`, Req 8.4)
     /// - Invalid token (signature/parse failure) → `Unverified` without
-    /// state transition (Req 8.8)
+    ///   state transition (Req 8.8)
     /// - No root CA keys registered → `AuthorisationFailed` error
     ///
     /// Production caller: native host apps call this directly; the WASM SDK
@@ -2614,20 +2614,20 @@ impl CoreHandle {
     ///
     /// Mirrors the WASM export's functionality:
     /// 1. `manager_token` must be a non-empty, unexpired Biscuit token signed by
-    /// a registered root CA key and carrying the `RevocationManager` role; an
-    /// absent root CA key, a foreign signature, an expired token or any other
-    /// role is rejected before any state changes. The caller-supplied
-    /// `now_secs` is the authoritative wall-clock time for expiry (the same
-    /// convention as [`CoreHandle::verify_contamination`]). `target_did` must
-    /// be non-blank.
+    ///   a registered root CA key and carrying the `RevocationManager` role; an
+    ///   absent root CA key, a foreign signature, an expired token or any other
+    ///   role is rejected before any state changes. The caller-supplied
+    ///   `now_secs` is the authoritative wall-clock time for expiry (the same
+    ///   convention as [`CoreHandle::verify_contamination`]). `target_did` must
+    ///   be non-blank.
     /// 2. Produces a partial `RevocationDelta` signed by this device's identity
-    /// (`IdentityManager`) via `RevocationSubsystem::produce_partial_delta`.
+    ///   (`IdentityManager`) via `RevocationSubsystem::produce_partial_delta`.
     /// 3. Gossips the partial delta at HIGH priority so peer Manager devices
-    /// can accumulate signatures (Req 9.1 mesh-accumulated model).
+    ///   can accumulate signatures (Req 9.1 mesh-accumulated model).
     /// 4. Accumulates the signature locally via
-    /// `RevocationSubsystem::process_incoming_delta` — the same subsystem call
-    /// an inbound partial delta from a peer takes, so this device's M-of-N
-    /// bookkeeping stays consistent with what it learns over the mesh.
+    ///   `RevocationSubsystem::process_incoming_delta` — the same subsystem call
+    ///   an inbound partial delta from a peer takes, so this device's M-of-N
+    ///   bookkeeping stays consistent with what it learns over the mesh.
     ///
     /// When the local contribution completes the threshold (e.g. a 1-of-1
     /// config), the same side effects as the inbound revocation path run:
@@ -3247,7 +3247,7 @@ impl CoreHandle {
         transport.saturate.record_termination_signature(
             &message,
             &manager_did,
-            &signature.to_vec(),
+            signature.as_ref(),
             now_secs(),
         )?;
         enqueue_saturate_cosignature_gossip(
@@ -6414,10 +6414,10 @@ impl Default for DeploymentConfig {
     /// Manual default: every field derives-0 except two spec-mandated defaults
     /// that a 0 would actively corrupt:
     /// - `saturate_lease_duration_secs` defaults to the 60-minute window
-    /// (Req 13.3) — a zero-length lease would expire on the first tick;
+    ///   (Req 13.3) — a zero-length lease would expire on the first tick;
     /// - `max_single_sector_fraction` defaults to `0.7` (Req 14.3 cap, the
-    /// pre-Subphase-4.4 hardcode) — a 0 cap would forbid every receipt and
-    /// disable Quorum entirely.
+    ///   pre-Subphase-4.4 hardcode) — a 0 cap would forbid every receipt and
+    ///   disable Quorum entirely.
     ///
     /// `spatial_diversity_min: 0` is *not* a bug: it is the explicit
     /// unconfigured marker resolved to Req 14.3's default rule

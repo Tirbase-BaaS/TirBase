@@ -5,16 +5,16 @@
 //!
 //! Production callers:
 //! - `tirbase-core/src/migration/wasm_sandbox.rs` validates every module at
-//! load time before instantiation/execution and rejects/quarantines failures.
+//!   load time before instantiation/execution and rejects/quarantines failures.
 //! - `tirbase-core/src/migration/mod.rs` matches `ExecutionProfileVersion`
-//! metadata (`profile_id`, `fuel_cost_table_hash`) and quarantines with
-//! `ENGINE_VERSION_MISMATCH` on mismatch.
+//!   metadata (`profile_id`, `fuel_cost_table_hash`) and quarantines with
+//!   `ENGINE_VERSION_MISMATCH` on mismatch.
 //!
 //! Wiring mutation checks:
 //! - Loading a module with `f32`/`f64`/SIMD/atomics imports without this
-//! validator must fail S8 / `test_float_simd_rejection`.
+//!   validator must fail S8 / `test_float_simd_rejection`.
 //! - Skipping profile/fuel-hash matching must fail S9 /
-//! `test_fuel_hash_mismatch`.
+//!   `test_fuel_hash_mismatch`.
 //! - Removing StoreLimits must fail the memory-limit quarantine test.
 
 #![forbid(unsafe_code)]
@@ -178,9 +178,9 @@ pub fn pinned_fuel_cost_table_hash() -> [u8; 32] {
 /// - SIMD (`v128`, relaxed SIMD, SIMD operators)
 /// - threads/atomics/shared memory
 /// - bulk memory ops beyond deterministic baseline are allowed only when they
-/// do not involve non-deterministic features; we reject all atomic/thread ops
+///   do not involve non-deterministic features; we reject all atomic/thread ops
 /// - imports (no WASI, no host clock, no host randomness, no env beyond
-/// explicit migration host ABI validated separately at instantiation)
+///   explicit migration host ABI validated separately at instantiation)
 /// - reference-types/function-references/gc features not needed for migrations
 ///
 /// The validator uses `wasmparser::Validator` with a restrictive feature set

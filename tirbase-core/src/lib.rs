@@ -1,3 +1,4 @@
+#![allow(clippy::doc_lazy_continuation)]
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! tirbase-core — the single Rust library implementing all sync, CRDT,
@@ -8,12 +9,12 @@
 //! This crate compiles identically to two targets:
 //!
 //! - **`--features native`** — native binary for the Cloud Ledger server.
-//! Uses `wasmi` for migration sandbox execution and `rusqlite/bundled`
-//! for SQLite.
+//!   Uses `wasmi` for migration sandbox execution and `rusqlite/bundled`
+//!   for SQLite.
 //!
 //! - **`--features wasm`** — WASM module loaded by the TypeScript SDK on
-//! client devices. Uses `wasm-bindgen` for JS interop and `wasm3` for
-//! the WASM-in-WASM migration sandbox.
+//!   client devices. Uses `wasm-bindgen` for JS interop and `wasm3` for
+//!   the WASM-in-WASM migration sandbox.
 //!
 //! The public API surface is **identical** on both targets; the
 //! `static_assertions!` block below enforces this at compile time (Req 1.2, 1.5).

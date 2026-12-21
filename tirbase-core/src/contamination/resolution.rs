@@ -28,9 +28,9 @@ pub(crate) fn now_micros() -> i64 {
 ///
 /// Checks:
 /// 1. `now_secs > token_expiry / 1_000_000` — rejects expired tokens.
-/// Both `token_expiry` and `now_secs` are wall-clock; `token_expiry` is in
-/// microseconds and `now_secs` is in seconds, so the comparison converts
-/// `now_secs` to microseconds.
+///   Both `token_expiry` and `now_secs` are wall-clock; `token_expiry` is in
+///   microseconds and `now_secs` is in seconds, so the comparison converts
+///   `now_secs` to microseconds.
 /// 2. Resolves manager DID to Ed25519 public key via `identity::did::resolve_did`.
 /// 3. Verifies the Ed25519 signature over `payload` using `ed25519_dalek`.
 ///
@@ -85,16 +85,16 @@ pub struct ManagerAuth {
 /// 3. For every ICO that lists `root_delta_id` in its `contamination_roots`:
 /// - Append an `AuditEntry` to the ICO.
 /// - If ALL roots in that ICO now carry a `Resolved` tag, BFS walk and append
-/// `DeltaTag::Decontaminated` to every reachable descendant.
+///   `DeltaTag::Decontaminated` to every reachable descendant.
 /// 4. Late-arrival decontamination walk (Req 10.3 gap fix):
 /// - For each resolved root, query the live DAG for descendants not present in
-/// the original `contaminated_deltas` snapshot and append
-/// `DeltaTag::Decontaminated` to each.
+///   the original `contaminated_deltas` snapshot and append
+///   `DeltaTag::Decontaminated` to each.
 /// - For each unresolved root in an active ICO, query the live DAG for
-/// descendants not in the snapshot, append `DeltaTag::Contaminated`, and add
-/// them to the ICO's `contaminated_deltas`.
+///   descendants not in the snapshot, append `DeltaTag::Contaminated`, and add
+///   them to the ICO's `contaminated_deltas`.
 /// 5. Decompose composite incidents that contain this root if surviving sub-chains
-/// still have unresolved roots.
+///   still have unresolved roots.
 #[cfg(feature = "native")]
 pub fn verify_data(
     root_delta_id: DeltaId,

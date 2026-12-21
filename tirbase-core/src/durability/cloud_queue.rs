@@ -6,13 +6,13 @@
 //! # Responsibilities
 //!
 //! - `CloudOutboundQueue` holds Deltas waiting for Cloud Ledger acknowledgement in
-//! causal order (topologically sorted at enqueue time).
+//!   causal order (topologically sorted at enqueue time).
 //! - `enqueue()` enforces the 100,000 Delta cap and returns `CloudQueueFull` on overflow.
 //! - `acknowledge()` removes a Delta from the queue only after a per-Delta ack (Req 16.3).
 //! - `cloud_sync_loop()` sends each Delta to the Cloud Ledger in causal order and
-//! removes acknowledged Deltas; retained on rejection for retry (Req 16.5).
+//!   removes acknowledged Deltas; retained on rejection for retry (Req 16.5).
 //! - `refetch_for_cloud_sync()` re-fetches compacted Deltas from receipt-holding peers
-//! before cloud sync; logs `RefetchUnavailable` when no peers are reachable (Req 16.8).
+//!   before cloud sync; logs `RefetchUnavailable` when no peers are reachable (Req 16.8).
 
 #![allow(dead_code, unused_variables)]
 
@@ -249,7 +249,7 @@ pub type RefetchFn<'a> = dyn Fn(&DeltaId, &[Did]) -> Option<Vec<u8>> + 'a;
 /// * `delta_id` — the Delta to re-fetch.
 /// * `receipt_holders` — DIDs of peers that issued receipts for this Delta.
 /// * `try_fetch_from_peer` — async callback that attempts to retrieve the Delta
-/// bytes from a specific peer. Returns `None` if the peer is unreachable.
+///   bytes from a specific peer. Returns `None` if the peer is unreachable.
 ///
 /// # Behaviour
 ///

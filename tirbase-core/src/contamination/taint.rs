@@ -216,13 +216,13 @@ pub(crate) fn bfs_descendants_raw(
 ///
 /// * `root_delta_id` — the resolved (or still-unresolved) contamination root.
 /// * `dag` — the live `ChangesetDag` (used only for its schema; the
-/// actual BFS uses `conn` directly to avoid re-entrant locking — see note on
-/// `decompose_composites_if_needed`).
+///   actual BFS uses `conn` directly to avoid re-entrant locking — see note on
+///   `decompose_composites_if_needed`).
 /// * `snapshot_deltas` — the `contaminated_deltas` snapshot captured at tag-time.
-/// Descendants already present in this set are skipped (they already carry
-/// their tags from the initial walk).
+///   Descendants already present in this set are skipped (they already carry
+///   their tags from the initial walk).
 /// * `resolved` — if `true`, late arrivals receive `DeltaTag::Decontaminated`;
-/// if `false`, late arrivals receive `DeltaTag::Contaminated`.
+///   if `false`, late arrivals receive `DeltaTag::Contaminated`.
 /// * `conn` — SQLite connection for tag writes and live DAG queries.
 /// * `incident_id` — the ICO these deltas belong to.
 ///

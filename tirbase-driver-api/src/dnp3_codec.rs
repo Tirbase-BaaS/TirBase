@@ -159,7 +159,7 @@ pub fn encode_frame(destination: u16, source: u16, control: u8, payload: &[u8]) 
     let block_count = if data_len == 0 {
         0
     } else {
-        (data_len + DNP3_BLOCK_SIZE - 1) / DNP3_BLOCK_SIZE
+        data_len.div_ceil(DNP3_BLOCK_SIZE)
     };
     let mut length: usize = 7; // control + dest + src + header CRC
     for i in 0..block_count {

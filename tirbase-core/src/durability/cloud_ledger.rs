@@ -7,15 +7,15 @@
 //! engine with two additional behaviours:
 //!
 //! 1. **Append-only invariant** (Req 16.2) — committed Deltas are never deleted
-//! or modified. The `dag_nodes.compacted` flag is the only field the ledger
-//! may update, and then only to record that a Delta was superseded by a
-//! compaction — the payload row is retained.
+//!   or modified. The `dag_nodes.compacted` flag is the only field the ledger
+//!   may update, and then only to record that a Delta was superseded by a
+//!   compaction — the payload row is retained.
 //!
 //! 2. **Idempotent receive** (Req 16.4) — if a Delta that has already been
-//! committed is re-submitted (possible because clients retry until they
-//! receive a per-Delta ack), the ledger returns a success ack without
-//! re-merging. Duplicate detection is O(1) via a `HashSet` of committed
-//! `DeltaId`s that mirrors the `dag_nodes` table.
+//!   committed is re-submitted (possible because clients retry until they
+//!   receive a per-Delta ack), the ledger returns a success ack without
+//!   re-merging. Duplicate detection is O(1) via a `HashSet` of committed
+//!   `DeltaId`s that mirrors the `dag_nodes` table.
 
 #![allow(dead_code)]
 
@@ -222,7 +222,7 @@ impl<'a> CloudLedgerConnection<'a> {
 /// The connection deserialises the raw bytes back into a `Delta`, then calls
 /// `CloudLedger::receive_delta()`. Ack/rejection semantics match Req 16.3–16.5:
 /// - `AlreadyCommitted` and `Committed` both return `Ok(())` — the client removes
-/// the entry from its outbound queue.
+///   the entry from its outbound queue.
 /// - `Rejected` returns `Err(reason)` — the client retains the entry and logs it.
 #[cfg(feature = "native")]
 impl<'a> crate::durability::cloud_queue::CloudConnection for CloudLedgerConnection<'a> {

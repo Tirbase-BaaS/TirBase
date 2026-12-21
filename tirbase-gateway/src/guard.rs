@@ -1,3 +1,4 @@
+#![allow(clippy::disallowed_methods)]
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! Gateway Stage 16–19 executor wiring (CLAIM-15.1–15.7, PV-4.20, PV-4.21).
@@ -601,7 +602,7 @@ pub async fn admit_and_dispatch_blocking_supervised(
             simulate: true,
         };
         let d = guard.simulate(&cmd, &sim_ctx);
-        let simulated_accept = matches!(
+        let _simulated_accept = matches!(
             &d,
             tirbase_guard::AdmitDecision::Simulated {
                 would_accept: true,

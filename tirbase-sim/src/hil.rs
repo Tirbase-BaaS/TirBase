@@ -434,7 +434,7 @@ fn ds18b20_cases(jitter: &mut Lcg) -> Vec<CaseOutcome> {
         let mut sensor = Ds18b20Sensor::new(bus, None, Ds18b20Resolution::Bits12);
         let indicated = sensor
             .read_temperature()
-            .map(|value| value_of(value))
+            .map(value_of)
             .unwrap_or(f64::NAN);
         let error = (indicated - reference).abs();
         if error > worst {
@@ -1246,7 +1246,7 @@ fn stability_case(jitter: &mut Lcg) -> (CaseOutcome, u32) {
         } else {
             faults += 1;
         }
-        if let Some(value) = temperature.ok() {
+        if let Ok(value) = temperature {
             worst = worst.max((value_of(value) - 21.5).abs());
         }
     }

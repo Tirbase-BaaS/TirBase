@@ -1,3 +1,4 @@
+#![allow(clippy::doc_lazy_continuation)]
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! TirBase Command Guard crate.

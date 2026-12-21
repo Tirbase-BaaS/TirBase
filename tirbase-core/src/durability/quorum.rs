@@ -229,11 +229,11 @@ impl Tier1QuorumTracker {
     ///
     /// - Configured (`spatial_diversity_min > 0`): returned verbatim.
     /// - Unconfigured (`0` marker): Req 14.3's default rule —
-    /// `min(K, distinct tags available)`, where "available" is the distinct
-    /// spatial tags among the receipts collected so far (the tracker's only
-    /// knowledge of tag availability). The rule never demands more distinct
-    /// tags than actually exist, so an unconfigured deployment is governed by
-    /// the `max_single_sector_fraction` cap rather than a min-distinct floor.
+    ///   `min(K, distinct tags available)`, where "available" is the distinct
+    ///   spatial tags among the receipts collected so far (the tracker's only
+    ///   knowledge of tag availability). The rule never demands more distinct
+    ///   tags than actually exist, so an unconfigured deployment is governed by
+    ///   the `max_single_sector_fraction` cap rather than a min-distinct floor.
     ///
     /// `pub(crate)`: introspection for in-crate callers/tests; quorum diversity
     /// is internal policy, not external API surface.

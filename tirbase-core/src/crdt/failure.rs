@@ -10,12 +10,12 @@
 //! Every record carries the sender DID and a UTC timestamp, satisfying the
 //! spec conjuncts of:
 //! - Req 7.4 — "IF Delta signature verification fails, THEN THE Rust_Core
-//! SHALL discard the Delta and emit a failure record containing the sender
-//! DID and UTC timestamp without merging any data";
+//!   SHALL discard the Delta and emit a failure record containing the sender
+//!   DID and UTC timestamp without merging any data";
 //! - Req 7.5 — "IF the sender's DID cannot be resolved to a public key, THEN
-//! THE Rust_Core SHALL discard the Delta and emit a distinct
-//! unresolvable-DID failure record containing the unresolved DID and UTC
-//! timestamp."
+//!   THE Rust_Core SHALL discard the Delta and emit a distinct
+//!   unresolvable-DID failure record containing the unresolved DID and UTC
+//!   timestamp."
 //!
 //! Records are retained (bounded) on the engine so operators and in-crate
 //! callers can introspect recent rejections, and a copy is forwarded to the

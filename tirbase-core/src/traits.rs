@@ -8,11 +8,11 @@
 //! calling the platform directly:
 //!
 //! * [`TimeSource`] — all expiry, replay and rate-limit logic (PV-3.8, PV-3.9,
-//! PV-3.12). The workspace `clippy.toml` bans `std::time::Instant::now`,
-//! `std::time::SystemTime::now` and `tokio::time::Instant::now`, so a direct
-//! clock call fails CI.
+//!   PV-3.12). The workspace `clippy.toml` bans `std::time::Instant::now`,
+//!   `std::time::SystemTime::now` and `tokio::time::Instant::now`, so a direct
+//!   clock call fails CI.
 //! * [`KeyProvider`] — all signing operations (PV-3.6). Private key material
-//! is never returned by the trait.
+//!   is never returned by the trait.
 //! * [`MonotonicCounterTrait`] — anti-rollback counters (PV-9.8).
 //! * [`SecurityEventSink`] — typed security event emission (PV-7.1).
 
@@ -310,11 +310,11 @@ pub trait KeyProvider: Send + Sync + std::fmt::Debug {
 /// Assurance level of a [`MonotonicCounterTrait`] implementation (PV-9.8, RD-2).
 ///
 /// * [`AssuranceLevel::Level1`] — software counter persisted with SQLite WAL
-/// and `synchronous=FULL`. Detects mistakes and non-physical attackers; a
-/// restore of an older snapshot is not detectable by the counter alone and is
-/// handled by the signed enrollment-epoch bump.
+///   and `synchronous=FULL`. Detects mistakes and non-physical attackers; a
+///   restore of an older snapshot is not detectable by the counter alone and is
+///   handled by the signed enrollment-epoch bump.
 /// * [`AssuranceLevel::Level2`] — hardware non-volatile counter (TPM2 NV index
-/// or eMMC RPMB). Required for any documented anti-rollback claim.
+///   or eMMC RPMB). Required for any documented anti-rollback claim.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum AssuranceLevel {
     /// Software-backed counter (WAL + `synchronous=FULL`).

@@ -539,9 +539,9 @@ impl CrdtEngine {
     /// merge gate is about to discard (Subphase 6.2 — Req 7.4/7.5).
     ///
     /// 1. Appends a [`DeltaRejectionRecord`] (sender DID + UTC timestamp) to
-    /// the engine's bounded rejection-record buffer;
+    ///   the engine's bounded rejection-record buffer;
     /// 2. Relays it to the host listener registered by
-    /// [`crate::api::CoreHandle::init`];
+    ///   [`crate::api::CoreHandle::init`];
     /// 3. Notifies the v1 observability channel (native stderr rendering).
     ///
     /// Called from every `MergeOutcome::Rejected` path in [`Self::apply`]
@@ -849,8 +849,8 @@ impl CrdtEngine {
     /// 2. Malformed-signature guard.
     /// 3. Ed25519 signature verification via DID resolution.
     /// 4. Merge Automerge changeset into local doc, then read back the actual
-    /// LWW/RGA winner and override the doc on definitive divergence
-    /// (Subphase 6.1 — Req 4.5/4.5a).
+    ///   LWW/RGA winner and override the doc on definitive divergence
+    ///   (Subphase 6.1 — Req 4.5/4.5a).
     /// 5. Advance Lamport clock.
     /// 6. Persist DagNode.
     ///

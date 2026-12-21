@@ -20,13 +20,13 @@
 //!
 //! Zones:
 //! - **Definitive** (`delta.lamport > local_lamport`): the prediction is
-//! provably exact (the incoming Lamport beats *every* local write, since all
-//! local writes carry a Lamport ≤ the engine's clock). Divergence here is a
-//! real spec violation and is overridden.
+//!   provably exact (the incoming Lamport beats *every* local write, since all
+//!   local writes carry a Lamport ≤ the engine's clock). Divergence here is a
+//!   real spec violation and is overridden.
 //! - **Indeterminate** (`delta.lamport <= local_lamport`): the engine-wide
-//! local Lamport is only an estimate of the conflicting local write's Lamport
-//! (per-key write Lamports are not tracked), so the read-back is logged for
-//! observability but never overridden — an override here could corrupt data.
+//!   local Lamport is only an estimate of the conflicting local write's Lamport
+//!   (per-key write Lamports are not tracked), so the read-back is logged for
+//!   observability but never overridden — an override here could corrupt data.
 
 use std::collections::BTreeMap;
 

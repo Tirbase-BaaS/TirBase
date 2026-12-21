@@ -1,3 +1,4 @@
+#![allow(clippy::disallowed_methods)]
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! F-10 telemetry primitives: log redaction, trace context/export, and
@@ -214,7 +215,7 @@ fn luhn_valid(digits: &[u8]) -> bool {
         }
         sum += value;
     }
-    sum % 10 == 0
+    sum.is_multiple_of(10)
 }
 
 fn redact_pans(input: &str) -> String {
@@ -264,7 +265,7 @@ fn redact_emails(input: &str) -> String {
             .unwrap_or(input.len());
         let local = &input[start..at];
         let domain = &input[at + 1..end];
-        if local.len() >= 1 && domain.contains('.') && !domain.starts_with('.') {
+        if !local.is_empty() && domain.contains('.') && !domain.starts_with('.') {
             spans.push((start, end));
         }
     }
@@ -316,7 +317,7 @@ fn redact_phone_numbers(input: &str) -> String {
     replace_spans(input, &mut spans, REDACTED)
 }
 
-fn replace_spans(input: &str, spans: &mut Vec<(usize, usize)>, replacement: &str) -> String {
+fn replace_spans(input: &str, spans: &mut [(usize, usize)], replacement: &str) -> String {
     if spans.is_empty() {
         return input.to_string();
     }

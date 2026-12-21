@@ -227,10 +227,10 @@ impl DurabilitySubsystem {
     /// - `serialised_bytes` — serialised Delta bytes for cloud sync.
     /// - `causal_parents` — for topological ordering in the cloud queue.
     /// - `peer_public_keys` — Ed25519 public keys of candidate receipt-issuing peers.
-    /// Subphase 4.5: this map is a seed, not a fixed roster — a receipt from
-    /// an issuer not listed here is still accepted when its self-certifying
-    /// `did:key:` DID resolves to the key that verifies its signature
-    /// ([`DurabilitySubsystem::register_peer_key`]).
+    ///   Subphase 4.5: this map is a seed, not a fixed roster — a receipt from
+    ///   an issuer not listed here is still accepted when its self-certifying
+    ///   `did:key:` DID resolves to the key that verifies its signature
+    ///   ([`DurabilitySubsystem::register_peer_key`]).
     ///
     /// The Delta is enqueued in the cloud outbound queue (Req 16.3, 14.8).
     pub fn register_delta(
@@ -291,9 +291,9 @@ impl DurabilitySubsystem {
     /// 1. The issuer has a known Ed25519 public key (Req 14.6).
     /// 2. Ed25519 signature verification + state-hash match (Req 14.6).
     /// 3. WHEN Anchor_Attested_Location is enabled and in BeaconAttested mode:
-    /// the receipt carries a beacon token that verifies against the
-    /// deployment beacon registry; the receipt is then counted toward
-    /// Spatial_Diversity under the beacon-verified location claim (Req 15.2).
+    ///   the receipt carries a beacon token that verifies against the
+    ///   deployment beacon registry; the receipt is then counted toward
+    ///   Spatial_Diversity under the beacon-verified location claim (Req 15.2).
     ///
     /// If all checks pass, the receipt is forwarded to the `Tier1QuorumTracker`.
     /// When K valid receipts spanning spatial diversity are collected, the Delta is

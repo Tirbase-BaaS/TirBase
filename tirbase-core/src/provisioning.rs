@@ -525,6 +525,7 @@ impl DeviceLifecycleRegistry {
     }
 
     /// Issue a new single-use claim code bound to a tenant (and optional site/type).
+#[allow(clippy::too_many_arguments)]
     pub fn issue_claim_code(
         &mut self,
         tenant: TenantPath,
@@ -1312,6 +1313,7 @@ fn fingerprint_credential(device_id: &str, tenant: &TenantPath, seq: u64, now_es
 }
 
 /// Helper to build and sign a provisioning payload.
+#[allow(clippy::too_many_arguments)]
 pub fn build_signed_payload(
     payload_id: impl Into<String>,
     device_id: impl Into<String>,

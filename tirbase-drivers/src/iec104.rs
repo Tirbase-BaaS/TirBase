@@ -19,7 +19,7 @@ use tirbase_driver_api::iec104_codec;
 use tirbase_driver_api::iec104_codec::{
     DoubleCommand, Iec104Apdu, Iec104Asdu, Iec104InformationObject, Iec104Value, ReadOnlyValue,
     SetpointCommand, SetpointValue, SingleCommand, TI_DOUBLE_COMMAND, TI_INTERROGATION,
-    TI_MEASURED_NORMALIZED, TI_MEASURED_SCALED, TI_SETPOINT_NORMALIZED, TI_SINGLE_COMMAND,
+    TI_SETPOINT_NORMALIZED, TI_SINGLE_COMMAND,
 };
 use tirbase_types::{FixedPointValue, UnitId};
 
@@ -54,6 +54,7 @@ impl Iec104Driver {
     }
 }
 
+#[allow(clippy::derivable_impls)]
 impl Default for Iec104Driver {
     fn default() -> Self {
         Self { unit_type_id: 0 }
