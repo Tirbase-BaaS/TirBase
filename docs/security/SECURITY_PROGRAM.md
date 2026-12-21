@@ -5,6 +5,7 @@
 > **Scope:** cold chain, POS, stadium, and the shared edge platform (gateway + guard + core ledger + drivers + admin + exports/adapters + operator UI surfaces).
 
 This document complements:
+
 - [`docs/security/THREAT_MODEL.md`](THREAT_MODEL.md) (assets, actors, boundaries, failure modes)
 - [`SECURITY.md`](../../SECURITY.md) (coordinated disclosure)
 - [`docs/security/pentest-scope.md`](pentest-scope.md), [`docs/security/security-findings.md`](security-findings.md)
@@ -29,6 +30,7 @@ This document complements:
 **Representative assets/flows:** temperature setpoints, door/sensor commands, excursion alerts, cold-chain readings/site records (F-08 vertical API), audit exports for compliance.
 
 **Key threats (examples):**
+
 - **Malicious command via legitimate channel:** attacker with stolen `CommandIssuer` tries to raise setpoints above `EnvelopeProfile` bounds or bypass dwell/rate limits → mitigated by B1 bounds, M-of-N for critical params, anti-replay, authenticated expiry, security events.
 - **Bad config/update:** malicious policy/profile widens temperature bounds → requires PolicyAuthority + M-of-N governance per policy rules; tightening floors enforced; profiles signed.
 - **Sensor/driver spoofing:** compromised driver or forged frames → B2 isolation; register-map parsing fuzzed; values still constrained by envelope and type/units at guard.
@@ -41,6 +43,7 @@ This document complements:
 **Representative assets/flows:** POS orders/lines/resources (F-08), device/terminal commands, payment-adjacent actuation is **out of scope for safety claims** (no SIL), configuration and refund/void policy enforcement via policy + envelope where actuation exists.
 
 **Key threats (examples):**
+
 - **Privilege escalation via admin/API:** unauthorized mutations to POS resources → B3 mTLS/`SO_PEERCRED` + role checks on admin/vertical API; audit logging.
 - **Replay/order duplication:** replayed signed operations → anti-replay/idempotency controls at guard and/or application layer; sequence/epoch rules per subsystem.
 - **Malicious update/config:** pushes that alter operational limits → OTA/policy signing, anti-downgrade, channel policy, staged rollout with health gates and auto-pause.
@@ -52,6 +55,7 @@ This document complements:
 **Representative assets/flows:** venue/gate resources (F-08), crowd/entry actuation commands (if any), time-sensitive mode changes.
 
 **Key threats (examples):**
+
 - **Partitioned operation abuse:** stale or delayed commands applied unsafely after partition → `now_est`/ratchet, authenticated expiry, lockdown/degraded modes, mesh revocation propagation and recheck at merge.
 - **Mass command injection:** flood of valid-format commands → per-issuer/per-source rate limits (B1, B5), quotas, security events.
 - **Compromised operator workstation:** stolen credentials → short TTL tokens, M-of-N for critical actions, audit trail and runbooks (`docs/runbooks/*`).
@@ -61,7 +65,7 @@ This document complements:
 ### 1.5 Cross-vertical mapping (minimum)
 
 | Vertical | Primary trust boundaries | Must-have artefacts |
-|----------|--------------------------|---------------------|
+| ---------- | -------------------------- | --------------------- |
 | Cold chain | B1,B2,B3,B4,B7,B8 | Signed profile + bounds, driver fuzz, export integrity |
 | POS | B1,B3,B5,B7,B8 | mTLS admin, API authz, parser fuzz, OTA policy |
 | Stadium | B1,B3,B4,B5,B7,B8 | Expiry/ratchet, partition runbooks, rate limits |
@@ -76,7 +80,7 @@ This section is a structured checklist (not a substitute for a full formal model
 ### 2.1 Devices (field devices + drivers)
 
 | Concern | STRIDE focus | LINDDUN focus | Controls / evidence |
-|---------|--------------|---------------|---------------------|
+| --------- | -------------- | --------------- | --------------------- |
 | Protocol parsers (Modbus, MQTT, register maps) | Tampering, DoS (parser bugs) | — | Fuzz targets in `tirbase-drivers/fuzz` (`modbus_frame`, `mqtt_frame`, `register_map_parse`); CI smoke (`.github/workflows/ci.yml`); `scripts/check-fuzz-targets.sh`. |
 | Driver isolation | Elevation of privilege, Tampering | — | Gateway↔driver `AF_UNIX SOCK_SEQPACKET`, `SO_PEERCRED`, seccomp-BPF, `no-new-privs`, Landlock (see THREAT_MODEL §4). |
 | Malicious driver | Information disclosure, Tampering, DoS | — | No device fds cross boundary; external sockets blocked by seccomp; least data over IPC. |
@@ -84,7 +88,7 @@ This section is a structured checklist (not a substitute for a full formal model
 ### 2.2 Gateway
 
 | Concern | STRIDE focus | LINDDUN focus | Controls / evidence |
-|---------|--------------|---------------|---------------------|
+| --------- | -------------- | --------------- | --------------------- |
 | Admin API (local/remote mTLS) | Spoofing, Elevation of privilege | Linkability of admin actions (log review) | `SO_PEERCRED`, mTLS, role/privilege checks in `tirbase-gateway/src/admin*`; audit via security events. |
 | Config/profile/OTA file parsing | Tampering → RCE/parsing bugs | — | `config.rs` (TOML/JSON), `ota.rs`, `profiles.rs`, `backup.rs`, `reference_cli.rs` parse untrusted inputs — **fuzz coverage tracked below**; prefer allowlists and strict schema validation. |
 | Cloud anchor / outbound sync | Tampering, Repudiation | — | Signed messages, mTLS, anchoring checks (`cloud_anchor.rs`). |
@@ -92,7 +96,7 @@ This section is a structured checklist (not a substitute for a full formal model
 ### 2.3 Guard (`tirbase-guard`)
 
 | Concern | STRIDE focus | LINDDUN focus | Controls / evidence |
-|---------|--------------|---------------|---------------------|
+| --------- | -------------- | --------------- | --------------------- |
 | Envelope/profile parsing | Tampering, DoS | — | Fuzz: `envelope_profile_parse` (`tirbase-guard/fuzz`). |
 | Command message parsing / evaluation | Spoofing, Tampering, Repudiation, Elevation of privilege | — | Fuzz: `command_message_parse`; single `CommandGuard::evaluate` ingress path; security events on accept/reject; trybuild compile-fail guards (per THREAT_MODEL). |
 | Policy/version enforcement | Tampering, Elevation of privilege | — | Signed bundles, monotonic versions, anti-rollback counters. |
@@ -100,7 +104,7 @@ This section is a structured checklist (not a substitute for a full formal model
 ### 2.4 Ledger (`tirbase-core`, persistence)
 
 | Concern | STRIDE focus | LINDDUN focus | Controls / evidence |
-|---------|--------------|---------------|---------------------|
+| --------- | -------------- | --------------- | --------------------- |
 | CRDT deltas / fragments | Tampering, Repudiation, DoS | — | Fuzz: `automerge_delta_decode`, `fragment_reassembly`; signed deltas, revocation recheck at merge (THREAT_MODEL §4). |
 | Applied effects / security log | Tampering, Repudiation | — | PrimaryLedger, WAL `synchronous=FULL`, hash-chained security events, export tooling reviewed. |
 | Quarantine / restore flows | Tampering, DoS | — | Quotas, typed reason codes, restore procedures (`docs/runbooks/restore.md`). |
@@ -108,7 +112,7 @@ This section is a structured checklist (not a substitute for a full formal model
 ### 2.5 Exports, backups, and file interchange
 
 | Concern | STRIDE focus | LINDDUN focus | Controls / evidence |
-|---------|--------------|---------------|---------------------|
+| --------- | -------------- | --------------- | --------------------- |
 | Backup manifests, sealed exports, delta JSONL | Tampering, DoS | Data minimization in exports (LINDDUN) | `tirbase-gateway/src/backup.rs` parsing paths — candidates for fuzz targets (see §3). |
 | Security log export / redaction | Information disclosure | Unlinkability/minimization | `security_log_export.rs`, redaction logic in `telemetry.rs` — review for PII leakage; fuzz where untrusted structured input is parsed. |
 | OTA offline bundles (`manifest.json` + artifact) | Tampering, Elevation of privilege | — | `ota.rs`: signature, hash, size, downgrade, channels; unit/integration tests in repo. |
@@ -134,7 +138,7 @@ This section is a structured checklist (not a substitute for a full formal model
 ### 3.1 Current registered fuzz targets (CI smoke + `scripts/check-fuzz-targets.sh`)
 
 | Crate | Target | Input class (untrusted) |
-|-------|--------|-------------------------|
+| ------- | -------- | ------------------------- |
 | `tirbase-core` | `automerge_delta_decode` | Automerge delta bytes |
 | `tirbase-core` | `fragment_reassembly` | Fragmented message reassembly |
 | `tirbase-drivers` | `modbus_frame` | Modbus frame bytes |
@@ -150,6 +154,7 @@ Root mirrors under `fuzz/` are validated by the same script.
 **Device parsers (drivers):** covered by the three targets above. Any new driver MUST add a fuzz target before merging if it parses untrusted bytes/frames/files.
 
 **File/structured parsers (non-exhaustive; extend when adding code):**
+
 - Gateway `config.rs`: TOML config load, JSON trust-root/profile fixtures — **recommend** fuzz targets `gateway_config_toml_parse`, `gateway_trust_root_json_parse` (or split) with seed corpora; currently **not** in `check-fuzz-targets.sh`.
 - `tirbase-gateway/src/ota.rs`: `read_json` of `boot.json` / manifests — **recommend** `ota_boot_state_json_parse`, `ota_manifest_json_parse`.
 - `tirbase-gateway/src/backup.rs`: backup manifest JSON, sealed export JSON, delta JSONL — **recommend** fuzz targets for manifest and for JSONL line parsing.
@@ -227,6 +232,7 @@ Root mirrors under `fuzz/` are validated by the same script.
 ### 6.1 Secrets management
 
 **Principles:**
+
 - **No secrets in git:** private keys, tokens, passwords, `.env` with credentials MUST NOT be committed. Use `.gitignore` and secret scanning in CI where available.
 - **Signing keys:** root/offline ceremony keys per `docs/security/root-ceremony.md`; OTA/update signer keys stored in HSM or secured vault; access logged. Runtime nodes use provisioned keys/material per `docs/runbooks/key-management.md`.
 - **CI secrets:** GitHub Actions secrets for release signing tokens only as required; prefer OIDC (cosign keyless). Rotate on personnel changes or suspected exposure.

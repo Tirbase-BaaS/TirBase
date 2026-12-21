@@ -19,7 +19,7 @@ This guide is for day-to-day operators of a deployed TirBase gateway/node. It co
 ## Key procedures (pointers)
 
 | Need | Document |
-|------|----------|
+| ------ | ---------- |
 | Lockdown entry/exit (M-of-N) | `docs/runbooks/lockdown.md` |
 | Tamper response | `docs/runbooks/tamper.md` |
 | Key compromise | `docs/runbooks/key-compromise.md`, `docs/runbooks/key-management.md` |

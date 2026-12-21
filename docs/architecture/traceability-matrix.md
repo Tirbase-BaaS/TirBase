@@ -11,7 +11,7 @@ This matrix maps each PV requirement to its design section(s), test type, and te
 ## Consolidated matrix (from design.md)
 
 | PV Requirement | Design Section(s) | Test Type | Test Location |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | PV-1.4 | §4.5 (guard pipeline), §Testing Strategy | integration test (two CoreHandle instances) | tirbase-guard/tests/integration.rs |
 | PV-1.11 | §Error Handling (failure modes), §4.6 (NodeMode) | integration test (crash → restart, crash-loop → LOCKDOWN) | tirbase-gateway/tests/crash_recovery.rs |
 | PV-2.2 | §4.18 (CI pipeline), CLAIMS.md | CI gate (claim shape, status, production caller, and cited evidence) | `.github/workflows/ci.yml` (`claims-check` job), `scripts/check-claims.sh`, `scripts/check-claims-schema.py` |
@@ -157,7 +157,7 @@ section maps the CI machinery that keeps it honest. Every path here is checked b
 `scripts/check-traceability-matrix.sh`.
 
 | Claim | Production caller | Evidence (test / CI gate) | Remove-the-caller negative proof |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | CLAIM-3.1 | n/a — docs/CI deliverable | `scripts/check-claims.sh`, `scripts/check-claims-schema.py`, `.github/workflows/ci.yml` (`claims-check`) | n/a (gate) |
 | CLAIM-3.4, 3.8, 3.9, 3.10, 3.12 | n/a — docs/CI deliverable | `scripts/check-docs-claims.sh`, `docs/security/THREAT_MODEL.md`, `docs/architecture/system-invariants.md`, `docs/security/security-event-catalog.md`, `docs/architecture/unit-registry.md`, `docs/architecture/freshness-policy.md` | n/a (docs gate) |
 | CLAIM-35.7 | `tirbase-gateway/src/main.rs`, `tirbase-gateway/src/command_ingress/mesh.rs`, `tirbase-gateway/src/cloud.rs`, `tirbase-core/src/api/mod.rs` | `tirbase-gateway/tests/mesh_command_ingress.rs`, `tirbase-gateway/tests/command_ingress.rs` | n/a (delivery only; admission is the guard pipeline) |

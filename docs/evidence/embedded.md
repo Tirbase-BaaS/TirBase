@@ -11,7 +11,7 @@ Status: UNVERIFIED on target hardware or an emulator.
 ## Measured (build artefact)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Example ELF load size (flash) | 148 bytes (`0x94`) |
 | Example ELF memory size (RAM) | 148 bytes (`0x94`) |
 | Replay state slot size | 36 bytes |

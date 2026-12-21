@@ -15,9 +15,9 @@ assignees: ''
 
 <!-- Provide the minimal sequence of steps needed to reproduce the issue. -->
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ## Expected Behaviour
 
@@ -34,7 +34,7 @@ assignees: ''
 ## Environment
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Operating System | <!-- e.g. Ubuntu 22.04 aarch64, Alpine 3.19 armv7 --> |
 | Rust version | <!-- output of `rustc --version` --> |
 | TirBase version / commit | <!-- output of `tirbase --version` or `git rev-parse --short HEAD` --> |

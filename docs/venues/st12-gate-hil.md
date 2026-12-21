@@ -53,7 +53,7 @@ indefinitely.
 ### Power and network
 
 | Event | Behaviour |
-|---|---|
+| --- | --- |
 | Power cut at any operating stage | Controller queues the safe drive command, both controller and turnstile land in the configured safe position, reader is unpowered. |
 | Deep brownout (< 19 V) | Treated as a power cut; configured safe state. |
 | Shallow brownout (20 V) | Controller and actuator stay powered; reader back-office link drops; actuator watchdog remains bounded. |
@@ -71,7 +71,7 @@ the bench evidence; it is never substituted for the decision time.
 `FailMode` is required explicitly (ST-04) and must be selected for each lane.
 
 | Mode | Safe state | Unpowered position | Safe command |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Fail-safe | Released | Unlocked | `Release` |
 | Fail-secure | Secured | Locked | `Lock` |
 

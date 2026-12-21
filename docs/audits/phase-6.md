@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 29.1 | Replace wasmtime with wasmi as the sole migration WASM engine on all targets (native gateway and WASM builds);… | PV-8.1 | `Cargo.toml:1` | `tirbase-gateway/tests/migration_sandbox.rs:66` (`gateway_deterministic_migration_executes_with_wasmi`) | TRACED-TEST |
 | 29.2 | Implement DeterministicWasmProfile validation via wasmparser at module load time: forbid all f32/f64 instructi… | PV-8.2 | `tirbase-core/src/migration/profile.rs:187` | — | TRACED-CALLER |
 | 29.3 | Implement ExecutionProfileVersion: profile_id, wasmi_version, fuel_cost_table_hash (SHA-256 of wasmi Config), … | PV-8.2a | `tirbase-core/src/migration/profile.rs:60` | — | NOT IMPLEMENTED |
@@ -78,4 +78,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH OPEN ITEMS.** 13 of 17 rows are traced to existing implementation; 4 row(s) are BLOCKED/NOT IMPLEMENTED. The phase is not complete until those rows close. No row is ASSUMED.
-

@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 10.1 | Implement ParameterKind enum: Range { min: FixedPointValue, max: FixedPointValue }, Enum { variants }, Bool | PV-4.5 | `tirbase-types/src/envelope.rs:29` (`ParameterKind`) | `tirbase-guard/tests/envelope_profile.rs:148` (`parameter_kind_range_enum_bool_construct_and_serde`)<br>`tirbase-gateway/tests/envelope_profile.rs:25` (`gateway_profile_install_accepts_policy_authority_and_rejects_non_pa`) | VERIFIED-BY-TRACE |
 | 10.2 | Implement ParameterSpec: name, unit_id, canonical_exponent, kind, max_rate_per_sec, dwell_secs, min_off_secs, … | PV-4.5 | `tirbase-types/src/envelope.rs:46` (`ParameterSpec`) | `tirbase-guard/tests/envelope_profile.rs:174` (`parameter_spec_carries_all_required_fields`) | VERIFIED-BY-TRACE |
 | 10.3 | Implement LinearConstraint: coefficients, bound, operator (Leq/Geq/Eq); total non-Turing-complete constraint l… | PV-4.5 | `tirbase-types/src/envelope.rs:95` (`LinearConstraint`)<br>`tirbase-guard/src/guard.rs:249` (`admit`) | `tirbase-guard/tests/envelope_profile.rs:195` (`linear_constraint_expresses_conjunction_and_evaluates_bound`) | VERIFIED-BY-TRACE |
@@ -136,4 +136,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 65 rows have a resolved production call site or deliverable; 27 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

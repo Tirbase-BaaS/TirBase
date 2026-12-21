@@ -16,7 +16,7 @@ released.
 ## What the kit contains
 
 | Part | Documents |
-|---|---|
+| --- | --- |
 | Safety case | 20-hazard log, 5×5 risk assessment with tolerability bands, 18 safety requirements, evidence index, gate failure-mode matrix, independent review plan, structured pilot safety-case report |
 | Insurance evidence | System description and boundary, 17 controls with verification and evidence, incident history (pilot: no production incidents), append-only auditability, evidence index |
 | Local-authority reporting | Capacity, incident and lockdown report templates with completion fields and signature blocks |

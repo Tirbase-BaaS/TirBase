@@ -34,7 +34,7 @@ reference in production Rust source that is not listed below.
 Events emitted by the Command Guard when it accepts or rejects a command (Stage 17).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Accepted | Command passed all guard stages and was admitted | Low | Planned | PV-4 |
 | PreAuthRateLimit | Pre-auth per-source token bucket exceeded before any crypto | Medium | Implemented | PV-4.3 |
 | ModeLockdown | Node is in Lockdown or Restricted mode; command rejected at Stage 1 | High | Implemented | PV-4.13 |
@@ -69,7 +69,7 @@ Events emitted by the Command Guard when it accepts or rejects a command (Stage 
 Events emitted by the Applied Effects Ledger state machine (PV-5).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | ActuationComplete | Driver confirmed state matches commanded value | Low | Planned | PV-5.2 |
 | ActuationFailed | Driver read-back did not match commanded value | High | Planned | PV-5.2 |
 | ActuationUnknown | Driver did not respond within 30 s; entry marked Unknown | High | Planned | PV-5.3 |
@@ -85,7 +85,7 @@ Events emitted by the Applied Effects Ledger state machine (PV-5).
 Events emitted by the Policy Lifecycle manager (PV-4).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | TighteningApplied | Tightening policy bundle applied within 1 second | Low | Planned | PV-4.9 |
 | LooseningSigned | One M-of-N co-signature collected for pending loosening bundle | Low | Planned | PV-4.10 |
 | LoosensingApplied | Loosening policy applied after M-of-N threshold and time-lock | Medium | Planned | PV-4.10 |
@@ -108,7 +108,7 @@ Events emitted by the Policy Lifecycle manager (PV-4).
 Events emitted when the node changes its operational mode (PV-4.13).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | EnteredStarting | Node entered Starting mode at boot | Low | Planned | PV-4.13 |
 | EnteredNormal | Node entered Normal mode after boot reconciliation | Low | Planned | PV-4.13 |
 | EnteredDegraded | No comms for > degraded_timeout_secs; entering last-known-safe loop | Medium | Planned | PV-4.13 |
@@ -127,7 +127,7 @@ Events emitted when the node changes its operational mode (PV-4.13).
 Events emitted by the revocation subsystem (PV-3).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | DidRevoked | A DID was added to the revocation set | High | Planned | PV-3 |
 | RevocationSignatureReceived | One M-of-N co-signature received for a revocation operation | Low | Planned | PV-3 |
 | RevocationLeaseReleased | Lease held by a now-revoked DID was forcibly released | Medium | Implemented | PV-5.8a |
@@ -141,7 +141,7 @@ Events emitted by the revocation subsystem (PV-3).
 Events emitted by the device enrollment and epoch subsystem (PV-3, PV-5.5).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | DeviceEnrolled | Device successfully enrolled; scoped token issued | Low | Planned | PV-3.11 |
 | EpochBumped | Device enrollment epoch bumped; prior-epoch commands will now be rejected | High | Planned | PV-5.5 |
 | EpochRegression | Peer reported a lower epoch than previously witnessed | High | Planned | PV-5.5 |
@@ -155,7 +155,7 @@ Events emitted by the device enrollment and epoch subsystem (PV-3, PV-5.5).
 Events emitted by the Security Event Log integrity subsystem (PV-7).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | CheckpointWritten | Signed checkpoint record written to security_events table | Low | Implemented | PV-7.3 |
 | TamperDetection | Hash-chain broken at sequence number N; entering Restricted mode | Critical | Implemented | PV-7.4 |
 | ChainRecovery | Signed chain-recovery command accepted; new chain segment opened | High | Implemented | PV-7.4 |
@@ -173,7 +173,7 @@ Events emitted by the Security Event Log integrity subsystem (PV-7).
 Events emitted by the anti-replay window (PV-5.5).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SequenceRejected | Sequence number already seen or outside [highest−W, highest+G] window | High | Implemented | PV-5.5 |
 | WindowReset | Anti-replay window baseline reset by PolicyAuthority-signed operation | Medium | Implemented | PV-5.5 |
 
@@ -184,7 +184,7 @@ Events emitted by the anti-replay window (PV-5.5).
 Events emitted by the monotonic counter subsystem (PV-9.8).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | MonotonicCounterRegression | Hardware counter ahead of software counter at boot; rollback detected | Critical | Implemented | PV-9.8 |
 | CounterLevelReported | Boot-time assurance level (Level1/Level2) reported in diagnostics | Low | Planned | PV-9.8 |
 
@@ -195,7 +195,7 @@ Events emitted by the monotonic counter subsystem (PV-9.8).
 Events emitted by the TimeRatchet and FreshnessState subsystem (PV-22).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | BeaconAccepted | TimeAnchor beacon advanced the ratchet's persisted_floor | Low | Implemented | PV-22.2 |
 | BeaconRejected | TimeAnchor beacon failed: non-TimeAnchor signer, unknown anchor, or replay below the floor | High | Implemented | PV-22.5 |
 | BeaconJumpTooLarge | Beacon wall_time − persisted_floor > max_forward_jump_secs without an anchor quorum | High | Implemented | PV-22.5 |
@@ -210,7 +210,7 @@ Events emitted by the TimeRatchet and FreshnessState subsystem (PV-22).
 Events emitted by the libp2p gossipsub mesh transport layer (PV-1.13).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | PeerConnected | Mesh peer connected successfully | Low | Planned | PV-1.13 |
 | PeerDisconnected | Mesh peer disconnected | Low | Planned | PV-1.13 |
 | HandshakeSuccess | Noise IK handshake established | Low | Planned | PV-1.13 |
@@ -226,7 +226,7 @@ Events emitted by the libp2p gossipsub mesh transport layer (PV-1.13).
 Events emitted by the CRDT inbound validation and quarantine system (PV-6).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | UnknownSchemaHash | Inbound delta quarantined because schema hash is unknown or missing in the local schema path | Medium | Implemented | PV-6.1 |
 | DeltaQuarantined | Inbound delta quarantined; see reason for specific violation | Medium | Planned | PV-6.4 |
 | QuarantineReplayed | Quarantined delta replayed by PolicyAuthority-signed operation | Medium | Planned | PV-6.7 |
@@ -254,7 +254,7 @@ Events emitted by the CRDT inbound validation and quarantine system (PV-6).
 Events emitted by the schema migration engine (PV-8).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | MigrationApplied | Migration WASM module executed and shadow committed | Low | Planned | PV-8.4 |
 | PostconditionFailed | Migration postcondition evaluation failed; shadow discarded | High | Planned | PV-8.4 |
 | FuelExhausted | WASM sandbox ran out of fuel; migration quarantined | High | Planned | PV-8.3 |
@@ -272,7 +272,7 @@ Events emitted by the schema migration engine (PV-8).
 Events emitted by the driver proxy and out-of-process driver lifecycle (PV-10).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | DriverError | Driver process returned an error or timed out | High | Planned | PV-10 |
 | DriverRestarted | Driver process restarted after crash; exponential backoff applied | Medium | Planned | PV-10 |
 | IsolationFailure | Driver child exited abnormally or failed seccomp/landlock init | High | Implemented | PV-10.4, S35 |
@@ -286,7 +286,7 @@ Events emitted by the driver proxy and out-of-process driver lifecycle (PV-10).
 Events emitted by the outbound cloud synchronisation path (PV-11).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | CloudConnected | Outbound TLS connection to cloud endpoint established | Low | Planned | PV-11 |
 | CloudDisconnected | Cloud connection lost; exponential backoff reconnect scheduled | Medium | Planned | PV-11 |
 | CloudCertRejected | Cloud endpoint rejected device certificate; connection refused | High | Planned | PV-11 |
@@ -299,7 +299,7 @@ Events emitted by the outbound cloud synchronisation path (PV-11).
 Events emitted during gateway boot and initialisation (PV-11).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | BootCompleted | Gateway startup completed; node entered Normal mode | Low | Planned | PV-11 |
 | QuickCheckFailed | PRAGMA quick_check detected database corruption at boot | Critical | Planned | PV-9.3 |
 | LockdownFlagFound | Persisted lockdown flag detected at boot; entering Lockdown mode | Critical | Implemented | PV-4.13 |
@@ -315,7 +315,7 @@ Events emitted during gateway boot and initialisation (PV-11).
 Non-security informational events and startup warnings (PV-4.15, PV-3.4).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SingleRootCaKey | Only one root CA key configured (k=1); startup warning emitted | Medium | Planned | PV-3.4 |
 | SingleRevocationManager | M=1 revocation configured; startup warning emitted | Medium | Planned | PV-20.4 |
 | LongLivedToken | Token with TTL > recommended maximum detected at mint time | Low | Planned | PV-20.5 |
@@ -330,7 +330,7 @@ Non-security informational events and startup warnings (PV-4.15, PV-3.4).
 Events emitted for operator/principal authentication and authorization decisions (F-03).
 
 | Reason Code | Description | Severity | Status | PV Reference |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | OperatorAuthSucceeded | Principal authentication succeeded (local or OIDC) | Low | Implemented | F-03 |
 | OperatorAuthFailed | Principal authentication failed (bad credential, unknown principal, or OIDC verification failure) | Medium | Implemented | F-03 |
 | OperatorSessionCreated | An authenticated session was created | Low | Implemented | F-03 |
@@ -348,4 +348,3 @@ Events emitted for operator/principal authentication and authorization decisions
 | OperatorCapabilityRevoked | A capability or capability binding was revoked | High | Implemented | F-03 |
 | OperatorPrincipalRevoked | A principal was revoked; subsequent requests must be denied | High | Implemented | F-03 |
 | CrossTenantAccessDenied | A read/write was denied because it crossed tenant boundaries | High | Implemented | F-03 |
-

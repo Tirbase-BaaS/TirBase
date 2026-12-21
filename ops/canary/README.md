@@ -3,7 +3,7 @@
 `vertical-canary.mjs` performs one real F-08 journey per vertical:
 
 | Vertical | Journey |
-|---|---|
+| --- | --- |
 | `cold-chain` | create site → append reading → list reading |
 | `pos` | create order → append line → complete payment intent → read back |
 | `venues` | create venue → create gate decision → list gates |

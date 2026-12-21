@@ -79,7 +79,7 @@ category and rate in basis points, and the payment that settled the sale.
 Fields:
 
 | Field | Meaning |
-|---|---|
+| --- | --- |
 | `tenant` | register tenant; used for grouping only and never serialized |
 | `number` | document number (BT-1), at most 64 characters |
 | `issued_est`, `due_est` | issue and due instants in epoch seconds; dates are derived in UTC |

@@ -37,7 +37,7 @@ runtime's copyleft.
 ## What is in the box
 
 | Module | Content |
-|---|---|
+| --- | --- |
 | `event` | `TicketScan`, `AccessDecision`, `VenueAlarm`, `Announcement`, `VenueEvent`, strict schemas and validation. |
 | `domain` | `VenueConnector` plus `TicketingConnector`, `AccessConnector`, `BmsConnector`, `CctvConnector`, `PaConnector`; metadata-only `CameraContext`; `BmsPointWrite`. |
 | `mapping` | `ConnectorProfile` TOML: vendor, domain, venue, endpoint, secret references, privacy, retry and the embedded CC-20 mapping document. |
@@ -53,7 +53,7 @@ All four schemas are `deny_unknown_fields`; an undeclared vendor extension is a
 deserialization error, not a silent pass-through.
 
 | Event | Required identity | Key fields |
-|---|---|---|
+| --- | --- | --- |
 | `ticket_scan` | `scan_id` | venue, gate, ticket, opaque holder reference, optional holder name/email (never delivered), entry/exit, timestamp. |
 | `access_decision` | `decision_id` | answered scan, venue, gate, `granted` or `denied` with a stable reason code, timestamp. |
 | `alarm` | `alarm_id` | venue, zone, family (`crowd_density`, `gate_fault`, `sensor_fault`, `intrusion`, `operator_panic`, `network_loss`), severity, source, optional detail. |
@@ -184,7 +184,7 @@ caller does not process it again; the same id with a different signed body is
 ## Redaction and privacy rules
 
 | Data | Rule |
-|---|---|
+| --- | --- |
 | Holder reference | Pseudonymised with a deployment salt (`vh-…`, deterministic per deployment) or replaced by `redacted` when the policy is `omit`. The raw scanner reference never leaves the venue. |
 | Holder name / email | Removed, never truncated or transformed. |
 | Announcement text | Email addresses and phone-like numbers scrubbed to `[redacted-email]` / `[redacted-number]`. |

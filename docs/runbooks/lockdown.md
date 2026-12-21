@@ -21,6 +21,7 @@
 ### 1. Confirm LOCKDOWN and capture diagnostics
 
 **Local admin (Unix socket, kernel-attested):**
+
 ```bash
 # Mode/status
 printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
@@ -29,6 +30,7 @@ printf '%s\n' '{"cmd":"status","payload":{"issuer_did":"<issuer-did>"}}' | socat
 ```
 
 **Expected output (illustrative):**
+
 ```json
 {"status":200,"mode":"Lockdown","allows_commands":false,"allows_mesh_sync":false,"allows_log_export":false,"lockdown_persisted":true}
 ```
@@ -38,6 +40,7 @@ Record: reason/events in security log (`ReasonCode::EnteredLockdown` / mode tran
 ### 2. Prepare signed `LockdownExit` operation (≥ 2 distinct roles)
 
 Build `payload`:
+
 ```json
 {
  "node_id": "<node-id>",
@@ -46,6 +49,7 @@ Build `payload`:
  "envelope_profile_id": [/* 16 bytes matching installed profile.profile_id */]
 }
 ```
+
 Wrap as `SignedOperation<LockdownExitPayload>` (context `TirBase/v1/LockdownExit`) and collect co-signatures from **at least two distinct roles** (e.g. `PolicyAuthority` + `RevocationManager`). Single-role or M<2 must be rejected.
 
 ### 3. Submit lockdown-exit
@@ -61,6 +65,7 @@ printf '%s\n' '{
 ```
 
 **Expected output (success):**
+
 ```json
 {"status":200,"mode":"Normal","outcome":"lockdown_exit_applied"}
 ```
@@ -72,6 +77,7 @@ printf '%s\n' '{
 ```bash
 printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
 ```
+
 - `mode` is `Normal` (or expected post-exit mode), `lockdown_persisted` cleared, DB key and `/var/lib/tirbase/lockdown` indicator removed by store.
 - Confirm security event `LockdownExitApplied` emitted; monitor for re-entry (crash-loop or new guard decision).
 

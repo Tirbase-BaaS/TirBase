@@ -46,4 +46,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 1 rows have a resolved production call site or deliverable; 1 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

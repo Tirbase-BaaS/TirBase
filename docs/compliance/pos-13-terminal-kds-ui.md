@@ -18,7 +18,7 @@ the POS-00 verdict for the AGPL domain crate.
 ## 1. Scope
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Order entry, floor, split/transfer/void, payment, refund, shift screens | `console/src/screens/{TerminalScreen,FloorScreen,ShiftScreen}.tsx` |
 | 2 | Offline indicator and conflict resolution prompts | `console/src/pos/store.tsx`, `console/src/pos/ui.tsx` |
 | 3 | KDS ticket board with bump, recall and routing | `console/src/screens/KdsScreen.tsx`, `console/src/pos/model.ts` |
@@ -77,7 +77,7 @@ the number of sales waiting to sync.
 Two conflicts are modelled, both requiring an explicit operator decision:
 
 | Conflict | Raised when | Options |
-|---|---|---|
+| --- | --- | --- |
 | `table-occupied` | a transfer targets a table that already has an open check | **Move anyway** (two checks on one table) or **Cancel** |
 | `sale-rejected` | the admin API refuses a queued sale (4xx/5xx) | **Retry** the flush or **Discard** the queued sale |
 
@@ -160,7 +160,7 @@ ages, drawer counts and shift times therefore follow the operator's chosen zone.
 ## 9. Evidence
 
 | POS-13 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | A cashier can complete a sale and refund with no network | `a cashier completes a sale and a refund with no network` — browser context offline, sale paid, refund recorded, zero `POST /admin/pos/orders`, then the queue flushes on reconnect |
 | A KDS ticket is bumped and recalled correctly | `a kitchen ticket is bumped and recalled` — bump moves the ticket to Served, recall returns it to the board with `Recalled ×1` |
 | The UI never bundles AGPL code | `npm run build` then `npm run check:licence` (SPDX headers, import allow-list, `tirbase-pos` reference rule, dist marker scan) |

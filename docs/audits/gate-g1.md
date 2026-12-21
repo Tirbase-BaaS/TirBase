@@ -25,7 +25,7 @@ integration test between two real `CoreHandle` instances over TCP passes.
 ### Production Caller
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `MeshTransport::start` |
 | Location | `tirbase-core/src/transport/mod.rs:748` |
 | Called from | `CoreHandle::init` at `tirbase-core/src/api/mod.rs:835` |
@@ -39,7 +39,7 @@ integration test between two real `CoreHandle` instances over TCP passes.
 ### Integration Test
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `two_devices_exchange_delta_over_real_mesh` |
 | Location | `tirbase-core/src/api/mod.rs:9297` (in `mod real_mesh_tests`) |
 | Test type | `#[tokio::test(flavor = "multi_thread", worker_threads = 2)]` |
@@ -67,7 +67,7 @@ production path (`write` → `enqueue_outbound` → scheduler tick →
 ### Additional Integration Tests (same real mesh)
 
 | Test | Location | What it adds |
-|---|---|---|
+| --- | --- | --- |
 | `write_gossip_receive_merge_round_trip_is_signature_verified_and_projected` | `api/mod.rs:9359` | Verifies B's DAG contains the exact Delta A signed (signature-verified merge), Lamport clock advances, two sequential round trips chain causally |
 | `bidirectional_write_round_trip_asserts_final_state_identity` | `api/mod.rs:9487` | A→B and B→A; final-state identity (every key matches on both engines) |
 | `two_devices_reach_tier1_durability_via_genuine_receipt_exchange` | `api/mod.rs:9630` | B issues a genuine DurabilityReceipt after merge; A receives it and reaches Tier-1 durability through the production quorum path |
@@ -166,7 +166,7 @@ identifier are recorded here as the CLAIM-G1.2 reference.)_
 ### Production Caller
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `apply_incoming_delta(engine: &mut CrdtEngine, delta: &Delta) -> Result<MergeOutcome, TirBaseError>` |
 | Location | `tirbase-core/src/crdt/merge.rs:120` |
 | Called from | `CoreHandle::receive_inbound` at `tirbase-core/src/api/mod.rs:2569` (inside the `GossipMessage::InboundDelta(delta)` arm, line 2561) |
@@ -177,7 +177,7 @@ identifier are recorded here as the CLAIM-G1.2 reference.)_
 ### Integration Test
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `two_devices_exchange_delta_over_real_mesh` |
 | Location | `tirbase-core/src/api/mod.rs:9297` (in `mod real_mesh_tests`, line 9161) |
 | Test type | `#[tokio::test(flavor = "multi_thread", worker_threads = 2)]` |
@@ -202,7 +202,7 @@ production inbound path (`receive_inbound` → `apply_incoming_delta` →
 ### Additional Integration Tests (same real mesh)
 
 | Test | Location | What it adds |
-|---|---|---|
+| --- | --- | --- |
 | `write_gossip_receive_merge_round_trip_is_signature_verified_and_projected` | `api/mod.rs:9359` | Verifies B's DAG contains the exact Delta A signed (signature-verified merge via `apply_incoming_delta` → `CrdtEngine::apply`), Lamport clock advances, two sequential round trips chain causally |
 | `bidirectional_write_round_trip_asserts_final_state_identity` | `api/mod.rs:9487` | A→B and B→A round trips through `receive_inbound` → `apply_incoming_delta`; final-state identity (every key matches on both engines) |
 
@@ -262,7 +262,7 @@ verification:
 #### Path 1 — Init-time registration (gateway init path)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `CapabilityManager::new(root_ca_keys, ...)` |
 | Location | `tirbase-core/src/auth/mod.rs:59` |
 | Called from | `CoreHandle::init` at `tirbase-core/src/api/mod.rs:419` — the `CapabilityManager::new(...)` call is at `api/mod.rs:450`, passing `config.deployment.root_ca_keys.clone` (line 452) |
@@ -274,7 +274,7 @@ verification:
 #### Path 2 — Runtime registration
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `CapabilityManager::register_root_ca_key(key, token_bytes)` |
 | Location | `tirbase-core/src/auth/mod.rs:275` |
 | Called from | `CoreHandle::register_root_ca_key` at `tirbase-core/src/api/mod.rs:1987` |
@@ -292,7 +292,7 @@ fail-before/succeed-after requirement is
 #### Test 1 — Runtime registration fail-before / succeed-after (key test)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `runtime_register_root_ca_key_enables_biscuit_verification` |
 | Location | `tirbase-core/src/api/mod.rs:5999` |
 | Test type | `#[tokio::test]` |
@@ -321,7 +321,7 @@ No mocks are used: the test drives the real production path
 #### Test 2 — Init-time registration
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `init_registers_root_ca_keys_and_biscuit_verifies` |
 | Location | `tirbase-core/src/api/mod.rs:5957` |
 | Test type | `#[tokio::test]` |
@@ -339,7 +339,7 @@ No mocks are used: the test drives the real production path
 #### Test 3 — Trust level transition to Verified
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `register_root_ca_key_with_token_transitions_trust_to_verified` |
 | Location | `tirbase-core/src/api/mod.rs:6063` |
 | Test type | `#[tokio::test]` |
@@ -370,10 +370,12 @@ from config discarded):
 1. `RootCaRegistry` starts empty — `primary_key` returns `None`
 2. `CoreHandle::root_ca_public_key` returns empty `Vec<u8>`
 3. `init_registers_root_ca_keys_and_biscuit_verifies` (line 5957):
- - `assert_eq!(handle.root_ca_public_key, ca_public.to_vec)` **fails** —
+
+- `assert_eq!(handle.root_ca_public_key, ca_public.to_vec)` **fails** —
  the key was in the config but never registered, so `root_ca_public_key`
  returns `vec![]` instead of `ca_public.to_vec`
-4. All tests that init with `make_config_with_ca_key` and then assert the key
+
+1. All tests that init with `make_config_with_ca_key` and then assert the key
  is exposed would fail at the first `root_ca_public_key` assertion
 
 **Failing test:** `init_registers_root_ca_keys_and_biscuit_verifies`
@@ -385,17 +387,20 @@ If `CoreHandle::register_root_ca_key` at `api/mod.rs:1987` were a no-op (the
 
 1. `RootCaRegistry::register` is never called — the registry stays empty
 2. `runtime_register_root_ca_key_enables_biscuit_verification` (line 5999):
- - The "before registration" assertion (`before.is_err`) still passes — the
+
+- The "before registration" assertion (`before.is_err`) still passes — the
  registry is empty, as expected
- - `assert_eq!(handle.root_ca_public_key, ca_public.to_vec)` **fails** —
+- `assert_eq!(handle.root_ca_public_key, ca_public.to_vec)` **fails** —
  the key was never stored, so `root_ca_public_key` still returns `vec![]`
- - The "after registration" verification **fails** —
+- The "after registration" verification **fails** —
  `verify_and_check_caveat` with an empty key returns `Err`
-3. `register_root_ca_key_with_token_transitions_trust_to_verified` (line 6063):
- - `register_root_ca_key(ca_public, Some((&token_bytes, now)))` returns
+
+1. `register_root_ca_key_with_token_transitions_trust_to_verified` (line 6063):
+
+- `register_root_ca_key(ca_public, Some((&token_bytes, now)))` returns
  `Err("no registered root CA keys")` because `verify_token` finds an empty
  registry (the key was never stored)
- - `.expect("register_root_ca_key with token must succeed")` **panics** — test fails
+- `.expect("register_root_ca_key with token must succeed")` **panics** — test fails
 
 **Failing tests:** `runtime_register_root_ca_key_enables_biscuit_verification`
 and `register_root_ca_key_with_token_transitions_trust_to_verified`
@@ -422,7 +427,7 @@ least one test to fail.
 ### Production Caller
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `CrdtEngine::apply(&mut self, delta: &Delta) -> Result<MergeOutcome, TirBaseError>` |
 | Revocation gate location | `tirbase-core/src/crdt/mod.rs` — inside `CrdtEngine::apply`, the `if self.revoked_dids.contains(&delta.author_did)` check |
 | Called from | `apply_incoming_delta(engine, delta)` at `tirbase-core/src/crdt/merge.rs:120` → `engine.apply(delta)` (the routing entry point delegates to `CrdtEngine::apply` for all paths) |
@@ -434,7 +439,7 @@ least one test to fail.
 ### Integration Test
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `revoked_author_mesh_delta_rejected_at_apply_incoming_delta` |
 | Location | `tirbase-core/src/api/mod.rs:10745` (in `mod real_mesh_tests`) |
 | Test type | `#[tokio::test(flavor = "multi_thread", worker_threads = 2)]` |
@@ -487,7 +492,7 @@ DAG-membership assertion to fail.
 ## Summary Table
 
 | Item | Production Caller | Integration Test | Wiring Mutation | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | G1.1 Outbound mesh | `transport/mod.rs:748` (`MeshTransport::start`), called from `api/mod.rs:835` (`CoreHandle::init`) | `api/mod.rs:9297` (`two_devices_exchange_delta_over_real_mesh`) | Removing `transport.start` at `api/mod.rs:835` → test fails (timeout on B) | VERIFIED-BY-TRACE |
 | G1.2 Inbound delta | `crdt/merge.rs:120` (`apply_incoming_delta`), called from `api/mod.rs:2569` (`receive_inbound` InboundDelta arm, line 2561) | `api/mod.rs:9297` (`two_devices_exchange_delta_over_real_mesh`) | Removing `apply_incoming_delta` at `api/mod.rs:2569` → test fails (timeout on B: no merge, no projection) | VERIFIED-BY-TRACE |
 | G1.3 CA registration | `auth/mod.rs:59` (`CapabilityManager::new`), called from `api/mod.rs:450` (`CoreHandle::init`, passing `config.deployment.root_ca_keys`); runtime: `auth/mod.rs:275` (`CapabilityManager::register_root_ca_key`), called from `api/mod.rs:1987` (`CoreHandle::register_root_ca_key`) | `api/mod.rs:5999` (`runtime_register_root_ca_key_enables_biscuit_verification` — fail-before/succeed-after), `api/mod.rs:5957` (`init_registers_root_ca_keys_and_biscuit_verifies`), `api/mod.rs:6063` (`register_root_ca_key_with_token_transitions_trust_to_verified`) | Removing init-time `CapabilityManager::new(root_ca_keys)` → `init_registers_root_ca_keys_and_biscuit_verifies` fails; removing runtime `register_root_ca_key` → `runtime_register_root_ca_key_enables_biscuit_verification` + `register_root_ca_key_with_token_transitions_trust_to_verified` fail | VERIFIED-BY-TRACE |
@@ -512,10 +517,10 @@ Two production caller levels are recorded:
 #### Level 1 — Init-time: CA key wired into the state machine
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `MeshTransport::new(TransportConfig { root_ca_public_key, saturate_termination_threshold_m, saturate_lease_duration_secs, ... })` |
 | Location | `tirbase-core/src/api/mod.rs:801` |
-| Key wiring | `root_ca_public_key: config.deployment.root_ca_keys.first.map(|k| k.to_vec).unwrap_or_default` at `api/mod.rs:811–816` |
+| Key wiring | `root_ca_public_key: config.deployment.root_ca_keys.first.map( | k | k.to_vec).unwrap_or_default` at `api/mod.rs:811–816` |
 | Threshold wiring | `saturate_termination_threshold_m: config.deployment.revocation_m.max(1)` at `api/mod.rs:810` |
 | Downstream | `SaturateModeStateMachine::new(threshold_m, root_ca_public_key, lease_duration_secs)` in `transport/mod.rs:276–280` |
 | Effect | The `SaturateModeStateMachine` held in `MeshTransport::saturate` is configured with the deployment CA key and M threshold; subsequent calls to `activate_saturate_mode` verify disaster-alert Biscuit tokens against this key |
@@ -523,7 +528,7 @@ Two production caller levels are recorded:
 #### Level 2 — Runtime: activate_saturate_mode production method
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `CoreHandle::activate_saturate_mode(&self, biscuit_token: &[u8]) -> Result<, TirBaseError>` |
 | Location | `tirbase-core/src/api/mod.rs:2300` |
 | Called from (WASM) | `core_activate_saturate_mode` in `tirbase-core/src/lib.rs:653` |
@@ -534,7 +539,7 @@ Two production caller levels are recorded:
 ### Integration Test
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `saturate_mode_wiring_two_core_handle_instances_activate_via_production_caller` |
 | Location | `tirbase-core/src/api/mod.rs:10833` (in `mod real_mesh_tests`) |
 | Test type | `#[tokio::test(flavor = "multi_thread", worker_threads = 2)]` |
@@ -562,6 +567,7 @@ in `CoreHandle::init` (zeroing the key instead of reading it from `DeploymentCon
 must cause at least one integration test to fail.
 
 **Mutation applied:** At `api/mod.rs:811–816`, replaced:
+
 ```rust
 root_ca_public_key: config
  .deployment
@@ -570,7 +576,9 @@ root_ca_public_key: config
  .map(|k| k.to_vec)
  .unwrap_or_default,
 ```
+
 with:
+
 ```rust
 root_ca_public_key: vec![],
 ```
@@ -618,7 +626,7 @@ test proves both paths; removing either caller causes at least one test to fail.
 #### Send path (outbound queue → cloud endpoint)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `CoreHandle::spawn_cloud_sync_loop(interval)` |
 | Location | `tirbase-core/src/api/mod.rs:4142` |
 | Called from | `CoreHandle::init` at `tirbase-core/src/api/mod.rs:~1220` (inside `#[cfg(feature = "native")]` block titled "Production cloud sync loop (Subphase 4.1)") |
@@ -629,7 +637,7 @@ test proves both paths; removing either caller causes at least one test to fail.
 #### Receive path (cloud endpoint → CloudLedger)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `CloudLedger::receive_delta(&self, delta: &Delta)` |
 | Location | `tirbase-core/src/durability/cloud_ledger.rs:119` |
 | Called from | `CloudLedgerConnection::send_delta` at `tirbase-core/src/durability/cloud_ledger.rs:185` |
@@ -643,7 +651,7 @@ Two tests in `tirbase-core/src/api/mod.rs`, module `cloud_sync_wiring_tests`:
 #### Test 1 — Mock endpoint (primary G1.6 proof)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `cloud_sync_send_and_receive_paths_are_wired_to_mock_endpoint` |
 | Location | `tirbase-core/src/api/mod.rs` (`mod cloud_sync_wiring_tests`) |
 | Test type | `#[tokio::test]` |
@@ -664,7 +672,7 @@ Two tests in `tirbase-core/src/api/mod.rs`, module `cloud_sync_wiring_tests`:
 #### Test 2 — Production loop variant
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `cloud_sync_production_loop_wiring_confirmed` |
 | Location | `tirbase-core/src/api/mod.rs` (`mod cloud_sync_wiring_tests`) |
 | Test type | `#[tokio::test]` |
@@ -722,7 +730,7 @@ Two items are wired in `CoreHandle::init`:
 #### Item 1 — Migration CA public key (`register_migration_ca_key` / `migration_ca_public_key`)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `SchemaMigrationEngine::new(migration_ca_public_key, ...)` (init-time path) / `CoreHandle::register_migration_ca_key` (runtime path) |
 | Init-time read | `tirbase-core/src/api/mod.rs:574–578` — reads `config.deployment.migration_ca_public_key`, unwraps to `[0u8; 32]` when `None` |
 | Passed to engine | `tirbase-core/src/api/mod.rs:672` (native) / line 684 (WASM) — `migration_ca_public_key` argument to `SchemaMigrationEngine::new` |
@@ -735,7 +743,7 @@ Two items are wired in `CoreHandle::init`:
 #### Item 2 — Schema version path (`schema_version_path`)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Field | `DeploymentConfig.schema_version_path: Vec<[u8; 32]>` at `tirbase-core/src/api/mod.rs:4470` |
 | Init-time read | `tirbase-core/src/api/mod.rs:578–580` — `SchemaVersionPath::new(config.deployment.schema_version_path.clone)` |
 | Passed to engine | `tirbase-core/src/api/mod.rs:674` (native) / line 686 (WASM) — `migration_version_path` argument to `SchemaMigrationEngine::new` |
@@ -752,7 +760,7 @@ test for CLAIM-G1.7 (wrong CA signature) is
 #### Test 1 — Wrong CA signature (CLAIM-G1.7 primary test)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `migration_delta_wrong_ca_signature_is_rejected` |
 | Location | `tirbase-core/src/api/mod.rs:6441` |
 | Test type | `#[tokio::test]` |
@@ -774,7 +782,7 @@ path) and the real Ed25519 signature verification in `verify_ca_signature`.
 #### Test 2 — Init-time CA key + version path wiring (supporting test)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `init_registers_migration_ca_key_and_version_path` |
 | Location | `tirbase-core/src/api/mod.rs:6215` |
 | What it proves | A CA-signed migration on a valid path step is accepted by the engine constructed through `CoreHandle::init`; previously the zero key rejected every migration with `MigrationCaSignatureInvalid` |
@@ -783,7 +791,7 @@ path) and the real Ed25519 signature verification in `verify_ca_signature`.
 #### Test 3 — Unconfigured state still rejects (regression)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `unconfigured_migration_ca_still_rejects_at_ca_gate` |
 | Location | `tirbase-core/src/api/mod.rs:6258` |
 | What it proves | Without a configured Migration CA key (`None` → zero key), every migration is rejected at the CA gate — the unconfigured state is not a silent acceptance hole |
@@ -792,7 +800,7 @@ path) and the real Ed25519 signature verification in `verify_ca_signature`.
 #### Test 4 — Runtime registration
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `runtime_register_migration_ca_key_enables_migrations` |
 | Location | `tirbase-core/src/api/mod.rs:6291` |
 | What it proves | A handle initialised without a Migration CA key starts rejecting at the CA gate; after `register_migration_ca_key` the CA gate passes and failure moves to the (unconfigured) version-path gate |
@@ -801,7 +809,7 @@ path) and the real Ed25519 signature verification in `verify_ca_signature`.
 #### Test 5 — Full inbound pipeline
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `inbound_migration_passes_ca_gate_with_configured_key_and_path` |
 | Location | `tirbase-core/src/api/mod.rs:6346` |
 | What it proves | A CA-signed migration delivered via `inject_inbound` → `process_inbound_messages` → engine is applied; schema hash advances; the next path step is then accepted |
@@ -852,7 +860,7 @@ callers in the gateway init path and the tests detect their removal.
 ## Summary Table (updated)
 
 | Item | Production Caller | Integration Test | Wiring Mutation | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | G1.1 Outbound mesh | `transport/mod.rs:748` (`MeshTransport::start`), called from `api/mod.rs:835` (`CoreHandle::init`) | `api/mod.rs:9297` (`two_devices_exchange_delta_over_real_mesh`) | Removing `transport.start` at `api/mod.rs:835` → test fails (timeout on B) | VERIFIED-BY-TRACE |
 | G1.2 Inbound delta | `crdt/merge.rs:120` (`apply_incoming_delta`), called from `api/mod.rs:2569` (`receive_inbound` InboundDelta arm) | `api/mod.rs:9297` (`two_devices_exchange_delta_over_real_mesh`) | Removing `apply_incoming_delta` at `api/mod.rs:2569` → test fails (timeout on B: no merge, no projection) | VERIFIED-BY-TRACE |
 | G1.3 CA registration | `auth/mod.rs:59` (`CapabilityManager::new`), called from `api/mod.rs:450`; runtime: `api/mod.rs:1987` (`CoreHandle::register_root_ca_key`) | `api/mod.rs:5999` (`runtime_register_root_ca_key_enables_biscuit_verification`), `api/mod.rs:5957`, `api/mod.rs:6063` | Removing init-time path → `init_registers_root_ca_keys_and_biscuit_verifies` fails; removing runtime path → two tests fail | VERIFIED-BY-TRACE |
@@ -874,7 +882,7 @@ test to fail (PV-1.13 wired definition).
 #### Quarantine Ledger write path
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `SchemaMigrationEngine::quarantine_incoming(...)` |
 | Location | `tirbase-core/src/migration/mod.rs:703` |
 | Calls into | `QuarantineLedger::quarantine(...)` at `tirbase-core/src/migration/quarantine.rs` |
@@ -886,11 +894,11 @@ test to fail (PV-1.13 wired definition).
 #### Sidecar Ledger write path
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `SchemaMigrationEngine::record_corrupted_window_write(...)` |
 | Location | `tirbase-core/src/migration/mod.rs:783` |
 | Calls into | `SideCarLedger::record(...)` at `tirbase-core/src/migration/sidecar.rs` |
-| Called from | `CoreHandle::write` at `tirbase-core/src/api/mod.rs:1668` — inside the side-car capture block, via `.and_then(|mut mig| mig.record_corrupted_window_write(table, delta_bytes, delta.created_at))` |
+| Called from | `CoreHandle::write` at `tirbase-core/src/api/mod.rs:1668` — inside the side-car capture block, via `.and_then( | mut mig | mig.record_corrupted_window_write(table, delta_bytes, delta.created_at))` |
 | Trigger | `SchemaMigrationEngine::active_corruption_migration` returns `Some(migration_id)` — meaning the device's current schema is under an active corruption window opened by a revoked migration (Req 19.1/19.2) |
 | Effect | Write operation preserved byte-for-byte in the `sidecar_ledger` SQLite table, scoped to the corrupting migration ID, for replay against the corrected projection (Req 19.2) |
 | Feature gate | `#[cfg(feature = "native")]` on the capture block |
@@ -902,7 +910,7 @@ Both tests live in `tirbase-core/src/api/mod.rs`, module `quarantine_sidecar_wir
 #### Test 1 — Quarantine Ledger wiring (CLAIM-G1.8 quarantine path)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `quarantine_ledger_wiring_two_core_handle_instances` |
 | Location | `tirbase-core/src/api/mod.rs:12832` |
 | Test type | `#[tokio::test]` |
@@ -929,6 +937,7 @@ write call:
 - The Delta is processed — the pipeline reaches the `Quarantined` arm
 - But `quarantine_incoming` is never called — the ledger stays empty
 - `assert_eq!(entries.len, 1)` **failed** with:
+
  ```
  assertion `left == right` failed: quarantine_ledger: exactly one entry must be
  stored by the production quarantine_incoming caller at api/mod.rs:2760 (CLAIM-G1.8)
@@ -941,7 +950,7 @@ Call restored; test passes again (verified 2025-07-14).
 #### Test 2 — Sidecar Ledger wiring (CLAIM-G1.8 sidecar path)
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `sidecar_ledger_wiring_two_core_handle_instances` |
 | Location | `tirbase-core/src/api/mod.rs:12948` |
 | Test type | `#[tokio::test]` |
@@ -966,6 +975,7 @@ replaced with `let _ = delta_bytes;`. With no production write call:
 - The write completes normally — the CRDT engine accepted it
 - But `record_corrupted_window_write` was never called — the sidecar ledger stays empty
 - `assert!(sidecar_count >= 1)` **failed** with:
+
  ```
  sidecar_ledger: at least one entry must be stored by the production
  record_corrupted_window_write caller at api/mod.rs:1668 (CLAIM-G1.8);
@@ -977,7 +987,7 @@ Call restored; test passes again (verified 2025-07-14).
 ### Wiring Mutation Check Summary
 
 | Mutation | Failing Test | Failure Message |
-|---|---|---|
+| --- | --- | --- |
 | Remove `quarantine_incoming` from `receive_inbound` Quarantined arm (`api/mod.rs:2760`) | `quarantine_ledger_wiring_two_core_handle_instances` | `assertion left == right failed: 0 != 1 (quarantine_ledger: exactly one entry must be stored by the production quarantine_incoming caller at api/mod.rs:2760 (CLAIM-G1.8))` |
 | Remove `record_corrupted_window_write` from `CoreHandle::write` side-car block (`api/mod.rs:1668`) | `sidecar_ledger_wiring_two_core_handle_instances` | `sidecar_ledger: at least one entry must be stored by the production record_corrupted_window_write caller at api/mod.rs:1668 (CLAIM-G1.8); actual count: 0` |
 
@@ -1000,7 +1010,7 @@ integration test; removing the revocation check causes the test to fail.
 ### Production Caller
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Function | `SchemaMigrationEngine::finish_migration(migration_id, target_schema_hash, result)` |
 | Location | `tirbase-core/src/migration/mod.rs:392` |
 | Revocation re-check block | `migration/mod.rs:400` — the `CLAIM-G1.9` comment block: `if self.revocation_registry.is_revoked(migration_id) { … return Ok(MigrationResult::Revoked { … }) }` |
@@ -1018,7 +1028,7 @@ catches the race between sandbox exit and `finish_migration`.
 ### Integration Test
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Test name | `migration_mid_flight_revocation_two_core_handle_instances` |
 | Module | `tirbase-core/src/api/mod.rs` (`mod migration_mid_flight_revocation_tests`) |
 | Test type | `#[tokio::test(flavor = "multi_thread", worker_threads = 2)]` |

@@ -25,7 +25,7 @@ ticket/credential presentation
 ## 2. Necessity and proportionality
 
 | Question | Assessment |
-|---|---|
+| --- | --- |
 | Is the data necessary? | Yes: the venue must prove a gate decision and defend against replay. |
 | Is it proportionate? | Yes: a decision record is smaller than a full ticket/identity record; direct identifiers are omitted. |
 | Is operator attribution necessary? | Yes for misuse investigation and accountability; restricted to audit/security roles. |
@@ -35,7 +35,7 @@ ticket/credential presentation
 ## 3. Fields, purpose, retention and access
 
 | Register field | Purpose | Retention | Access |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `access.decision_id` | Prove decision/replay defence | 90 days | security operator, auditor |
 | `access.ticket_id` | Explain admission | 90 days | security operator, auditor |
 | `access.holder_ref` | Correlate pseudonym | 90 days | security operator, auditor |
@@ -55,7 +55,7 @@ operator's processor list.
 ## 5. Risks and mitigations
 
 | Risk | Likelihood/impact | Mitigation | Residual |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Refusal pattern reveals sensitive inference | Medium/medium | Restrict outcome detail; no reason beyond stable code; short retention | Medium — context remains |
 | Operator attribution used for performance monitoring | Medium/medium | Access limited to audit/security; purpose limitation; works council/employment review by operator | Medium — customer policy |
 | Ticket/credential linkage | Medium/high | Pseudonymous holder reference; no name/email; no CCTV notes | Low |
@@ -79,7 +79,7 @@ implications of operator attribution, child/vulnerable-person safeguards and
 local retention rules.
 
 | Sign-off field | Value |
-|---|---|
+| --- | --- |
 | DPIA owner | venue privacy engineering |
 | Operator DPO | _to be completed by customer_ |
 | Review date | 2026-11-22 (baseline) |

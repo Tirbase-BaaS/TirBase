@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 44.1 | Create docs/engineering/reference-hardware.md: (a) RPi 4B 1 GB RAM for aarch64/armv7 baseline; (b) second gateway with TPM… | PV-15.1, RD-2, RD-7 | `docs/engineering/reference-hardware.md:10`<br>`tirbase-gateway/src/hw_counter_binding.rs:155` (`hardware`) | — | TRACED-CALLER |
 | 44.2 | Run measure-first benchmarks on reference hardware; record baselines in docs/engineering/perf-baseline.md; set all numeric… | PV-15.2 | `docs/engineering/perf-baseline.md:1` | — | TRACED-ARTIFACT |
 | 44.3 | Implement Criterion benchmarks: guard decision latency, Ed25519 signature verification latency, effects-ledger… | PV-15.3 | `tirbase-sim/tests/runbook_fault_verification.rs:1` | — | TRACED-CALLER |
@@ -62,4 +62,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 9 rows have a resolved production call site or deliverable; 9 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

@@ -25,7 +25,7 @@ exp(unix_timestamp)
 ### Fact semantics
 
 | Fact | Type | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `command(#target_id)` | symbol | Attenuates the token to exactly one target device ID. A bearer may only issue commands against the named target. |
 | `scope(#param_name)` | symbol | Attenuates the token to exactly one parameter name on the named target. A bearer may only set the named parameter. |
 | `role("CommandIssuer")` | string | Declares the bearer's role. Valid roles are `CommandIssuer`, `PolicyAuthority`, `UpdateSigner`, `RevocationManager`, `Auditor`, and `TimeAnchor`. The guard derives the `CommandRole` enum value from this fact at Stage 4 and never reads `cmd.role` directly. |
@@ -127,7 +127,7 @@ retreat — even across reboots (PV-22.1, PV-22.4).
 **Clock-rollback defence summary:**
 
 | Attack | Defence |
-|---|---|
+| --- | --- |
 | Set system clock back | `now_est` does not use the system wall clock |
 | Replay an old `TimeBeacon` | `TimeRatchet::advance` rejects beacons that are not strictly greater than the persisted floor |
 | Reboot to reset monotonic counter | Boot-ID tracking; on boot-id change, ratchet returns `persisted_floor` only, never a lower value |
@@ -217,7 +217,7 @@ should treat it as an opaque identifier and not attempt to re-derive it.
 ## Cross-references
 
 | Topic | Where defined |
-|---|---|
+| --- | --- |
 | `TimeRatchet` and `now_est` semantics | `design.md` §4.3 |
 | `EnvelopeProfile` and Stage 11 bounds check | `design.md` §4.5 |
 | Token schema and authorizer (source of truth) | `design.md` §4.12 |

@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 46.1 | Create tirbase-demo crate structure; define demo pack format: profiles/, scenarios/, sim/config.toml, run.sh, … | PV-16 | `tirbase-demo/Cargo.toml:1` | — | TRACED-ARTIFACT |
 | 47.1 | Create cold-chain EnvelopeProfile TOML (temperature setpoint, compressor on/off, rate-of-change limit) with Mo… | PV-16.1 | `profiles/ (directory cited; no distinct call site named)` | `tirbase-demo/cold-chain/run.sh:2` (`PV-16.1` traceability row) | TRACED-TEST |
 | 47.2 | Wire adversary scenarios S1 (out-of-envelope command), S2 (slow ramp), S3 (replay) into the cold-chain demo pa… | PV-16.1 | `tirbase-sim/src/scenarios/s9_engine_profile_mismatch.rs:16` | `tirbase-demo/cold-chain/run.sh:17` (`PV-16.1` traceability row) | TRACED-CALLER |
@@ -66,4 +66,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 11 rows have a resolved production call site or deliverable; 11 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

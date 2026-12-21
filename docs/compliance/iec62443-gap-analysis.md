@@ -2,8 +2,8 @@
 
 > **Disclaimer (cannot-claim-compliance):** This document is an internal evidence aid only. It does **not** constitute, claim, or imply certification, conformity assessment, or compliance with IEC 62443 (including IEC 62443-4-1 and IEC 62443-4-2), or any other standard or regulation. No external publication, customer representation, or regulatory submission may be made using this document without prior review and written approval by qualified legal counsel.
 
-**Release reviewed against:** `<fill at release>` 
-**Last reviewed (UTC):** `<YYYY-MM-DD>` 
+**Release reviewed against:** `<fill at release>`
+**Last reviewed (UTC):** `<YYYY-MM-DD>`
 **Scope:** TirBase gateway/guard/core components relevant to secure product development lifecycle (4-1 oriented) and component technical security capabilities (4-2 oriented) as implemented in this repository.
 
 ## Method
@@ -15,7 +15,7 @@
 ## A. IEC 62443-4-1 (secure development lifecycle practices) — high-level mapping
 
 | Practice (summary) | TirBase evidence in-repo | Rating | Gaps / actions |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Security management / governance | `SECURITY.md`, security event catalog, threat model/invariants docs, claims-driven verification | Partial | Formal SDL policy, roles/RACI, training records, and management review evidence are external/organizational |
 | Security requirements | `requirements.md` (PV-*), `tasks.md`, `CLAIMS.md`, adversary scenarios | Partial | Requirements traceability to released baselines should be formalized per release |
 | Secure by design | Deny-by-default guard pipeline, signed ops/profiles, least-privilege boundaries, mode/lockdown controls | Partial | Formal threat/risk reviews per feature and design sign-off records not fully codified |
@@ -28,7 +28,7 @@
 ## B. IEC 62443-4-2 (component technical security requirements) — selected capability mapping
 
 | FR / area (summary) | Relevant TirBase capabilities (evidence) | Rating | Gaps / actions |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | FR 1 Identification and authentication control | Device/issuer identities (DIDs/keys), signed commands/tokens, enrollment/epoch controls, role-based authorization | Partial | Component-level IAC conformance levels and authenticator lifecycle evidence not formally assessed |
 | FR 2 Use control | Role/target/parameter scope checks, policy/envelope enforcement, per-issuer controls, command admission stages | Partial | Granular use-control SL-C targets and administrative role separation need formal mapping |
 | FR 3 System integrity | Signed artifacts/profiles/bundles, hash-chained security log + checkpoints, tamper detection, anti-replay/rollback protections | Partial | Boot/runtime integrity measurements and platform trust-chain claims depend on deployment/hardware |
@@ -40,7 +40,7 @@
 ## C. Prioritized gaps
 
 | Priority | Gap | Rationale | Recommended action | Owner | Target |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | P1 | Organizational SDL evidence not in-repo | 4-1 requires process/governance artifacts beyond code | Maintain external SDL evidence package; link release-reviewed summaries | TBD | TBD |
 | P1 | SL-C targets not defined per deployment/component | 4-2 assessment depends on target security levels and context | Define intended SL-C(s) and environment assumptions per product profile | TBD | TBD |
 | P2 | Deployment hardening/segmentation guidance incomplete | FR4/FR5/FR7 depend on system integration | Publish versioned deployment and hardening guides; validate on reference hardware | TBD | TBD |

@@ -13,6 +13,7 @@ Hardware-in-the-loop tests that run **only** against provisioned lab hardware (r
 - `failpoint_tests/` — power-cut-at-intent/actuating and power-cut-at-completion failpoint procedures (CLAIM-52.3).
 
 The executable, ignored integration tests wired to the workflow live in:
+
 - `tirbase-gateway/tests/hil_modbus_roundtrip.rs`
 - `tirbase-gateway/tests/hil_power_cut.rs`
 

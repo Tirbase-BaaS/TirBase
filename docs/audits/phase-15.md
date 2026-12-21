@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 49.1 | Define machine-readable API definition (OpenAPI 3.1) for guard and gateway native APIs; TypeScript SDK generat… | PV-17.1 | `docs/api/gateway-admin-openapi.yaml:1` | — | TRACED-ARTIFACT |
 | 49.2 | Generate TypeScript SDK from OpenAPI definition using a CI step; reject manually written SDK changes | PV-17.1 | `.github/workflows/ci.yml:1240` | — | TRACED-ARTIFACT |
 | 49.3 | Add CI diff of WASM exports against cargo public-api output to detect unintended surface additions | PV-17.1 | `.github/workflows/ci.yml:1254` | — | TRACED-ARTIFACT |
@@ -56,4 +56,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 6 rows have a resolved production call site or deliverable; 6 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

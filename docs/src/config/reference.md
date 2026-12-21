@@ -6,7 +6,7 @@
 bundles where applicable). Key configuration areas include:
 
 | Area | Examples |
-|---|---|
+| --- | --- |
 | Identity/keys | `key_path`, `KeyProvider` selection (file / feature-gated backends) |
 | Storage | `counter_db_path` (`primary.db`), `derived_db_path`, WAL/checkpoint settings |
 | Admin | `admin_socket` (`/run/tirbase/admin.sock`), optional remote mTLS admin settings |

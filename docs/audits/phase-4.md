@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 22.1 | Implement validate_start_op in tirbase-core/src/crdt/hardening.rs: expected = 1 + max(dep.start_op + dep.len… | PV-6.1 | `tirbase-core/src/crdt/hardening.rs:83` (`validate_start_op`)<br>`tirbase-core/src/crdt/mod.rs:619` (`hardening`) | — | TRACED-CALLER |
 | 22.2 | Add characterization test: apply delta with inflated start_op to unprotected baseline; record that it wins eve… | PV-6.2 | `docs/engineering/perf-baseline.md:1` | — | TRACED-ARTIFACT |
 | 22.3 | Add regression test: same inflated start_op delta is quarantined to Schema_Quarantine_Ledger after validate_st… | PV-6.2 | `tirbase-gateway/tests/applied_effects_ledger.rs:1` | — | TRACED-CALLER |
@@ -70,4 +70,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 17 rows have a resolved production call site or deliverable; 9 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

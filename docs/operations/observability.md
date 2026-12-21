@@ -13,7 +13,7 @@
 ## 1. The four signals
 
 | Signal | Where | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Metrics | `GET /metrics` on `127.0.0.1:9090` | Prometheus text format. Existing CLAIM-35.5 counters are unchanged. |
 | Structured logs | JSON on stdout / journald | Every line is passed through the redacting writer in `telemetry.rs` before output. |
 | Traces | JSONL at `TIRBASE_TRACE_EXPORT_PATH` | W3C `traceparent` compatible; spans cover vertical API, admin mTLS, guard/ledger and webhook delivery. |
@@ -30,7 +30,7 @@ Every SLO has a recording rule, at least one alert, a dashboard panel, and a
 runbook. `scripts/check-observability.mjs` enforces the mapping in CI.
 
 | SLO | Target | Primary alerts | Runbook |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Gateway availability | 99.9% of scrapes up / 30d | `TirBaseAvailabilityFastBurn`, `TirBaseAvailabilitySlowBurn` | [slo-availability](../runbooks/slo-availability.md) |
 | Effects-ledger append latency | 99% ≤ 100 ms / 30d | `TirBaseLedgerAppendLatencyHigh`, `TirBaseLedgerAppendSLOBreach` | [slo-ledger-append](../runbooks/slo-ledger-append.md) |
 | Alarm delivery | 99% ≤ 60 s / 30d | `TirBaseAlarmDeliveryLatencyHigh`, `TirBaseAlarmDeliveryFailureBudgetBurn` | [slo-alarm-delivery](../runbooks/slo-alarm-delivery.md) |
@@ -41,7 +41,7 @@ runbook. `scripts/check-observability.mjs` enforces the mapping in CI.
 ### Metric contract
 
 | Metric | Type | Labels | Used by |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `tirbase_guard_decision_seconds` | histogram | none | guard latency, dashboards |
 | `tirbase_ledger_append_seconds` | histogram | none | ledger SLO |
 | `tirbase_alarm_delivery_seconds` | histogram | none | alarm SLO |

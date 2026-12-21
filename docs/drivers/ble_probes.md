@@ -6,7 +6,7 @@ backoff after a link loss and never runs an unbounded task: the caller supplies
 a monotonic timestamp and drives one bounded step at a time.
 
 | Layer | Crate | Contents |
-|---|---|---|
+| --- | --- | --- |
 | Pure codec (Apache-2.0) | `tirbase_driver_api::ble_gatt` | Advertising-data parser, UUID map, SIG temperature/humidity decoding, typed errors |
 | Driver boundary (AGPL-3.0-only) | `tirbase_drivers::ble` | `BleCentral` radio trait, bounded operations, native `BtleplugCentral` adapter behind `ble-radio` |
 | Guard probe (AGPL-3.0-only) | `tirbase_guard::ble` | `GuardBleProbe` step scheduler, reconnect backoff, health counters, credential redaction |
@@ -17,7 +17,7 @@ a monotonic timestamp and drives one bounded step at a time.
 The default profile is the Bluetooth SIG Environmental Sensing service:
 
 | Field | UUID | Encoding | Unit |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Service | `0x181A` | — | — |
 | Temperature | `0x2A6E` | sint16 LE, 0.01 °C | `UNIT_DEG_C`, exponent −2 |
 | Humidity | `0x2A6F` | uint16 LE, 0.01 %RH | `UNIT_PERCENT`, exponent −2 |
@@ -70,7 +70,7 @@ drops the link and schedules an immediate reconnect on the next step.
 ## Bounds
 
 | Limit | Default / maximum |
-|---|---|
+| --- | --- |
 | Scan timeout | 5 s (must be non-zero) |
 | Connect timeout | 10 s (must be non-zero) |
 | Read timeout | 3 s (must be non-zero) |

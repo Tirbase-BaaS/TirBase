@@ -36,7 +36,7 @@ delta log.
 ### Cryptographic Key Material (by role)
 
 | Role | Key Material | Notes |
-|---|---|---|
+| --- | --- | --- |
 | CommandIssuer | Ed25519 (default) or P-256 (TPM2) private key; associated Biscuit token | Scoped to specific targets and parameters via token caveats |
 | PolicyAuthority | Ed25519 / P-256 private key; includes Enroller sub-delegation key | Signs and tightens/loosens policy bundles; enrolls devices |
 | UpdateSigner | Ed25519 / P-256 private key | Signs migration deltas, firmware manifests |
@@ -48,7 +48,7 @@ delta log.
 ### Ledger and State Assets
 
 | Asset | Ledger Class | Criticality |
-|---|---|---|
+| --- | --- | --- |
 | Applied_Effects_Ledger | PrimaryLedger | Cannot be reconstructed; tracks the lifecycle of every command from `Actuating` → `Complete` / `Failed` / `Unknown`; loss is an unrecoverable security event unless an external backup exists |
 | Security event log | PrimaryLedger | Hash-chained, tamper-evident; records every security-relevant accept/reject decision; loss breaks auditability |
 | Monotonic counters and anti-rollback counters | PrimaryLedger | Backed by `MonotonicCounterTrait` (SQLite WAL + `synchronous=FULL` at Level 1; TPM2 NV index or eMMC RPMB at Level 2); loss enables replay attacks |
@@ -57,7 +57,7 @@ delta log.
 ### Policy and Identity Assets
 
 | Asset | Notes |
-|---|---|
+| --- | --- |
 | EnvelopeProfile documents | Signed, versioned per-device policy; specifies per-parameter min/max/rate/dwell/cross-parameter constraints and `safe_default` values; must be present for any command to be accepted |
 | PolicyBundle | Signed, versioned; strictly monotonic version numbers; anti-rollback counter backed by `MonotonicCounterTrait` |
 | Biscuit tokens | Scoped capability tokens carrying role caveats; evaluated by the Guard at every command ingress; maximum TTL 86,400 seconds |
@@ -67,7 +67,7 @@ delta log.
 ### Runtime State Assets
 
 | Asset | Notes |
-|---|---|
+| --- | --- |
 | TimeRatchet state | Persisted authenticated-time floor; only advances forward; survives reboots; backs the `now_est` authenticated-time estimate |
 | AntiReplayWindow state | Per `(issuer, target)` sliding bitmap of width W (default 64); tracks accepted sequence numbers; must survive power loss |
 | SingleWriterLease state | Time-bounded exclusive write token per target parameter; lost on crash but reconstructed at next command evaluation |
@@ -81,12 +81,14 @@ delta log.
 ### Trusted Actors
 
 **CommandIssuer**
+
 - Trust level: Authenticated via Biscuit token scoped to specific targets and parameters.
 - Capabilities: Submits desired-state commands (declarative: `target.parameter = value unit`).
  Commands are bounded by the EnvelopeProfile regardless of credential. Critical parameters
  additionally require M-of-N quorum. Cannot modify policy, sign updates, or read state.
 
 **PolicyAuthority**
+
 - Trust level: Authenticated via Biscuit token; Enroller sub-role requires PolicyAuthority-signed
  delegation token.
 - Capabilities: Publishes, tightens, and initiates loosening of policy bundles. Enrolls devices
@@ -94,27 +96,32 @@ delta log.
  commands or sign firmware.
 
 **UpdateSigner**
+
 - Trust level: Authenticated via Biscuit token.
 - Capabilities: Signs migration deltas and firmware manifests. Co-signs migration revocations
  jointly with RevocationManager. Cannot issue commands or modify policy.
 
 **RevocationManager**
+
 - Trust level: Authenticated via Biscuit token; M-of-N quorum required for most revocation actions.
 - Capabilities: Accumulates M-of-N revocation signatures; decommissions devices; co-signs policy
  loosening and LOCKDOWN exits (counts toward M). Cannot issue commands or sign firmware.
 
 **Auditor**
+
 - Trust level: Authenticated via Biscuit token; read-only.
 - Capabilities: Reads state and security events. No write or command authority. No policy or
  revocation capability.
 
 **TimeAnchor**
+
 - Trust level: Authenticated via Biscuit token.
 - Capabilities: Submits signed time beacons to update the authenticated-time estimate. Cannot issue
  commands, modify policy, or sign updates. Ratchet resets of more than the configured max forward
  jump require M-of-N TimeAnchor signatures (default M=2).
 
 **Root Keys (offline ceremony keys)**
+
 - Trust level: Highest — used only for root CA rotation ceremonies; stored offline.
 - Capabilities: Threshold k-of-n root key signatures for root CA rotation. Never issued as Biscuit
  roles. Not used in normal operations.
@@ -122,6 +129,7 @@ delta log.
 ### Adversarial Actors
 
 **External attacker**
+
 - Trust level: None — unauthenticated.
 - Capabilities: May control the network, inject, replay, or drop packets, and forge messages lacking
  a valid signature. Cannot satisfy Biscuit token verification, EnvelopeProfile signature check, or
@@ -129,6 +137,7 @@ delta log.
  cloud API before any cryptographic processing.
 
 **Compromised cloud/vendor**
+
 - Trust level: Holds one valid role credential; no more.
 - Capabilities: May issue commands within the EnvelopeProfile bounds of their single role. Cannot
  relax policy bounds, revoke DIDs, sign firmware, or act on behalf of any other role. EnvelopeProfile
@@ -136,12 +145,14 @@ delta log.
  parameters even with a valid credential.
 
 **Compromised mesh peer**
+
 - Trust level: Has a legitimate node identity that may have been taken over.
 - Capabilities: Can send signed deltas and attempt CRDT poisoning. Replay of prior valid commands
  is blocked by the anti-replay window. Revocation propagates to all peers within 60 seconds.
  Quarantine ledger captures anomalous deltas with typed reason codes.
 
 **Malicious driver**
+
 - Trust level: Runs as a child process of the gateway; isolated.
 - Capabilities: Receives only encoded frames over an inherited socketpair (`AF_UNIX SOCK_SEQPACKET`).
  No device fd crosses the boundary. Constrained by `SO_PEERCRED`, seccomp-BPF, `no-new-privs`, and
@@ -149,6 +160,7 @@ delta log.
  seccomp filter.
 
 **Insider with partial key access**
+
 - Trust level: Holds some but not all M keys of a threshold quorum.
 - Capabilities: Cannot complete any M-of-N operation alone. Cannot loosen policy, exit LOCKDOWN,
  revoke a DID, or activate an emergency profile without assembling the full quorum. The 1-of-1
@@ -166,6 +178,7 @@ command ingress to a driver bypasses the Guard (enforced by a `trybuild` compile
 all three ingress paths).
 
 At this boundary:
+
 - `FixedPointValue` conversion (IEEE 754 floats rejected; NaN/±∞ rejected with a typed error).
 - Biscuit token verification against the Root CA registry.
 - Role extraction from token caveats (never from the command's own role field).
@@ -235,6 +248,7 @@ introduction. This section describes the mitigations for each.
 valid CommandIssuer (or even PolicyAuthority) credential and issues commands.*
 
 **Mitigations:**
+
 - **EnvelopeProfile bounds enforcement** — all commands must fall within the signed per-parameter
  `min`/`max`/rate/dwell limits regardless of credential validity. A compromised credential cannot
  relax these limits; only a policy loosening operation (requiring M-of-N) can widen them.
@@ -255,6 +269,7 @@ valid CommandIssuer (or even PolicyAuthority) credential and issues commands.*
 firmware update, migration module, or policy bundle.*
 
 **Mitigations:**
+
 - **UpdateSigner credential** required for any firmware manifest or migration delta signature;
  migration revocation requires both UpdateSigner and RevocationManager co-signatures.
 - **WASM sandbox** with fuel metering, postcondition verification, and no host-clock or
@@ -276,6 +291,7 @@ firmware update, migration module, or policy bundle.*
 supplier's infrastructure becomes unavailable.*
 
 **Mitigations:**
+
 - **DEGRADED mode** — when communications are lost for longer than `degraded_timeout_secs`
  (configurable, default 60 seconds), the node autonomously maintains the last-safe local loop for
  each target, or reverts to the per-target `safe_default` value as configured in the
@@ -296,6 +312,7 @@ supplier's infrastructure becomes unavailable.*
 operating bounds, or cross-parameter interactions produce a dangerous combined state.*
 
 **Mitigations:**
+
 - **EnvelopeProfile rate-of-change limits** — maximum change per second per parameter; the Guard
  evaluates the cumulative drift window against the applied-state history.
 - **Cumulative drift window limits** — the Guard tracks the total change within the
@@ -317,6 +334,7 @@ operating bounds, or cross-parameter interactions produce a dangerous combined s
 and policy updates from reaching the node.*
 
 **Mitigations:**
+
 - **DEGRADED mode** — autonomous operation on last-safe state; see Failure Mode 3.
 - **CRDT-based state** — eventual consistency after reconnect; no central coordinator required.
 - **Pending-queue for out-of-order deltas** — configurable 24-hour age-out for store-and-forward
@@ -496,7 +514,8 @@ could trigger this unintentionally, requiring M-of-N to exit.
 
 **Mitigation:** Configuration is validated at startup before the crash-loop counter begins.
 LOCKDOWN exit requires M-of-N authorization from at least two distinct roles (e.g., PolicyAuthority
-+ RevocationManager).
+
+- RevocationManager).
 
 **Owner:** Deploying organization (configuration management and testing before deployment).
 
@@ -566,7 +585,7 @@ violation.
 ## 9. Related Documents
 
 | Document | Status | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `CLAIMS.md` | Present | Machine-readable claim registry; `CLAIM-3.4` is Proven against this document, gated by `scripts/check-docs-claims.sh` |
 | `docs/adr/RFC-workspace.md` | Present | Workspace crate layout RFC — prerequisite for workspace restructuring |
 | `docs/security/adversary-scenarios.md` | Present | S1–S35 attack scenarios with attack vector, expected system response, PV reference, and test ID (CLAIM-3.7) |

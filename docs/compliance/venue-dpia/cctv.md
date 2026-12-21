@@ -26,7 +26,7 @@ camera / VMS / alarm                         (video stays in the VMS)
 ## 2. Necessity and proportionality
 
 | Question | Assessment |
-|---|---|
+| --- | --- |
 | Is CCTV metadata necessary? | Yes for incident correlation, safety response and security review. |
 | Is raw video necessary? | No: the runtime does not process video. Video remains a separate VMS/surveillance decision for the operator. |
 | Is subject identification necessary? | Only a pseudonymous reference for incident follow-up; no name or face template. |
@@ -36,7 +36,7 @@ camera / VMS / alarm                         (video stays in the VMS)
 ## 3. Fields, purpose, retention and access
 
 | Register field | Purpose | Retention | Access |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `cctv.event_id` | Correlate alarm to metadata | class ceiling (7/30/90 days) | security operator, auditor |
 | `cctv.camera_id` | Identify observing camera | class ceiling | security operator, auditor |
 | `cctv.zone_id` | Locate observed zone | class ceiling | security operator, auditor |
@@ -50,7 +50,7 @@ camera / VMS / alarm                         (video stays in the VMS)
 The **CCTV access matrix** is:
 
 | Role | Security | Access anomaly | Safety | Operational | Export/delete |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | security operator | read | read | no | read | no |
 | safety officer | read | no | read | no | no |
 | auditor | read | read | read | read | no |
@@ -78,7 +78,7 @@ Tests: `cctv_retention_is_enforced_at_read_and_purge`,
 ## 5. Risks and mitigations
 
 | Risk | Likelihood/impact | Mitigation | Residual |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Function creep into video analytics | Medium/high | Metadata-only API; no media fields; connector `CameraContext` is metadata-only; tests refuse media markers | Low |
 | Unauthorised viewing | Medium/high | Role matrix; venue scope; access log; privacy-officer-only export/delete | Medium — insider policy remains |
 | Excessive retention | High/medium | Enforced deadlines; purge report; legal-hold exception | Low |
@@ -103,7 +103,7 @@ DPIA, lawful basis, signage, VMS contract, retention and access review. This
 runtime does not make a surveillance-lawfulness decision for the operator.
 
 | Sign-off field | Value |
-|---|---|
+| --- | --- |
 | DPIA owner | venue privacy engineering |
 | Operator DPO | _to be completed by customer_ |
 | Review date | 2026-11-22 (baseline) |

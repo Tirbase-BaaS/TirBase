@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 18.1 | Create primary.db with synchronous=FULL WAL mode and all PrimaryLedger tables via the migration framework (tas… | PV-9.3 | `tirbase-core/src/bin/crash_writer.rs:25` (`main`) | `tirbase-gateway/tests/db_split.rs:209` (`gateway_creates_primary_and_derived_dbs_with_required_pragmas_and_tables`) | TRACED-CALLER |
 | 18.2 | Create derived.db with synchronous=NORMAL WAL mode and all DerivedLedger tables via the migration framework (t… | PV-9.3 | `tirbase-core/src/bin/crash_writer.rs:25` (`main`) | `tirbase-gateway/tests/db_split.rs:209` (`gateway_creates_primary_and_derived_dbs_with_required_pragmas_and_tables`) | TRACED-CALLER |
 | 18.3 | Add SQLite hardening pragmas to both databases after creation (depends on 18.1 and 18.2): trusted_schema=OFF, … | PV-9 | `tirbase-gateway/src/db/sqlite_errors.rs:10`<br>`tirbase-gateway/src/db/migrations.rs:21` | `tirbase-gateway/tests/db_split.rs:362` (`injected_sqlite_ioerr_on_primary_open_triggers_restricted_mapping`) | TRACED-CALLER |
@@ -90,4 +90,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 32 rows have a resolved production call site or deliverable; 14 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

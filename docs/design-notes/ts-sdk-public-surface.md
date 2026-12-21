@@ -14,9 +14,11 @@ status, recovery state) instead of the internal Rust/WASM mechanism types.
 ## 2. Public export allowlist (NS-5a)
 
 Value exports (runtime):
+
 - `TirBase`, `TirBaseInitError`, `TirBaseNotInitializedError`
 
 Type exports (stable customer concepts):
+
 - Trust/identity status: `TrustLevel`, `UnverifiedWarning`, `TrustLevelChangedEvent`
 - Sync/reconciliation outcome: `DurabilityTier`, `DurabilityTierChangedEvent`,
   `ConnectionStatus`, `MeshStatus`
@@ -28,6 +30,7 @@ Type exports (stable customer concepts):
 - Event map: `TirBaseEvents`
 
 Explicitly excluded from the public surface:
+
 - Bridge types: `WasmCore`, `MockWasmCore`, `loadWasmCore`, `initialiseCore`,
   `buildBridgeFromWasmModule` (remain in `wasm-bridge.ts` for advanced/testing use
   via direct module import, not the package entry point).

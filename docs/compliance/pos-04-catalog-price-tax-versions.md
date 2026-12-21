@@ -18,7 +18,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Immutable catalog and price-book versions with effective timestamps | `tirbase-pos/src/catalog.rs` |
 | 2 | Tax-table versions with jurisdiction and product applicability | `TaxTableVersion`, `TaxRule`, `TaxApplicability` |
 | 3 | Orders pin the versions they used | `Order::open_pinned`, `VersionPin`, `PosBook::add_order_pinned` |
@@ -78,7 +78,7 @@ must use the version's currency.
 A `TaxRule` combines a `Rate` with `TaxApplicability`:
 
 | Applicability | Meaning |
-|---|---|
+| --- | --- |
 | `All` | every item in the table's jurisdiction |
 | `Category(String)` | items whose catalog category matches |
 | `Item(CatalogItemId)` | one exact catalog item |
@@ -97,7 +97,7 @@ not overlap.
 `VersionStore` rejects an overlap in the same scope before inserting a version:
 
 | Version kind | Overlap scope |
-|---|---|
+| --- | --- |
 | Catalog | all catalog versions |
 | Price book | same currency |
 | Tax table | same jurisdiction |
@@ -167,7 +167,7 @@ that references it remain valid and readable.
 ## 7. Acceptance evidence
 
 | POS-04 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | A closed check keeps its original price and tax | `closed_check_keeps_original_price_and_tax_after_a_price_change` |
 | Overlapping effective windows are rejected | `effective_windows_and_overlap_scopes_are_enforced`, `catalog_publication_accepts_exactly_non_overlapping_windows` |
 | A version rollback is auditable | `rollback_reissues_old_content_and_is_auditable`, `rollback_reissues_the_old_price_and_records_it` |

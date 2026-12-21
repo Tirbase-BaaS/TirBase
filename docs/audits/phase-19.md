@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 54.1 | Create crypto review scope document: Biscuit token handling, FixedPointValue guard path, TimeRatchet, WASM san… | PV-29.1 | `docs/security/crypto-review-scope.md:1` | — | TRACED-ARTIFACT |
 | 54.2 | Create pentest scope document targeting failure modes 1 (malicious command via legitimate channel), 2 (bad upd… | PV-29.2 | `docs/security/pentest-scope.md:1` | — | TRACED-ARTIFACT |
 | 54.3 | Create docs/security/security-findings.md for tracking review/pentest findings with resolution status; no HIGH or CRITI… | PV-29.3 | `docs/security/security-findings.md:1` | — | TRACED-ARTIFACT |
@@ -52,4 +52,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 4 rows have a resolved production call site or deliverable; 4 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

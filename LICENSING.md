@@ -11,7 +11,7 @@ Apache-2.0 text.
 ## Component matrix
 
 | Component | Path | Licence | Why |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Core engine | `tirbase-core` | `AGPL-3.0-only` | The local-first/CRDT/mesh runtime. Copyleft keeps hosted derivatives open. |
 | Command guard | `tirbase-guard` | `AGPL-3.0-only` | Safety and policy enforcement. This is the defensible runtime layer. |
 | Gateway | `tirbase-gateway` | `AGPL-3.0-only` | The edge node server binary. |

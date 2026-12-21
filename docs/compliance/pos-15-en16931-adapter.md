@@ -134,7 +134,7 @@ question only a profile can answer, and no profile is part of this repository.
 produce:
 
 | Case | Input | What it pins down |
-|---|---|---|
+| --- | --- | --- |
 | Tax | `tax.json` | three VAT categories, two standard rates (21 %, 10 %), a zero-rated line, email endpoints, buyer reference, due date |
 | Discount | `discount.json` | a line discount, plus a 3.00 document discount apportioned over three VAT groups (1.50 / 0.60 / 0.90) |
 | Refund | `refund.json` | a credit note correcting `GOLDEN-TAX-1`, with BT-25 and `CreditNoteLine`/`CreditedQuantity` |
@@ -160,10 +160,10 @@ this with two exports into separate directories).
 The `en16931` binary exposes the library:
 
 ```console
-$ en16931 export --input batch.json --output out --format both
-$ en16931 validate --input batch.json
-$ en16931 validate --xml out/GOLDEN-TAX-1.ubl.xml --syntax ubl --input batch.json --number GOLDEN-TAX-1
-$ en16931 version
+en16931 export --input batch.json --output out --format both
+en16931 validate --input batch.json
+en16931 validate --xml out/GOLDEN-TAX-1.ubl.xml --syntax ubl --input batch.json --number GOLDEN-TAX-1
+en16931 version
 ```
 
 Exit status is 0 when every document is valid, 1 when one is not, and 2 for a
@@ -181,9 +181,9 @@ yield the same files and the same manifest — both asserted by tests.
 ## Verification
 
 ```console
-$ cargo fmt -p tirbase-en16931 --check
-$ cargo clippy -p tirbase-en16931 --all-targets -- -D warnings
-$ cargo test -p tirbase-en16931
+cargo fmt -p tirbase-en16931 --check
+cargo clippy -p tirbase-en16931 --all-targets -- -D warnings
+cargo test -p tirbase-en16931
 ```
 
 The test suite is the crate's unit tests (model arithmetic and dates, XML writer

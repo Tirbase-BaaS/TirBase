@@ -16,7 +16,7 @@ Pack source: `tirbase-demo/logistics-node/`.
 ## Defended scenarios
 
 | ID | Attack | Expected TirBase response |
-|---|---|---|
+| --- | --- | --- |
 | S10 | Revoked delta propagation | Delta from revoked DID rejected; document state unchanged |
 | S12 | Network partition and rejoin | Nodes converge to identical state after heal |
 

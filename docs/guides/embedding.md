@@ -10,7 +10,7 @@ TirBase uses a split licence. A device driver must link only the
 Apache-2.0 crates.
 
 | Licence | Crates | Use in a device driver |
-|---|---|---|
+| --- | --- | --- |
 | Apache-2.0 | `tirbase-driver-api`, `tirbase-types` | Link these. They hold the trait, device models, register-map parser, pure Modbus/MQTT codecs, and the conformance harness. |
 | AGPL-3.0-only | `tirbase-core`, `tirbase-guard`, `tirbase-gateway`, `tirbase-drivers`, `tirbase-admin`, `tirbase-sim`, `@tirbase/core-wasm` | Do not link these. The guard process owns device I/O and runs the driver out of process. |
 | Apache-2.0 (other) | `tirbase-integrations`, `tirbase-notify`, `tirbase-epcis`, `tirbase-en16931`, `tirbase-oidc`, `tirbase-postgres-outbox`, `tirbase-demo`, SDKs | Available for non-driver integration work; not needed for a device driver. |

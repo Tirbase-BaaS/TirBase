@@ -29,7 +29,7 @@ curl -s http://localhost:8000/api/v1/health # → "OK"
 docker compose -f .kellnr/docker-compose.yml down
 ```
 
-The Web UI is available at **http://localhost:8000** (default: `admin` / `admin`).
+The Web UI is available at **<http://localhost:8000>** (default: `admin` / `admin`).
 **Change the password immediately after first start.**
 
 ---
@@ -99,7 +99,7 @@ tirbase-types = { version = "0.1", registry = "kellnr" }
 Key environment variables (see `.kellnr/docker-compose.yml`):
 
 | Variable | Default | Description |
-|---|---|---|
+| --- | --- | --- |
 | `KELLNR_ORIGIN__HOSTNAME` | `localhost` | Hostname advertised in index config |
 | `KELLNR_ORIGIN__PORT` | `8000` | HTTP port |
 | `KELLNR_PROXY__ENABLED` | `true` | Enable crates.io proxy |
@@ -114,17 +114,17 @@ To reset Kellnr completely: `docker compose -f .kellnr/docker-compose.yml down -
 
 ## Troubleshooting
 
-**`cargo build` fails with "kellnr: no such registry"** 
+**`cargo build` fails with "kellnr: no such registry"**
 → Kellnr is not running. Run `docker compose -f .kellnr/docker-compose.yml up -d`.
 
-**Connection refused on port 8000** 
-→ Docker Desktop may not be running, or Kellnr container crashed. 
+**Connection refused on port 8000**
+→ Docker Desktop may not be running, or Kellnr container crashed.
 → Check: `docker compose -f .kellnr/docker-compose.yml ps`
 
-**Crate not found in Kellnr** 
-→ Kellnr fetches from crates.io on demand. The first fetch may take a moment. 
+**Crate not found in Kellnr**
+→ Kellnr fetches from crates.io on demand. The first fetch may take a moment.
 → If it fails, check internet connectivity from the Docker container.
 
-**`cargo deny check` fails with "unknown registry"** 
+**`cargo deny check` fails with "unknown registry"**
 → `deny.toml` already includes Kellnr's URL in `allow-registry`. If you change
  the Kellnr port, update `deny.toml` accordingly.

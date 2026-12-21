@@ -25,7 +25,7 @@ enrolment (operator / issuer)
 ## 2. Necessity and proportionality
 
 | Question | Assessment |
-|---|---|
+| --- | --- |
 | Is the data necessary? | Yes: the gate must verify the credential and honour revocation. |
 | Is it proportionate? | Yes: public verification material only; no secret or biometric template. |
 | Could a shared identifier be avoided? | Holder references are pseudonymous; credential ids are deployment-scoped. |
@@ -34,7 +34,7 @@ enrolment (operator / issuer)
 ## 3. Fields, purpose, retention and access
 
 | Register field | Purpose | Retention | Access |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `credential.credential_id` | Authorise/revoke access | 30 days after revocation/expiry | security administrator, auditor |
 | `credential.holder_ref` | Link credential to authorised holder | 30 days after revocation/expiry | security administrator, auditor |
 | `credential.public_key` | Verify presentation | 30 days after revocation/expiry | security administrator |
@@ -52,7 +52,7 @@ exchange. No cloud transfer by default.
 ## 5. Risks and mitigations
 
 | Risk | Likelihood/impact | Mitigation | Residual |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Credential theft or sharing | Medium/high | Revocation, replay defence, gate audit; no private key at venue | Medium — holder device controls remain |
 | Holder re-identification | Medium/medium | Pseudonymous holder reference; no name/email; restricted admin access | Low |
 | Biometric creep | Low/high | No biometric field; media/biometric markers refused and tested | Low |
@@ -75,7 +75,7 @@ basis, credential lifecycle, revocation exchange and retention, and to sign the
 pilot record.
 
 | Sign-off field | Value |
-|---|---|
+| --- | --- |
 | DPIA owner | venue privacy engineering |
 | Operator DPO | _to be completed by customer_ |
 | Review date | 2026-11-22 (baseline) |

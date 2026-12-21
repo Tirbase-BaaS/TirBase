@@ -19,7 +19,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Two scale serial protocols, stable-weight detection, tare, units, overflow/underload | `tirbase-pos/src/scale.rs`, `ScaleCodec`, `ScaleEndpoint`, `Weight`, `WeightUnit` |
 | 2 | HID/keyboard-wedge and serial scanner framing; GS1 AI parsing | `tirbase-pos/src/scanner.rs`, `HidScanner`, `SerialScanner`, `ScannerCodec`, `Gs1Data` |
 | 3 | KDS ticket/line/status codec, idempotent IDs, ack/retry | `tirbase-pos/src/kds.rs`, `KdsCodec`, `KdsEndpoint` |
@@ -37,7 +37,7 @@ printer path from POS-07 is unchanged.
 Two protocols are public:
 
 | Protocol | Frame |
-|---|---|
+| --- | --- |
 | `MettlerToledo` | `ST,GS,+001.234,kg\r\n` — status `ST`/`US`/`OL`/`UL`, mode `GS`/`NT`, sign, three integer digits, `.`, three decimals, unit, CRLF |
 | `CasBinary` | `02 status sign dddddd unit 03 xor` — 12 bytes; status bit 0 stable, bit 1 net, bit 2 overflow, bit 3 underload; unit codes `0` kg, `1` g, `2` lb, `3` oz |
 
@@ -92,7 +92,7 @@ enforces a read budget. Unterminated input with no further reads ends in
 element strings. The GS1 parser supports this bounded retail subset:
 
 | AIs | Meaning |
-|---|---|
+| --- | --- |
 | 00 | SSCC-18 |
 | 01, 02 | GTIN-14 with check digit |
 | 11, 12, 13, 15, 16, 17 | YYMMDD dates |
@@ -153,7 +153,7 @@ delivery never looks delivered.
 ## 5. Bounds
 
 | Bound | Value | Applies to |
-|---|---|---|
+| --- | --- | --- |
 | `MAX_SCALE_FRAME_BYTES` | 32 | one scale frame |
 | `MAX_SCALE_BUFFER_BYTES` | 128 | inter-frame buffer |
 | `MAX_SCALE_READ_BYTES` | 64 | one scale transport read |
@@ -185,7 +185,7 @@ They record host memory for tests and HIL rehearsals, not device firmware.
 ## 7. Acceptance evidence
 
 | POS-08 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | A weighed item, scanned barcode and KDS ticket complete a flow | `a_weighed_item_a_scanned_barcode_and_a_kds_ticket_complete_a_flow` — split serial GS1 scan, two stable scale frames, exact POS-01 lines and totals, KDS delivery with a lost ack retry |
 | A truncated frame is rejected | `truncated_and_corrupt_scanner_frames_are_rejected`, `truncated_kds_frames_are_rejected`, `malformed_scale_frames_are_rejected_without_panicking`, `a_partial_scale_frame_is_buffered_and_never_decoded`, `a_serial_scanner_times_out_on_an_unterminated_frame` |
 | A duplicate KDS ticket is deduplicated | `duplicate_kds_tickets_are_deduplicated` — second identical submit returns `Duplicate`, writes nothing, journal has one ticket; different content is a conflict |

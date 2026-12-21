@@ -167,7 +167,7 @@ and tested in this repository; **Planned** = committed but not yet shipped;
 **Not planned** = not committed, delivered only on demonstrated customer demand.
 
 | Language / surface | Status | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Rust libraries (core/gateway crates) | Available | Native integration surface; customer stacks stay behind adapters. |
 | TypeScript — `@tirbase/sdk` (core WASM wrapper) | Available (unstable surface) | Redesign to stable customer concepts tracked under NS-5. |
 | TypeScript — gateway admin client | Available | Generated from `docs/api/gateway-admin-openapi.yaml` (CLAIM-49.1/49.2); admin surface only. |

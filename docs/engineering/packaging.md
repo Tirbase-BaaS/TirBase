@@ -10,7 +10,7 @@ job names are the production callers cited by `CLAIMS.md` (CLAIM-37.1 … 37.5).
 for:
 
 | Target | Runner | Verification |
-|---|---|---|
+| --- | --- | --- |
 | `aarch64-unknown-linux-gnu` | `ubuntu-latest` + cross | ELF machine `AArch64`, executed under qemu via `cross run -- --version` |
 | `armv7-unknown-linux-gnueabihf` | `ubuntu-latest` + cross | ELF machine `ARM`, executed under qemu via `cross run -- --version` |
 
@@ -31,7 +31,7 @@ against the current directory), then installs the resulting `.deb` inside a
 Contents:
 
 | Path in package | Source |
-|---|---|
+| --- | --- |
 | `/usr/bin/tirbase-gateway` | release binary |
 | `/lib/systemd/system/tirbase-{gateway,guard,lockdown}.service` | `deploy/systemd/` |
 | `/etc/tirbase/gateway.toml` | `deploy/deb/gateway.toml` |

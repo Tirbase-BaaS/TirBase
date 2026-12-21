@@ -30,6 +30,7 @@ See `docs/security/THREAT_MODEL.md` section 4 (Boundaries 1-7) and
 ## Failure modes
 
 Five failure modes are addressed (section 5 of the threat model):
+
 1. Malicious command through a legitimate channel.
 2. Bad update or config push.
 3. Supplier or central-system outage.
@@ -45,6 +46,7 @@ protection, and no break-glass override.
 ## Residual risks
 
 Section 7 lists RR-1 through RR-8 with mitigations and owners. Notable:
+
 - 1-of-1 revocation quorum (RR-1).
 - Software monotonic counter Level 1 (RR-2); Level 2 needs TPM2/RPMB.
 - UNVERIFIED freshness mode (RR-3).

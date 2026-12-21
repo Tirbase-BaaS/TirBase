@@ -21,12 +21,13 @@ that module at all, not merely that rustdoc could not see the reference.
 will no longer flag it as an orphan once it is referenced cross-crate.
 
 To add an entry:
+
 1. Add a row with the exact FQN (or FQN prefix for a subtree), owner, justification, expiry.
 2. Run `bash scripts/check-orphan-api.sh` locally to confirm exit 0.
 3. Commit the updated file.
 
 | Item | Owner | Justification | Expiry |
-|------|-------|---------------|--------|
+| ------ | ------- | --------------- | -------- |
 | `tirbase_types::CommandRole` | @tirbase-core-team | Role enum defined for PV-3.1; cross-crate wiring in tirbase-guard Phase 2 (+) | v0.3.0 |
 | `tirbase_types::CommandRole::Auditor` | @tirbase-core-team | Enum variant; cross-crate wiring in Phase 2 | v0.3.0 |
 | `tirbase_types::CommandRole::CommandIssuer` | @tirbase-core-team | Enum variant; cross-crate wiring in Phase 2 | v0.3.0 |

@@ -31,7 +31,7 @@ means an error. The caller can read the last error message with
 `tirbase_last_error_message()`.
 
 | Code | Name | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | 0 | OK | Success |
 | 1 | INVALID_ARGUMENT | A null or invalid pointer or argument |
 | 2 | OUT_OF_MEMORY | Allocation failed |

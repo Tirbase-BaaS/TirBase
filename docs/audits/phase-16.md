@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 51.1 | Create formal/policy_lifecycle.tla (or Quint): model tighten/loosen/time-lock/cancel/rollback; include livenes… | PV-26.1, PV-26.2 | `formal/policy_lifecycle.tla:1` | — | TRACED-ARTIFACT |
 | 51.2 | Create formal/command_freshness.tla: model anti-replay sliding window and enrollment epoch binding | PV-26.1 | `formal/command_freshness.tla:1` | — | TRACED-ARTIFACT |
 | 51.3 | Create formal/ledger_recovery.tla: model intent → actuating → complete/failed/unknown state machine crash reco… | PV-26.1 | `formal/ledger_recovery.tla:1` | — | TRACED-ARTIFACT |
@@ -56,4 +56,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASSED (re-audited 2026-11-11).** The earlier "PASS WITH TRACE LIMITATIONS" verdict was wrong, and the subsequent REOPENED verdict correctly required execution. All four TLA+ specs now run under TLC 2.16 and exit 0 locally (`policy_lifecycle`: 143,312 states; `command_freshness`, `ledger_recovery`, `single_writer_lease`: exit 0), so 51.1–51.4 are Proven; `formal-models` re-runs them in CI. 51.5 is Proven (loom 4/4, shuttle 3/3 under `concurrency-models`). 51.6 is Proven: Kani 0.68 with its pinned nightly reports VERIFICATION SUCCESSFUL on 4/4 harnesses proving the exact arithmetic module production compiles (`tirbase-types/src/fixed_point_core.rs`, `include!`d by the harness), with bounded unwinding. The TLC runs found and fixed real model defects (an unapplied `Expire` argument, an out-of-bounds timelock, a mis-scoped recovery invariant, and two parse errors), which is why execution was necessary. No row is ASSUMED.
-

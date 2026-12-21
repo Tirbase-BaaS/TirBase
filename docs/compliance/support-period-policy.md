@@ -2,8 +2,8 @@
 
 > **Disclaimer (cannot-claim-compliance):** This document is an internal evidence aid only. It does **not** constitute, claim, or imply certification, conformity assessment, or compliance with the EU Cyber Resilience Act, IEC 62443, or any other standard or regulation. No external publication, customer representation, or regulatory submission may be made using this document without prior review and written approval by qualified legal counsel.
 
-**Release reviewed against:** `<fill at release>` 
-**Last reviewed (UTC):** `<YYYY-MM-DD>` 
+**Release reviewed against:** `<fill at release>`
+**Last reviewed (UTC):** `<YYYY-MM-DD>`
 **Policy owner:** `<product/security owner>`
 
 ## 1. Purpose
@@ -28,7 +28,7 @@ This policy states the **minimum period** for which TirBase security patches wil
 ## 4. Support model (baseline)
 
 | Release type | Eligibility for security patches | Minimum period | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Designated LTS / supported major line | Yes | 24 months from GA | Primary target for backported security fixes |
 | Current non-LTS minor/patch releases | Best effort | Until superseded by the next patch/minor on the same supported line | Users should update to latest patch on supported line |
 | Pre-release / nightly / development builds | No guarantee | N/A | Security fixes may land on main branch without backport guarantees |

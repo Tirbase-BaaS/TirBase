@@ -9,7 +9,7 @@ This RFC evaluates adopting [The Update Framework (TUF)](https://theupdateframew
 ## Threat model (PV-8.8)
 
 | Threat | Current mitigation | TUF role |
-|---|---|---|
+| --- | --- | --- |
 | Malicious/compromised CA signs bad migration | CA verify + shadow/postconditions (30.1/30.2), revocation (18.5–18.7), deterministic profile (29) | Root/targets/snapshot/timestamp roles separate trust; threshold root; key rotation/revocation |
 | Replay of old vulnerable migration/firmware | Migration revocation registry, schema version path, monotonic policy | Timestamp/snapshot freshness; explicit expiry; `TimeSource` required |
 | Mix-and-match / freeze | Version path + per-device schema state | Consistent snapshot + targets metadata |
@@ -42,6 +42,5 @@ Assumptions: devices may be offline/partitioned (RD-1/mesh); monotonic/wall time
 ## Decision / blockers
 
 - **RD-6 owner decision required:** adopt TUF fully, adopt metadata-only with custom transport, or defer with documented compensating controls.
-- ** is implemented.** `/admin/self-update` verifies the UpdateSigner-signed manifest, applies the new config atomically (restoring the previous bytes on a failed write), and accepts rollback only with a PolicyAuthority signature. See `tirbase-gateway/tests/self_update_admin.rs`.
+- **is implemented.** `/admin/self-update` verifies the UpdateSigner-signed manifest, applies the new config atomically (restoring the previous bytes on a failed write), and accepts rollback only with a PolicyAuthority signature. See `tirbase-gateway/tests/self_update_admin.rs`.
 - Next step after RD-6: prototype `tough` repository adapter + injected time source in an isolated spike crate, then wire gateway `self_update` (30.9) to signed firmware manifests and PolicyAuthority-signed config rollback.
-

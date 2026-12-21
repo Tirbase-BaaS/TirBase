@@ -12,7 +12,7 @@ Reference pack for the simulated cold-room controller backed by `tirbase-sim`/`t
 ## Supported function codes
 
 | FC | Name | Cold-room use | Notes |
-|---:|---|---|---|
+| ---: | --- | --- | --- |
 | 03 | Read Holding Registers | `setpoint_c`, `compressor_on` read | response: byte count + register words |
 | 04 | Read Input Registers | `temperature_c` | read-only input register |
 | 06 | Write Single Register | `setpoint_c` or `compressor_on` single write | response echoes address/value |
@@ -32,7 +32,7 @@ Exception responses (`fc | 0x80`, exception code) are surfaced as typed driver e
 See [`register-map-format.md`](./register-map-format.md) and `profiles/cold_room_modbus.register-map.toml`.
 
 | Address (0-based) | FC read | FC write | Type | Signedness | Scale | Offset | Word order | Unit | Parameter | Writable |
-|---:|---:|---:|---|---|---:|---:|---|---:|---|:---:|
+| ---: | ---: | ---: | --- | --- | ---: | ---: | --- | ---: | --- | :---: |
 | 0 | 04 | — | i16 | signed | 0.1 °C (`1e-1`) | 0 | big_endian | degC (1) | `temperature_c` | no |
 | 1 | 03 | 06,16 | i16 | signed | 0.1 °C (`1e-1`) | 0 | big_endian | degC (1) | `setpoint_c` | yes |
 | 2 | 03 | 06 | u16 | unsigned | 1 (`1e0`) | 0 | big_endian | boolean (7) | `compressor_on` | yes |
@@ -46,4 +46,3 @@ The canonical cold-room model is `tirbase_drivers::cold_room_sim::FirstOrderTher
 - Modbus codec/client: `tirbase-drivers/tests/modbus_client.rs`, `reference_drivers.rs`; gateway binary smoke: `tirbase-gateway/tests/reference_profile_binary.rs::claim_34_1_gateway_binary_modbus_smoke_against_sim`.
 - Register-map parser/fuzz: `tirbase-drivers/src/register_map.rs`, `tirbase-drivers/fuzz/fuzz_targets/register_map_parse.rs`.
 - S35 fd isolation: `tirbase-guard/tests/driver_isolation.rs::test_scm_rights_blocked`, `tirbase-guard/tests/device_transport_s35.rs`.
-

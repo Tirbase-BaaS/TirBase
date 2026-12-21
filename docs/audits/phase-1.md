@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 4.1 | Create tirbase-types/Cargo.toml as a no_std-capable crate with only serde as a dependency | PV-21.1 | `tirbase-types/Cargo.toml:2` | — | TRACED-ARTIFACT |
 | 4.2 | Implement FixedPointValue { mantissa: i64, exponent: i8, unit_id: UnitId } with canonical_exponent enforcement… | PV-21.1 | `tirbase-guard/src/ (directory cited; no distinct call site named)` | — | TRACED-ARTIFACT |
 | 4.3 | Implement float-to-FixedPointValue conversion: reject NaN, +∞, −∞ with typed NonFiniteValueError; normalize fl… | PV-21.1, PV-21.3 | — (deliverable / no runtime caller) | — | TRACED-ARTIFACT |
@@ -146,4 +146,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH OPEN ITEMS.** 49 of 51 rows are traced to existing implementation; 2 row(s) are BLOCKED/NOT IMPLEMENTED. The phase is not complete until those rows close. No row is ASSUMED.
-

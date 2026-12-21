@@ -14,17 +14,23 @@ This note describes how to build and package the C ABI on a clean machine.
 1. Install Rust (stable) and a C compiler (`cc`).
 2. Clone the repository.
 3. Build the crate:
+
    ```
    cargo build -p tirbase-ffi --release
    ```
+
 4. (Optional) Regenerate the header:
+
    ```
    cbindgen --crate tirbase-ffi --lang c --output tirbase-ffi/tirbase_ffi.h
    ```
+
 5. Package:
+
    ```
    ./scripts/package-c-abi.sh
    ```
+
    The archive is written to `dist/tirbase-c-abi.tar.gz`.
 
 ## Licence position (factual)

@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 33.1 | Create tirbase-drivers/Cargo.toml with dependency on tirbase-types only (no tirbase-guard, no tirbase-core) | PV-10 | `tirbase-drivers/Cargo.toml:9`<br>`tirbase-sim/src/sim.rs:171` (`guard`) | — | TRACED-CALLER |
 | 33.2 | Implement DriverTrait: capability_discovery, read, write_desired, verify, health; each operation returns withi… | PV-10.1 | `tirbase-drivers/src/lib.rs:69` (`capability_discovery`) | `tirbase-drivers/tests/driver_trait.rs:71` (`driver_trait_all_operations_are_codec_only`) — via PV-10.1 | TRACED-CALLER |
 | 33.3 | Implement DeviceModel with runtime UnitId tags, FixedPointValue [min, max] ranges, writability flags; reject e… | PV-10.2 | `tirbase-gateway/tests/runtime_wiring.rs:1` | — | TRACED-CALLER |
@@ -67,4 +67,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 16 rows have a resolved production call site or deliverable; 7 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

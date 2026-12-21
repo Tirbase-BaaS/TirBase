@@ -3,7 +3,7 @@
 TirBase is organized as an 8-crate Rust workspace:
 
 | Crate | Responsibility |
-|---|---|
+| --- | --- |
 | `tirbase-types` | Shared `no_std`-capable types, IDs, units, `FixedPointValue`, roles |
 | `tirbase-core` | CRDT engine, schema, auth/identity, migration, store, transport, traits |
 | `tirbase-guard` | Command Guard, envelope/policy enforcement, effects ledger, anti-replay, time ratchet |

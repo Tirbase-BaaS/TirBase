@@ -46,7 +46,7 @@ updated to reference it.
 ### Decision tickets (block implementation)
 
 | ID | Ticket | Source | North Star | Priority | Owner | Depends on | Milestone | Status |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | D-1 | Decide vertical-stack relocation target (venue/POS repos or private workspace; keep `tirbase-en16931`/`tirbase-epcis` public adapters) | NS-1 decision | §6, §7, §8 | P1 | Unassigned | — | M2 | Done | ADR: `docs/design-notes/vertical-stack-relocation.md` |
 | D-2 | Decide SDK language coverage: implement Go/Kotlin or revise §5.2 into a status-marked roadmap | NS-6 decision | §5.2 | P2 | Unassigned | — | M4 | Done | ADR: `docs/design-notes/sdk-language-coverage.md` (roadmap-revision path) |
 | D-3 | Decide offline authorization and revocation policy: max credential lease TTL (incl. critical commands), stale-trust threshold, degraded operation set | NS-10 / P2-8 | §5.6, §5.5 | P0 | Unassigned | — | M1 | Done |
@@ -54,7 +54,7 @@ updated to reference it.
 ### Code and documentation tickets
 
 | ID | Ticket | Source ID | North Star | Priority | Owner | Depends on | Milestone | Status | Verify |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NS-7a | Baseline mechanical boundary gates (allowlist current vertical members/routes so no new drift; core dependency ban) | NS-7 (stage 1) | §5.1, §6, §8 | P1 | Unassigned | — | M0 | Done | `bash scripts/check-northstar.sh`; synthetic violations fail |
 | NS-9.1 | Mesh authorization token propagation | P1-1 | §5.5, §5.7 | P0 | Unassigned | — | M1 | In progress | Real-mesh test with attached Biscuit token admitted + dispatched |
 | NS-9.2 | Wire supervised driver through all ingress paths | P1-2 | §5.5, §5.7 | P0 | Unassigned | NS-9.3 | M1 | Done | End-to-end ingress → supervised driver → confirmation test |
@@ -80,7 +80,7 @@ updated to reference it.
 ### Release gates (must all pass before expansion work)
 
 | Gate | Tickets required | Requirement |
-|---|---|---|
+| --- | --- | --- |
 | **Gate 1 (Physical Execution)** | NS-9.1, NS-9.2, NS-9.3, NS-9.4 | All three ingress paths dispatch to the supervised driver; frames are derived from `ActuationPermit`; mesh token is validated; response semantics distinguish admission from device confirmation |
 | **Gate 2 (Trust & Authorization)** | NS-10.1, NS-10.2, NS-10.3 (+ D-3) | No caller-controlled security time; local-admin peer-credential auth; revocation enforces versioned manager roster; offline revocation policy documented and enforced |
 | **Gate 3 (Distributed Correctness)** | NS-11.1, NS-11.2, NS-11.3, NS-11.4, NS-11.5 | Durable cloud outbox; anchored audit checkpoints; CCE fails closed on write errors; DAG rejects cycles; quorum degradation is explicit |
@@ -95,6 +95,7 @@ updated to reference it.
 **M4:** `D-2` → `NS-6`, `NS-5` (can start earlier if capacity allows) → `NS-7b`
 
 **Shared-file notes:**
+
 - `NS-9.2`, `NS-9.3`, and `NS-10.1` all edit `local_admin.rs` (and `NS-9.2`/`NS-9.4` edit
   `cloud.rs`); land `NS-10.1` first or in the same PR to avoid churn.
 - `NS-9.3` (permit-derived/bound frame) **must land before or together with `NS-9.2`**;
@@ -160,6 +161,7 @@ infrastructure).
 structure drift (new vertical crates/routes).
 
 **Required code changes**
+
 - Extend `scripts/check-northstar.sh` and add a new `CLAIM-3.14` row to fail when:
   - a workspace member matches a vertical product pattern (`tirbase-venue*`,
     `tirbase-pos`, etc.) and is not on the explicit approved/current allowlist;
@@ -171,6 +173,7 @@ structure drift (new vertical crates/routes).
 - Add synthetic-violation self-test (fixtures or temp copy) proving each rule fails.
 
 **Acceptance criteria**
+
 - [x] Gate fails when a new vertical workspace member or vertical route is introduced.
 - [x] Gate passes on current `main` with the initial allowlist; synthetic checks cover each rule.
 - [x] CI step updated and green. (`scripts/check-northstar.sh` is the CI-invoked gate; no workflow change needed.)
@@ -188,6 +191,7 @@ structure drift (new vertical crates/routes).
 surface work exist.
 
 **Required code changes**
+
 - Extend `scripts/check-northstar.sh` to fail when:
   - `tirbase-integrations` has no production caller in the gateway/runtime (after NS-3);
   - `@tirbase/sdk` public index re-exports internal bridge symbols such as `WasmCore` /
@@ -196,6 +200,7 @@ surface work exist.
   patterns fully rejected).
 
 **Acceptance criteria**
+
 - [x] Gate fails on synthetic violations for each rule and passes on `main` (NS-7b).
 - [x] Vertical allowlist is empty and rule is strict (NS-7b).
 - [x] Update `CLAIM-3.14` text and README status (NS-7b).
@@ -210,6 +215,7 @@ platform), §7 (AGPL core + proprietary connectors/vertical commercial offerings
 **Priority:** P1 · **Depends on:** NS-7a, NS-2, D-1 · **Milestone:** M2.
 
 **Problem / evidence**
+
 - Root `Cargo.toml` workspace members include 14 `tirbase-venue-*` crates (venue,
   gateway, access, gate, ticket, capacity, admission, lockdown, scenarios,
   scenario-runner, connectors, command-center, hil, privacy) and `tirbase-pos`, all
@@ -220,6 +226,7 @@ platform), §7 (AGPL core + proprietary connectors/vertical commercial offerings
   `scripts/check-venue-privacy.py`, venue claims in `CLAIMS.md`, `docs/venues/`).
 
 **Required code changes**
+
 - Move the `tirbase-venue-*` crates and `tirbase-pos` to the destination approved in D-1.
 - Remove them from root `Cargo.toml` `[workspace] members` and `[workspace.dependencies]`.
 - Remove the `tirbase-pos` dev-dependency (and any POS scenario tests) from
@@ -233,12 +240,13 @@ platform), §7 (AGPL core + proprietary connectors/vertical commercial offerings
 - Remove/adjust CI jobs and gates that target the removed crates so `ci.yml` stays green.
 
 **Acceptance criteria**
-  - [x] `cargo check --workspace` and `bash scripts/check-licence-matrix.py` pass with no
+
+- [x] `cargo check --workspace` and `bash scripts/check-licence-matrix.py` pass with no
       `tirbase-venue*` or `tirbase-pos` members in this repository.
-  - [x] `LICENSING.md` and `CLAIMS.md` contain no references to removed workspace paths.
-  - [x] `scripts/check-northstar.sh` rejects re-adding a vertical product crate (NS-7a/7b).
-  - [x] `python3 scripts/check-commercial-boundary.py` passes.
-  - [x] Venue CI scripts/jobs removed or migrated; `ci.yml` green.
+- [x] `LICENSING.md` and `CLAIMS.md` contain no references to removed workspace paths.
+- [x] `scripts/check-northstar.sh` rejects re-adding a vertical product crate (NS-7a/7b).
+- [x] `python3 scripts/check-commercial-boundary.py` passes.
+- [x] Venue CI scripts/jobs removed or migrated; `ci.yml` green.
 
 **Risks / notes:** largest change; touches many claims and CI scripts. Do NS-7a and NS-2
 first so the boundary cannot drift back and the gateway no longer references vertical
@@ -253,6 +261,7 @@ the core are a non-goal).
 **Priority:** P1 · **Depends on:** NS-7a · **Milestone:** M2.
 
 **Problem / evidence**
+
 - `tirbase-gateway/src/vertical_api.rs` implements `/admin/cold-chain/*`,
   `/admin/pos/*`, and `/admin/venues/*` in the core AGPL gateway binary.
 - `tirbase-gateway/src/admin.rs` (`dispatch_http_request`, around line 304) dispatches
@@ -265,6 +274,7 @@ the core are a non-goal).
   templates (`VERTICAL_ROUTE_TEMPLATES`) exist in OpenAPI and both SDKs.
 
 **Required code changes**
+
 - Extract/delete `vertical_api.rs` and its admin state/config wiring from the gateway.
 - Remove the vertical routing branch from `admin.rs`.
 - Remove F-08 vertical paths/schemas from `docs/api/gateway-admin-openapi.yaml`; bump API
@@ -279,12 +289,13 @@ the core are a non-goal).
 - Update CLAIMS rows for gateway admin SDK / OpenAPI (search `CLAIM-49*` and F-08 rows).
 
 **Acceptance criteria**
-  - [x] No `/admin/cold-chain`, `/admin/pos`, or `/admin/venues` path exists in gateway
+
+- [x] No `/admin/cold-chain`, `/admin/pos`, or `/admin/venues` path exists in gateway
       source, OpenAPI, or generated SDKs.
-  - [x] Generated SDK check (`scripts/check-gateway-sdk-generated.sh` or CI equivalent) and
+- [x] Generated SDK check (`scripts/check-gateway-sdk-generated.sh` or CI equivalent) and
       OpenAPI compat check pass.
-  - [x] `scripts/check-northstar.sh` rejects reintroduction of vertical admin routes.
-  - [x] Gateway tests updated and passing; CLAIMS/README updated.
+- [x] `scripts/check-northstar.sh` rejects reintroduction of vertical admin routes.
+- [x] Gateway tests updated and passing; CLAIMS/README updated.
 
 ---
 
@@ -297,6 +308,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 **Priority:** P1 · **Depends on:** NS-7a, NS-1 · **Milestone:** M3.
 
 **Problem / evidence**
+
 - `tirbase-integrations` (Apache-2.0) implements connectors (webhook, HTTP, MQTT, SFTP,
   CSV, mock), mapping, retries, outbox, dead-letter, auth, conformance harness.
 - No runtime crate depends on it: `tirbase-gateway/Cargo.toml` does not list it; the
@@ -307,6 +319,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
   are standalone Apache libraries awaiting a runtime path if meant to be usable.
 
 **Required code changes**
+
 - Add `tirbase-integrations` as a gateway dependency and own a `DeliveryEngine` +
   persisted `Outbox` in the gateway lifecycle (startup recovery, periodic flush,
   graceful shutdown, metrics, security-event logging).
@@ -322,6 +335,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 - Update `CLAIMS.md` with production-caller proof for the wired engine and adapter.
 
 **Acceptance criteria**
+
 - [x] Gateway has a real production caller path for `DeliveryEngine` + persisted outbox
       with startup/restart recovery.
 - [x] Reverse-proof not added for the gateway wiring (production call lives in
@@ -338,11 +352,13 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 **Priority:** P2 · **Depends on:** NS-3 · **Milestone:** M3.
 
 **Problem / evidence**
+
 - Core defines `OidcVerifier` / OIDC identity types in `tirbase-core/src/operator_auth/`,
   exercised only by tests using `StaticOidcVerifier`.
 - No production verifier (HTTP/JWKS) and no gateway OIDC wiring exists.
 
 **Required code changes**
+
 - Implement an OIDC verifier adapter (discovery/JWKS fetch with caching and key
   rotation, issuer/audience/expiry/nonce checks, explicit failure behavior when offline)
   behind the existing trait, in an integration crate (Apache-2.0 where it does not link
@@ -352,6 +368,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 - Add CLAIMS row with production caller and tests.
 
 **Acceptance criteria**
+
 - [x] Gateway can authenticate an operator against a configured OIDC provider in an
       end-to-end test against a local IdP fixture.
 - [x] Offline/unreachable IdP behavior is explicit and tested (fail-closed or
@@ -367,6 +384,7 @@ leak internal Rust types or require understanding internal architecture).
 **Priority:** P2 · **Depends on:** — · **Milestone:** M4.
 
 **Problem / evidence**
+
 - `tirbase-sdk/src/types.ts` states the types "mirror the Rust public API surface" and
   exports internal mechanisms: `TaintSource`, `AffectedRow`, `IncidentContextObject`,
   `SaturateManagerSignature`, `RevocationStatus`.
@@ -376,6 +394,7 @@ leak internal Rust types or require understanding internal architecture).
   read/write/sync-centric rather than domain-operation-centric.
 
 **Required code changes**
+
 - Redesign the public TS API around stable customer concepts (e.g. operations,
   trust/identity status, sync/reconciliation outcome, policy/revocation status, recovery
   state) with explicit versioning and deprecation policy.
@@ -386,6 +405,7 @@ leak internal Rust types or require understanding internal architecture).
 - Regenerate `package.json` keywords/description to North Star framing where applicable.
 
 **Acceptance criteria**
+
 - [x] `@tirbase/sdk` public exports contain no `WasmCore`/`MockWasmCore` or internal Rust
       mechanism names (NS-5a, `src/index.ts` allowlist + `public-exports.test.ts`).
 - [x] An export/API snapshot test runs in CI and fails on accidental internal exports
@@ -412,6 +432,7 @@ generation checks.
 table (available / planned / not planned) consistent with §4/§8 honesty.
 
 **Acceptance criteria**
+
 - [x] Decision recorded and linked from this program (`docs/design-notes/sdk-language-coverage.md`).
 - [x] If Go SDK shipped: N/A — roadmap revision path selected; no Go SDK shipped.
       (Admin-only vs application-facing API boundary documented in §5.2 and the ADR.)
@@ -426,12 +447,14 @@ must be explicit where information is exchanged).
 **Priority:** P3 · **Depends on:** NS-3 · **Milestone:** M3.
 
 **Problem / evidence**
+
 - Integration framework has `mapping`, `outbox`, and idempotency primitives, but no
   explicit ownership/authoritative-source contract between TirBase and an external
   system (no field/config encoding which side is authoritative, conflict policy, or
   consistency guarantees).
 
 **Required code changes**
+
 - Add an explicit adapter/connector contract/config field for source-of-truth ownership
   (e.g. `authoritative_source`, conflict resolution / merge rule, sync direction) with
   validation and documentation.
@@ -441,6 +464,7 @@ must be explicit where information is exchanged).
 - Add tests proving conflicting updates follow the declared ownership rule.
 
 **Acceptance criteria**
+
 - [x] Every first-party adapter declares ownership/consistency semantics in config and docs.
 - [x] Tests cover both authoritative-TirBase and authoritative-external-system modes.
 
@@ -672,6 +696,7 @@ not be reopened without new evidence:
 - At-least-once semantics documentation — documented (`CLAIM-15.4`/`15.5`, `CLAIM-52.3`).
 
 **Files requiring changes (consolidated):**
+
 - NS-9.x: `tirbase-gateway/src/main.rs`, `tirbase-gateway/src/command_ingress/{mesh,cloud,local_admin}.rs`, `tirbase-guard/src/driver_proxy.rs`, `tirbase-guard/src/commit.rs`
 - NS-10.x: `tirbase-gateway/src/command_ingress/local_admin.rs`, `tirbase-core/src/auth/revocation.rs`, `tirbase-core/src/api/mod.rs`, plus offline/revocation policy doc
 - NS-11.x: `tirbase-gateway/src/cloud.rs`, `tirbase-gateway/src/security_log.rs`, `tirbase-core/src/contamination/mod.rs`, `tirbase-core/src/crdt/dag.rs`, `tirbase-core/src/durability/quorum.rs`

@@ -8,7 +8,7 @@ or the lockdown rules in `docs/runbooks/restore.md`.
 ## Record classes and defaults
 
 | Class | Examples | Default retention | Deletion path |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Operational | idempotency keys, enrollment/challenge nonces | 30 days / own expiry | Retention sweep, audited |
 | Audit | `security_events`, checkpoints, archive segments | 90 days / 1 GiB | Signed segment archive, then delete |
 | Money | `applied_effects_ledger` | Retained (7-year policy is deployment-specific) | Explicit operator opt-in only |

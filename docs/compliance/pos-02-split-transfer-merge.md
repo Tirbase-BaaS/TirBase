@@ -18,7 +18,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Split check, split line item, transfer item/check, void line item, void payment, merge checks | `tirbase-pos/src/book.rs`, `check.rs`, `order.rs` |
 | 2 | Deterministic conflict rules for concurrent offline edits | `book.rs` canonical rebuild + rejection map |
 | 3 | Idempotent replay of every operation | `PosBook::apply`, `PosBook::replay` |
@@ -149,7 +149,7 @@ equal the original check.
 `PosBook::apply` checks the operation log first:
 
 | Situation | Result |
-|---|---|
+| --- | --- |
 | Same operation id, identical operation | `ApplyOutcome::Replayed`; no rebuild, no state/audit change |
 | Same operation id, different content | `OperationConflict` |
 | New operation that rebuilds successfully | `Applied` |
@@ -185,7 +185,7 @@ Rejection is deterministic and stored:
 ## 6. Acceptance evidence
 
 | POS-02 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | Two terminals can split the same check offline and converge | `two_terminals_split_the_same_check_offline_and_converge`, `merge_is_commutative`, `merge_is_associative` |
 | A replayed void does not double-void | `replayed_void_does_not_double_void`, `replaying_a_log_is_idempotent` |
 | Merge conflicts are deterministic or rejected | `concurrent_split_of_the_same_line_has_one_deterministic_winner`, `merge_checks_preserves_totals_and_rejects_ambiguous_or_incompatible_merges` |

@@ -19,7 +19,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Inclusive/exclusive, compound, exempt, zero-rated tax with rounding | `tirbase-pos/src/tax.rs` |
 | 2 | Jurisdiction and product-tax applicability | `TaxProfile`, `TaxClassification`, `CatalogItem` |
 | 3 | Receipt rendering with legal fields, reprints and print/email hooks | `tirbase-pos/src/receipt.rs` |
@@ -55,7 +55,7 @@ arbitrary grouping. Duplicate component ids, more than `MAX_TAX_COMPONENTS`, and
 an invalid order are rejected before any arithmetic.
 
 | Convention | Input | Output |
-|---|---|---|
+| --- | --- | --- |
 | `TaxPricing::Exclusive` | Net | `gross = net + sum(tax)` |
 | `TaxPricing::Inclusive` | Gross | Extracts net, then `net + tax = gross` exactly |
 
@@ -148,7 +148,7 @@ same `RenderedReceipt`, including that marker.
 `ReceiptOutput` has two methods:
 
 | Method | Meaning |
-|---|---|
+| --- | --- |
 | `print(&RenderedReceipt)` | Hand the document to a printer/print queue |
 | `email(&RenderedReceipt, &EmailAddress)` | Hand it to an email transport |
 
@@ -163,7 +163,7 @@ delivered on its own. No printer or mail provider is bundled.
 one of two gap policies.
 
 | Policy | `issue` | `record_gap` |
-|---|---|---|
+| --- | --- | --- |
 | `Gapless` | Allocates the next number | Rejected; consumes nothing |
 | `Documented` | Allocates the next number | Consumes the next number and records reason + time |
 
@@ -191,7 +191,7 @@ The tests use reference cases to pin arithmetic, not to assert current law. Each
 profile is supplied by the test; no default is compiled into the crate.
 
 | Reference | Pricing | Components | Input | Expected |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | US-CA style | Exclusive | CA 8.25% | 100.00 USD net | 8.25 tax, 108.25 gross |
 | GB style | Inclusive | VAT 20% | 120.00 GBP gross | 100.00 net, 20.00 tax |
 | CA-QC style | Exclusive | GST 5%, QST 9.975% compounding | 100.00 CAD net | 5.00 GST, 10.50 QST base, 10.47 QST, 115.47 gross |
@@ -205,7 +205,7 @@ tax while retaining the treatment and component rows.
 ## 7. Acceptance evidence
 
 | POS-10 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | Tax totals match reference cases | `golden_us_ca_exclusive_sales_tax`, `golden_gb_vat_inclusive`, `golden_quebec_compound_gst_qst`, `golden_australia_gst_inclusive_and_rounding_residual` |
 | A reprint is marked as a reprint | `reprint_is_visibly_marked_and_does_not_allocate_a_number`, `print_and_email_hooks_receive_the_same_marked_document` |
 | Invoice numbering cannot silently reuse a number | `gapless_register_refuses_to_consume_a_number`, `documented_gap_is_recorded_and_restored_without_reuse`, `reprint_uses_existing_number_and_next_issue_remains_unique` |

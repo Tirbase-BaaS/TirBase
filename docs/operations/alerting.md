@@ -9,7 +9,7 @@ Apache-2.0 `tirbase-notify` crate, so a vendor can ship a closed connector
 ## Licence boundary
 
 | Piece | Licence | Where |
-|---|---|---|
+| --- | --- | --- |
 | The `AlertNotifier` trait, routing, deduplication, retries, escalation, acknowledgement, dead letters, audit | AGPL-3.0-only | `tirbase-gateway/src/alerts/` |
 | The connector interface (`NotifyTransport`), the alert message model, secrets by reference, retry arithmetic, on-call rotations, and the generic email/webhook/console connectors | Apache-2.0 | `tirbase-notify/` |
 
@@ -124,7 +124,7 @@ Secrets are files under `secrets_dir`, one per reference name (for example
 ## Connectors
 
 | Kind | Behaviour |
-|---|---|
+| --- | --- |
 | `email` | SMTP session: greeting, `EHLO`, `AUTH PLAIN` when a username is configured (password from the secret reference), envelope, `DATA` with CRLF endings and dot-stuffing, `QUIT`. 4xx is retriable, 5xx permanent. Header values are sanitised so a title cannot inject headers. TLS belongs to the dialer the deployment supplies. |
 | `webhook` | `POST` with a deterministic JSON body, `Idempotency-Key` = deduplication key, `X-TirBase-Delivery`, `X-TirBase-Timestamp`, `X-TirBase-Escalation` and `X-TirBase-Signature: sha256=<hex HMAC-SHA256(secret, "timestamp.body")>`. 2xx delivered; 408/425/429/5xx retriable; other 4xx permanent. |
 | `console` | One tab-separated line per delivery: time, severity, site, role, level, ack state, alert id, title. The local fallback when no relay is configured. |

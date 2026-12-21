@@ -17,7 +17,7 @@ driver packs and parsed by `tirbase_driver_api::ModbusRegisterMap`
 ## Function-code mapping
 
 | FC | Meaning | Read/write in map | Typical use |
-|---:|---|---|---|
+| ---: | --- | --- | --- |
 | 03 | Read Holding Registers | read | writable holding/process state |
 | 04 | Read Input Registers | read | read-only sensor/input state |
 | 06 | Write Single Register | write | single 16-bit writable register |
@@ -28,7 +28,7 @@ driver packs and parsed by `tirbase_driver_api::ModbusRegisterMap`
 ## Data types and signedness
 
 | `data_type` | Registers | Signedness | Raw decode range |
-|---|---:|---|---|
+| --- | ---: | --- | --- |
 | `bool` / `boolean` | 1 | unsigned flag | 0/1 |
 | `u16` / `uint16` | 1 | unsigned | 0..65535 |
 | `i16` / `int16` | 1 | signed two's complement | -32768..32767 |
@@ -44,6 +44,7 @@ scaled = raw * scale_mantissa * 10^scale_exponent + offset_mantissa * 10^offset_
 ```
 
 Parser helpers in `tirbase_driver_api::ModbusRegisterMap`:
+
 - `RegisterDef::decode_raw_i128` — decode raw register words to typed integer.
 - `RegisterDef::decode_to_scaled_i64` — apply scale/offset.
 - `RegisterDef::encode_raw_i128` / `encode_scaled_i64` — inverse path for writes.
@@ -54,7 +55,7 @@ Parser helpers in `tirbase_driver_api::ModbusRegisterMap`:
 values are normalized as `big_endian`:
 
 | `word_order` | Wire register order (high..low bytes as stored) |
-|---|---|
+| --- | --- |
 | `big_endian` | ABCD (most significant word first) |
 | `little_endian` | DCBA |
 | `mid_big` / `big_endian_word_swap` | BADC (word swap) |
@@ -96,7 +97,7 @@ quantity = 1 # number of 16-bit registers
 ## Example (cold room)
 
 | Register (0-based) | FC | Type | Scale | Offset | Word order | Unit | Writable | Parameter |
-|---:|---:|---|---:|---:|---|---:|:---:|---|
+| ---: | ---: | --- | ---: | ---: | --- | ---: | :---: | --- |
 | 0 | 04 | i16 | 0.1 (`1e-1`) | 0 | big_endian | 1 (degC) | no | `temperature_c` |
 | 1 | 03/06/16 | i16 | 0.1 (`1e-1`) | 0 | big_endian | 1 (degC) | yes | `setpoint_c` |
 | 2 | 03/06 | u16 | 1 (`1e0`) | 0 | big_endian | 7 (boolean) | yes | `compressor_on` |
@@ -117,4 +118,3 @@ See `profiles/cold_room_modbus.register-map.toml` and
 Fuzz: `tirbase-drivers/fuzz/fuzz_targets/register_map_parse.rs` with committed
 seed corpus (`register_map_parse/`, `register_map/`). CI smoke build/run is
 required (CLAIM-34.4/34.8).
-

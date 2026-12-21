@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 55.1 | Create docs/runbooks/lockdown.md: LOCKDOWN entry and M-of-N exit procedure with exact tirbase-admin commands, … | PV-30.1, PV-30.2 | `docs/runbooks/lockdown.md:1` | — | TRACED-ARTIFACT |
 | 55.2 | Create docs/runbooks/tamper.md: tampered security event log response and hash-chain recovery procedure | PV-30.1, PV-30.2 | `docs/runbooks/tamper.md:1` | — | TRACED-ARTIFACT |
 | 55.3 | Create docs/runbooks/restore.md: full restore from backup including epoch bump and LOCKDOWN re-entry | PV-30.1, PV-30.2 | `docs/runbooks/restore.md:1` | — | TRACED-ARTIFACT |
@@ -58,4 +58,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 7 rows have a resolved production call site or deliverable; 7 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

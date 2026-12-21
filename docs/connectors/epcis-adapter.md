@@ -13,7 +13,7 @@ tirbase-epcis --bundle DIR|bundle.json [--signature FILE] [--out DIR]
 ```
 
 | Flag | Meaning |
-|---|---|
+| --- | --- |
 | `--bundle` | bundle directory (reads `bundle.json`) or the bundle file itself |
 | `--signature` | detached signature file; defaults to `bundle.sig` beside the bundle |
 | `--out` | write `epcis.json` / `epcis.xml` here; without it the output goes to stdout |
@@ -43,7 +43,7 @@ assert!(validate_document(&document).is_empty());
 ## Field mapping
 
 | ledger `event_type` | EPCIS event | `action` | `bizStep` | `disposition` |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `lot_registered` | `ObjectEvent` | `ADD` | `commissioning` | `active` |
 | `lot_relocated` | `ObjectEvent` | `OBSERVE` | `storing` | — |
 | `lot_split` | `TransformationEvent` | — | `disassembling` | — |
@@ -68,7 +68,7 @@ and whose `childEPCs` are the consumed inputs.
 ## Identifier mapping
 
 | EPCIS field | Source |
-|---|---|
+| --- | --- |
 | `eventID` | `urn:tirbase:ledger:<entry_id>` |
 | EPC (`epcList`, `childEPCs`, `inputEPCList`, `outputEPCList`) | the payload's `epc` when present, otherwise `urn:tirbase:lot:<lot_id>` |
 | `readPoint.id` | payload `read_point`, otherwise `urn:tirbase:location:<location_id>` |
@@ -125,7 +125,7 @@ would make the output schema-invalid — and it is available to consumers in the
 bundle itself:
 
 | ledger data | why it is not in the EPCIS output |
-|---|---|
+| --- | --- |
 | `payload_hash`, `prev_hash`, `entry_hash` | chain integrity is a ledger property; EPCIS has no field for it |
 | `actor_did`, `operator_did`, `operator_role` | EPCIS 2.0 records no actor identity outside sensor metadata; attribution stays in the ledger |
 | excursion `reasons`, `thresholds`, `samples` | detection evidence; no CBV event field, and mapping it to a disposition reason would be a claim the ledger does not support |

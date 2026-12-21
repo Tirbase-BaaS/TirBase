@@ -19,7 +19,7 @@ LoRa-class links differ from the mesh transports TirBase targets today
 region, and regulatory band before use.
 
 | Property | Typical LoRa-class value (EXAMPLE) | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Airtime per frame | tens to hundreds of ms | Depends on spreading factor, bandwidth, coding rate, payload size |
 | Duty cycle | 0.1 % – 10 % per sub-band (region-dependent) | Regulatory limit; not a TirBase setting |
 | Maximum payload per frame | 256 bytes (application) | Matches the BLE/LoRa-class MTU already used by tests |
@@ -103,7 +103,7 @@ Measured against the current JSON encoding used by `GossipMessage::to_bytes()`
 follows. These are real measurements from `tirbase-types`, not estimates.
 
 | Command shape | Size (bytes) | Fragments at 256 B |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Minimal signed command (no auth token, no challenge nonce, no co-signature) | 526 | 3 |
 | + challenge nonce (32 bytes) | 587 | 3 |
 | + one co-signature | 742 | 3 |

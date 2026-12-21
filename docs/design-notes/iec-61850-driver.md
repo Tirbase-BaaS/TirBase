@@ -51,7 +51,7 @@ Each actuating operation requires a guard `ActuationPermit` and ends as `Complet
 only when the IED confirms; otherwise it ends as `Unknown`.
 
 | IEC 61850 operation | Guard permit parameter | Complete when | Unknown when |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Select (control object) | `select` (object reference) | IED confirms selection | No confirmation or timeout |
 | Operate (direct control) | `operate` (object reference + value) | IED confirms operation | No confirmation or timeout |
 | Select-before-operate | `select_then_operate` (object reference + value) | Select and operate are both confirmed | Select fails, operate is not confirmed, or timeout |

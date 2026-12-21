@@ -13,16 +13,20 @@ and switch to the manual access procedure immediately.
 ## Triage
 
 1. Confirm the latency and success series:
+
    ```promql
    histogram_quantile(0.99, sum by (le) (rate(tirbase_gate_decision_seconds_bucket[5m])))
    sum(rate(tirbase_gate_decisions_total{outcome="accepted"}[5m]))
    /
    sum(rate(tirbase_gate_decisions_total[5m]))
    ```
+
 2. Check the venue API request latency and error rate, then SQLite health:
+
    ```promql
    histogram_quantile(0.95, sum by (vertical, le) (rate(tirbase_vertical_request_seconds_bucket{vertical="venues"}[5m])))
    ```
+
    See `slo-ledger-append.md` for disk/lock checks; gate writes share the
    primary database.
 3. Inspect gateway logs for `vertical`/`venues` errors and 5xx responses. Never

@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 42.1 | Add .github/workflows/sbom.yml: cargo-cyclonedx SBOM with VEX statements attached to GitHub Release as named a… | PV-14.1 | `.github/workflows/sbom.yml:62` | `tirbase-gateway/tests/supply_chain.rs:26` (`claim_42_1_sbom_workflow_generates_cyclonedx_and_attaches_vex`) | TRACED-TEST |
 | 42.2 | Add .github/workflows/sign.yml: cosign keyless signing with OIDC; cosign verify --certificate-identity + --cer… | PV-14.2 | `.github/workflows/sign.yml:1`<br>`tirbase-core/src/identity/keypair.rs:45` (`verify`) | `tirbase-gateway/tests/supply_chain.rs:36` (`claim_42_2_sign_workflow_uses_keyless_cosign_oidc_and_slsa_provenance`) | VERIFIED-BY-TRACE |
 | 42.3 | Add .github/workflows/reproducibility.yml: two independent CI builds from same source inputs; compare output h… | PV-14.3 | `.github/workflows/reproducibility.yml:20` | `tirbase-gateway/tests/supply_chain.rs:45` (`claim_42_3_reproducibility_workflow_compares_two_independent_build_hashes`) | TRACED-TEST |
@@ -67,4 +67,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 12 rows have a resolved production call site or deliverable; 11 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

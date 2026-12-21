@@ -14,17 +14,21 @@ operations lead and treat as SEV-1.
 1. Check whether the drain is running. Delivery is performed by
    `tirbase-admin webhook drain` on an operator timer; a stopped timer produces
    pending rows, not transport errors:
+
    ```bash
    systemctl list-timers --all | grep -i tirbase
    tirbase-admin webhook --db-path /var/lib/tirbase/primary.db list
    tirbase-admin webhook --db-path /var/lib/tirbase/primary.db drain
    ```
+
 2. Inspect pending/dead deliveries and last errors. Delivery payloads are
    customer data: do not paste them into tickets or chat.
+
    ```sql
    SELECT status, COUNT(*) FROM webhook_deliveries GROUP BY status;
    SELECT endpoint_id, COUNT(*) FROM webhook_deliveries WHERE status='dead' GROUP BY endpoint_id;
    ```
+
 3. Check endpoint reachability, TLS certificate validity, DNS and receiver
    status codes. The requester is the gateway; egress allowlists and proxy
    settings are common causes.

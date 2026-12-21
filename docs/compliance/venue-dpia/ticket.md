@@ -25,7 +25,7 @@ ticket issuer / scanner
 ## 2. Necessity and proportionality
 
 | Question | Assessment |
-|---|---|
+| --- | --- |
 | Is the data necessary? | Yes for admission, replay defence and dispute handling. |
 | Is it proportionate? | Yes with minimisation: name/email are not retained by the runtime and are never forwarded. |
 | Could fewer people be identified? | The holder reference is pseudonymised at the venue boundary. |
@@ -34,7 +34,7 @@ ticket issuer / scanner
 ## 3. Fields, purpose, retention and access
 
 | Register field | Purpose | Retention | Access |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ticket.ticket_id` | Validate admission right | 30 days after scan event | venue operator, auditor |
 | `ticket.holder_ref` | Correlate repeat scans without exposing scanner reference | 30 days after scan event | security operator, auditor |
 | `ticket.holder_name` | Support/dispute only | not retained; delete at source | not exposed after privacy preparation |
@@ -53,7 +53,7 @@ raw scanner reference is delivered. No cloud transfer by default.
 ## 5. Risks and mitigations
 
 | Risk | Likelihood/impact | Mitigation | Residual |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Ticket id linked to a named person in an external system | Medium/high | Keep ticket ids out of CCTV notes and free text; pseudonymise holder references; restrict exports | Medium — external issuer remains in scope |
 | Over-retention after an event | Medium/medium | 30-day ticket and 90-day access register codes; scheduled deletion; audit exports | Low |
 | Name/email copied into a connector payload | Low/high | Privacy preparation removes direct identifiers; tests assert absence | Low |
@@ -74,7 +74,7 @@ operator's DPO/legal confirmation of lawful basis, issuer contract, retention
 and transfer position, plus the pack sign-off.
 
 | Sign-off field | Value |
-|---|---|
+| --- | --- |
 | DPIA owner | venue privacy engineering |
 | Operator DPO | _to be completed by customer_ |
 | Review date | 2026-11-22 (baseline) |

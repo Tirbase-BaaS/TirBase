@@ -49,7 +49,7 @@ Choose the **roadmap-revision** option, not the implementation option.
 ## 3. Status-marked language coverage
 
 | Language / surface | Status | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Rust libraries (core/gateway crates) | Available | Native integration surface; customer stacks stay behind adapters. |
 | TypeScript — `@tirbase/sdk` (core WASM wrapper) | Available (unstable surface) | Redesign to stable customer concepts tracked under NS-5; currently exports internal mechanism types. |
 | TypeScript — gateway admin client | Available | Generated from `docs/api/gateway-admin-openapi.yaml` (CLAIM-49.1/49.2); admin surface only. |

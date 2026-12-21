@@ -20,7 +20,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Employee, role, PIN/badge and permission model | `tirbase-pos/src/staff.rs` |
 | 2 | Shift open/close, float, cash in/out, safe drop, drawer count | `tirbase-pos/src/shift.rs` |
 | 3 | X and Z reports with totals, taxes, discounts, voids, refunds, tips | `ShiftReport`, `ShiftTotals` |
@@ -58,7 +58,7 @@ rebinding a credential.
 which added three settlement permissions). Role derivation is:
 
 | Role | Permissions |
-|---|---|
+| --- | --- |
 | `Cashier` | sell, count drawer, view X report |
 | `Supervisor` | every operational permission except employee administration |
 | `Manager` | every permission |
@@ -116,7 +116,7 @@ count, X report, reconciliation or second close returns
 Both report kinds carry the same aggregate `ShiftTotals`:
 
 | Figure | Source |
-|---|---|
+| --- | --- |
 | `subtotal`, `discount_total`, `tax_total`, `tip`, `grand_total` | sum over settled checks |
 | `cash_sales`, `card_sales`, `other_sales` | captured payments by tender |
 | `refunded_total` | refunds recorded against settled checks |
@@ -173,7 +173,7 @@ Z report is the point after which no drawer event is accepted.
 ## 7. Evidence
 
 | POS-11 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | A Z report closes the shift and cannot be edited | `z_report_closes_the_shift_and_cannot_be_edited`, plus the private-field `ShiftReport` |
 | Cash variance is attributable to an operator | `drawer_count_variance_is_attributed_to_the_operator` — operators come only from `StaffSession` |
 | Offline shifts reconcile without duplicate cash movements | `offline_events_reconcile_without_duplicate_cash_movements`, `conflicting_offline_movement_is_rejected_without_moving_cash`, property `reconciliation_is_idempotent` |

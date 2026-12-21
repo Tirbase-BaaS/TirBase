@@ -30,7 +30,7 @@ A credential lease is the validity window of a Biscuit token (the `biscuit_ttl_s
 values). Two lease classes are defined.
 
 | Lease class | Config knob (new unless noted) | Default | Min | Max | Extended-risk override |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Standard (non-critical operations) | `biscuit_ttl_secs` (existing) | 3600 s (1 h) | 3600 s | 86400 s (24 h) | Yes, up to `TTL_OVERRIDE_CEILING_SECS` (7 days) with the `EXTENDED_TTL` diagnostic and `extended_ttl_accepted_risk = true` |
 | Critical commands | `critical_command_lease_ttl_secs` (new) | 3600 s (1 h) | 3600 s | 14400 s (4 h) | No — hard cap, no accepted-risk escape path |
 
@@ -95,7 +95,7 @@ that no revocation occurred elsewhere. This is consistent with North Star §5.6 
 ## 4. Defaults and configuration knobs
 
 | Knob | Existing / new | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `biscuit_ttl_secs` | Existing (`DeploymentConfig`) | 3600 s | Standard credential lease TTL. |
 | `extended_ttl_accepted_risk` | Existing | false | Gates leases above 24 h. |
 | `critical_command_lease_ttl_secs` | New (NS-10.3) | 3600 s | Critical-command lease TTL; hard cap 14400 s; no extended override. |
@@ -146,7 +146,7 @@ set, and that last-known trust state is reported as possibly stale. Doctrine is 
 ## 8. Follow-up
 
 NS-10.3 implements and tests this policy in code/config. Until then, this record is the
-authoritative definition and the runtime retains its current (permissive) behaviour.
+authoritative definition and the runtime retains its current (permissive) behaviour
 ---
 
 ## 6. Partitioned device revocation bound (P024)

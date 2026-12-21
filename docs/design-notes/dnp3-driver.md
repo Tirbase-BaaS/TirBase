@@ -52,7 +52,7 @@ Each actuating operation requires a guard `ActuationPermit` and ends as `Complet
 only when the outstation confirms; otherwise it ends as `Unknown`.
 
 | DNP3 operation | Guard permit parameter | Complete when | Unknown when |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Select-before-operate (CROB) | `relay_select_operate` (point + on/off state) | Select succeeds, operate is issued, and the outstation confirms the operate | Select fails, operate is not confirmed, or timeout |
 | Direct operate (CROB) | `relay_direct_operate` (point + on/off state) | Outstation confirms the operate | No confirmation or timeout |
 | Select-before-operate (analog output) | `analog_select_operate` (point + value) | Select succeeds, operate is issued, and the outstation confirms the operate | Select fails, operate is not confirmed, or timeout |

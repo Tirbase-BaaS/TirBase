@@ -38,7 +38,7 @@ Each row must carry a named artefact and a named accountable person. The deferra
 any row; it records that work proceeds while they are open.
 
 | # | Gate input | Evidence required | Recorded value | State |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | Signed merchant or reseller partner, named channel, named buyer | Countersigned partner agreement naming the reseller/merchant entity, the sales channel, and the first buyer | None on file | **OPEN** |
 | 2 | Compliance owner for fiscal rules and PCI scope | Named individual accepting accountability for fiscal rule interpretation and for defining/limiting PCI scope; written acceptance | None named | **OPEN** |
 | 3 | Target countries and fiscal regimes | Explicit country list, with the fiscal regime and certification path per country | None approved | **OPEN** |
@@ -52,7 +52,7 @@ The deferral approves no country, regime, processor, terminal, currency, or cust
 Engineering scope is limited to jurisdiction-neutral domain models that assume none of them.
 
 | Scope item | Approved value |
-|---|---|
+| --- | --- |
 | Countries | none — model must stay jurisdiction-neutral |
 | Fiscal regimes | none |
 | Processors | none |
@@ -69,7 +69,7 @@ scenario is out of scope under this record.
 Still not recorded, because there is no partner or buyer. They are left blank rather than invented.
 
 | # | Customer / buyer | Channel | Country | Scenario | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | — | — | — | — | **BLOCKED — no partner** |
 | 2 | — | — | — | — | **BLOCKED — no partner** |
 | 3 | — | — | — | — | **BLOCKED — no partner** |
@@ -80,7 +80,7 @@ Product, Compliance, and Legal have not signed, and this record does not claim t
 repository owner has accepted the deferral for prototype scope only.
 
 | Role | Name | Position | Signature | Date (UTC) |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Product (repository owner) | — | Gate deferred for prototype-only POS model work; accepts the open risks in §2 | Recorded from owner instruction; signature pending | 2026-11-16 |
 | Compliance | — | Not signed | — | — |
 | Legal | — | Not signed | — | — |
@@ -103,6 +103,6 @@ not be represented as production-ready, certified, or payment-enabled.
 ## 7. Change log
 
 | Date (UTC) | Change | By |
-|---|---|---|
+| --- | --- | --- |
 | 2026-11-16 | Record opened; all six gate inputs missing; decision NO-GO; POS backlog blocked | Gate owner (unassigned) |
 | 2026-11-16 | Superseded: owner deferred the commercial/compliance gate for prototype-only POS domain engineering; inputs remain open; no signatures claimed | Repository owner |

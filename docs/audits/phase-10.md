@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 38.1 | Create tirbase-sim crate with ChaCha8Rng-seeded deterministic simulator | PV-12.1 | `tirbase-sim/src/lib.rs:93` | — | TRACED-CALLER |
 | 38.2 | Implement SimClock (virtual time advancing on tick), SimNetwork (fault injection), SimNode (wraps CommandGua… | PV-12.1 | `tirbase-sim/src/sim.rs:39` (`SimClock`) | — | TRACED-CALLER |
 | 38.3 | Implement network fault modes: partition, delay (1–30,000 ms), drop, reorder, duplicate (≤5 copies per message… | PV-12.1 | `tirbase-sim/src/network.rs:30` | — | TRACED-CALLER |
@@ -72,4 +72,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 14 rows have a resolved production call site or deliverable; 14 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

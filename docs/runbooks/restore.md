@@ -29,6 +29,7 @@
 sqlite3 /path/to/backup.db "PRAGMA quick_check;"
 # Inspect backup provenance and ensure it is the intended restore point.
 ```
+
 If `quick_check` fails, do not restore from this image.
 
 ### 2. Run restore (enters LOCKDOWN, bumps epoch)
@@ -45,10 +46,12 @@ tirbase-admin restore \
 ```
 
 **Notes:**
+
 - `--delta-log` (optional): replays reviewed SQL statements captured after the restore point; restore never synthesizes counters.
 - `--signer-seed-hex`: operator-held seed for the signed epoch-bump audit record; protect as secret material.
 
 **Expected output (stdout/file `restore-report.json`, illustrative):**
+
 ```json
 {
  "quick_check_ok": true,
@@ -71,11 +74,13 @@ tirbase-admin restore \
 ```bash
 printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
 ```
+
 Expect `Lockdown` with persistence indicators set. Confirm prior-epoch commands are rejected and peers observing regression emit `EpochRegression` (operational monitoring).
 
 ### 4. Re-attest and exit LOCKDOWN (authorized)
 
 After validating restored state, profiles, keys, and integrity:
+
 - Follow `docs/runbooks/lockdown.md` to perform M-of-N `lockdown-exit` with a full valid `EnvelopeProfile`.
 - If integrity/tamper is suspected, follow `docs/runbooks/tamper.md` before exit.
 

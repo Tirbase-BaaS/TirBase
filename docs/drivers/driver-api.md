@@ -5,7 +5,7 @@ AGPL-3.0-only runtime crate. A vendor can implement, build, and test a driver
 with **only the Apache-2.0 crate**.
 
 | Crate | Licence | Contents |
-|---|---|---|
+| --- | --- | --- |
 | `tirbase-driver-api` | Apache-2.0 | `DriverTrait`, device models, register-map parser, pure Modbus and MQTT packet codecs, conformance harness |
 | `tirbase-drivers` | AGPL-3.0-only | Modbus/MQTT transport clients, MQTT bridge, cold-room reference driver, out-of-process isolation and lifecycle machinery |
 
@@ -75,7 +75,7 @@ The harness lives in `tirbase_driver_api::conformance`. It is pure: it reads a
 caller-supplied monotonic clock and never performs I/O.
 
 | Check | Function | Rule |
-|---|---|---|
+| --- | --- | --- |
 | Encode/decode round-trip | `ConformanceHarness::check_codec` | Golden request/response frames decode to the documented `FixedPointValue`; read-back and actuation paths agree |
 | Bounded time | `ConformanceHarness::check_bounded_time` | Every operation completes within `DRIVER_OPERATION_TIMEOUT` (5,000 ms) |
 | Typed errors | `ConformanceHarness::check_typed_errors` | Unknown parameters produce `DriverError::UnsupportedParam`; empty frames produce `DriverError::InvalidFrame`; health always returns a typed result |

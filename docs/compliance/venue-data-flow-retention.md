@@ -63,7 +63,7 @@ The machine-readable schedule is
 [`data/venue-retention-schedule.csv`](../../data/venue-retention-schedule.csv).
 
 | Code | Class | Starts | Maximum | Disposal | Hold |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | `TICKET_30D` | ticket/scan | event | 30 days | delete ticket/scan metadata | overrides |
 | `CREDENTIAL_30D` | credential | revocation/expiry | 30 days | delete credential metadata; reason to audit | overrides |
 | `ACCESS_90D` | access decision | decision | 90 days | delete decision; retain restricted attribution | overrides |
@@ -91,7 +91,7 @@ The machine-readable schedule is
 ## 3. Access rules
 
 | Role | Ticket | Credential | Access | CCTV |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | venue operator | admission metadata | no | lane/outcome | operational metadata only |
 | security operator | scan metadata | no | decision metadata | security/anomaly/operational metadata |
 | safety officer | no | no | decision metadata | safety/security metadata |

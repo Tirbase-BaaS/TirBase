@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 35.1 | Create tirbase-gateway crate with clap-based binary entry point; wire together all subsystems (guard, admin AP… | PV-11 | `tirbase-gateway/src/main.rs:62` | `tirbase-gateway/tests/gateway_binary.rs:115` (`claim_35_1_gateway_binary_starts_and_passes_health_check`) | VERIFIED-BY-TRACE |
 | 35.2 | Implement GatewayConfig TOML schema validation at startup; support signed config bundle (validated by PolicyAu… | PV-11.1 | `tirbase-gateway/src/main.rs:62` | `tirbase-gateway/tests/gateway_binary.rs:140` (`claim_35_2_invalid_config_rejected_at_startup_and_unsigned_bundle_rejected`) | VERIFIED-BY-TRACE |
 | 35.3 | Create systemd unit file with hardening directives: WatchdogSec=30, MemoryDenyWriteExecute=yes, NoNewPrivilege… | PV-11.1 | `tirbase-core/src/crdt/hardening.rs:1` | `tirbase-gateway/tests/gateway_binary.rs:376` (`claim_35_3_systemd_unit_has_hardening_directives`) | VERIFIED-BY-TRACE |
@@ -88,4 +88,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 36 rows have a resolved production call site or deliverable; 8 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

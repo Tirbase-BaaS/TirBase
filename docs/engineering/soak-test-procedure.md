@@ -54,7 +54,7 @@ correlated with the injection schedule.
 ## Pass/fail thresholds (measured over 72 hours)
 
 | Metric | Threshold | How to measure |
-|---|---|---|
+| --- | --- | --- |
 | Heap / RSS growth | **≤ 5 MiB** over 72h | Compare process RSS (and allocator heap, if instrumented) at steady-state checkpoints to the t=0 baseline; the net growth at 72h must not exceed 5 MiB. |
 | Handle / file-descriptor growth | **≤ 50 handles** over 72h | Compare open FD/handle count (`/proc/<pid>/fd` count or platform equivalent) at steady-state checkpoints to the t=0 baseline; net growth at 72h must not exceed 50 handles. |
 | Invariants / crashes | 0 unhandled invariant violations; no unrecovered crash-loop escalation outside the injected schedule | Gateway remains healthy (`/health` 200), no unexpected LOCKDOWN, security-event log chain intact. |

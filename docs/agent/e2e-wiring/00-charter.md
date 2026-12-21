@@ -65,7 +65,7 @@ skip it, and if its failure mode is a normal assertion failure (not a skip).
 ## 4. Workstream map
 
 | WS | Scope | Owns |
-|----|-------|------|
+| ---- | ------- | ------ |
 | **1** | Inventory, charter, STATUS ledger, real-WASM harness, real-mesh harness, projection write-through, API parity, CI gates | `docs/agent/e2e-wiring/*`, `tirbase-core/src/api/mesh_harness.rs`, `tirbase-core/src/tests/api_parity.rs`, real-WASM SDK tests, `.github/workflows/ci.yml` e2e steps |
 | **2** | CRDT merge proofs: cross-build byte parity, commutativity, RGA/list path, per-table document semantics, compaction policy | `tirbase-core/src/crdt/*`, `src/tests/convergence_tests.rs`, `src/tests/properties.rs` (props 1–4) |
 | **3** | Identity/trust/transport: SDK trust-level event path, M-of-N revocation accumulation over the mesh, one-round isolation, BLE bridge, multi-hop routing | `tirbase-core/src/auth/*`, `src/transport/{ble,discovery}.rs`, `tirbase-sdk/*` |

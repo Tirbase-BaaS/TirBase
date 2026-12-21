@@ -5,7 +5,7 @@
 ## Matrix
 
 | Scenario | Method | Expected behavior | Evidence |
-|----------|--------|-------------------|----------|
+| ---------- | -------- | ------------------- | ---------- |
 | Network partition | `tirbase-sim` network faults (partition/delay/drop/reorder/duplicate) or `tc netem`/firewall rules in integration lab | No accepted in-envelope commands lost (queued/reconciled per design); system enters DEGRADED as specified; on heal, CRDT/ledger reconcile without invariant violations | `cargo test -p tirbase-sim` soak/scenario tests; lab logs + invariant report |
 | Disk full | Fill data partition (tmpfs/c loop) while gateway writes ledger/events | Graceful failure: writes fail safely, no corruption of existing SQLite/WAL beyond documented behavior; alerts emitted; recovery after space freed per runbooks | Integration test script + runbook notes; captured logs |
 | Clock jump | Step system/virtual clock forward/backward beyond ratchet limits (controlled) | TimeRatchet/freshness rules enforced; unsafe acceptance blocked per policy (`UNVERIFIED`/challenge rules as designed); no silent acceptance of expired commands | `tirbase-sim` time scenarios (S23 etc.), `docs/architecture/time-sync.md` verification |

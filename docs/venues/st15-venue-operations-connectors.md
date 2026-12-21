@@ -10,7 +10,7 @@ the product documentation is part of this repository: they live in the private
 from the selling entity under [`LICENSING.md`](../../LICENSING.md).
 
 | Product | Domain | Crate |
-|---|---|---|
+| --- | --- | --- |
 | HID access | access | `connector-hid` |
 | LenelS2 access | access | `connector-lenel` |
 | Genetec access | access | `connector-genetec` |
@@ -22,7 +22,7 @@ from the selling entity under [`LICENSING.md`](../../LICENSING.md).
 ## What the product does
 
 | Requirement | Delivered behaviour |
-|---|---|
+| --- | --- |
 | Access credential and event sync | Credential feed applied to a monotonic offline cache; a revoked credential is refused without the vendor; access decisions delivered signed and idempotent. |
 | BMS point mapping and alarm ingestion | Explicit vendor-point to venue-point mapping (conflicts and unmapped ids refused), operational alarm families mapped, unknown families refused. |
 | CCTV ONVIF ingestion and camera health | Notification envelope parsed for topic, source and data items; motion, tamper, digital-input and offline topics mapped; camera online/last-seen health cache. |

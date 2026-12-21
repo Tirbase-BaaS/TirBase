@@ -5,7 +5,7 @@ This page indexes the public API surfaces and their authoritative sources.
 ## Workspace crates
 
 | Crate | Public API manifest | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `tirbase-types` | `tirbase-types/public-api.txt` | Shared types/newtypes, units, `FixedPointValue`, roles |
 | `tirbase-core` | `tirbase-core/public-api.txt`, `tirbase-core/wasm-public-api.txt` | CRDT, identity/auth, store, transport, migration traits/APIs |
 | `tirbase-guard` | `tirbase-guard/public-api.txt` | Command guard, envelope/policy, effects/replay/time/permit APIs |

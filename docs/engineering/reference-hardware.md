@@ -2,7 +2,7 @@
 
 > **Status:** Reference profile defined for baseline/performance and assurance validation. All numerical resource/performance budgets apply to profile **(a)** unless explicitly stated otherwise.
 
-**Release reviewed against:** `<fill at release>` 
+**Release reviewed against:** `<fill at release>`
 **Last reviewed (UTC):** `<YYYY-MM-DD>`
 
 ## Profiles
@@ -44,7 +44,7 @@
 ## Lab inventory checklist (per release/lab campaign)
 
 | Item | Required for | Present | Identifier/notes |
-|---|---|---:|---|
+| --- | --- | ---: | --- |
 | RPi 4B 1 GB (profile a) | Baseline perf/RSS/flash budgets | ☐ | |
 | Second gateway + TPM2 (profile b) | Level 2 assurance (RD-2, RD-7) | ☐ | |
 | Smart PDU (profile c) | Power-cut / durability tests | ☐ | |

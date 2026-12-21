@@ -18,7 +18,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Refund caps by operator, terminal, day and check | `ApprovalGuard::authorize_refund`, `RefundCaps` |
 | 2 | Percentage/absolute line and check discount caps with stacking | `ApprovalGuard::authorize_discount`, `DiscountCaps`, `StackingPolicy` |
 | 3 | Void approval for captured payments and closed checks | `ApprovalGuard::authorize_void`, `VoidRequest` |
@@ -35,7 +35,7 @@ the guard has approved the operation.
 `RefundCaps` configures four non-negative amounts in the guard currency:
 
 | Cap | Bucket |
-|---|---|
+| --- | --- |
 | `per_operator` | `EmployeeId` |
 | `per_terminal` | `TerminalId` |
 | `per_day` | UTC day derived from the caller time (`BusinessDay`) |
@@ -62,7 +62,7 @@ the guard currency.
 `StackingPolicy`:
 
 | Policy | Rule |
-|---|---|
+| --- | --- |
 | `Deny` | Reject if any existing discount is present |
 | `Additive` | Add existing and requested percentages and amounts; both totals must fit the cap |
 | `BestOf` | The requested discount must be strictly better than the existing amount total; it replaces the existing discounts for cap checking |
@@ -141,7 +141,7 @@ do not have an operation context and therefore do not append an event.
 Stable denial codes include:
 
 | Code | Meaning |
-|---|---|
+| --- | --- |
 | `refund.cap.operator` | Operator refund cap exceeded |
 | `refund.cap.terminal` | Terminal refund cap exceeded |
 | `refund.cap.day` | Day refund cap exceeded |
@@ -170,7 +170,7 @@ Display text and details are diagnostic; policy should key on `DenialCode`.
 ## 7. Acceptance evidence
 
 | POS-05 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | Above-cap operations fail without a valid approval | `refund_caps_are_enforced_independently_for_each_dimension`, `discount_caps_stack_and_allow_approved_overrides`, `above_cap_refund_needs_m_of_n_and_consumes_the_approval` |
 | An expired approval cannot be reused | `expired_and_unready_approvals_are_denied`, `approvals_are_usable_only_before_expiry` |
 | Every denial emits a security event with a stable reason code | `role_matrix_and_denial_events_are_stable`, `invalid_request_contexts_are_denied_with_events`, `requester_only_pool_is_too_small_and_denied_with_an_event`, `refund_caps_hold_for_arbitrary_request_sequences` |

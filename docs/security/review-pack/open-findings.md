@@ -5,7 +5,7 @@
 Source: `docs/security/open-findings.md`.
 
 | ID | Component | Severity | Status | Summary |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | OF-01 | tirbase-guard key storage (FileKeyProvider) | High | Open | Stolen software-stored link key can sign valid frames until revoked/rotated. Prefer TPM-backed storage. |
 | OF-02 | tirbase-guard admission Stage 15 | Medium | Partially resolved | Revoked capability ids are in-memory only; not persisted across restart. |
 | OF-03 | Command admission / frame binding | Medium | Open | No dedicated per-frame nonce/replay cache at the frame layer; relies on expiry and idempotency caches. |

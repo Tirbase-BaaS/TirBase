@@ -7,7 +7,7 @@ update this map if you introduce a new area.
 ## Where things live
 
 | Folder | Contents |
-|---|---|
+| --- | --- |
 | [`programs/`](programs/) | Strategy and execution: [`northstar.md`](programs/northstar.md) (top-level doctrine), [`northstar-program.md`](programs/northstar-program.md) (code alignment backlog), [`REMEDIATION_FINDINGS.md`](programs/REMEDIATION_FINDINGS.md) (audit findings) |
 | [`adr/`](adr/) | Architecture decision records and RFCs: workspace layout, TUF adoption, `no_std` verifier, external time anchors |
 | [`architecture/`](architecture/) | System design references: effect semantics, invariants, state inventory, token schema, freshness policy, time sync, traceability matrix, unit registry, memory budget, sync backend design, orphan-API allowlist |

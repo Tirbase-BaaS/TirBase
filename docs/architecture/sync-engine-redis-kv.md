@@ -10,7 +10,7 @@ backend; the seam is generic enough for Valkey, KeyDB, or any KV store.
 Today the sync engine keeps all of its state in process:
 
 | State | Where it lives | Lost on restart? | Shared across instances? |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Committed-set (idempotency) | `CloudLedger.committed: HashSet` | yes | no |
 | Outbound queue (100k cap) | `CloudOutboundQueue` in `DurabilitySubsystem` | yes | no |
 | Peer presence | mesh discovery (in memory) | yes | no |
@@ -95,7 +95,7 @@ Keys are namespaced `tirbase:{tenant}:{scope}:{id}`. All values are small JSON
 or, for hot paths, raw bytes. TTLs are set per key class.
 
 | State | Redis structure | Key | TTL |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Committed set | `SISMEMBER`/`SADD` on a set | `tirbase:{tenant}:committed` | none (persistent) |
 | Committed list (diagnostics) | `SMEMBERS` | same set | none |
 | Outbound queue | `LIST` (FIFO via `RPUSH`/`LPOP`) + `HASH` for entry bodies | `tirbase:{tenant}:queue` (list of ids), `tirbase:{tenant}:queue:entry:{id}` (hash) | none for entries; 7d for queue list (stale entries swept) |
@@ -122,7 +122,7 @@ Notes:
 ## 5. Configuration
 
 | Variable | Default | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `TIRBASE_SYNC_BACKEND` | `local` | `local` or `redis` |
 | `TIRBASE_REDIS_URL` | (none) | `redis://`, `rediss://` (TLS) or `unix://` URL |
 | `TIRBASE_REDIS_POOL_SIZE` | `8` | connections per process |

@@ -53,7 +53,7 @@ Each actuating operation maps to a guard `ActuationPermit` and produces `Complet
 only when the server confirms; otherwise `Unknown`.
 
 | OPC UA operation | Guard permit parameter | Complete when | Unknown when |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Write (variable value) | `write_value` (node id, value) | Server returns `Good` status and the written value is read back | Bad status, timeout, or mismatched read-back |
 | Method call | `method_call` (object id, method id, arguments) | Server returns `Good` status and the expected output arguments | Bad status, timeout, or unexpected output |
 

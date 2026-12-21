@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 53.1 | Implement TimeAnchorService interface in tirbase-gateway: periodically broadcast signed COSE_Sign1 beacons (wa… | PV-28.1, PV-28.2 | `tirbase-gateway/src/time_anchor.rs:272` (`TimeAnchorService`) | `tirbase-gateway/tests/time_anchor.rs:42` (`claim_53_1_time_anchor_service_produces_periodic_signed_cose_sign1_beacons`) | VERIFIED-BY-TRACE |
 | 53.2 | Implement multiple TimeAnchor peer support; authenticated-time estimate uses the most recent valid beacon sati… | PV-28.3 | `tirbase-gateway/src/time_anchor.rs:28` | `tirbase-gateway/tests/time_anchor.rs:82` (`claim_53_2_multiple_peers_select_most_recent_valid_beacon_within_max_jump`) | VERIFIED-BY-TRACE |
 | 53.3 | Wire adversary scenario S23 (time-anchor poisoning) into tirbase-sim; verify S23 passes with TimeAnchorService… | PV-28.4 | `tirbase-sim/src/scenarios/s4_clock_poisoning.rs:24` | — | TRACED-CALLER |
@@ -50,4 +50,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 4 rows have a resolved production call site or deliverable; 2 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

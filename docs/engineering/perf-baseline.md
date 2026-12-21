@@ -2,13 +2,13 @@
 
 > **Measure-first policy:** numerical budgets are set at **120% of measured baseline** (20% headroom) on the reference hardware profile defined in `docs/engineering/reference-hardware.md` (profile **a** unless noted). This document is the committed record of baseline measurements and derived budgets.
 
-**Release reviewed against:** `<fill at release>` 
+**Release reviewed against:** `<fill at release>`
 **Last reviewed (UTC):** `<YYYY-MM-DD>`
 
 ## Measurement status
 
 | Environment | Profile | Status | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Raspberry Pi 4B 1 GB (aarch64/armv7) | (a) reference hardware | **Pending physical capture** | Authoritative baselines must be captured on profile (a) per lab procedure and committed with full evidence. |
 | Developer/CI host (non-reference) | ad-hoc | **Recorded below (provisional)** | Used to validate benchmark harnesses and establish provisional 120% budgets; replace/supersede with profile (a) measurements at release. |
 
@@ -17,7 +17,7 @@
 Criterion + iai-callgrind benchmarks (CLAIM-44.3/44.4, PV-15.3):
 
 | Metric | Benchmark | Crate / target | iai-callgrind gate |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Guard decision latency (proxy) | `guard_decision_profile_signing_bytes` | `tirbase-guard` / `guard_bench`, `guard_iai` | Yes (`.github/workflows/ci.yml` `iai-bench`, `scripts/check-iai-regression.sh`) |
 | Ed25519 signature verification latency | `ed25519_signature_verify` | `tirbase-guard` / `guard_bench`, `guard_iai` | Yes |
 | Effects-ledger write throughput (synchronous=FULL) | `effects_ledger_write_sync_full` | `tirbase-guard` / `guard_bench` | N/A (wall-clock/criterion; instruction gating via iai where defined) |
@@ -46,7 +46,7 @@ cargo bench -p tirbase-core --bench core_iai
 ### Provisional results table (fill with measured values)
 
 | Benchmark | Baseline (median/p50) | Budget (120%) | Env (host/arch/commit) | Date |
-|---|---:|---:|---|---|
+| --- | ---: | ---: | --- | --- |
 | guard_decision_profile_signing_bytes | _TBD (profile a)_ | _TBD_ | RPi 4B 1GB / _arch_ / _commit_ | |
 | ed25519_signature_verify (guard) | _TBD_ | _TBD_ | RPi 4B 1GB | |
 | effects_ledger_write_sync_full | _TBD_ | _TBD_ | RPi 4B 1GB | |
@@ -82,14 +82,14 @@ When instruction counts are recorded, CI enforces regressions > threshold (defau
 - [ ] Flash-write budget tracker validated on reference storage
 
 ---
-*Committed measure-first baseline record for PV-15.2/CLAIM-44.2. Replace provisional entries with reference-hardware measurements.*
+_Committed measure-first baseline record for PV-15.2/CLAIM-44.2. Replace provisional entries with reference-hardware measurements._
 
 ## F-14 latency/throughput budgets (provisional)
 
 These are design targets until replaced by profile (a) measurements (120% rule). See [`docs/operations/capacity-planning.md`](../operations/capacity-planning.md).
 
 | Path | Metric | Provisional target (p95, ref class) | Evidence / benchmark hook |
-|------|--------|--------------------------------------|---------------------------|
+| ------ | -------- | -------------------------------------- | --------------------------- |
 | Command admission (guard) | Decision latency (in-envelope, local) | ≤ 50 ms | `tirbase-guard` benches (`guard_decision_*`, `ed25519_signature_verify`) |
 | Ledger append | Append + durable write (small record) | ≤ 200 ms (sync=FULL typical) | `effects_ledger_write_sync_full` / group-commit benches |
 | Alarm delivery | Event → notification delivered | ≤ 5 s (best effort) | Integration/E2E; environment-dependent |

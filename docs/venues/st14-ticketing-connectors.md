@@ -13,7 +13,7 @@ live in the private `Tirbase-BaaS/tirbase-commercial-venue` repository
 ## What the product does
 
 | Requirement | Delivered behaviour |
-|---|---|
+| --- | --- |
 | Issuance, cancellation, transfer, revocation feed | Strict, `deny_unknown_fields` lifecycle records with a monotonic per-ticket sequence; a stale replay cannot roll a revoked ticket back to issued. |
 | Offline revocation | One sync writes the gate's offline cache. A revocation is effective from its own timestamp and is enforced from the persisted cache with no vendor connection. |
 | Scan status and reconciliation | Every scan is recorded once under a deterministic idempotency key; a replay returns the original decision and never admits twice. Reconciliation reports agreement, scans the vendor never saw, scans the venue never recorded and outcome mismatches. |

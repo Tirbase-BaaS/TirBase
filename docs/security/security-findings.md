@@ -7,7 +7,7 @@ This document tracks findings from the external cryptographic review (`docs/secu
 ## Engagement status
 
 | Engagement | Status | Scope | Report / evidence |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | External cryptographic review | **Not started** (no external review completed) | `docs/security/crypto-review-scope.md` | — |
 | External penetration test | **Not started** (no external penetration test completed) | `docs/security/pentest-scope.md` (failure modes 1, 2, 5) | — |
 

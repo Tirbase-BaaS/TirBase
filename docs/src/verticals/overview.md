@@ -4,7 +4,7 @@ TirBase includes vertical demo packs under `tirbase-demo/` demonstrating defende
 adversary scenarios for representative edge domains (PV-16).
 
 | Pack | Scenarios | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `cold-chain` (flagship) | S1, S2, S3 | Temperature/compressor envelope with Modbus register map |
 | `energy-edge` | S1, S2 | Inverter/battery envelope and drift/rate defense |
 | `water-pumping` | S1, S3 | Modbus simulator/register map, replay defense |

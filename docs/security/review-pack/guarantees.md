@@ -14,7 +14,7 @@ test or CI gate. This pack summarizes the registry; the full table is in
 ## Counts (as of README status block)
 
 | Status | Count |
-|---|---:|
+| --- | ---: |
 | Proven | 430 |
 | Implemented and wired (unproven) | 3 |
 | Implemented but not wired | 1 |
@@ -24,12 +24,15 @@ test or CI gate. This pack summarizes the registry; the full table is in
 ## Not done or planned (from README)
 
 Implemented and wired, awaiting evidence:
+
 - CLAIM-6.7b, CLAIM-52.2, CLAIM-52.3.
 
 Not done (no production caller yet):
+
 - CLAIM-34.9 (BLE native radio adapter, `BtleplugCentral`).
 
 Planned (not yet implemented):
+
 - CLAIM-4.2, CLAIM-30.7, CLAIM-30.10, CLAIM-32.4, CLAIM-52.1, CLAIM-64.1.
 
 ## How to verify a claim

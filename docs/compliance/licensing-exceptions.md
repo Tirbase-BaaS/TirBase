@@ -16,7 +16,7 @@ review threads: they are recorded in the machine-checked register at
 Each `[[exception]]` entry has five required fields:
 
 | Field | Meaning |
-|---|---|
+| --- | --- |
 | `id` | Stable identifier, unique in the register. |
 | `owner` | Accountable person or team (`@team` or an email address). |
 | `reason` | Why the exception exists and what would remove the need for it (at least 20 characters). |

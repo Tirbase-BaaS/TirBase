@@ -6,6 +6,7 @@
 ## 1. Pre-campaign checklist (repeatable)
 
 ### 1.1 Hardware and environment
+
 - [ ] Gateway hardware matches a profile in `docs/engineering/reference-hardware.md` (record model, serial, RAM, storage, OS image hash).
 - [ ] Field bus/interface hardware recorded (USB RS-485 adapter chipset/driver, baud/parity/stop, unit IDs, wiring photos/notes).
 - [ ] Smart PDU or power-control rig verified offline (cut/restore script tested) before DUT connection.
@@ -13,16 +14,18 @@
 - [ ] Time sync: NTP/chrony disabled or controlled as specified per scenario; logs are timestamped (UTC) and correlated with PDU/fixture events.
 
 ### 1.2 Software under test
+
 - [ ] Commit SHA and tags recorded; release/profile build flags documented.
 - [ ] Gateway `config.toml`, signed `EnvelopeProfile` (or profile bundle), OTA/channel policy (if exercised) recorded (hashes).
 - [ ] Driver binaries/configs for devices under test recorded.
 - [ ] UI/console build version recorded if UI journey is part of the campaign.
 
 ### 1.3 Device simulators and fixtures (bench)
+
 Use `tirbase-sim` / fixture tooling where available; for physical rigs, document equivalents:
 
 | Simulator / fixture class | Repo / location (typical) | Notes |
-|---------------------------|---------------------------|-------|
+| --------------------------- | --------------------------- | ------- |
 | Modbus RTU/TCP | `tirbase-sim` Modbus server/model, `tirbase-drivers` Modbus client, `tests/hil/modbus_roundtrip.rs` (gateway) | Real bus + device or certified simulator |
 | BACnet | Documented in HIL procedure; simulator planned/scaffolded in `tirbase-sim` | Record object list and profile |
 | 1-Wire | `tirbase_sim::SimOneWireBus` fault injection + `tirbase_guard::onewire` sysfs transport; real DS18B20 on a `w1_therm` bus | Record device IDs and `w1_slave` frames |
@@ -34,6 +37,7 @@ Use `tirbase-sim` / fixture tooling where available; for physical rigs, document
 | Gate controller | Relay/IO simulator or physical controller | Record safe-state behavior |
 
 ### 1.4 Safety
+
 - [ ] No SIL claims implied; physical safety interlocks remain external.
 - [ ] Emergency stop / manual override documented for powered actuators.
 
@@ -55,7 +59,7 @@ Record pass/fail per step, timestamps, and artifact paths.
 For each stage below, perform a controlled power cut (PDU) or equivalent hard stop at the stated boundary, restore power, boot, and verify **recoverable state** (no silent data loss beyond documented semantics; ledger reconciliation consistent; no un-audited actuation):
 
 | Stage | Cut point (example) | Verify |
-|-------|---------------------|--------|
+| ------- | --------------------- | -------- |
 | Idle / monitoring | Mid read loop | Boot OK; logs consistent; no partial writes that break chain |
 | Command intent received | After auth/parse, before guard commit boundary (per implementation) | No actuation; idempotency/sequence rules hold |
 | Guard accept, pre-actuate | Before driver dispatch commit | Reconciled to safe/no-actuate outcome per PV-5.3 |

@@ -15,12 +15,14 @@
 ## Triage (first 10 minutes)
 
 1. Confirm the target and scrape path:
+
    ```bash
    curl -fsS http://127.0.0.1:8080/health
    curl -fsS http://127.0.0.1:9090/metrics | head
    systemctl status tirbase-gateway
    journalctl -u tirbase-gateway --since '-15 min' --no-pager
    ```
+
 2. If `/health` fails, treat as a process outage: check exit status, OOM,
    disk full, watchdog timeout, config validation failure and certificate
    expiry. Do **not** bypass LOCKDOWN to restore liveness.

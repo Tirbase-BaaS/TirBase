@@ -8,7 +8,7 @@ privacy request log; preserve relevant data under a legal hold where required.
 ## 1. Request triage
 
 | Request | Typical authority | First action | Do not |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Personal-data breach | supervisory authority (e.g. ICO) | assess risk; notify within the statutory deadline (72 hours where applicable) | wait for full root cause before an initial notification |
 | Police CCTV/access request | police force | verify identity, legal power and scope; route to counsel | hand over raw video or a full export on an informal request |
 | Licensing review | local licensing authority | verify statutory power; provide only the specified records | disclose unrelated subjects' data |

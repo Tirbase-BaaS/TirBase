@@ -7,7 +7,7 @@ open-loop, under-range, over-range, noisy, and stuck-value faults. It builds on
 the CC-01 driver split and extends the F-13 simulator catalogue.
 
 | Layer | Crate | Contents |
-|---|---|---|
+| --- | --- | --- |
 | Pure conversion (Apache-2.0) | `tirbase_driver_api::current_loop` | Validated calibration table, piecewise-linear counts→µA, µA→`FixedPointValue`, bounded fault detector, drift comparison |
 | Persistence (AGPL-3.0-only) | `tirbase_guard::current_loop` | Versioned JSON calibration store with atomic writes, load-time re-validation, baseline drift report |
 | Simulator (AGPL-3.0-only) | `tirbase_sim::Sim4To20MaAdc` | 12-bit ADC counts with open/under/over-range, noise, and stuck-value injection |
@@ -35,7 +35,7 @@ I/O and no clock in the conversion path.
 Reference vectors (12-bit counts, 0–24 mA scale, engineering 0–100.0 %):
 
 | ADC counts | Loop current | Engineering |
-|---:|---:|---:|
+| ---: | ---: | ---: |
 | 683 | 4 000 µA | 0.0 % |
 | 1 366 | 8 000 µA | 25.0 % |
 | 2 048 | 12 000 µA | 50.0 % |
@@ -49,7 +49,7 @@ Priority is **open loop → over-range → under-range → noisy → stuck value
 range faults are never hidden by noise or a flat trace.
 
 | Fault | Default trigger | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `OpenLoop` | current < 3 600 µA | disconnected or open circuit |
 | `UnderRange` | 3 600 µA ≤ current < 3 800 µA | live loop below nominal |
 | `OverRange` | current > 20 500 µA | live loop above nominal |
@@ -120,7 +120,7 @@ set. A missing file yields `Ok(None)` rather than an error.
 ## Bounds
 
 | Limit | Value |
-|---|---:|
+| --- | ---: |
 | Calibration points | 2–16 |
 | Loop current | 0–24 000 µA |
 | Engineering exponent | −9..=9 |

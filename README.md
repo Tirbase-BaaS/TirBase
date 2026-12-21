@@ -55,7 +55,7 @@ The goal is horizontal infrastructure for distributed physical operations: usabl
 TirBase is organized around four complementary boundaries:
 
 | Boundary | Responsibility | Repository footprint |
-|---|---|---|
+| --- | --- | --- |
 | **A. Core** | Independent trust, identity, policy, execution, recovery, and verification primitives | `tirbase-core`, `tirbase-guard`, `tirbase-types` |
 | **B. Runtime** | Deployable edge/server runtime, local persistence, communications, device boundary, and operator tooling | `tirbase-gateway`, `tirbase-admin`, `tirbase-drivers` |
 | **C. Integration ecosystem** | Stable SDKs, APIs, connectors, protocol adapters, and reference packs | `tirbase-sdk`, `sdk/`, `tirbase-driver-api`, `tirbase-integrations`, `tirbase-notify`, `tirbase-epcis`, `tirbase-en16931`, `tirbase-demo` |
@@ -91,7 +91,7 @@ Status labels follow [`CLAIMS.md`](CLAIMS.md):
 Some implemented-and-wired claims still require hardware or external evidence before they are considered proven; those are listed in the verification summary below and in [`CLAIMS.md`](CLAIMS.md).
 
 | Area | Status | What exists today |
-|---|---|---|
+| --- | --- | --- |
 | Command guard and execution pipeline | **[Status: Implemented and wired]** | Ingress paths converge on guarded admission before dispatch; durable effects ledger, explicit `Complete` / `Failed` / `Unknown` outcomes, monotonic time ratchet, freshness policy, and catalogued security events. Execution-binding and ingress remediation is tracked in NS-9 and NS-10. |
 | Identity, authorization, and trust lifecycle | **[Status: Implemented and wired]** | Ed25519 DID identities, Biscuit capability tokens, trust-root/key lifecycle, M-of-N revocation accumulation, Causal Contamination Engine, signed schema-migration gate, and non-destructive side-car recovery. Manager-roster and offline-policy hardening is tracked in NS-10. |
 | Mesh coordination and local state | **[Status: Implemented and wired]** | `rust-libp2p` gossipsub mesh with Noise_IK sessions, mDNS discovery, fragmentation down to 256-byte MTU, bounded multi-hop relay, local SQLite persistence, and CRDT merge paths. |
@@ -128,7 +128,7 @@ Additional honest limitations:
 Start with the documentation map: [`docs/README.md`](docs/README.md).
 
 | Resource | Purpose |
-|---|---|
+| --- | --- |
 | [`docs/programs/northstar.md`](docs/programs/northstar.md) | Product, architecture, and engineering doctrine |
 | [`docs/programs/northstar-program.md`](docs/programs/northstar-program.md) | Consolidated code-alignment backlog, decisions, release gates, and sequencing |
 | [`docs/architecture/`](docs/architecture/) | Effect semantics, invariants, state inventory, token schema, freshness policy, traceability, and related design references |
@@ -173,7 +173,7 @@ for the authoritative component matrix, SDK packaging details, and contribution 
 <!-- README-STATUS:BEGIN -->
 ## Verification status
 
-_Generated from `CLAIMS.md` by `scripts/generate-readme-status.py` (CLAIM-50.2). Do not edit this section manually._
+*Generated from `CLAIMS.md` by `scripts/generate-readme-status.py` (CLAIM-50.2). Do not edit this section manually.*
 
 - **Proven:** 446
 - **Implemented and wired (unproven):** 3

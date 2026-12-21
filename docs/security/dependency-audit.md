@@ -33,7 +33,7 @@ Both tools are already wired into CI (`.github/workflows/ci.yml` jobs
 ## Pre-existing exceptions (already recorded before P049)
 
 | Advisory | Crate | Reason (existing) |
-|---|---|---|
+| --- | --- | --- |
 | RUSTSEC-2026-0387 | crypto-bigint (via biscuit-auth → elliptic-curve) | Upgrade blocked by biscuit-auth pinning elliptic-curve 0.13 |
 | RUSTSEC-2026-0118, RUSTSEC-2026-0119 | hickory-proto (via libp2p 0.56) | Upgrade blocked by libp2p 0.56 pinning hickory-proto 0.25 |
 | RUSTSEC-2026-0386 | tokio | Awaiting patched tokio 1.x release (AsyncFd I/O safety) |

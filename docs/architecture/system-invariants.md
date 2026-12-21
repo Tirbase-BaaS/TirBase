@@ -1,8 +1,8 @@
 # System Invariants Catalog
 
-**Version:** 2.0 
-**Last Updated:** 2026-11-08 
-**CLAIMS Entry:** CLAIM-3.8 
+**Version:** 2.0
+**Last Updated:** 2026-11-08
+**CLAIMS Entry:** CLAIM-3.8
 **Requirement:** PV-23.1
 
 ---
@@ -24,14 +24,12 @@ Test IDs in this catalog point at the tirbase-sim `InvariantChecker` tick checks
 - `tirbase-sim/src/invariants.rs` defines `InvariantChecker` and is called by simulation tick paths; registers every INV and wires those calls.
 - Full simulator runtime integration (SimClock/SimNetwork/SimNode tick loop) continues under .
 
-
-
 ---
 
 ## Invariant Catalog
 
 | ID | Invariant Statement | Simulation Check Description | `debug_assert!` Location | Test ID |
-|----|---------------------|------------------------------|--------------------------|---------|
+| ---- | --------------------- | ------------------------------ | -------------------------- | --------- |
 | INV-1 | No actuator write occurs outside the installed `EnvelopeProfile` for that target. | Every `sim_tick` asserts no driver write bypasses envelope bounds. | `tirbase-guard/src/guard.rs` Stage 11 (envelope bounds check) `[Planned]` | `tirbase_sim::invariants::tests::inv_1_out_of_envelope_actuation_fails_immediately` |
 | INV-2 | No idempotency key `(issuer, target, key)` is actuated more than once within its retention window. | Records all accepted tuples; asserts no duplicate actuation. | `tirbase-guard/src/effects_ledger.rs::check_idempotency` `[Planned]` | `tirbase_sim::invariants::tests::inv_2_duplicate_actuation_fails_immediately` |
 | INV-3 | Policy version numbers are strictly monotonically increasing per device. | After each policy apply, asserts `new_version > prev_version`. | `tirbase-guard/src/policy.rs::ingest_bundle` `[Planned]` | `tirbase_sim::invariants::tests::inv_3_version_regression_fails_immediately` |
@@ -91,7 +89,7 @@ This satisfies INV-13 ("`now_est` never decreases") because the post-reboot `now
 ## Changelog
 
 | Revision | Date | Changes |
-|----------|------|---------|
+| ---------- | ------ | --------- |
 | 1.0 | 2025-07-14 | Initial catalog: INV-1 through INV-7 (core envelope, idempotency, policy monotonicity, hash chain, lockdown, Guard bypass, token envelope). |
 | 1.1 | 2025-07-14 | Added INV-8 through INV-11: policy time-lock (INV-8), expiry under verified freshness (INV-9), per-epoch anti-replay (INV-10), Unknown-entry command block (INV-11). |
 | 2.1 | 2026-11-08 | Registered INV-1..INV-16 with tirbase-sim `InvariantChecker` test IDs (17.8/38.6); added CI catalog check. |

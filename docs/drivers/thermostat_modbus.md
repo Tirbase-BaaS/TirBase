@@ -15,7 +15,7 @@ layouts**, not copies of vendor manuals.
 ## Profile A — `generic_thermostat_a` (unit 1)
 
 | Field | Register | FC read/write | Type | Scale | Access |
-|---|---:|---|---|---:|---|
+| --- | ---: | --- | --- | ---: | --- |
 | `current_temperature` | input 0 | 04 | i16 | 0.1 °C | read |
 | `alarm` | input 1 | 04 | u16 | raw | read |
 | `fault` | input 2 | 04 | u16 | raw | read |
@@ -26,7 +26,7 @@ layouts**, not copies of vendor manuals.
 ## Profile B — `generic_thermostat_b` (unit 2)
 
 | Field | Register | FC read/write | Type | Scale | Access |
-|---|---:|---|---|---:|---|
+| --- | ---: | --- | --- | ---: | --- |
 | `current_temperature` | input 100 | 04 | i16 | 0.1 °C | read |
 | `alarm` | input 101 | 04 | u16 | raw | read |
 | `fault` | input 102 | 04 | u16 | raw | read |
@@ -40,7 +40,7 @@ profile A and FC 16 in profile B, so both write paths are exercised.
 ## Mode and fan codes
 
 | Mode | Value | Fan | Value |
-|---|---:|---|---:|
+| --- | ---: | --- | ---: |
 | Off | 0 | Off | 0 |
 | Heat | 1 | Low | 1 |
 | Cool | 2 | Medium | 2 |

@@ -3,7 +3,7 @@
 ## Support escalation ladder (suggested)
 
 | Level | Who | Triggers (examples) | Target response (guidance) |
-|-------|-----|---------------------|----------------------------|
+| ------- | ----- | --------------------- | ---------------------------- |
 | L1 | Customer support / on-call operator | Health alarms, known runbook fixes, user how-to | Acknowledge per SLA; follow runbooks |
 | L2 | Integration/support engineer | Config issues, driver faults, restore assistance, non-security bugs | Per contract SLA |
 | L3 | Engineering/security | Suspected compromise, key material exposure, persistent invariant violations, zero-day-like behavior | Immediate triage; follow `SECURITY.md` for vulnerabilities |
@@ -15,20 +15,22 @@ Escalate to **security** immediately if: unauthorized admin access suspected, si
 **Subject:** [TirBase Incident] <short title> — <severity> — <site/customer ID if applicable>
 
 **Body template:**
-- **Time detected (UTC):** 
-- **Detected by:** 
+
+- **Time detected (UTC):**
+- **Detected by:**
 - **Systems affected:** (gateway IDs, sites, tenants)
-- **Observed symptoms:** 
+- **Observed symptoms:**
 - **Current impact:** (safety-adjacent? data integrity? availability?)
-- **Actions taken so far:** 
-- **Next steps and ETA for next update:** 
-- **Incident commander:** 
+- **Actions taken so far:**
+- **Next steps and ETA for next update:**
+- **Incident commander:**
 
 ## Customer communication — status update (template)
 
 **Subject:** TirBase service update — <customer/site> — <status>
 
 We are investigating/reporting an issue affecting <scope>.  
+
 - **What happened:** <factual, no speculation beyond evidence>  
 - **Impact:** <who/what is affected>  
 - **Current mitigation:** <steps taken>  

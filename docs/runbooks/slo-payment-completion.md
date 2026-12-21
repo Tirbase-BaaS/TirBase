@@ -12,12 +12,14 @@ reconciliation or duplicate-charge risk is SEV-1; involve finance immediately.
 ## Triage
 
 1. Confirm completion latency and terminal outcomes:
+
    ```promql
    histogram_quantile(0.95, sum by (le) (rate(tirbase_payment_intent_completion_seconds_bucket[5m])))
    sum(rate(tirbase_payment_intents_total{outcome="completed"}[5m]))
    /
    sum(rate(tirbase_payment_intents_total{outcome=~"completed|failed"}[5m]))
    ```
+
 2. Inspect POS orders stuck in a non-terminal `payment_status`. Use the admin
    API with tenant scoping; do not export full order payloads.
 3. Check the downstream payment provider status page, API latency and error

@@ -29,7 +29,7 @@ Cross-unit arithmetic is **forbidden** in the guard (PV-21.1). When the guard ev
 ## Registry Table
 
 | Unit ID (integer) | Symbol | Label | Dimension | SI Base | Notes |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | degC | Degrees Celsius | Temperature | K | Offset: T(K) = T(°C) + 273.15 |
 | 2 | Pa | Pascal | Pressure | kg·m⁻¹·s⁻² | 1 Pa = 1 N/m² |
 | 3 | rpm | Revolutions per minute | Angular velocity | rad·s⁻¹ | 1 rpm = 2π/60 rad/s |

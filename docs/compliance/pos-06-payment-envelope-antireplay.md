@@ -19,7 +19,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Payment amount envelope checks total, tip, currency, terminal and operator | `PaymentDesk::check_amounts`, `check_actors`, `PaymentEnvelope` |
 | 2 | Reject negative, zero where invalid and out-of-range amounts | `EnvelopePolicy`, `EnvelopeCode::{InvalidTotal, InvalidTip, InvalidAmount, AmountOutOfRange, TotalOutOfRange}` |
 | 3 | Nonce/idempotency key plus monotonic counter | `PaymentNonce`, `PaymentEnvelope::counter`, `PaymentDesk::check_nonce` |
@@ -43,7 +43,7 @@ amount, the policy currency, the terminal, the operator and the terminal epoch.
 Checks run in this order before any intent state is read:
 
 | Check | Rejection |
-|---|---|
+| --- | --- |
 | All three amounts share the policy currency | `envelope.currency_mismatch` |
 | `total > 0` | `envelope.invalid_total` |
 | `tip >= 0` | `envelope.invalid_tip` |
@@ -68,7 +68,7 @@ capacity.
 exist and belong to the same store:
 
 | Check | Rejection |
-|---|---|
+| --- | --- |
 | Terminal is registered | `envelope.unknown_terminal` |
 | Operator is registered | `envelope.unknown_operator` |
 | Terminal and operator share a store | `envelope.actor_mismatch` |
@@ -133,7 +133,7 @@ payment or epoch is `envelope.intent_scope_mismatch`.
 Intent state must permit the operation:
 
 | Action | Required intent state |
-|---|---|
+| --- | --- |
 | Capture | `Authorized` |
 | Refund | `Captured` |
 | Void | `Created`, `Authorized` or `Captured` |
@@ -179,7 +179,7 @@ payment path rather than being callable as an optional helper.
 ## 7. Acceptance evidence
 
 | POS-06 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | A replayed refund/void cannot execute twice | `refund_approval_is_bound_to_the_payment_and_a_replay_cannot_refund_twice`, `captured_void_needs_an_approval_and_a_replay_cannot_void_twice`, `a_replayed_refund_executes_at_most_once` |
 | A payment from another terminal or epoch is rejected | `nonce_reuse_across_terminals_epochs_and_amounts_is_a_conflict`, `terminal_operator_and_epoch_bindings_are_enforced`, `epoch_can_only_move_forward_and_rejects_old_epoch_envelopes`, `concurrent_terminals_never_share_a_nonce` |
 | The envelope check is a production caller, not a library-only helper | `capture_executes_once_and_an_identical_replay_does_not_touch_the_journal` (capture path), `refund_approval_is_bound_to_the_payment_and_a_replay_cannot_refund_twice` (refund path), `captured_void_needs_an_approval_and_a_replay_cannot_void_twice` (void path) |

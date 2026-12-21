@@ -54,6 +54,7 @@ Perform each cut with the PDU while capturing timestamps:
 2. **Power-cut at completion:** cut power at/around the completion boundary and restore.
 
 For each run verify:
+
 - `applied_effects_ledger` / reconciliation resolves entries to a terminal/consistent state (no stuck `Actuating` without reconciliation outcome as defined by PV-5.3), with `Unknown` blocking/handling per policy where applicable.
 - No duplicate/un-audited actuation beyond idempotent/declared semantics.
 - Security/event log and hash-chain integrity checks behave per PV-7 after restart.

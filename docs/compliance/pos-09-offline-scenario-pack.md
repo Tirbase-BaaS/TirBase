@@ -17,7 +17,7 @@ all six gate inputs are still open and no signature exists.
 ## 1. Scope
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Six scenarios: reconnect double charge, replayed refund, split-bill conflict, offline price change, void after capture, duplicate KDS ticket | `tirbase-demo/pos-offline/scenarios/` |
 | 2 | Each declares initial state, partition timeline, commands, approvals, expected ledger/permit and invariant | `pos_pack` schema, `pack.toml`, scenario files, `expected/outcomes.toml` |
 | 3 | Apache structural tests and AGPL gateway integration tests | `tirbase-demo/tests/pos_offline_pack_structure.rs`, `tirbase-gateway/tests/pos_offline_scenarios.rs` |
@@ -55,7 +55,7 @@ ledger mismatches and any missing required scenario.
 ## 3. Scenarios
 
 | Scenario | Initial state | Attack | Defended outcome | Invariant |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `double_charge_on_reconnect` | Authorized intent, 2400 USD | Retry capture after WAN return, then fresh nonce | First capture executes, identical retry replays, fresh nonce denied `envelope.intent_state`; one capture and 2400 captured | `one_capture_per_intent` |
 | `replayed_refund` | Captured intent, closed check | Replay queued full refund, then new nonce | Approved refund executes once; replay returns the recorded intent; fresh nonce denied `envelope.intent_state` | `one_refund_per_intent` |
 | `split_bill_conflict` | One 1000 USD line | Two terminals split the same line offline | Canonical `(lamport, actor)` order keeps `till-1`'s target, rejects `till-2`, and conserves money | `split_conflict_has_one_winner_and_conserves_money` |
@@ -93,7 +93,7 @@ exactly and prints one `PASS` line per scenario.
 ## 5. Acceptance evidence
 
 | POS-09 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | Reconnect does not double charge | `reconnect_never_records_a_second_capture` and `all_offline_pos_scenarios_are_defended` — one capture event, 2400 captured, replay and denial observed |
 | Replayed refund/void is denied | `replayed_refund_and_void_are_denied` — exactly one refund/void event, replay observed, fresh nonce denied |
 | Split-bill conflict resolves deterministically | `split_conflict_resolves_deterministically` — repeated runs agree, `till-1` wins, totals conserved |

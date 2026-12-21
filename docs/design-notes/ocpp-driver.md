@@ -45,7 +45,7 @@ Each actuating operation maps to a guard `ActuationPermit` and produces `Complet
 only when the charger confirms; otherwise `Unknown`.
 
 | OCPP action | Guard permit parameter | Complete when | Unknown when |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `SetChargingProfile` | `charging_profile` limit write | Charger accepts the profile and the new limit is read back | No confirmation, timeout, or mismatched read-back |
 | `RemoteStartTransaction` | `remote_start` (transaction start) | Charger confirms transaction started with a transaction id | No confirmation or timeout |
 | `RemoteStopTransaction` | `remote_stop` (transaction stop) | Charger confirms transaction stopped | No confirmation or timeout |

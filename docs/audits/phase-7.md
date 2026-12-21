@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 31.1 | Create docs/architecture/state-inventory.md enumerating every authoritative in-memory data structure with PERSISTED: <table… | PV-9.1 | `docs/architecture/state-inventory.md:20`<br>`tirbase-core/src/transport/saturate.rs:112` (`state`)<br>`tirbase-core/src/schema/diff.rs:232` (`table`) | — | TRACED-CALLER |
 | 31.2 | Add CI struct-inventory check: derive the list of stateful types from production source (every named-field str… | PV-9.1 | `.github/workflows/ci.yml:294` | — | TRACED-ARTIFACT |
 | 31.3 | Implement ICO and CCE index persistence to SQLite; add restart-recovery test proving all open ICOs survive a s… | PV-9.2 | `tirbase-core/src/contamination/incident.rs:15` | `tirbase-core/tests/ico_persistence.rs:45` (`claim_31_3_open_icos_survive_simulated_crash`) | VERIFIED-BY-TRACE |
@@ -60,4 +60,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 11 rows have a resolved production call site or deliverable; 5 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

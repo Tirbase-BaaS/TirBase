@@ -88,7 +88,7 @@ Exact types are implementation details subject to the equivalence contract and �
 ### 4.1 Budgets (normative)
 
 | Resource | Budget | Notes |
-|---|---:|---|
+| --- | ---: | --- |
 | Flash / code + rodata | **≤ 64 KiB** | Trusted verifier core (parse + verify + envelope + replay), excluding application/driver/RTOS and excluding MCU HAL; measured on a release, size-optimized build with LTO for the core. |
 | RAM (static + stack + heap-in-use) | **≤ 8 KiB** | Total working memory for a single `verify_and_check` invocation under worst-case bounded input; includes replay state contribution. |
 | Replay state sub-budget | **≤ 256 entries, ≤ 4 KiB RAM** | Fixed-size structure as in §3.4 (counted within the 8 KiB RAM budget). |
@@ -98,7 +98,7 @@ Budgets are ceilings for the core; integrators must account separately for trans
 ### 4.2 Named target MCU families (≥ 2)
 
 | MCU family | Representative part (reference) | Core / flash / RAM (part) | Fit rationale |
-|---|---|---|---:|
+| --- | --- | --- | ---: |
 | **STMicroelectronics STM32L4** (ultra-low-power Cortex-M4F) | STM32L476RG | Cortex-M4F @ 80 MHz, 1 MB Flash, 128 KB SRAM | Widely used industrial/secure IoT MCU with ample headroom over the 64 KiB/8 KiB core ceilings; common target for Ed25519/COSE experiments and gateway-adjacent actuator control. |
 | **Nordic Semiconductor nRF52** (Cortex-M4F, Bluetooth/IoT) | nRF52840 | Cortex-M4F @ 64 MHz, 1 MB Flash, 256 KB SRAM | Common low-power field MCU in edge/mesh deployments; demonstrates viability on a non-STM32 vendor/toolchain with comfortable margin for the core budgets. |
 

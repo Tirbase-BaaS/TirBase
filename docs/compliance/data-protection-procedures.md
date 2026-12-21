@@ -19,7 +19,7 @@ is checked by `tirbase-venue-privacy/tests/st13_privacy.rs`. The generic table
 below remains for non-venue deployments.
 
 | Field (logical) | Location (system/table/log) | Personal data? (Y/N/Maybe) | Purpose | Lawful basis (template) | Retention | Access roles | Deletion/redaction method | Notes |
-|-----------------|-----------------------------|----------------------------|---------|-------------------------|-----------|--------------|---------------------------|-------|
+| ----------------- | ----------------------------- | ---------------------------- | --------- | ------------------------- | ----------- | -------------- | --------------------------- | ------- |
 | operator_display_name | external IAM / ticketing | Y | Support attribution | Contract/legitimate interests | Per org policy | Admin, Support (scoped) | Delete in source system | Not stored on edge by default |
 | actor_did | security_log.actor_did | Maybe (pseudonymous) | Audit attribution | Legal obligation/legitimate interests | Matches log retention + legal hold | Auditor, Security | Pseudonymize export (`security_log_export` salted) or retain until hold lifted | Hash chain anchors integrity |
 | site_name | vertical_api.cold_chain_sites.name | Maybe | Operations | Contract | Until site deleted or retention policy | Operator roles per API | Soft-delete + purge workflow (documented) | Avoid personal names |

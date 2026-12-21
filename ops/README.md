@@ -5,7 +5,7 @@ The runtime binaries remain AGPL-3.0-only; the dashboards are a separate,
 permissively licensed artifact.
 
 | Path | Purpose |
-|---|---|
+| --- | --- |
 | `prometheus/prometheus.yml` | 15s scrape/evaluation; gateway + canary jobs |
 | `prometheus/rules/tirbase-slo.yml` | SLO recording rules and alerts |
 | `alertmanager/alertmanager.yml` | critical → pager, warning → chat, inhibition |

@@ -18,7 +18,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Store / terminal / employee / customer ownership | `tirbase-pos/src/ownership.rs` |
 | 2 | Order, check, line item, modifier, discount, tax line, tip, payment link | `order.rs`, `check.rs`, `line_item.rs` |
 | 3 | Integer minor-unit money + ISO 4217 currency, no float | `money.rs` |
@@ -97,7 +97,7 @@ re-rounding. The property suite asserts every identity above for all seven modes
 ## 4. Check state machine
 
 | From | Allowed to | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `Open` | `Held`, `Closed`, `Voided` | Content mutable |
 | `Held` | `Open`, `Closed`, `Voided` | Content mutable |
 | `Closed` | `Refunded` | Reached only by a refund that settles all captured money |
@@ -148,7 +148,7 @@ Time is supplied by the caller; the crate never reads the system clock.
 ## 6. Acceptance evidence
 
 | POS-01 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | Totals are exact under all supported rounding modes | `prop_totals_are_exact_under_every_rounding_mode` (all 7 modes, exact identities + close + full refund), `prop_rounding_is_bounded_by_floor_and_ceiling`, `prop_rounding_is_monotone` |
 | A replayed create/update is idempotent | `prop_replay_of_create_and_updates_is_idempotent`, `order::tests::reusing_an_operation_id_with_different_content_is_rejected` |
 | A closed check cannot be silently mutated | `prop_closed_check_rejects_every_mutation`, `order::tests::void_requires_a_reason_and_is_terminal`, `order::tests::partial_refund_keeps_the_check_closed_until_fully_refunded` |

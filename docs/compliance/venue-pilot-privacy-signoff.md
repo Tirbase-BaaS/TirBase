@@ -6,7 +6,7 @@
 > a new signed record; this record does not substitute for that approval.
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Pilot | ST-13 venue privacy runtime — software pilot |
 | Pilot scope | ticket, credential, CCTV metadata and access-data procedures; 31-field register; 8 acceptance tests |
 | DPIA owner | venue privacy engineering |

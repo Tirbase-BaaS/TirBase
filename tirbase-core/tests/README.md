@@ -14,7 +14,7 @@ implementation plan. Each entry lists one of three statuses:
 
 ---
 
-## Property-Based Test Suite 
+## Property-Based Test Suite
 
 ### Property 1 — Cross-Build State Convergence (Req 1.4)
 
@@ -337,6 +337,7 @@ Req 18.7 rejection of arbitrary-hash revocations is covered by Item 17.
 
 `prop_22_sidecar_ledger_replay_continues_past_conflicts` passes 200 cases.
 The test asserts:
+
 - `total_entries == n_valid + n_invalid`
 - `complete == (conflicts == 0)`
 - Every replayed delta carries `DeltaTag::ReplayComplete` after a zero-conflict run
@@ -648,6 +649,7 @@ fraction cap is now deployment-configurable:
  Quorum).
 
 Coverage:
+
 - `durability::quorum::tests` unit-tests the resolution
  (`unconfigured_min_resolves_to_min_of_k_and_available_distinct`,
  `configured_min_is_used_verbatim_not_recomputed`,
@@ -986,24 +988,24 @@ value/ordering from the merged Automerge doc and compares it against the rule
  overridden — an override there could corrupt data.
 - **End-to-end tests that read the merged document value** (not the
  Lamport-comparison rule in isolation), all native:
- - `crdt::tests::apply_equal_lamport_lww_merged_value_readback` — two
+- `crdt::tests::apply_equal_lamport_lww_merged_value_readback` — two
  engines write the same key at equal Lamport (equal payload counters);
  cross-apply through the production `apply` path and assert the merged
  doc value is the greater-DID-bytes winner on *both* engines.
- - `crdt::tests::apply_higher_lamport_lww_merged_value_readback` — aligned
+- `crdt::tests::apply_higher_lamport_lww_merged_value_readback` — aligned
  counter==Lamport payloads; the strictly-higher-Lamport write wins the
  merged doc with zero divergence in the definitive zone.
- - `crdt::tests::apply_lww_divergence_override_forces_rule_winner` — a
+- `crdt::tests::apply_lww_divergence_override_forces_rule_winner` — a
  delta claiming Lamport 50 with a counter-1 payload: Automerge resolves to
  the local op (greater actor), the rule mandates incoming → divergence
  logged and overridden; the merged value becomes the rule winner.
- - `crdt::tests::apply_rga_concurrent_inserts_merged_ordering_readback` —
+- `crdt::tests::apply_rga_concurrent_inserts_merged_ordering_readback` —
  concurrent same-position list insertions; the merged ordering is read
  back and must put the greater-DID-bytes element first (Req 4.5a).
- - `crdt::tests::apply_rga_divergence_override_reorders_to_rule_winner` —
+- `crdt::tests::apply_rga_divergence_override_reorders_to_rule_winner` —
  the RGA counterpart of the LWW divergence test: merged order is
  re-inserted to the Lamport-rule ordering.
- - `crdt::verify::tests::*` — unit coverage for the element-ID parser and
+- `crdt::verify::tests::*` — unit coverage for the element-ID parser and
  the same-position insertion pairing.
 
 `crdt::verify` unit + `crdt::tests::apply_*` end-to-end tests all pass; the
@@ -1195,7 +1197,8 @@ Tests (all native, in `api::real_mesh_tests`):
  reassembly buffer; both round-trip correctly. Verifies the buffer's
  per-`delta_id` slot isolation.
 - `truncated_fragment_stream_fails_cleanly_without_corrupting_state` — unit
- + transport-level checks: (b1) a partial fragment set (fragments dropped)
+
+- transport-level checks: (b1) a partial fragment set (fragments dropped)
  leaves the Delta buffered as incomplete, no `Some` result; (b2) feeding all
  fragments of a valid Delta through a standalone `MeshTransport` completes
  cleanly; (b3) a fragment with an inconsistent `total_fragments` yields
@@ -1272,6 +1275,7 @@ drives the full production path end-to-end through `CoreHandle::init` →
  (production caller: `CoreHandle::write` at api/mod.rs:1219–1223).
 
 **Production callers verified:**
+
 - `CoreHandle::write` (api/mod.rs:1219–1223) calls `cce.is_row_contaminated` and
  `is_row_contaminated` + `active_incident_for_row` for human-reaction auto-tagging.
 - `CoreHandle::receive_inbound` (api/mod.rs:~2378, ~3095) calls `cce.tag_contamination_root`

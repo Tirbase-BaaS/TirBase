@@ -1,6 +1,6 @@
 # Dependency Review Record (per release)
 
-**Claim:** CLAIM-42.7 / PV-14.4 
+**Claim:** CLAIM-42.7 / PV-14.4
 **Maintained at:** every release tag (update this record before publishing the GitHub Release)
 
 ## Release metadata
@@ -15,6 +15,7 @@
 ## Scope of review
 
 This record covers, for the release above:
+
 1. **All direct dependencies** (workspace members and `[dependencies]`/build/dev as applicable).
 2. **All transitive dependencies with CVE history** (known advisories, including any accepted/ignored in `deny.toml`/`audit.toml` with justification).
 3. **All crates containing `unsafe` blocks** (cross-referenced with `cargo-geiger` release report attached to the release).
@@ -38,9 +39,9 @@ This record covers, for the release above:
 
 - Source of truth: `geiger-report-<tag>.json/.txt` attached to the GitHub Release (CLAIM-42.5).
 - Summary at release:
- - Total crates with unsafe (used): `<fill>`
- - Workspace crates with unsafe: `<fill>`
- - New/changed unsafe relative to previous release: `<fill>` (review required)
+- Total crates with unsafe (used): `<fill>`
+- Workspace crates with unsafe: `<fill>`
+- New/changed unsafe relative to previous release: `<fill>` (review required)
 
 | Crate | Unsafe usage (summary) | Workspace/direct/transitive | Review notes |
 |---|---|---|---|
@@ -66,4 +67,3 @@ This record covers, for the release above:
 - [ ] Review complete for this release
 - [ ] Deviations/accepted risks documented above
 - [ ] Record committed alongside release artifacts
-

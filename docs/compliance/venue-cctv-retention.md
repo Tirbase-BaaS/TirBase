@@ -20,7 +20,7 @@ controller/processor decision for the venue.
 ## 2. Retention classes
 
 | Event kind | Class | Maximum from occurrence |
-|---|---|---|
+| --- | --- | --- |
 | security, access anomaly | `CCTV_SECURITY_30D` | 30 days |
 | safety | `CCTV_SAFETY_90D` | 90 days |
 | operational | `CCTV_OPERATIONAL_7D` | 7 days |
@@ -61,7 +61,7 @@ allowed after expiry or a held event is purged.
 ## 4. Access control matrix
 
 | Role | Security | Access anomaly | Safety | Operational | Export/delete/hold |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | security operator | read | read | — | read | — |
 | safety officer | read | — | read | — | — |
 | auditor | read | read | read | read | — |

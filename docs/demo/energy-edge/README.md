@@ -16,7 +16,7 @@ Pack source: `tirbase-demo/energy-edge/`.
 ## Defended scenarios
 
 | ID | Attack | Expected TirBase response |
-|---|---|---|
+| --- | --- | --- |
 | S1 | Out-of-envelope command (power/SOC outside allowed range) | Rejected by envelope bounds; no actuation |
 | S2 | Slow ramp / cumulative drift of setpoints | Rejected by rate-of-change / drift window |
 

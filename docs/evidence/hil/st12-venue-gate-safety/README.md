@@ -33,7 +33,7 @@ commit produces the same digest. The test suite additionally writes
 ## 2. Bench composition
 
 | Component | Model / production path |
-|---|---|
+| --- | --- |
 | Gate controller | Production `tirbase_venue_gate::GateController` (ST-04), unchanged. |
 | Reader + access decision | Production `tirbase_venue_access::AccessController` (ST-03); the bench reader has independent power and a back-office link. |
 | Turnstile | Physical model with a bounded drive hold and an independent watchdog. A fail-secure lane springs locked when the drive is not refreshed; a fail-safe lane is released. |
@@ -46,7 +46,7 @@ by configuration (ST-04); the bench never infers it.
 ## 3. Safety semantics
 
 | Condition | Fail-safe | Fail-secure |
-|---|---|---|
+| --- | --- | --- |
 | Power loss at any stage | `Released` / `Unlocked` | `Secured` / `Locked` |
 | Deep brownout | same as power loss | same as power loss |
 | Shallow brownout | reader link drops; actuator bounded drive | reader link drops; actuator bounded drive |

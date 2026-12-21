@@ -18,7 +18,7 @@ All commands run on this machine (macOS, cargo 1.97.1, Node 24.18.0, wasm-pack 0
 repository root, with `set -o pipefail` so a pipe cannot mask a non-zero exit.
 
 | # | Command | Result on unmodified HEAD | Status after WS1 |
-|---|---------|---------------------------|------------------|
+| --- | --------- | --------------------------- | ------------------ |
 | 1 | `cargo test -p tirbase-core --features native` | **715 passed / 1 failed** (`migration::profile::tests::conformance_corpus_hash_matches_committed_corpus`: left `[10,73,116,89,…]`, pin `[129,150,198,30,…]`) | **718 passed / 0 failed**, plus 8/1/2/5/1 integration tests all pass |
 | 2 | `cargo test -p tirbase-gateway` | **did not compile** (`tests/openapi.rs` called a helper without `()`); after that fix, 66 lib tests passed and `admin_policy_mode_simulate_challenge_and_unimplemented_endpoints_over_binary` failed (`UNCONFIGURED` vs `BLOCKED_PENDING_RFC_TUF`) | **all suites pass** (66 lib + 8/6/6/3/5/4/2/2/7/5/2/2/2/1/5/4/8/2/6/1/0/4/6/3/1/1/4/8/1/3/2/4/5/1/4/5/4/0/2/2/7/7/3/6) |
 | 3 | `cd tirbase-sdk && npm run build:wasm` | **failed** `E0063` missing field `update_signer_public_key` at `tirbase-core/src/lib.rs:275` | **succeeds** (~42 s) |
@@ -34,7 +34,7 @@ These were repaired rather than documented, because B1/B5 and the CI gates canno
 otherwise. Each is a real repository defect on `5bea300`, not a test weakened to fit.
 
 | Defect | File | Fix | Why it is not a workaround |
-|--------|------|-----|----------------------------|
+| -------- | ------ | ----- | ---------------------------- |
 | WASM build missing struct field | `tirbase-core/src/lib.rs` | added `update_signer_public_key: None` to the WASM `DeploymentConfig` initialiser | brings the WASM initialiser in line with the native one |
 | Gateway test does not compile | `tirbase-gateway/tests/openapi.rs` | added the missing `()` | the helper returns a future; this is a caller bug |
 | Stale corpus pin | `tirbase-core/src/migration/profile.rs` | pin corrected to SHA-256 `0a497459…03e9be` (matches `shasum -a 256` of the committed corpus) | commit `dbb6c61` reformatted the corpus without updating the pin; the code is unchanged |
@@ -60,7 +60,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 ### 2.1 README claims
 
 | ID | Claim (README line) | Production path / files | Current state | Proving test / evidence | WS | Commit |
-|----|---------------------|-------------------------|---------------|--------------------------|----|--------|
+| ---- | --------------------- | ------------------------- | --------------- | -------------------------- | ---- | -------- |
 | INV-01 | Status legend defines the three categories (L14) | `README.md` | `wired` (documentation) | n/a — definition only | 8 | — |
 | INV-02 | Local DB syncs to peers and, when scoped, to cloud (L22–23) | `api::write` → `MeshTransport` broadcast; cloud path `api::cloud_sync_tests` | `under-proven` | each half is proven separately (`real_mesh_tests::…projected…`, `cloud_sync_tests::*`); no single test covers both | 4 | — |
 | INV-03 | One Rust lib, two targets; same lib compiles native + WASM (L84) | `tirbase-core` default/native vs `wasm` feature | `wired` | CI `test`: `cargo check (WASM target) — fails CI on WASM compile error` (`cargo check -p tirbase-core --no-default-features --features wasm --target wasm32-unknown-unknown`) plus `Cross-build parity (native vs real WASM state hash, Property 1)`, which builds the same crate for native and real `wasm32` (`scripts/cross-build-parity.sh`) | 1/8 | WS1 |
@@ -94,7 +94,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 ### 2.2 README property bullets
 
 | ID | Claim | Current state | Evidence | WS |
-|----|-------|---------------|----------|----|
+| ---- | ------- | --------------- | ---------- | ---- |
 | INV-30 | Cross-build convergence (native and WASM produce identical bytes) | `wired` | `scripts/cross-build-parity.sh`: the same canonical Delta sequence (signed Migration Delta, RGA list write, revocation, contamination-tagged write) through the native probe (`tirbase-core/src/parity_probe.rs::canonical_state_hash`) and the real `wasm32` build (`core_cross_build_parity_hash`), diffing the SHA-256 state hashes — CI `test` step `Cross-build parity (native vs real WASM state hash, Property 1)`; local run matched at `32bacbc1…d8e6`. Residual: the probe's fixed sequence, not arbitrary proptest vectors — `prop_01_cross_build_state_convergence` is native-only and compares Lamport clocks. | 8 |
 | INV-31 | Commutativity of concurrent writes (property 2) | `wired` for LWW/RGA over the mesh; `under-proven` for arbitrary orderings | final-state equality over two real Swarms is asserted by `api::real_mesh_tests::{two_devices_concurrent_scalar_write_lww_wins_over_real_mesh,two_devices_concurrent_list_insertions_preserved_over_real_mesh}` (CI `Real-mesh e2e`). `prop_02_crdt_causal_commutativity` still compares merged-delta counts rather than final state. | 8 |
 | INV-32 | LWW/RGA conflict properties | `wired` for LWW (INV-05); `genuinely-unwired` for RGA (INV-06) | as above | 2 |
@@ -108,7 +108,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 ### 2.3 `tirbase-core/tests/README.md` PARTIAL annotations
 
 | ID | Annotation | Current state | Evidence | WS |
-|----|------------|---------------|----------|----|
+| ---- | ------------ | --------------- | ---------- | ---- |
 | INV-39 | Property 2 `PARTIAL` (cross-device acceptance, not final state) | `stale-docs` for LWW/RGA (final state now proven over the mesh); `under-proven` for arbitrary-order commutativity | `two_devices_concurrent_scalar_write_lww_wins_over_real_mesh` and `two_devices_concurrent_list_insertions_preserved_over_real_mesh` assert both peers converge on identical final state; `prop_02_crdt_causal_commutativity` remains count-based (INV-47) | 8 |
 | INV-40 | Property 14 `PARTIAL` (Tier-1 only single device) | `stale-docs` | `two_devices_reach_tier1_durability_via_genuine_receipt_exchange`; `three_peers_reach_tier1_via_genuine_receipt_exchange` (K=3 over 4 real Swarms) and the negative quorum/diversity suite in §3.6 | 1/3 | WS3 |
 | INV-41 | Item 7 `PARTIAL` (projection gap over real mesh) | `stale-docs` (closed by WS1) | `json_envelope_delta_over_real_mesh_projects_to_peer_store` + existing binary projection test | 1 |
@@ -118,7 +118,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 ### 2.4 `properties.rs` documented gaps
 
 | ID | Gap | Current state | WS |
-|----|-----|---------------|----|
+| ---- | ----- | --------------- | ---- |
 | INV-44 | Property 1: no shared cross-build harness | `wired` (closed by WS8) | `scripts/cross-build-parity.sh` drives one canonical sequence through both builds (`parity_probe::canonical_state_hash`, `core_cross_build_parity_hash`); CI step `Cross-build parity (native vs real WASM state hash, Property 1)` | 8 |
 | INV-45 | Properties 5/14: Tier-1 quorum only single-device | `wired` (gap comment reconciled) | live K-of-N proved by `api::real_mesh_tests::three_peers_reach_tier1_via_genuine_receipt_exchange` plus the negative receipt cases; the `properties.rs` gap note was replaced with the Proven coverage in `ec509f4`. Limit: single-process loopback (§3.6, INV-43). | 8 |
 | INV-46 | Property 20: runtime saturate expiry not exercised in engine | `wired` | `api::tests::saturate_runtime_lease_expiry_auto_demotes_without_renewal` plus `tests::properties::prop_20_sequence_covers_renewal_and_termination_events` (activation → renewal → M-of-N termination → expiry) and the real-mesh saturate cases | 8 |
@@ -127,7 +127,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 ### 2.5 `CLAIMS.md` `Planned` rows
 
 | ID | Claim | Current state | Evidence | WS |
-|----|-------|---------------|----------|----|
+| ---- | ------- | --------------- | ---------- | ---- |
 | INV-48 | CLAIM-2.5 nightly `cargo-mutants` job | `wired` (claim row flipped to Proven) | `.github/workflows/nightly-mutants.yml` — job `cargo-mutants-nightly` (`cargo-mutants (guard, ledger, CRDT-validation)`), cron `0 2 * * *`, steps `Run cargo-mutants on tirbase-guard (CLAIM-2.5)` (`--package tirbase-guard`, incl. the Applied Effects Ledger) and `Run cargo-mutants on tirbase-core (CRDT modules) (CLAIM-2.5)` (`--file tirbase-core/src/crdt/`), each failing on surviving mutants and uploading the `mutants.out/` report as a 30-day artifact. `CLAIMS.md` CLAIM-2.5 now records this gate and `check-claims.sh` passes at 374 Proven rows. | 8 | WS8 |
 | INV-49 | CLAIM-3.4/3.8/3.9/3.10/3.12 (threat model, invariants, event catalog, unit registry, freshness) | `stale-docs` | the files and their CI checks exist (`docs/security/THREAT_MODEL.md`, `system-invariants.md`, `security-event-catalog.md`, `unit-registry.md`, `freshness-policy.md`); status not updated | 8 |
 | INV-50 | CLAIM-4.2/4.5 `FixedPointValue` implementation + property tests | `stale-docs` | `tirbase-types/src/fixed_point.rs` + its property suite exist and run | 8 |
@@ -137,7 +137,7 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 ### 2.6 Audit annotations
 
 | ID | Annotation | Current state | WS |
-|----|------------|---------------|----|
+| ---- | ------------ | --------------- | ---- |
 | INV-53 | `docs/audits/phase-1.md` 6.7b TPM2/swtpm binding | `hardware-blocked` — swtpm absent from dev env and CI | — |
 | INV-54 | `docs/audits/phase-1.md` 9.6 dedicated cross-role rejection task | `under-proven` — `p19_every_denied_cell_rejects_wrong_role_with_typed_error` covers the matrix; the task remains open in `tasks.md` | 3 |
 | INV-55 | `docs/audits/phase-17.md` 52.1/52.4/52.5 HIL workflow + procedure | `hardware-blocked` (workflow/artefact traced, execution blocked) | — |
@@ -147,12 +147,12 @@ Classifications per charter: `wired`, `under-proven`, `genuinely-unwired`, `stal
 ## 3. Foundations delivered (B1–B5)
 
 | Item | What landed | Files | Verification |
-|------|-------------|-------|--------------|
+| ------ | ------------- | ------- | -------------- |
 | B1 | Real-WASM SDK round-trip: child-process runner loads the built `--target web` bundle and executes `core_init` → `core_write` → `core_read` → `core_query`; new `write-read-roundtrip` case | `tirbase-sdk/src/__tests__/tirbase-wasm.test.ts` | 9/9 in that suite; full `npx jest` 90/90 |
 | B2 | Reusable real-mesh harness extracted from `real_mesh_tests` (`init_mesh_handle`, `connect_peers`, `wait_for_data`, …) | `tirbase-core/src/api/mesh_harness.rs`, `api/mod.rs` | `api::real_mesh_tests` 12/12, no behaviour change |
 | B3 | Production-path projection over a real mesh with a **JSON-envelope** signed Delta; binary Automerge projection already covered | `api/mod.rs` (`json_envelope_delta_over_real_mesh_projects_to_peer_store`) | 12/12 real-mesh tests |
 | B4 | Source-driven API parity instead of hard-coded lists: parses `impl CoreHandle`, `#[wasm_bindgen]` exports in `lib.rs`, and the TS `WasmCore` interface + `required('core_*')` calls, with an explicit documented exclusion policy | `tirbase-core/src/tests/api_parity.rs` | 6/6 pass; injected rename → 2 tests fail, exit 101, file restored |
-| B5 | Mandatory CI gates in the `test` job (no `continue-on-error`, no `|| true`, no `--ignored`): real-mesh suite, projection (binary + JSON), API parity — alongside the pre-existing real-WASM build + SDK tests | `.github/workflows/ci.yml` | local equivalents green (steps 1–8) |
+| B5 | Mandatory CI gates in the `test` job (no `continue-on-error`, no ` | | true`, no`--ignored`): real-mesh suite, projection (binary + JSON), API parity — alongside the pre-existing real-WASM build + SDK tests | `.github/workflows/ci.yml` | local equivalents green (steps 1–8) |
 
 ## 3.1 WS2 — TypeScript manager ops + gateway admin SDK (PROMPT 2 of 8)
 
@@ -161,7 +161,7 @@ Scope: `tirbase-sdk/` manager operations and `sdk/typescript/` only. Rows INV-12
 ### What was actually unwired (found, not assumed)
 
 | # | Defect | Fix |
-|---|--------|-----|
+| --- | -------- | ----- |
 | 1 | `loadWasmCore` never called `core_init`; the whole SDK ran on `MockWasmCore` | `initialiseCore(mod, config)` performs the real init; `loadWasmCore(config?, wasmUrl?)` forwards `InitConfig` |
 | 2 | `core_init` hard-coded M=1/N=1 deployment thresholds, so M-of-N was impossible from WASM | optional 5th `deployment_json` arg (`deny_unknown_fields`), sourced from `InitConfig.deploymentConfig` |
 | 3 | Revocation gossip was only enqueued under `#[cfg(test)]`/native, so a WASM device never produced peer revocation bytes | `enqueue_revocation_gossip` unconditional; `core_drain_outbound_messages` + `MeshTransport::drain_outbound_frames` expose the frames; WASM `write()` enqueues outbound |
@@ -186,7 +186,7 @@ Coverage of the manager surface: `initiateRevocation` (partial delta + real outb
 ### Commands and results (this machine)
 
 | Command | Result |
-|---------|--------|
+| --------- | -------- |
 | `cd tirbase-sdk && npx jest` | **102 passed / 102**, 3 suites (was 90/90 before; +12 real-WASM manager tests) |
 | `cargo test -p tirbase-core --features native` | **719 lib passed / 0 failed** + all integration suites |
 | `cargo test -p tirbase-core --features native --lib tests::api_parity` | **6 passed** (parser now also reads `call('core_*')`/`callAsync('core_*')`) |
@@ -238,7 +238,7 @@ delegates, and the SDK passes `nowSecs` alongside `managerToken` (the same expli
 enqueued on the transport, and `revocationStatus` stays `PENDING` with zero signatures.
 
 | Evidence | Result |
-|----------|--------|
+| ---------- | -------- |
 | `cargo test -p tirbase-core --features native --lib initiate_revocation` | **5 passed** (blank inputs, 1-of-1, self-revocation, partial+second signature, and the new `initiate_revocation_rejects_untrusted_expired_and_wrong_role_tokens`) |
 | `npm run build:wasm:test && npx jest src/__tests__/tirbase-manager-ops.wasm.test.ts` | **12 passed**, including `initiateRevocation rejects untrusted, expired and non-manager tokens` through the real WASM export |
 | `cargo test -p tirbase-core --features native` | **719 lib passed / 0 failed** + all integration suites |
@@ -264,7 +264,7 @@ outside `test-hooks`: `biscuit::create_token` has no caveat parameter and the ad
   plain build (the `--features test-hooks` flag and the example's `required-features` are removed).
 
 | Evidence | Result |
-|----------|--------|
+| ---------- | -------- |
 | `cargo test -p tirbase-gateway --test admin_endpoints_binary admin_mint` | **2 passed**, including `admin_mint_issues_disaster_alert_caveat_token`: the minted token satisfies `verify_and_check_caveat("disaster-alert")`, fails for any other caveat, and an unlisted caveat returns `400 MINT_CAVEAT_REJECTED` |
 | `cd sdk/typescript && npm test` | **10 passed**, including the caveat mint and the allowlist denial through the generated client |
 | `cd tirbase-sdk && npx jest` | **102 passed** at the time of §3.3 (103 now, see §3.5), fixtures generated without `--features test-hooks` |
@@ -311,7 +311,7 @@ The device is a `wasm-pack --target nodejs` build of `tirbase-core` opened throu
 M-of-N deployment config (2-of-3) applied. No mock, no `test-hooks`, no injected inbound path.
 
 | Evidence | Result |
-|----------|--------|
+| ---------- | -------- |
 | `cd tirbase-sdk && npx jest src/__tests__/saturate-issuance.gateway.test.ts` | **1 passed** (~25 s: fixtures, setup example, gateway boot, mint, activate, renew) |
 | `cd tirbase-sdk && npx jest` | **103 passed / 103**, 4 suites |
 | `.github/workflows/ci.yml` | the `test` job builds `tirbase-gateway` explicitly before the SDK suite, so the binary requirement is a named step |
@@ -332,7 +332,7 @@ receipt/quorum path in `src/api/mod.rs`, and the real-mesh tests. Rows INV-18/IN
 ### Tests added (all real Swarms, loopback, production inbound drain)
 
 | Test (`api::real_mesh_tests::…`) | Swarms | Proves |
-|---|---|---|
+| --- | --- | --- |
 | `three_peers_reach_tier1_via_genuine_receipt_exchange` | 4 | Writer + 3 peers, K=3, `spatial_diversity_min=2`, cap 0.6. Each peer merges the Delta over the wire, issues its own Ed25519 receipt with its configured sector tag; all three verify against the issuer's real key; writer reaches Tier-1 through `receive_inbound → register_peer_key → verify_receipt → Tier1QuorumTracker`; the `DurabilityTierChanged(Uncommitted → Tier1)` event fires on the production broadcast channel. |
 | `k_minus_one_genuine_receipts_do_not_reach_tier1` | 3 | K=3 with only two genuine receipts stays `Uncommitted` for the whole 2 s bounded window. |
 | `insufficient_spatial_diversity_blocks_tier1_until_diluted` | 5 | K=3, min=2, cap 0.5: three receipts with a 2-of-3 sector majority (66.7%) are blocked; a fourth peer in a third sector is handed the Delta over the production fragmented outbound path, its genuine receipt dilutes sector-a to 50%, and Tier-1 then forms — which also proves the blocked receipts were received and counted. |
@@ -347,7 +347,7 @@ receipt/quorum path in `src/api/mod.rs`, and the real-mesh tests. Rows INV-18/IN
 ### Commands and results (this machine)
 
 | Command | Result |
-|---------|--------|
+| --------- | -------- |
 | `cargo test -p tirbase-core --features native` | **731 lib passed / 0 failed** + every integration suite passes (8/1/2/5/1/2 …) |
 | `cargo test -p tirbase-core --features native --lib api::real_mesh_tests` | **21 passed / 0 failed** (12 pre-existing + 9 new, including the multi-process variant) |
 | `cargo test -p tirbase-core --features native --lib durability::` | **90 passed / 0 failed** |
@@ -408,7 +408,7 @@ Scope: `tirbase-core/src/auth/revocation.rs`, `tirbase-core/src/transport/satura
 ### Tests added (`api::revocation_saturate_mesh_tests`, all real Swarms)
 
 | Test | Peers | Proves |
-|------|-------|--------|
+| ------ | ------- | -------- |
 | `partial_revocation_deltas_accumulate_across_offline_managers` | 4 | Three Managers each call `initiate_revocation` with a real root-CA `RevocationManager` token **while disconnected** (asserted `peer_count == 0`, each holds `Pending{1,2}`); the HIGH-priority classification is observed at the publish point (an `InboundDelta` wrapper with `PriorityClass::High` carrying `InboundRevocationDelta` for the target); after reconnecting the full mesh every peer isolates the target **within one production gossip round of the first observer** (bounded by 1 s scheduler epoch + 50 ms drain, measured on the monotonic clock; the bound is the fan-out delay, not mesh-formation time on a loaded host), records it through `device_revocation_status` with a receipt timestamp, and holds an immutable 2-signature delta recoverable via `build_recent_revocation_deltas`. The revoked author's later signed Delta is rejected by `apply_incoming_delta` (`MergeOutcome::Rejected`) on every peer, never reaches the DAG and is never projected, while an honest author's Delta merges over the same path. |
 | `below_threshold_never_revokes_and_threshold_signature_always_does` | 4 | M=3: two Managers' contributions stay `Pending{2,3}` and never revoke across two full gossip rounds on any peer; the third Manager's initiation revokes on every peer within one round. |
 | `revocation_negative_cases_fail_closed` | 2 | A duplicated Manager signature counts once (never twice); a signature bound to another target DID is rejected outright (cross-target replay: no accumulation, no revocation); an expired manager token, a non-`RevocationManager` role and a foreign-CA token are all rejected with `AuthorisationFailed` and contribute nothing; a replayed complete delta and a late third signature leave the applied delta unchanged (2 signatures, identical `created_at`). |
@@ -428,7 +428,7 @@ before the change because `request_saturate_termination`/`SaturateTerminationCoS
 ### Commands and results (this machine)
 
 | Command | Result |
-|---------|--------|
+| --------- | -------- |
 | `cargo test -p tirbase-core --features native` | **740 lib passed / 0 failed**, 0 ignored (was 731), every integration suite green (`contamination_resolution` 8, `crash_recovery` 1, `fleet_inventory` 2, `security_event_sync` 2, `shadow_postconditions` 5, `time_source_injection` 1) |
 | `cargo test --features native --lib -- --test-threads=1 revocation_saturate_mesh_tests::` | 7/7 new mesh tests + the lease-bound unit test pass individually and in the parallel suite |
 | `cargo check --no-default-features --features wasm --target wasm32-unknown-unknown` | clean (only the pre-existing `proc-macro-error2` future-incompat warning) |
@@ -475,7 +475,7 @@ native/WASM event surfaces. Rows INV-15/INV-16/INV-17 (and the Item 7 projection
 ### What was actually unwired (found, not assumed)
 
 | # | Defect | Fix |
-|---|--------|-----|
+| --- | -------- | ----- |
 | 1 | **No native incident event surface.** `IncidentCreated`/`Updated`/`Closed` were pushed only as `WasmEvent` under `#[cfg(feature = "wasm")]`; a native host could not observe any incident transition. | `CausalContaminationEngine::set_incident_event_listener` is registered by `CoreHandle::init` and forwards `IncidentEvent { kind, incident_id, ico }` onto a broadcast channel exposed by `CoreHandle::subscribe_incident_events` (the native analogue of `core_poll_events`). |
 | 2 | **A migration could not reach a peer over the mesh at all.** `InboundMigrationDelta`/`InboundMigrationRevocationDelta` had no production publish path, so “corrected migration arrives over the real mesh” was untestable without `inject_inbound`. | New `MeshTransport::send_message` publishes a pre-framed `GossipMessage` directly (the same framing `send_receipt` uses); `CoreHandle::publish_migration_delta` / `publish_migration_revocation_delta` are the manager-side production callers. The receiver's existing `receive_inbound` arms handle both. |
 | 3 | **Side-Car replay never wrote projection rows.** `replay_sidecar` merged only into the Automerge document; `read()`/`query()` stayed stale, and post-replay `project_table_to_store` could only project the *last* merged row because every Delta overwrites the ROOT `_tirbase_table`/`_tirbase_key` metadata. | `CrdtEngine::project_delta_bytes_to_store` reads the row from the replayed Delta's own changeset; `SideCarLedger` holds the projection store and projects each successfully replayed entry individually. |
@@ -487,7 +487,7 @@ native/WASM event surfaces. Rows INV-15/INV-16/INV-17 (and the Item 7 projection
 ### Tests added (`api::contamination_mesh_tests`, real Swarms + production inbound path)
 
 | Test | Proves |
-|------|--------|
+| ------ | -------- |
 | `revoked_author_over_real_mesh_taints_descendants_appends_tags_and_emits_events` | Author A and observer B are real Swarms; B projects A's Delta and authors a descendant. A root-CA `RevocationManager` revocation applied on B (production `initiate_revocation` → CCE trigger → `tag_contamination_root`) tags the root **and every reachable DAG descendant** CONTAMINATED, opens an ICO with the correct affected rows, and emits `IncidentCreated`. Resolving appends `Resolved`/`Decontaminated`: the pre-resolution tag list is an exact **prefix** of the post-resolution list (nothing modified or removed), rows clean, `IncidentClosed` observed. |
 | `composite_incident_over_real_mesh_merges_decomposes_and_decontaminates` | Two interleaved authors (`a1:x1 → a2:y1 → a1:x2`) are revoked over the mesh; exactly **one** `CompositeIncidentInstance` is formed with the union delta set and every root. Resolving one root decomposes it (`Decomposed`, surviving open ICO, rows still CONTAMINATED); resolving all roots appends `Decontaminated`, clears the rows and emits `IncidentClosed`. |
 | `human_reaction_write_on_contaminated_row_over_real_mesh_joins_open_ico` | A real `CoreHandle::write` against a row the revocation ICO marked CONTAMINATED carries `ContaminatedByHumanReaction` in its signed Delta (observable in the tag log) and is registered in the active OPEN ICO. |
@@ -498,7 +498,7 @@ native/WASM event surfaces. Rows INV-15/INV-16/INV-17 (and the Item 7 projection
 ### Commands and results (this machine)
 
 | Command | Result |
-|---------|--------|
+| --------- | -------- |
 | `cargo test -p tirbase-core --features native --lib` | **746 passed / 0 failed**, 0 ignored (was 740; +6) |
 | `cargo test -p tirbase-core --features native --lib -- --test-threads=1 api::contamination_mesh_tests` | **6/6 pass** (~1.5 s) |
 | `cargo test -p tirbase-core --features native` | every integration suite passes (`contamination_resolution`, `crash_recovery`, `fleet_inventory`, `security_event_sync`, `shadow_postconditions`, `time_source_injection`, …) |
@@ -562,7 +562,6 @@ signed-tag append removed, the human-reaction test times out on the tag assertio
 Commit for this workstream: the commit that adds this section
 (`git log -1 --format=%h -- docs/agent/e2e-wiring/STATUS.md`).
 
-
 ## 3.9 WS6 — Fragmentation, multi-hop relay, BLE bridge, Noise 0-RTT + rotation (PROMPT 6 of 8)
 
 Scope: `tirbase-core/src/transport/{ble,fragment,session,message,mod}.rs`, the relay path in the
@@ -572,7 +571,7 @@ suites. Rows INV-07/INV-08/INV-09/INV-10/INV-11.
 ### What was actually unwired (found, not assumed)
 
 | # | Defect | Fix |
-|---|--------|-----|
+| --- | -------- | ----- |
 | 1 | **`mesh_mtu = 256` did not fragment.** `prepare_outbound` only fragmented when `0 < mtu < 256`, so the exact MTU the prompt/`DeploymentConfig` documents produced whole-Delta frames. | Any non-zero `mtu` fragments at that size; `0` still disables fragmentation. The `DeploymentConfig::mesh_mtu` doc now says "non-zero" and names 256 as the BLE/LoRa-class value. |
 | 2 | **Multi-hop relay had no forwarding half.** `send_delta` wrapped a non-neighbour Delta in `GossipMessage::RelayDelta`, but the receiving poll task only unwrapped it when the target was itself; a relay node silently dropped every envelope for someone else. The envelope carried no hop count or visited set, so even a forwarder could not bound or de-loop. | `RelayDelta` now carries `hop_count` and `visited`; `MeshTransport::relay_decision` returns `Deliver` / `Forward` / `Drop` (loop, or hop budget reached), and the production Swarm polling task re-publishes `Forward` envelopes (`gossipsub.publish`) with `hop_count + 1` and itself appended to `visited`. The WASM inbound arm bounds/drops relay envelopes it cannot forward. |
 | 3 | **Fragments had no timeout, and a duplicate after completion re-opened slot.** A partial Delta could be pinned until capacity eviction, and a duplicate fragment arriving after reassembly opened a fresh, never-completing assembly. | `ReassemblyBuffer::add_fragment_at(now_us)` expires assemblies older than `FRAGMENT_STALE_TIMEOUT_US` (30 s) on insertion, and the last `MAX_COMPLETED_ASSEMBLIES` (1024) completed Delta ids absorb retransmissions. `BleChunkAssembler` has the same completed-id guard. |
@@ -582,7 +581,7 @@ suites. Rows INV-07/INV-08/INV-09/INV-10/INV-11.
 ### Tests added (all run in the mandatory `test` job)
 
 | Test | What it proves |
-|------|----------------|
+| ------ | ---------------- |
 | `api::network_wiring_mesh_tests::fragmented_large_row_crosses_a_256_byte_mesh_mtu` | Two real Swarms, `mesh_mtu = 256`: a 1.2 KiB row leaves A as several `InboundDeltaFragment` frames (each payload ≤ 256, same delta id, consistent totals, no whole-Delta frame), is reassembled on B and readable through the ordinary `read()` path, and is merged into B's DAG. |
 | `api::network_wiring_mesh_tests::incomplete_fragment_set_is_never_partially_applied` | Every fragment but one is fed through `process_wire_message`: nothing is delivered, no row is projected, the DAG has no node; the partial expires (`expire_stale`) after `FRAGMENT_STALE_TIMEOUT_US`; a complete retransmission then applies through `receive_inbound`. |
 | `transport::tests::{out_of_order_and_duplicate_fragments_reassemble_exactly_once, missing_fragment_leaves_no_partial_delta_and_times_out}` | Out-of-order + duplicated fragments reassemble exactly once (and are not retained); a missing fragment yields no Delta and the partial times out. |
@@ -599,7 +598,7 @@ suites. Rows INV-07/INV-08/INV-09/INV-10/INV-11.
 ### Commands and results (this machine)
 
 | Command | Result |
-|---------|--------|
+| --------- | -------- |
 | `cargo test -p tirbase-core --features native --lib api::network_wiring_mesh_tests -- --test-threads=1` | **7 passed / 0 failed** |
 | `cargo test -p tirbase-core --features native --lib transport::` | **116 passed / 0 failed / 1 ignored** (only the BLE hardware test) |
 | `cargo test -p tirbase-core --features native` | **762 lib passed / 0 failed / 1 ignored**; every integration suite passes (8/1/2/2/5/1 …) |
@@ -653,7 +652,6 @@ suites. Rows INV-07/INV-08/INV-09/INV-10/INV-11.
 Commit for this workstream: the commit that adds this section
 (`git log -1 --format=%h -- docs/agent/e2e-wiring/STATUS.md`).
 
-
 ## 3.10 WS7 — DRR floors, per-table compaction, outbound-queue guarantees (PROMPT 7 of 8)
 
 Scope: `src/transport/scheduler.rs`, `src/crdt/mod.rs` (compaction paths and the
@@ -664,7 +662,7 @@ INV-22/INV-23/INV-24/INV-25/INV-26.
 ### What was actually unwired (found, not assumed)
 
 | # | Defect | Fix |
-|---|--------|-----|
+| --- | -------- | ----- |
 | 1 | **"Each table is a separate Automerge document" was false.** One `AutoCommit` served every table (`_tirbase_table` was just a ROOT key that each write overwrote), so compaction could not be scoped to a table and `CompactionPolicy::None` had no isolation to guarantee. | `CrdtEngine` now holds `docs: BTreeMap<String, AutoCommit>` plus `last_table`/`actor`. `write_scalar` routes to the table's own document; `apply` recovers the table from the incoming payload's `_tirbase_table` and merges only into that document; `project_table_to_store` reads that table's document. Legacy accessors (`doc`, `read_scalar`, `doc_map_range_root`, `convergent_state`) resolve through `last_table`, preserving their previous "state after the last write/merge" semantics. |
 | 2 | **Compaction marked every table's DAG nodes.** `compact_table` ran `UPDATE dag_nodes SET compacted = 1 WHERE compacted = 0`, so compacting one table rewrote the other tables' history markers. | `mark_table_nodes_compacted` scans uncompacted nodes, decompresses the zstd payload (payloads are compressed at insert time), reads `_tirbase_table` and marks only this table's ids. Unattributable payloads stay unmarked (guessing would cross the isolation boundary). |
 | 3 | **The scheduler had no observable counters**, so the 70/20/10 floors, spare flow and the LOW epoch bound could only be asserted at unit level. | `SchedulerStats` (epochs, bytes and Delta counts per class), plus `DrrScheduler::{stats, reset_stats, floor_quanta, deficits, queued_bytes}`, `MeshTransport::{scheduler_stats, reset_scheduler_stats, set_scheduler_link_capacity, scheduler_queued_bytes, low_queue_depth, medium_queue_depth}` and `CoreHandle::{scheduler_stats, reset_scheduler_stats, set_scheduler_link_capacity}`. |
@@ -674,7 +672,7 @@ INV-22/INV-23/INV-24/INV-25/INV-26.
 ### Tests added — all through production paths
 
 | Test | Proves |
-|------|--------|
+| ------ | -------- |
 | `api::drr_compaction_queue_tests::drr_byte_floors_hold_over_ten_real_mesh_epochs` | Two real Swarms; 220 HIGH + 90 MEDIUM + 45 LOW real signed Deltas enqueued via `MeshTransport::enqueue_outbound`, ten epochs driven by the production `MeshTransport::tick_scheduler` (the exact function `CoreHandle::spawn_scheduler_tick_loop` calls) at a 10 000 B/s link. Measured: **10 epochs**, total **98 042 B** scheduled — HIGH **69 431 B (70.82 %)**, MEDIUM **19 084 B (19.47 %)**, LOW **9 527 B (9.72 %)**. Cumulative allocation (`served + residual deficit`) is **≥ 70 000 / 20 000 / 10 000 B**, i.e. the 70/20/10 floors exactly; observed transmission is within one whole Delta (1 365 B) of each floor because DRR sends whole Deltas. The peer reads a HIGH, a MEDIUM and a LOW row through the ordinary projection path. |
 | `…::spare_capacity_goes_to_high_first_and_low_clears_within_ten_epochs` | HIGH backlogged, MEDIUM empty, LOW backlog **9 514 B ≤ clearing capacity 10 000 B** (`DrrScheduler::low_clearing_capacity(10_000)`). Epoch 1: HIGH **8 208 B > 7 000 B floor** (it took the spare), MEDIUM **0 B**, LOW **0 B ≤ 1 000 B floor** — spare flows to the highest-priority backlog first. The LOW queue depth reaches **0 at epoch 10** (all 7 LOW Deltas in 9 514 B), and the peer reads the last LOW row. Over the window HIGH took 85 665 B. |
 | `…::compaction_is_per_table_and_none_policy_is_never_compacted` | One deployment, two tables: `agg` = `Aggressive { threshold: 3 }`, `keep` = `None`. Writes 0–2 of `agg` are uncompacted; the 4th write crosses the threshold and compacts exactly the three existing `agg` nodes; the next write compacts the Delta the crossing write produced. Six `keep` writes stay **uncompacted** while `agg` is compacted. `table_names()` shows separate `agg`/`keep` documents with different saved sizes; all five `agg` and six `keep` rows read back correctly and `refetch_delta_bytes` still returns the compacted Delta. |
@@ -686,7 +684,7 @@ INV-22/INV-23/INV-24/INV-25/INV-26.
 ### Commands and results (this machine)
 
 | Command | Result |
-|---------|--------|
+| --------- | -------- |
 | `cargo test -p tirbase-core --features native --lib api::drr_compaction_queue_tests -- --test-threads=1` | **5 passed / 0 failed / 1 ignored** (the gated full-scale test) |
 | `cargo test -p tirbase-core --features native` | **767 lib passed / 0 failed / 2 ignored** (BLE radio + full-scale), every integration suite green (`contamination_resolution` 8, `crash_recovery` 1, `fleet_inventory` 2, `security_event_sync` 2, `shadow_postconditions` 5, `time_source_injection` 1) |
 | `cargo test -p tirbase-core --features native --lib api::real_mesh_tests` | **21 passed / 0 failed** |

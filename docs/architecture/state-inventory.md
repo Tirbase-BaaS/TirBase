@@ -20,7 +20,7 @@ python3 scripts/state_inventory_scan.py --write
 ## Persisted / reconstructible state of record
 
 | Structure | Location | Classification |
-|---|---|---|
+| --- | --- | --- |
 | `CausalContaminationEngine.incidents` (`BTreeMap<IncidentId, IncidentContextObject>`) | `tirbase-core/src/contamination/mod.rs` | `PERSISTED: cce_incidents` (SQLite, core storage DB) |
 | `CausalContaminationEngine.composite_incidents` (`BTreeMap<IncidentId, CompositeIncidentInstance>`) | `tirbase-core/src/contamination/mod.rs` | `PERSISTED: cce_composite_incidents` |
 | `CausalContaminationEngine.contaminated_rows` (`BTreeMap<(String,String), IncidentId>`, keyed row index) | `tirbase-core/src/contamination/mod.rs` | `PERSISTED: cce_contaminated_rows` |
@@ -54,7 +54,7 @@ python3 scripts/state_inventory_scan.py --write
 ```
 
 | Structure | Location | Classification |
-|---|---|---|
+| --- | --- | --- |
 | `AbSlotManager` | `tirbase-gateway/src/ota.rs` | `RECONSTRUCTIBLE: value/state container; authoritative data lives in persisted ledgers or is derived from signed inputs` |
 | `ActiveExecutionProfile` | `tirbase-core/src/migration/profile.rs` | `RECONSTRUCTIBLE: value/state container; authoritative data lives in persisted ledgers or is derived from signed inputs` |
 | `ActivePolicyState` | `tirbase-guard/src/policy.rs` | `RECONSTRUCTIBLE: value/state container; authoritative data lives in persisted ledgers or is derived from signed inputs` |

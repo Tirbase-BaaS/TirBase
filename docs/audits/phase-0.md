@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1.1 | Create docs/adr/RFC-workspace.md proposing the 8-crate workspace layout with crate responsibilities and strict dep… | PV-2.9 | `docs/adr/RFC-workspace.md:1` | — | TRACED-ARTIFACT |
 | 1.2 | Scaffold Cargo.toml workspace with all 8 member crates as compilable stubs: tirbase-types, tirbase-core (exist… | PV-2.9 | `Cargo.toml:1`<br>`tirbase-core/src/crdt/inbound_caps.rs:103` (`check`) | — | TRACED-CALLER |
 | 1.3 | Add CI layering checks: cargo check -p tirbase-core must not import tirbase-guard or tirbase-drivers; cargo ch… | PV-10.3 | `.github/workflows/ci.yml:138` | — | TRACED-ARTIFACT |
@@ -90,4 +90,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 23 rows have a resolved production call site or deliverable; 23 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

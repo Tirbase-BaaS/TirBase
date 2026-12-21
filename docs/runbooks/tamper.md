@@ -16,23 +16,28 @@
 - `tirbase-verify-log` / `tirbase-admin verify-log` reports chain status and broken sequence(s).
 
 **Example (integrity check):**
+
 ```bash
 tirbase-admin verify-log --db-path /var/lib/tirbase/primary.db
 # or JSON
 tirbase-admin verify-log --db-path /var/lib/tirbase/primary.db --json
 ```
+
 **Expected output (intact):** exit code 0 and report indicating chain intact. **On break/tamper:** non-zero exit and report naming affected sequence/range.
 
 ## Immediate containment
 
 1. **Preserve evidence:** snapshot/copy `primary.db` (and exports) read-only before repair attempts.
+
  ```bash
  sqlite3 /var/lib/tirbase/primary.db "PRAGMA quick_check;"
  tirbase-admin export-evidence-bundle --db-path /var/lib/tirbase/primary.db --key-path <device-key.json> --output /secure/evidence-bundle.json
  tirbase-admin export-log --db-path /var/lib/tirbase/primary.db --key-path <device-key.json> --output /secure/security-log.json --format json
  ```
-2. **Do not** delete or rewrite security events in place.
-3. Confirm `Restricted`:
+
+1. **Do not** delete or rewrite security events in place.
+2. Confirm `Restricted`:
+
  ```bash
  printf '%s\n' '{"cmd":"mode"}' | socat - UNIX-CONNECT:/run/tirbase/admin.sock
  ```
@@ -67,6 +72,7 @@ printf '%s\n' '{
 ```
 
 **Expected output (success):**
+
 ```json
 {"status":200,"mode":"Normal","outcome":"chain_recovery_applied","new_segment_id":<u64>}
 ```

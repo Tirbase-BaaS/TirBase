@@ -19,7 +19,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | ESC/POS codec: text, alignment, bold, cut, feed, barcode/QR, code pages | `tirbase-pos/src/escpos.rs`, `EscPosCodec`, `CodePage`, `BarcodeType`, `QrOptions` |
 | 2 | Cash-drawer kick and status query | `EscPosCodec::drawer_kick`, `status_query`; `ReceiptPrinter::pulse_drawer`, `query_status` |
 | 3 | Error decoding and bounded buffers | `decode_status`, `decode_status_response`, `PrinterErrorCode`, `MAX_JOB_BYTES`, `MAX_TEXT_BYTES`, `MAX_QR_DATA_BYTES`, `MAX_STATUS_RESPONSE_BYTES` |
@@ -37,7 +37,7 @@ printer side.
 no clock. Supported commands:
 
 | Operation | Bytes |
-|---|---|
+| --- | --- |
 | Initialise | `1B 40` |
 | Code page | `1B 74 n` (CP437 = 0, CP850 = 2, CP1252 = 16) |
 | Alignment | `1B 61 00/01/02` |
@@ -61,7 +61,7 @@ characters are rejected; line breaks come from `feed` or `line`.
 All buffer sizes are fixed by the caller or by a module constant:
 
 | Bound | Value | Applies to |
-|---|---|---|
+| --- | --- | --- |
 | `MAX_JOB_BYTES` | 64 KiB | one codec / one print job |
 | `MAX_TEXT_BYTES` | 4 KiB | one `text` run |
 | `MAX_BARCODE_BYTES` | 255 | CODE128 length byte |
@@ -118,7 +118,7 @@ The drawer rule is structural: only `PaymentMethod::Cash` sets
 and ignores undefined bits:
 
 | Register | Bits used |
-|---|---|
+| --- | --- |
 | Printer (1) | bit 3 offline, bit 5 recovery, bit 0 drawer |
 | Offline (2) | bit 3 offline, bit 2 cover, bit 5 recovery, bit 0 drawer |
 | Error (3) | bit 2 cutter, bit 3 unrecoverable, bit 5 recoverable, bit 6 paper out |
@@ -150,7 +150,7 @@ device input, and is not a firmware emulator.
 ## 7. Acceptance evidence
 
 | POS-07 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | A sale prints a receipt and opens the drawer in simulation | `a_sale_prints_a_receipt_and_opens_the_drawer_in_simulation` (text, total, one pulse, cut, status query), `a_card_sale_prints_but_does_not_open_the_drawer` |
 | Malformed commands do not panic | `malformed_status_bytes_never_panic_and_decode_deterministically`, `arbitrary_status_responses_never_panic`, `escpos_device_input` fuzz target |
 | No unbounded allocation from device input | `status_reads_use_a_fixed_size_buffer`, `oversized_input_is_rejected_without_allocating_a_job`, `arbitrary_text_is_bounded_or_rejected`, `arbitrary_qr_payloads_are_bounded_or_rejected`, `a_receipt_job_never_exceeds_its_capacity` |

@@ -40,12 +40,14 @@ for logging or storage.
   vector: `crc16(b"123456789") == 0x6E26`.
 * **Secure channel**: SCS12 (AES-128, 4-byte CMAC) and SCS13 (AES-256, 8-byte
   CMAC).
+
   ```
   S-ENC = CMAC(K, 0x01 || RND.C || RND.PD)
   S-MAC = CMAC(K, 0x02 || RND.C || RND.PD)
   C-MAC = CMAC(S-MAC, RND.C || RND.PD)[..8]
   R-MAC = CMAC(S-MAC, RND.PD || RND.C)
   ```
+
   Handshake: `CHLNG` → `CCRYPT` (verify R-MAC) → `SCRYPT` (C-MAC) → `RMAC_I`
   (starts the chain). Secure blocks carry the SCS code and a SID (`0` clear,
   `1` encrypted with AES-CBC under `S-ENC`, IV = complement of the chain) and a

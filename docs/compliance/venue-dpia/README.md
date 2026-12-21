@@ -10,7 +10,7 @@ This pack assesses the four venue data domains separately because their risks
 and lawful bases differ:
 
 | Domain | Assessment | Primary data | Retention ceiling |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Ticketing | [`ticket.md`](ticket.md) | ticket id, holder reference, scan metadata | 30 days after the event |
 | Credential | [`credential.md`](credential.md) | credential id, pseudonymous holder, public key, revocation | 30 days after revocation/expiry |
 | CCTV | [`cctv.md`](cctv.md) | **metadata only** — camera/zone/time/kind/note | 7, 30 or 90 days by class |
@@ -69,7 +69,7 @@ customer-completion template.
 ## 3. Common risks and controls
 
 | Risk | Control |
-|---|---|
+| --- | --- |
 | Re-identification from a ticket/credential reference | Holder references are deployment-salted pseudonyms after privacy preparation; names/emails are not delivered. |
 | CCTV becomes a video-surveillance store | The CCTV API is metadata-only; no frame, clip, thumbnail, embedding or biometric field exists, and media markers are refused. |
 | Data kept "just in case" | Per-field retention codes; CCTV reads fail at the deadline and the purge job deletes expired metadata. |

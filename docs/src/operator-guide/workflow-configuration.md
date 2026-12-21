@@ -13,7 +13,7 @@ document field by field; the AGPL gateway consumes the validated document throug
 ## Where the document lives
 
 | Pack | Document | Loaded by |
-|---|---|---|
+| --- | --- | --- |
 | `tirbase-demo/cold-room/` | `workflow.toml` | `load_pack`, `ExcursionPolicy::from_pack_dir` |
 | `tirbase-demo/reefer/` | `workflow.toml` | same |
 | `tirbase-demo/pharma-gdp/` | `workflow.toml` | same |
@@ -122,14 +122,18 @@ workflow config field 'windows.reporting_interval_secs': must be at least window
    the site configuration directory. Check `pack.toml` for the `workflow` entry.
 2. **Edit only the value**, keeping the field's unit form. Widen the cold-room
    band to 9.0 °C:
+
    ```toml
    band_max_c = { mantissa = 90, exponent = -1, unit_id = 1 }   # was 80
    ```
+
 3. **Validate before restarting.** The Apache structural suite validates all
    three committed packs and every field rule:
+
    ```bash
    cargo test -p tirbase-demo --test workflow_config
    ```
+
    For a site copy, point a scratch pack at it and run the same test, or start the
    gateway: an invalid document fails start-up with the field-level error above
    and the previous process keeps running.

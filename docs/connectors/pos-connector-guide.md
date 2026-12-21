@@ -18,7 +18,7 @@ One trait, five family groups. Implement the methods for the families you serve
 and leave the rest to their defaults (they answer `Permanent`, "not supported"):
 
 | Family | Methods | Request type |
-|---|---|---|
+| --- | --- | --- |
 | Payments | `authorize`, `capture`, `void`, `refund` | `AuthorizeRequest`, `CaptureRequest`, `VoidRequest`, `RefundRequest` |
 | Accounting | `post_entry` | `JournalEntry` (`JournalLine`, `Direction`) |
 | E-invoicing | `issue_invoice`, `credit_note` | `Invoice` (`InvoiceLine`), `CreditNote` |
@@ -38,7 +38,7 @@ it for free and the runtime and suite use it.
 Every attempt returns one `OperationResult`:
 
 | Outcome | Meaning |
-|---|---|
+| --- | --- |
 | `Accepted` | The vendor recorded the operation. |
 | `Replayed` | The vendor already had this idempotency key; nothing new was recorded. |
 | `Retryable` | A transient failure (timeout, 429, 5xx). The runtime backs off and tries again. |
@@ -223,7 +223,7 @@ Point the suite at the mocks while you develop and at the vendor sandbox before
 you ship. It checks, per family you declare:
 
 | Check | What it proves |
-|---|---|
+| --- | --- |
 | `identity`, `families`, `idempotent-capability`, `amount-ceiling`, `health` | The connector is describable and honest about itself. |
 | `authorize`, `capture`, `refund` | The happy path settles. |
 | `amount-echo`, `refund-amount-echo`, `invoice-total-echo`, `tax-quote-amount` | The vendor's reported figure is the requested figure. |

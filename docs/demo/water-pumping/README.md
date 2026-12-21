@@ -16,7 +16,7 @@ Pack source: `tirbase-demo/water-pumping/`.
 ## Defended scenarios
 
 | ID | Attack | Expected TirBase response |
-|---|---|---|
+| --- | --- | --- |
 | S1 | Out-of-envelope command (speed/pressure outside range) | Rejected by envelope bounds; no actuation |
 | S3 | Replay of a previously accepted command | Deduplicated (anti-replay/idempotency); no second actuation |
 

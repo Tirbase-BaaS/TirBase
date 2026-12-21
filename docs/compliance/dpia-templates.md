@@ -11,14 +11,16 @@
 ## 2. Shared platform (all verticals)
 
 ### 2.1 Typical data categories (non-exhaustive)
+
 | Category | Examples | Notes |
-|----------|----------|-------|
+| ---------- | ---------- | ------- |
 | Identity/credentials | DID identifiers, Biscuit tokens (references), admin mTLS cert subjects | Avoid storing raw secrets in logs; redact per `tirbase-gateway/src/telemetry.rs` patterns |
 | Operational telemetry | Timestamps, device IDs, site/venue/order IDs, command outcomes | May become personal if linked to individuals (e.g. operator accounts in external IAM) |
 | Security events | Hash-chained events (`security_log`); may include actor DID, reason codes, redacted details | Pseudonymization/salting options exist (`security_log_export.rs`, CLAIM-27.x) |
 | Audit exports | JSON/CSV exports for operators/auditors | Treat as sensitive; access-controlled distribution |
 
 ### 2.2 Data-flow map (shared)
+
 ```
 [Field devices / drivers] --frames--> [Gateway (guarded ingress)]
         |                                    |
@@ -31,6 +33,7 @@
 ```
 
 ### 2.3 DPIA checklist (shared)
+
 - [ ] Lawful basis and purpose documented per data category
 - [ ] Retention and deletion schedule agreed (see data-protection-procedures)
 - [ ] Residency/transfer requirements assessed
@@ -45,6 +48,7 @@
 **Data-flow notes:** sensors → gateway → local DB → optional exports to compliance systems. Ensure site/operator identifiers are pseudonymized where possible.
 
 **DPIA prompts:**
+
 - Are operator identities stored on the edge node? If yes, list fields, purpose, retention.
 - Who receives excursion reports/exports? (processors/subprocessors list)
 - Cross-border transfer of export files?
@@ -56,6 +60,7 @@
 **Data-flow notes:** POS client → gateway/admin API or vertical API → SQLite; exports for accounting/audit.
 
 **DPIA prompts:**
+
 - Inventory every field that could identify a natural person (even indirectly).
 - Payment card data: **must not** be stored in TirBase unless explicitly designed and PCI-scoped (out of default scope) — document exception or prohibition.
 - Receipt retention vs tax law retention; legal hold interaction.
@@ -79,13 +84,14 @@ per-domain baselines and the field register:
 **Data-flow notes:** gate controllers/scanners → gateway → event logs; potential sync to venue management systems. CCTV is metadata-only in TirBase; video, if used, remains in the venue VMS under a separate DPIA.
 
 **DPIA prompts:**
+
 - Biometric or facial recognition: if any, **do not** process in TirBase without a separate high-risk DPIA and legal basis review (explicitly call out).
 - Video is out of scope for this runtime; document the VMS/video controller boundary.
 
 ## 6. Pilot privacy review record (required before pilot)
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | Pilot name / customer | |
 | Verticals in scope | |
 | DPIA owner | |

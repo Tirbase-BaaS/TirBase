@@ -36,7 +36,7 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 52.1 | Provision lab hardware per docs/engineering/reference-hardware.md: Modbus RTU device, reference gateway hardware, smart PD… | PV-27.1, RD-7 | `docs/engineering/reference-hardware.md:1`<br>`tirbase-gateway/src/hw_counter_binding.rs:155` (`hardware`) | — | BLOCKED |
 | 52.2 | Create tests/hil/ HIL test suite: Modbus FC 03/04/06/16 round-trips, envelope rejection with real out-of-range… | PV-27.2 | `tests/hil/ (directory cited; no distinct call site named)` | — | TRACED-ARTIFACT |
 | 52.3 | Add power-cut-at-intent and power-cut-at-actuating HIL failpoint tests | PV-27.2 | `tests/hil/ (directory cited; no distinct call site named)` | — | TRACED-ARTIFACT |
@@ -54,4 +54,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH OPEN ITEMS.** 4 of 5 rows are traced to existing implementation; 1 row(s) are BLOCKED/NOT IMPLEMENTED. The phase is not complete until those rows close. No row is ASSUMED.
-

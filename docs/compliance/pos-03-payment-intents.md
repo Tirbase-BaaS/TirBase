@@ -18,7 +18,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | `created → authorized → captured → refunded/voided` state machine | `tirbase-pos/src/intent.rs` |
 | 2 | Idempotency key bound to check, amount, currency, terminal and operator | `IntentBinding`, `PaymentIntentStore::create` |
 | 3 | Duplicate request returns the original result, never a second charge | `CreateOutcome::Duplicate`, `TransitionOutcome::Replayed` |
@@ -50,7 +50,7 @@ session, collect card data or call a processor itself.
 ```
 
 | From | Request | To | Behaviour |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `Created` | authorize | `Authorized` | Stores the opaque token and time |
 | `Created` | void | `Voided` | Stores the required reason |
 | `Authorized` | capture | `Captured` | Full amount only; token must match |
@@ -77,7 +77,7 @@ reads the system clock.
 `IntentBinding` contains:
 
 | Component | Purpose |
-|---|---|
+| --- | --- |
 | `CheckId` | the check being paid |
 | `Money` | exact amount and its ISO 4217 currency |
 | `TerminalId` | terminal that made the request |
@@ -131,7 +131,7 @@ is that the intent ledger has no CVV field and never asks for one.
 Every applied transition appends one `IntentEvent`:
 
 | Event | Contents |
-|---|---|
+| --- | --- |
 | `Created` | original `CreateIntent` (id, key, binding, time) |
 | `Authorized` | intent id, token, time |
 | `Captured` | intent id, amount, token, time |
@@ -149,7 +149,7 @@ When the processor knows more than the local store, `reconcile` accepts a
 `ProcessorReport`:
 
 | Report | Local state | Result |
-|---|---|---|
+| --- | --- | --- |
 | `NotFound` | any | `Unresolved`, unchanged |
 | `Authorized { token }` | `Created` | authorize, `Recovered` |
 | `Authorized { token }` | matching later state | `Matched`; mismatched token rejected |
@@ -174,7 +174,7 @@ reconciliation pass should consider.
 ## 7. Acceptance evidence
 
 | POS-03 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | A replayed intent produces exactly one charge | `duplicate_request_returns_the_original_result_and_never_charges_twice`, `duplicate_captures_charge_once`, `interleaved_concurrent_retries_converge` |
 | A mismatched amount is rejected | `amount_and_currency_mismatches_are_rejected_without_mutation`, `wrong_amount_or_currency_is_rejected_without_mutation` |
 | A crash after authorization recovers the intent state | `crash_after_authorization_recovers_the_intent_from_the_journal`, `recovery_is_exact_for_arbitrary_applied_state` |

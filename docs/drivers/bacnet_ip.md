@@ -5,7 +5,7 @@ Who-Is/I-Am discovery and ReadProperty on analog and binary inputs/values. It
 is built on the CC-01 driver split and extends the F-13 simulator catalogue.
 
 | Layer | Crate | Contents |
-|---|---|---|
+| --- | --- | --- |
 | Pure codec (Apache-2.0) | `tirbase_driver_api::bacnet_codec` | BVLC, NPDU and APDU encoding/decoding; Who-Is/I-Am; ReadProperty; typed write rejection |
 | Transport (AGPL-3.0-only) | `tirbase_drivers::bacnet` (feature `bacnet-ip`) | UDP client, bounded discovery/read retries and deadlines |
 | Guard wiring (AGPL-3.0-only) | `tirbase_guard::bacnet` | Guard-owned reader plus bounded polling scheduler |
@@ -32,7 +32,7 @@ policy that can be toggled:
 ## Bounds
 
 | Limit | Value | Enforcement |
-|---|---:|---|
+| --- | ---: | --- |
 | BVLC datagram | 1500 bytes (`MAX_BVLC_LENGTH`) | `parse_bvlc` rejects longer input |
 | APDU | 1024 bytes (`MAX_APDU_LENGTH`) | encoder and parser reject longer APDUs |
 | Retries | 3 (`MAX_RETRIES`) | transport clamps configuration |

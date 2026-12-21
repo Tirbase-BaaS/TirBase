@@ -5,7 +5,7 @@ owns the broker connection, subscribes only to allowlisted topics, and validates
 every message before it reaches the guard pipeline.
 
 | Layer | Crate | Contents |
-|---|---|---|
+| --- | --- | --- |
 | Pure packet codec (Apache-2.0) | `tirbase_driver_api::mqtt_codec` | CONNECT (with/without per-device credentials), SUBSCRIBE/SUBACK, PUBLISH/PUBACK, DISCONNECT, bounded field validation |
 | Transport + bridge (AGPL-3.0-only) | `tirbase_drivers::mqtt` | `MqttTlsClient` (rustls), `MqttBridgeClient`, topic allowlist, payload schema, replay guard, TLS trust |
 
@@ -73,7 +73,7 @@ v=1;device=coldroom-1;seq=17;ts=1763200000000;temp_mc=4512;rh_cp=5560
 ```
 
 | Field | Meaning | Constraint |
-|---|---|---|
+| --- | --- | --- |
 | `v` | schema version | exactly `1` |
 | `device` | device identifier | 1–64 characters of `[A-Za-z0-9._:-]` |
 | `seq` | per-device sequence number | decimal `u64`, `>= 1`, strictly increasing |
@@ -84,7 +84,7 @@ v=1;device=coldroom-1;seq=17;ts=1763200000000;temp_mc=4512;rh_cp=5560
 Decoding produces `FixedPointValue`s:
 
 | Field | Unit | Exponent | Example `mantissa` |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `temp_mc` | `UNIT_DEG_C` | −3 | `4512` → 4.512 °C |
 | `rh_cp` | `UNIT_PERCENT` | −2 | `5560` → 55.60 %RH |
 
@@ -94,7 +94,7 @@ or duplicate-key ambiguity, and can be fuzzed as a pure function.
 Rejected as `PayloadError`:
 
 | Case | Error |
-|---|---|
+| --- | --- |
 | More than 6 fields (including a trailing `;`) | `TooManyFields` |
 | Unknown key | `UnknownField` |
 | Repeated key | `DuplicateField` |
@@ -111,7 +111,7 @@ Rejected as `PayloadError`:
 ## Size and allocation bounds
 
 | Limit | Default | Hard ceiling | Enforcement |
-|---|---:|---:|---|
+| --- | ---: | ---: | --- |
 | `max_payload_bytes` | 512 | 4,096 | Bridge rejects the payload; parser re-checks |
 | MQTT packet remaining length | payload + 512 + 8 | — | Checked **before** the body buffer is allocated |
 | `MAX_TOPIC_LEN` | 512 | — | Codec rejects longer topics |
@@ -122,7 +122,8 @@ Rejected as `PayloadError`:
 
 A hostile packet header cannot cause a large allocation: `read_packet_bounded`
 parses the remaining length, compares it with `max_payload_bytes + MAX_TOPIC_LEN
-+ 8`, and only then allocates.
+
+- 8`, and only then allocates.
 
 ## Replay protection
 
@@ -230,7 +231,7 @@ CONNECT packet.
 ## Tests
 
 | Test | Proves |
-|---|---|
+| --- | --- |
 | `tests/mqtt_bridge.rs::valid_qos1_reading_is_accepted_and_acknowledged` | TLS handshake, per-device credentials in CONNECT, exact QoS 1 SUBSCRIBE, reading decode, PUBACK |
 | `tests/mqtt_bridge.rs::repeated_invalid_and_oversized_payloads_are_rejected` | replay, schema, size, and topic rejection over one live connection |
 | `tests/mqtt_bridge.rs::wildcard_allowlist_requires_opt_in_and_is_enforced_on_read` | wildcard filters only reach the bridge after explicit opt-in, and inbound topics are still filtered |

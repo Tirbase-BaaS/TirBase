@@ -10,7 +10,7 @@
 ## 1. Two clock domains
 
 | Domain | Source | Used for |
-|---|---|---|
+| --- | --- | --- |
 | Monotonic | `CLOCK_BOOTTIME` via `TimeSource::monotonic_now` | expiry, anti-replay, rate limits, lease deadlines |
 | Wall clock | `TimeSource::wall_hint` (untrusted, may jump) | human-facing records, exports, audit display |
 
@@ -30,7 +30,7 @@ decreases except through the M-of-N `TimeAnchor` operator reset.
 ## 2. Time sources
 
 | Source | Admission | Typical use |
-|---|---|---|
+| --- | --- | --- |
 | Gateway `TimeAnchor` beacon | Signed, validated by `TimeRatchet::advance`; large jumps need M-of-N | Primary source, including offline mesh deployments |
 | GPS with message authentication (e.g. Galileo OSNMA) | Authenticated sample, then ratchet admission | GNSS-equipped remote sites |
 | NTP | Only via NTS (authenticated); treated as one sample, never a clock set | Connected deployments; feeds a TimeAnchor |
@@ -48,7 +48,7 @@ than a single source may. External sources never set `now_est` directly.
 Offline confidence uses `DriftBound`:
 
 | Parameter | Default | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `max_ppm` | 50 | Worst-case oscillator drift after the last anchor |
 | `max_absolute_ms` | 250 | Uncertainty already present at the anchor |
 
@@ -66,7 +66,7 @@ and is visible in every record produced under it.
 ## 4. Clock jumps
 
 | Event | Behaviour |
-|---|---|
+| --- | --- |
 | Wall clock moves backwards | `now_est` is unaffected (monotonic domain); no expiry is revived |
 | Wall clock jumps forward | `now_est` is unaffected; beacons are still required to move the floor |
 | Beacon below the floor | Rejected as replay (`BeaconNotAdvancing`) |
@@ -93,7 +93,7 @@ database dependency; unusual jurisdictions configure their own rule.
 Scheduling guarantees exactly **one** occurrence per event per local date:
 
 | Local time | Resolution | Run |
-|---|---|---|
+| --- | --- | --- |
 | Exists once | `Unique` | at that UTC instant |
 | Spring-forward gap (02:30 does not exist) | `Skipped` | once, at the transition instant (03:00 local) |
 | Autumn overlap (01:30 occurs twice) | `Ambiguous` | once, at the first occurrence (daylight offset) |
@@ -144,7 +144,7 @@ clock and never advances or replaces it.
 `TimeConfidence` values:
 
 | Marker | Meaning |
-|---|---|
+| --- | --- |
 | `verified` | Backed by an authenticated source inside its uncertainty |
 | `offline` | No source; derived from the monotonic ratchet with the drift bound above |
 | `unverified` | No trustworthy wall time (rebooted, no source, or anomaly); critical operations require a challenge |

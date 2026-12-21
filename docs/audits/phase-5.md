@@ -36,17 +36,17 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Evidence
 
 | Task | Acceptance criterion (task) | Req | Production call site | Test evidence | Status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 25.1 | Implement SecurityEvent struct: seq, category, severity, actor_did, target, reason_code, best_effort_wall_time… | PV-7.1, PV-7.2 | `tirbase-gateway/src/security_log.rs:569` (`SecurityEventLog`)<br>`tirbase-core/src/events.rs:681` (`emit`) | — | TRACED-CALLER |
 | 25.2 | Implement SecurityEventLog in-memory ring: bounded to 10,000 events; retain oldest anchor events and most rece… | PV-7.6 | `tirbase-gateway/src/security_log.rs:569` (`SecurityEventLog`) | — | TRACED-CALLER |
 | 25.3 | Implement checkpoint records: signed by device key after every 100 events or 60 seconds (whichever comes first… | PV-7.3 | `tirbase-gateway/src/security_log.rs:50` | — | TRACED-CALLER |
-| 25.4 | Create security_events table with segment_id column in primary.db via the migration framework  | PV-7.2 | `tirbase-gateway/src/db/security_events.rs:1` | — | TRACED-CALLER |
+| 25.4 | Create security_events table with segment_id column in primary.db via the migration framework | PV-7.2 | `tirbase-gateway/src/db/security_events.rs:1` | — | TRACED-CALLER |
 | 25.5 | Create security_event_segments table in primary.db via the migration framework  for chain segment t… | PV-7.4 | `tirbase-gateway/src/security_log.rs:50` | — | TRACED-CALLER |
 | 26.1 | Implement verify_hash_chain at startup: on broken link → enter Restricted mode; emit TamperDetection Securit… | PV-7.4 | `tirbase-gateway/src/main.rs:62` | `tirbase-gateway/tests/tamper_detection.rs:230` (`claim_26_1_gateway_binary_enters_restricted_on_injected_chain_break`) | VERIFIED-BY-TRACE |
 | 26.2 | Implement signed chain-recovery operator command that exits Restricted mode and acknowledges the tamper event | PV-7.4 | `tirbase-gateway/src/admin.rs:381` (`dispatch_chain_recovery`) | `tirbase-gateway/tests/tamper_detection.rs:270` (`claim_26_2_signed_chain_recovery_exits_restricted_and_requires_signature`) | VERIFIED-BY-TRACE |
 | 26.3 | Implement external checkpoint anchoring: gossip latest checkpoint hash to peers on each sync connection; depen… | PV-7.10 | `tirbase-core/src/api/mod.rs:488` (`init`)<br>`tirbase-core/src/api/mod.rs:3053` (`set_checkpoint_provider`) | `tirbase-gateway/tests/tamper_detection.rs:422` (`claim_26_3_26_4_two_corehandles_exchange_checkpoint_and_detect_tail_truncation`) | VERIFIED-BY-TRACE |
 | 26.4 | Implement tail-truncation detection: a discrepancy between local latest checkpoint hash and peer-observed hash… | PV-7.10 | `tirbase-core/src/api/mod.rs:3001` (`subscribe_checkpoint_observations`)<br>`tirbase-gateway/src/security_log.rs:1601` (`observe_peer_checkpoint`) | `tirbase-gateway/tests/tamper_detection.rs:333` (`claim_26_4_tail_truncation_discrepancy_enters_restricted`) | VERIFIED-BY-TRACE |
-| 26.5 | Create peer_checkpoint_witnesses table in primary.db via the migration framework  | PV-7.10 | `tirbase-gateway/src/security_log.rs:1899` (`peer_checkpoint_witnesses`) | `tirbase-gateway/tests/tamper_detection.rs:366` (`claim_26_5_peer_checkpoint_witnesses_table_created_and_readable`) | VERIFIED-BY-TRACE |
+| 26.5 | Create peer_checkpoint_witnesses table in primary.db via the migration framework | PV-7.10 | `tirbase-gateway/src/security_log.rs:1899` (`peer_checkpoint_witnesses`) | `tirbase-gateway/tests/tamper_detection.rs:366` (`claim_26_5_peer_checkpoint_witnesses_table_created_and_readable`) | VERIFIED-BY-TRACE |
 | 26.6 | Add property test (P18): any interior modification of a committed event at any position is detected by verify_… | PV-7.4 | `tirbase-guard/tests/time_ratchet_property.rs:1` | — | TRACED-CALLER |
 | 26.7 | Implement single-gateway witness fallback: when a device has no mesh peers, gossip checkpoint hashes upstream … | PV-7.10 | `tirbase-gateway/src/security_log.rs:1734` (`set_witness_source`)<br>`tirbase-gateway/src/security_log.rs:1746` (`witness_state`) | `tirbase-gateway/tests/tamper_detection.rs:388` (`claim_26_7_isolated_device_records_no_witness_available`) | VERIFIED-BY-TRACE |
 | 27.1 | Implement GDPR salted commitments: personal fields stored as SHA-256(random_salt ‖ value); plaintext stored in… | PV-7.7, RD-3 | `tirbase-gateway/src/security_log.rs:1910` (`emit`) | — | TRACED-CALLER |
@@ -75,4 +75,3 @@ No row is `ASSUMED`: a row that could not be traced is reported as an open item 
 ## Verdict
 
 **PASS WITH TRACE LIMITATIONS.** All 20 rows have a resolved production call site or deliverable; 11 row(s) rely on file-, suite-, matrix- or CI-level test evidence because their task entries name no single test. No row is ASSUMED.
-

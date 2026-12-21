@@ -22,7 +22,7 @@ the fact that data is retained.
 Search all stores that may hold the subject data:
 
 | Domain | Search key | Notes |
-|---|---|---|
+| --- | --- | --- |
 | ticket | ticket id, pseudonymous holder ref, issuer reference | Names/emails are external; do not invent a match. |
 | credential | credential id, pseudonymous holder ref | Never export a private key (the venue does not hold one). |
 | access | decision/scan id, pseudonymous holder ref | Operator attribution may need third-party redaction. |
@@ -76,7 +76,7 @@ venue-privacy --state /var/lib/tirbase/venue-privacy.json \
 The result reports:
 
 | Result | Meaning |
-|---|---|
+| --- | --- |
 | `deleted` | Event metadata removed from the store. |
 | `retained_under_hold` | Event kept because a subject/event/venue hold covers it. |
 | `legal_holds` | Active hold ids and reasons for the retention. |
@@ -100,7 +100,7 @@ Rules:
 ### Hold-aware decision table
 
 | Situation | Access request | Deletion request |
-|---|---|---|
+| --- | --- | --- |
 | No hold | return retained metadata | delete unheld data |
 | Subject hold | return metadata and disclose hold | keep and report hold |
 | Event hold | return event metadata only if requester is the subject; otherwise redact | keep that event and report |

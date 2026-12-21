@@ -1,8 +1,8 @@
 # RFC-workspace: 8-Crate Workspace Layout for TirBase
 
-**Status:** Draft 
-**Requirement:** PV-2.9 
-**Claim:** [CLAIM-1.1] 
+**Status:** Draft
+**Requirement:** PV-2.9
+**Claim:** [CLAIM-1.1]
 **Merge gate:** No workspace-restructuring changes may be merged until this RFC is committed to the main branch.
 
 ---
@@ -30,7 +30,7 @@ No workspace-restructuring changes (moving modules between crates, introducing n
 ## Proposed Crate Layout
 
 | Crate | New / Existing | Primary Content |
-|---|---|---|
+| --- | --- | --- |
 | `tirbase-types` | **New** | Shared newtypes and value types: `FixedPointValue`, `CommandRole`, `DeviceSignature`, `DeviceKeyType`, ID newtypes (`DeltaId`, `Did`, `TargetId`, `MigrationId`, `ProfileId`), `UnitId`, `UnitDescriptor`. `no_std`-capable; only `serde` as an external dependency. |
 | `tirbase-core` | Existing (extended) | CRDT engine, schema, contamination, auth, store, identity, migration, durability, diagnostics, transport. Provides `TimeSource`, `KeyProvider`, `MonotonicCounterTrait`, `SecurityEventSink` traits in `src/traits.rs`. |
 | `tirbase-guard` | **New** | `CommandGuard`, `EnvelopeProfile`, `PolicyLifecycle`, `AppliedEffectsLedger`, `AntiReplayWindow`, `SingleWriterLease`, `TimeRatchet`, `ActuationPermit`, `SecurityEventLog`. |
@@ -149,7 +149,7 @@ The `.github/workflows/ci.yml` file must include these steps:
 The following modules remain in `tirbase-core` and are not moved to any other crate:
 
 | Module path | Contents |
-|---|---|
+| --- | --- |
 | `tirbase-core/src/api/` | `CoreHandle`, `InitConfig` |
 | `tirbase-core/src/auth/` | `CapabilityManager`, `RevocationSubsystem`, `RootCaRegistry` |
 | `tirbase-core/src/contamination/` | `CausalContaminationEngine`, ICO, taint, resolution |
@@ -172,7 +172,7 @@ The `src/events.rs` module is also new — `SecurityEvent` and related types are
 The following types are extracted from `tirbase-core` into the new `tirbase-types` leaf crate:
 
 | Type | Rationale |
-|---|---|
+| --- | --- |
 | `FixedPointValue` | Needed by both `tirbase-guard` (envelope checks) and `tirbase-drivers` (device values). Cannot live in `tirbase-core` if drivers must not depend on core. |
 | `CommandRole` | Needed by `tirbase-guard` (authorization matrix) and `tirbase-types` consumer sites. |
 | `DeviceSignature`, `DeviceKeyType` | Needed by `tirbase-guard` (signature verification) and `tirbase-drivers` (driver identity). |
@@ -194,7 +194,7 @@ The following types are new and belong exclusively in `tirbase-guard`:
 - `SignedOperation<T>`, `SignatureEntry`
 - `NodeMode` (unified five-state mode model)
 
-`ActuationPermit` is intentionally `pub(crate)` within `tirbase-guard`. Its private `_sealed: ` field prevents construction outside the crate. This is the mechanism that makes the guard bypass property compile-fail provable (see PV-4.3, PV-4.4).
+`ActuationPermit` is intentionally `pub(crate)` within `tirbase-guard`. Its private `_sealed:` field prevents construction outside the crate. This is the mechanism that makes the guard bypass property compile-fail provable (see PV-4.3, PV-4.4).
 
 ### No Modules Move from `tirbase-core` to `tirbase-guard`
 

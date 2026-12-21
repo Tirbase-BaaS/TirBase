@@ -2,8 +2,8 @@
 
 > **Disclaimer (cannot-claim-compliance):** This document is an internal evidence aid only. It does **not** constitute, claim, or imply certification, conformity assessment, or compliance with the EU Cyber Resilience Act (CRA), Annex I, or any other standard or regulation. No external publication, customer representation, or regulatory submission may be made using this document without prior review and written approval by qualified legal counsel.
 
-**Release reviewed against:** `<fill at release>` 
-**Last reviewed (UTC):** `<YYYY-MM-DD>` 
+**Release reviewed against:** `<fill at release>`
+**Last reviewed (UTC):** `<YYYY-MM-DD>`
 **Owner:** `<name/team>`
 
 ## Scope and method
@@ -15,7 +15,7 @@
 ## Annex I Part I — Essential cybersecurity requirements (mapping)
 
 | Ref | Requirement (summary) | TirBase mapping / evidence | Status | Evidence / notes |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | I.1(a) | Secure-by-default configuration; reduce attack surface | Deny-all command posture without signed profile (PV-11.5), explicit config validation, mTLS-only remote admin, no inbound cloud listener | Partial | `tirbase-gateway/src/config.rs`, `tirbase-gateway/src/main.rs`, `tirbase-gateway/src/admin_remote.rs`, PV-11.x tests |
 | I.1(b) | Protect against unauthorised access (authN/authZ) | Signed command admission pipeline, Biscuit token binding, role registry, epoch/revocation checks | Partial | `tirbase-guard/src/admit.rs`, `tirbase-guard/src/command.rs`, `tirbase-core/src/auth/`, guard tests |
 | I.1(c) | Confidentiality of stored/transmitted/processed data where relevant | SQLCipher feature path for DB-at-rest (optional), TLS for remote/cloud paths, secret handling via `secrecy`/zeroize | Partial | `tirbase-gateway` `sqlcipher` feature, `tirbase-gateway/src/cloud.rs`, `docs/security/root-ceremony.md` |
@@ -32,7 +32,7 @@
 ## Gaps and follow-ups
 
 | ID | Gap | Planned action | Owner | Target |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | CRA-GAP-001 | Formal conformity assessment mapping incomplete | Complete per-release evidence review with legal/product | TBD | TBD |
 | CRA-GAP-002 | User-facing security update/notification procedures not fully documented | Align support policy with operational runbooks | TBD | TBD |
 

@@ -11,7 +11,7 @@ Define the scope for an independent cryptographic/security review of TirBase sec
 ## In-scope components
 
 | Component | Scope (what to review) | Primary code/docs |
-|---|---|---|
+| --- | --- | --- |
 | **Biscuit token handling** | Token minting/verification, root CA key registration and trust, role/caveat binding, attenuation semantics, expiry evaluation against `now_est`, revocation-ID handling, token parsing/validation boundaries, and resistance to confused-deputy or scope-relaxation misuse. | `tirbase-core/src/auth/` (Biscuit/token/command-token/root-CA paths), `tirbase-guard/src/guard.rs`, `tirbase-guard/src/admit.rs`, `docs/architecture/token-schema.md`, `docs/api/gateway-admin-openapi.yaml` |
 | **`FixedPointValue` guard path** | Canonical fixed-point representation at the guard boundary, float-ingress rejection (NaN/±∞/−0 normalization), unit-ID/canonical-exponent enforcement, i128 comparison arithmetic for envelope bounds, drift/rate checks, and non-finite/overflow rejection behavior. | `tirbase-types/src/fixed_point.rs` (and related types), `tirbase-guard/src/admit.rs`, `tirbase-guard/src/envelope.rs`, `tirbase-guard/src/guard.rs`, `docs/architecture/unit-registry.md` |
 | **`TimeRatchet`** | Authenticated-time estimate (`now_est`), monotonic ratchet persistence/floor, reboot/boot-id handling, beacon validation/max-forward-jump and M-of-N jump authorization, freshness state (`Verified`/`Unverified`) and challenge-nonce gating for critical parameters, and resistance to time-anchor poisoning/rollback. | `tirbase-guard/src/time.rs`, `tirbase-gateway/src/time_anchor.rs`, `tirbase-gateway/src/guard.rs`, `tirbase-core/src/traits.rs` (`TimeSource`), `docs/architecture/freshness-policy.md` |

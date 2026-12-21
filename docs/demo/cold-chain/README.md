@@ -19,7 +19,7 @@ Pack source: `tirbase-demo/cold-chain/`.
 ## Defended scenarios
 
 | ID | Attack | Expected TirBase response |
-|---|---|---|
+| --- | --- | --- |
 | S1 | Out-of-envelope command (setpoint outside the allowed range) | Rejected by envelope bounds; no actuation |
 | S2 | Slow ramp / cumulative drift | Rejected by rate-of-change / drift window; cumulative change bounded |
 | S3 | Replay of a previously accepted command | Deduplicated (anti-replay / idempotency cache); no second actuation |

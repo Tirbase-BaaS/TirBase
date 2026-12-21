@@ -35,7 +35,7 @@ The ceremony therefore separates three things:
 ## 2. Roles and artefacts
 
 | Artefact | Produced by | Stored where |
-|---|---|---|
+| --- | --- | --- |
 | Root CA key pair (Ed25519 seed + public key) | Air-gapped ceremony host / HSM | Offline media or HSM; never on the gateway |
 | `trust-root.json` (`TrustRootRecord`) | Ceremony host | Read-only media delivered to the gateway |
 | Rotation record (also a `TrustRootRecord`) | Ceremony host | Read-only media; optional `trust_root_rotation_path` |
@@ -208,16 +208,17 @@ installed.
  trust_root_path = "/etc/tirbase/trust-root.json"
  ```
 
-4. Boot the gateway. The boot path:
- - parses the record;
- - verifies the root threshold signatures;
- - opens the named monotonic counter `trust_root_version` in
+1. Boot the gateway. The boot path:
+
+- parses the record;
+- verifies the root threshold signatures;
+- opens the named monotonic counter `trust_root_version` in
  `counter_db_path` (normally `primary.db`);
- - rejects the record with `TrustRootRollbackRejected` if
+- rejects the record with `TrustRootRollbackRejected` if
  `record.version < committed_version`;
- - commits the version with `set_if_greater`;
- - rebuilds the in-memory `RootCaRegistry` from the active keys;
- - emits the `k=1` startup warning when `threshold_k == 1`.
+- commits the version with `set_if_greater`;
+- rebuilds the in-memory `RootCaRegistry` from the active keys;
+- emits the `k=1` startup warning when `threshold_k == 1`.
 
  The log line is:
 
@@ -225,7 +226,7 @@ installed.
  trust root installed with rollback protection version=… committed_version=… threshold_k=…
  ```
 
-5. Run the optional root CA self-test (`root_ca_self_test_token_path`). The
+1. Run the optional root CA self-test (`root_ca_self_test_token_path`). The
  gateway proves a token fails before the root keys are registered and
  succeeds after. This exercises the real token verification path against the
  registry built from the trust root (CLAIM-8.1).
@@ -254,18 +255,20 @@ Procedure:
  revocation. A rotation that would leave fewer active keys than `k` is
  rejected.
 4. Deliver the new record and either:
- - replace `trust_root_path` and reboot, or
- - set `trust_root_rotation_path` for a boot-time rotation. The gateway calls
+
+- replace `trust_root_path` and reboot, or
+- set `trust_root_rotation_path` for a boot-time rotation. The gateway calls
  `TrustRootManager::rotate`, which requires
  `new.version > committed_version` and rejects any rollback before
  committing.
-5. Confirm the log line:
+
+1. Confirm the log line:
 
  ```text
  trust root rotated; revoked root keys are no longer accepted version=… committed_version=… revoked_root_keys=…
  ```
 
-6. Destroy the old root key material according to custody policy, unless it is
+1. Destroy the old root key material according to custody policy, unless it is
  retained for audit under a documented hold.
 
 ### Rollback protection

@@ -55,7 +55,7 @@ Each actuating operation requires a guard `ActuationPermit` and ends as
 `Complete` only when the uplink chain confirms; otherwise it ends as `Unknown`.
 
 | Operation | Guard permit parameter | Complete when | Unknown when |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Command authorization | `authorize_command` (command id + operator) | Authorization granted and logged | Denied or audit failure |
 | Operator role check | `check_operator_role` (operator + role) | Role is allowed for the command | Role missing or not allowed |
 | Replay window check | `check_replay_window` (command id + sequence) | Sequence is fresh and in window | Replay or outside window |

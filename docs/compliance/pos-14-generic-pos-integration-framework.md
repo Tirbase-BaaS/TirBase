@@ -17,7 +17,7 @@ all six gate inputs are still open and no signature exists.
 ## 1. Scope
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | POS-specific connector interfaces for payments, accounting, e-invoicing, delivery, tax | `pos/contract.rs` (`PosConnector`, per-family request types) |
 | 2 | Config schema, mapping DSL, idempotency, retries, DLQ, reconciliation hooks | `pos/config.rs`, `mapping.rs`, `pos/mod.rs`, `pos/runtime.rs`, `pos/reconcile.rs` |
 | 3 | Mock payment terminal, mock accounting API, mock delivery platform | `pos/mock.rs` (`MockPaymentTerminal`, `MockAccountingApi`, `MockDeliveryPlatform`, plus `MockTaxAuthority`) |
@@ -154,7 +154,7 @@ settlement line. Nothing is auto-corrected.
 ## 10. Evidence
 
 | POS-14 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | A connector can be built without AGPL linkage | `tirbase-integrations/tests/agpl_free.rs`, `pos14::a_closed_connector_needs_only_the_apache_framework_manifest`, and the crate's Apache-2.0 manifest; the module adds no new dependency |
 | The conformance suite rejects replay and amount mismatch | `pos14::the_suite_rejects_a_connector_that_ignores_replay`, `pos14::the_suite_rejects_a_connector_that_accepts_an_amount_mismatch`, `pos14::the_reference_vendor_is_certified_for_all_five_families`, plus the unit tests in `pos/conformance.rs` |
 | No card data appears in logs or fixtures | `pos14::tokens_errors_and_logs_never_carry_card_data`, `pos14::no_fixture_or_pos_source_contains_a_luhn_valid_card_number`, the `no-card-data` conformance check, and `pos/pci.rs` unit tests |

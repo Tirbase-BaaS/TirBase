@@ -31,7 +31,7 @@
 Record measured values in `docs/engineering/perf-baseline.md`. Until then, treat these as **design budgets** (targets to validate):
 
 | Path | Metric | Provisional target (p95, reference class) | Notes |
-|------|--------|---------------------------------------------|-------|
+| ------ | -------- | --------------------------------------------- | ------- |
 | Command admission (guard) | End-to-end decision latency | ≤ 50 ms (local, in-envelope) | Excludes slow device I/O after accept; see `guard_decision_*` benches |
 | Ledger append (effects/security log) | Append+fsync effective latency | ≤ 200 ms (sync=FULL, small record) | Use group-commit tuning where safe; `effects_ledger_write_*` benches |
 | Alarm delivery | Time from event to delivered notification channel | ≤ 5 s (best effort) | Depends on external channels; measure end-to-end in integration tests |

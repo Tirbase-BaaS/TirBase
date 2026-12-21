@@ -1,7 +1,7 @@
 # Authenticated Time — External Source Evaluation (PV-22, CLAIM-53.4)
 
-**Status:** Design note (evaluation). No external time backend is wired in production by this note. 
-**Date:** 2026-11-11 
+**Status:** Design note (evaluation). No external time backend is wired in production by this note.
+**Date:** 2026-11-11
 **Scope:** Evaluate NTS, Roughtime, and Galileo OSNMA as external/auxiliary sources for the TirBase authenticated-time model (PV-22, PV-28). The gateway's v1 trust root for command expiry and freshness remains the signed `TimeBeacon` / `TimeRatchet` path (`tirbase-guard::time`, `tirbase-gateway::time_beacon`, `TimeAnchorService`).
 
 ## Context and requirements (PV-22, PV-28)
@@ -18,11 +18,13 @@ Any external source must therefore (a) provide **authenticated** time or a verif
 **What it is.** NTS adds authentication and key establishment to NTP using TLS (NTS-KE, typically TCP/443) and AEAD-protected NTP extension fields. It protects against on-path packet modification and spoofing of NTP responses when a trusted NTS server/cookie chain is used.
 
 **Strengths**
+
 - Standards-track (RFC 8915), deployable with existing NTP ecosystems (`chrony`, `ntpd-rs`/`nts-pool` participants); uses well-understood TLS + AEAD primitives.
 - Good for **wall-clock accuracy** in connected environments; can supply a high-quality candidate UTC sample to a TimeAnchor.
 - No special hardware beyond network reachability and TLS trust configuration.
 
 **Limitations / risks for TirBase**
+
 - **Not offline/partition-tolerant:** requires reachability to an NTS-KE/NTP server; partitions (failure mode 5) break updates. Cannot be the sole v1 source for edge gateways that must operate disconnected.
 - **Trust anchor is the server/operator PKI**, not a TirBase role credential; mapping NTS time into `TimeRatchet` would require a trusted local NTS client + a gateway-side TimeAnchor component that signs/beacons the vetted sample (preserving domain separation and auditability).
 - **Clock-step/attack surface:** NTS authenticates packets but the local clock disciplining stack is complex; must not feed raw unauthenticated `CLOCK_REALTIME` into guard decisions (PV-22.1). Only an accepted signed beacon derived from an attested NTS reading may influence `now_est`.
@@ -35,11 +37,13 @@ Any external source must therefore (a) provide **authenticated** time or a verif
 **What it is.** Roughtime is a coarse, authenticated time protocol: clients query multiple servers and receive signed replies (typically with a Merkle-tree/chain structure proving a server endorsed a timestamp within a radius). It is designed for secure coarse time (certificate validity bootstrap) rather than high-precision synchronization.
 
 **Strengths**
+
 - **Multi-server/cross-checking model** aligns with quorum thinking: a client can require agreement across diverse servers to bound lying servers, reducing single-server trust.
 - Responses are signed; provides evidence of server attestation at coarse granularity (seconds-scale radius), useful to detect gross skew/poisoning.
 - Can work where full NTS/NTP precision is unnecessary but authenticity matters.
 
 **Limitations / risks for TirBase**
+
 - **Coarse accuracy/radius:** not a replacement for monotonic/precision timing; acceptable for ratchet-floor bootstrap/freshness bounds but not for tight expiry semantics without slack accounting.
 - **Specification/ecosystem maturity:** historically an Internet-Draft with evolving wire details and a smaller deployment footprint than NTS; library availability and long-term interoperability need vetting before production reliance.
 - **Connectivity required** to reach servers; same partition constraint as NTS.
@@ -52,11 +56,13 @@ Any external source must therefore (a) provide **authenticated** time or a verif
 **What it is.** Galileo OSNMA authenticates Galileo Open Service navigation messages (TESLA-timed keys/MACs broadcast in-band from satellites). A receiver with GNSS visibility can verify that navigation/timing data originated from the Galileo system (per OSNMA trust/PKI).
 
 **Strengths**
+
 - **Broadcast, infrastructure-light at the edge:** does not require IP connectivity to a time server; useful for remote/off-grid sites with sky view (complements mesh/partitioned operation).
 - Provides **cryptographic authentication of GNSS timing signals**, mitigating simple GNSS spoofing that naively trusted receivers would accept.
 - Attractive for European critical-infrastructure deployments where Galileo coverage and sovereign signal trust are relevant.
 
 **Limitations / risks for TirBase**
+
 - **Requires GNSS hardware/antenna and sky visibility;** unavailable indoors/underground/jammed environments. Availability is environmental, not guaranteed.
 - **Receiver/implementation complexity:** OSNMA verification, TESLA keychain handling, time-to-first-authenticated-fix, and receiver firmware trust are non-trivial; a buggy receiver is a risk surface.
 - **Threat model bounds:** OSNMA authenticates Galileo data but does not eliminate all RF attacks (e.g. jamming/denial, some replay/relay scenarios depending on receiver/holding-time policies). Must be treated as one authenticated input, still subject to ratchet monotonicity and max-jump/quorum rules.

@@ -10,7 +10,7 @@
 ## 1. Key domains and custody
 
 | Domain | Purpose | Custody | Export |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `root-ca` | Trust anchor; authorises root rotation | Offline HSM / air-gapped media | Prohibited |
 | `policy-authority` | Policy manifests, capability grants | Offline HSM | Prohibited |
 | `update-signer` | Release and OTA artefacts | HSM (may be online) | Prohibited |
@@ -114,7 +114,7 @@ Never extend the bridge by editing the window: repeat the ceremony instead.
 Two paths, both driven through the custodian:
 
 | Path | Call | Result |
-|---|---|---|
+| --- | --- | --- |
 | Decommission | `KeyRegistry::decommission` | key destroyed, record `Destroyed`, `ZeroizeReceipt` |
 | Compromised device | `KeyRegistry::compromised_device` | revoke (`KeyCompromise`) + destroy, `CompromiseRecord` |
 
@@ -136,7 +136,7 @@ installation are documented in [`docs/security/root-ceremony.md`](../security/ro
 and are authoritative for the `root-ca` domain:
 
 | Root ceremony step | This runbook |
-|---|---|
+| --- | --- |
 | §3 prerequisites / quorum `k`/`n` | §1 custody, §4 quorum policy |
 | §4 generate root keys | §1 domains; `SoftwareCustodian::from_seed` only for dev |
 | §5–6 build and sign the trust-root body | unchanged |

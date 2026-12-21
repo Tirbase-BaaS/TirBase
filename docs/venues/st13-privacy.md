@@ -23,7 +23,7 @@ It is deliberately narrower than a general surveillance platform:
 ## Pack
 
 | Deliverable | Location |
-|---|---|
+| --- | --- |
 | Four DPIAs | [`docs/compliance/venue-dpia/`](../compliance/venue-dpia/README.md) |
 | Data-flow map and retention schedule | [`venue-data-flow-retention.md`](../compliance/venue-data-flow-retention.md) |
 | CCTV retention/access | [`venue-cctv-retention.md`](../compliance/venue-cctv-retention.md) |

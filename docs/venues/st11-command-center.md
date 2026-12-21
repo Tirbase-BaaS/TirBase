@@ -32,7 +32,7 @@ non-console dependencies.
 ## What is in the box
 
 | Area | Implementation |
-|---|---|
+| --- | --- |
 | Venue map | Two zones and three gates, live occupancy, soft/hard limits, occupancy bars, per-zone and per-gate alarm state, gate posture, ingress/egress. |
 | Incident workflow | `open → acknowledged → dispatched → escalated → resolved → reported`, with role checks, required escalation/resolution notes and one action record per step. |
 | Lockdown and override | Venue or zone lockdown and release, signed through ST-08 by two configured approvers, with requester/approver attribution, reason, expiry and an audit row. |
@@ -47,7 +47,7 @@ The backend uses the fixed venue fixture `venue-1` (TirBase Arena):
 ## Role matrix
 
 | Capability | Operator | Supervisor | Safety officer | Auditor |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | View state / audit | ✓ | ✓ | ✓ | ✓ |
 | Acknowledge, dispatch, escalate | ✓ | ✓ | ✓ | — |
 | Resolve, generate report | — | ✓ | ✓ | — |
@@ -115,7 +115,7 @@ The backend binds loopback `127.0.0.1:4190` (override with `--port`) and serves
 JSON with permissive CORS for the separately served console.
 
 | Method | Path | Body / headers |
-|---|---|---|
+| --- | --- | --- |
 | `GET` | `/api/health` | — |
 | `GET` | `/api/state` | `x-actor`, `x-role` headers |
 | `POST` | `/api/incidents/{id}/actions` | `{action, note?, actor, role}` |

@@ -21,7 +21,7 @@ all six gate inputs are still open and no signature exists.
 Implemented in the open tree:
 
 | # | Requirement | Where |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Settlement batches per terminal, processor and day | `tirbase-pos/src/settlement.rs` — `SettlementBatch`, `SettlementBook`, `ProcessorBatchFile` |
 | 2 | Reconciliation between POS intents and processor records | `SettlementBook::reconcile`, `SettlementMatch` |
 | 3 | Chargeback/refund lifecycle with evidence links | `Chargeback`, `ChargebackBook`, `Evidence` |
@@ -84,7 +84,7 @@ the stored record is never overwritten.
 every intent that has a captured amount against the ingested records:
 
 | Records for one captured intent | Outcome |
-|---|---|
+| --- | --- |
 | one capture equal to the captured amount | reconciled (`SettlementMatch`) |
 | none | `MissingRecord` exception |
 | more than one capture | `DuplicateRecord` exception |
@@ -186,7 +186,7 @@ is refused, and an empty pool or an empty ledger is refused.
 POS-12 extends the POS-11 permission model with three operational permissions:
 
 | Permission | Required by |
-|---|---|
+| --- | --- |
 | `settle_batch` | `SettlementBook::ingest`, `close_batch`, `reconcile` |
 | `manage_chargebacks` | every `ChargebackBook` mutation |
 | `pay_tips` | `TipLedger::adjust_tip`, `TipLedger::payout` |
@@ -199,7 +199,7 @@ Recording a tip needs `sell`, because it is part of ringing the sale.
 ## 8. Evidence
 
 | POS-12 "done when" | Evidence |
-|---|---|
+| --- | --- |
 | Every captured intent reconciles or appears in an exception queue | `a_partially_settled_day_leaves_the_rest_in_the_queue`, `short_and_over_settlements_are_distinguished`, `two_captures_for_one_intent_are_a_duplicate_not_a_settlement`, `records_for_unknown_or_uncaptured_intents_are_unmatched`, property `every_captured_intent_is_accounted_for` |
 | A chargeback cannot be paid twice | `a_chargeback_cannot_be_paid_twice` (`ChargebackAlreadyPaid`, unchanged `paid_total`), `a_chargeback_lost_is_a_debit_and_is_paid_once`, `a_closed_chargeback_is_not_reopened_by_a_later_loss` |
 | Tip payout totals match allocated tips | `a_tip_payout_matches_the_allocated_tips`, `a_weighted_pool_splits_by_weight_without_losing_a_cent`, property `tip_allocation_preserves_the_total` |
