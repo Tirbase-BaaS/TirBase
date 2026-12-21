@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -e
+markdownlint-cli2 '**/*.md'
+typos

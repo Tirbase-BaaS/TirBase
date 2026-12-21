@@ -2,11 +2,10 @@
   "ignores": [
     "**/node_modules/**",
     "**/target/**",
-    "**/tirbase-demo/**"
+    "**/tirbase-demo/**",
+    ".github/pull_request_template.md"
   ],
   "config": {
-    "MD013": false,
-    "MD041": false,
     "MD060": {
       "style": "compact"
     },
@@ -35,6 +34,12 @@
         "steps",
         "u8"
       ]
+    },
+    "MD013": {
+      "line_length": 5000,
+      "code_blocks": false,
+      "tables": false,
+      "headings": false
     }
   }
 }
