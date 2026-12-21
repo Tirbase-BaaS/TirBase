@@ -65,12 +65,12 @@ the parameter's criticality level.
 enforces a tighter envelope (e.g., ±5 % of the normal bounds). A `FreshnessUnverified` SecurityEvent
 (Medium severity) is emitted for each allowed command.
 
-## Pros
+## Pros (2)
 
 - Keeps the system operational with a visible safety margin.
 - Envelope narrowing provides a bounded degradation guarantee.
 
-## Cons
+## Cons (2)
 
 - Requires a second set of narrowed envelope parameters per profile, doubling the policy surface.
 - Operators must manage and update both normal and narrowed bounds per device class.
@@ -87,7 +87,7 @@ expires, non-critical commands are rejected with the same `ChallengeMissing` rej
 for critical parameters. A `FreshnessUnverified` SecurityEvent (Medium severity) is emitted for
 every command that is accepted while the window is open.
 
-## Pros
+## Pros (3)
 
 - Decouples short intermittent beacon gaps from hard command rejection.
 - A concrete, auditable decision boundary: allowed for N seconds, then rejected.
@@ -96,7 +96,7 @@ every command that is accepted while the window is open.
 - The threshold parameter (`beacon_signal_loss_threshold_secs`) already exists in the design's
  `DeploymentConfig`.
 
-## Cons
+## Cons (3)
 
 - Commands accepted near the end of the tolerance window use an increasingly stale time estimate.
 - A brief `Verified → Unverified → Verified` flicker (e.g., NTS reconnect mid-command) may cause

@@ -163,7 +163,7 @@ identifier are recorded here as the CLAIM-G1.2 reference.)_
 - **Status:** Proven
 - **Integration test identifier:** `tirbase-core::api::real_mesh_tests::two_devices_exchange_delta_over_real_mesh`
 
-### Production Caller
+### Production Caller (2)
 
 | Item | Value |
 | --- | --- |
@@ -174,7 +174,7 @@ identifier are recorded here as the CLAIM-G1.2 reference.)_
 | Gate sequence | Schema-hash gate → Ed25519 signature validation → Operation-type inspection (LWW/RGA) → `CrdtEngine::apply` (Automerge merge + DAG + Lamport) |
 | Feature gate | `#[cfg(feature = "native")]` on `receive_inbound` (line 2535) |
 
-### Integration Test
+### Integration Test (2)
 
 | Item | Value |
 | --- | --- |
@@ -184,7 +184,7 @@ identifier are recorded here as the CLAIM-G1.2 reference.)_
 | What it proves | A delta written on node A over the real libp2p mesh is received, routed through `apply_incoming_delta`, merged into B's CRDT engine, projected to B's store, and readable via B's `read` — write on A, read on B |
 | Result | PASS (verified 2025-01-20) |
 
-#### Test flow
+#### Test flow (2)
 
 1. Reserve two distinct loopback TCP ports (`reserve_loopback_port`)
 2. Initialize two `CoreHandle` instances via `CoreHandle::init` — each starts a real libp2p Swarm
@@ -199,20 +199,20 @@ No test-only injection helpers are used: the Delta travels through the
 production inbound path (`receive_inbound` → `apply_incoming_delta` →
 `CrdtEngine::apply` → store projection → `read`).
 
-### Additional Integration Tests (same real mesh)
+### Additional Integration Tests (same real mesh) (2)
 
 | Test | Location | What it adds |
 | --- | --- | --- |
 | `write_gossip_receive_merge_round_trip_is_signature_verified_and_projected` | `api/mod.rs:9359` | Verifies B's DAG contains the exact Delta A signed (signature-verified merge via `apply_incoming_delta` → `CrdtEngine::apply`), Lamport clock advances, two sequential round trips chain causally |
 | `bidirectional_write_round_trip_asserts_final_state_identity` | `api/mod.rs:9487` | A→B and B→A round trips through `receive_inbound` → `apply_incoming_delta`; final-state identity (every key matches on both engines) |
 
-### Wiring Mutation Check
+### Wiring Mutation Check (2)
 
 **Criterion:** Removing the production caller (`apply_incoming_delta` call in
 `receive_inbound`'s `InboundDelta` arm) must cause at least one integration test
 to fail.
 
-## Analysis
+## Analysis (2)
 
 If the `apply_incoming_delta(&mut crdt, &delta)?` call at `api/mod.rs:2569` is
 replaced with a no-op that returns `MergeOutcome::Merged { new_lamport: 0 }`
@@ -254,7 +254,7 @@ caller paths exist: (1) init-time registration via `DeploymentConfig.root_ca_key
 `CoreHandle::register_root_ca_key` → `CapabilityManager::register_root_ca_key`.
 Existing tests confirm the fail-before/succeed-after behavior.
 
-### Production Caller
+### Production Caller (3)
 
 Two production caller paths register root CA public keys for Biscuit token
 verification:
@@ -299,7 +299,7 @@ fail-before/succeed-after requirement is
 | What it proves | A handle initialised with no keys starts in the explicit unconfigured state (Biscuit verification **fails**), then after `register_root_ca_key` the same token **succeeds** |
 | Result | PASS (verified 2025-01-20) |
 
-##### Test flow
+##### Test flow (3)
 
 1. Init a `CoreHandle` with `make_config(&path)` — no CA key configured
 2. Assert `handle.root_ca_public_key.is_empty` — unconfigured state confirmed
@@ -328,7 +328,7 @@ No mocks are used: the test drives the real production path
 | What it proves | `CoreHandle::init` with a CA key in `DeploymentConfig.root_ca_keys` exposes that key via `root_ca_public_key` and Biscuit verification succeeds immediately |
 | Result | PASS (verified 2025-01-20) |
 
-##### Test flow
+##### Test flow (4)
 
 1. Generate a CA keypair; build config via `make_config_with_ca_key(&path, ca_public)` which sets `config.deployment.root_ca_keys = vec![ca_key]`
 2. Init `CoreHandle` — `CapabilityManager::new(config.deployment.root_ca_keys, ...)` registers the key
@@ -346,7 +346,7 @@ No mocks are used: the test drives the real production path
 | What it proves | Registering a CA key with a valid Biscuit token transitions `TrustLevel` from `Unverified` to `Verified`; subsequent writes carry no `unverified_warning` |
 | Result | PASS (verified 2025-01-20) |
 
-##### Test flow
+##### Test flow (5)
 
 1. Init without a CA key — `TrustLevel::Unverified`
 2. Create a valid Biscuit token signed by the CA
@@ -355,7 +355,7 @@ No mocks are used: the test drives the real production path
 5. Assert `handle.trust_level == TrustLevel::Verified`
 6. Write succeeds and `result.unverified_warning.is_none`
 
-### Wiring Mutation Check
+### Wiring Mutation Check (3)
 
 **Criterion:** Removing the root CA key registration (either the init-time
 `CapabilityManager::new` call or the runtime `register_root_ca_key` method)
@@ -424,7 +424,7 @@ deltas from the revoked DID to be rejected at `apply_incoming_delta`
 `CoreHandle` instances proves this; removing the revocation check causes at
 least one test to fail.
 
-### Production Caller
+### Production Caller (4)
 
 | Item | Value |
 | --- | --- |
@@ -436,7 +436,7 @@ least one test to fail.
 | Effect | When `delta.author_did` is in `revoked_dids`, `CrdtEngine::apply` returns `MergeOutcome::Rejected { reason: "REVOKED: <did>" }` without storing the Delta in the DAG or projecting it to the store |
 | Feature gate | `#[cfg(feature = "native")]` on `receive_inbound` |
 
-### Integration Test
+### Integration Test (3)
 
 | Item | Value |
 | --- | --- |
@@ -446,7 +446,7 @@ least one test to fail.
 | What it proves | Two real `CoreHandle` instances (A and B) on loopback TCP; a 1-of-1 revocation delta for author C's DID is injected into A and processed; then a validly-signed data delta authored by C is injected into A — it must not appear in A's DAG and the rejection record must carry `DeltaRejectionCode::RevokedAuthor`; B independently receives a normal delta from B's own identity to prove non-revoked authors still pass |
 | Result | PASS (verified 2025-07-15) |
 
-#### Test flow
+#### Test flow (6)
 
 1. Reserve two distinct loopback TCP ports; initialize two real `CoreHandle` instances (A, B) via `CoreHandle::init(mesh_config(...))` — each starts a real libp2p Swarm
 2. Connect A → B via `connect_peers`; wait for gossipsub subscription exchange (250ms)
@@ -460,13 +460,13 @@ least one test to fail.
 10. Assert A's rejection records contain a `DeltaRejectionCode::RevokedAuthor` entry for C's DID
 11. Positive case: B writes a normal delta that reaches A through the real mesh — proves non-revoked authors still pass the gate
 
-### Wiring Mutation Check
+### Wiring Mutation Check (4)
 
 **Criterion (PV-1.13):** Removing the `if self.revoked_dids.contains(&delta.author_did)` block
 from `CrdtEngine::apply` must cause `revoked_author_mesh_delta_rejected_at_apply_incoming_delta`
 to fail.
 
-## Analysis
+## Analysis (3)
 
 If the revocation gate in `CrdtEngine::apply` is removed (the `if revoked_dids.contains(...)` block
 deleted):
@@ -510,7 +510,7 @@ path wired through the init-time `SaturateModeStateMachine` configuration in
 `CoreHandle::init`; removing the root CA key wiring from init causes at least one
 integration test to fail.
 
-### Production Caller
+### Production Caller (5)
 
 Two production caller levels are recorded:
 
@@ -536,7 +536,7 @@ Two production caller levels are recorded:
 | Downstream | `CoreHandle::verify_disaster_alert_token` (uses `root_ca_public_key` from the `CapabilityManager` registry) → `MeshTransport::activate_saturate_mode` (transport/mod.rs:563) → `SaturateModeStateMachine::activate` |
 | Effect | State machine transitions NORMAL → SATURATE; DRR scheduler mirrored into Saturate Mode via `reconcile_scheduler_saturate_mode` |
 
-### Integration Test
+### Integration Test (4)
 
 | Item | Value |
 | --- | --- |
@@ -546,7 +546,7 @@ Two production caller levels are recorded:
 | What it proves | Two real `CoreHandle` instances are initialized with a shared deployment CA key; `activate_saturate_mode` is called on handle A with a real disaster-alert Biscuit token; the state machine transitions to SATURATE and the DRR scheduler mirrors it; handle B remains in NORMAL — proving the init-time production caller configures the state machine correctly and the runtime production caller drives it |
 | Result | PASS (verified 2025-07-14) |
 
-#### Test flow
+#### Test flow (7)
 
 1. Reserve two distinct loopback TCP ports
 2. Generate a deployment CA keypair (Ed25519)
@@ -560,7 +560,7 @@ Two production caller levels are recorded:
 10. Assert handle A's `scheduler.is_saturate_mode == true`
 11. Assert handle B remains in NORMAL (per-node independence)
 
-### Wiring Mutation Check
+### Wiring Mutation Check (5)
 
 **Criterion:** Removing the `root_ca_public_key` wiring from `MeshTransport::new`
 in `CoreHandle::init` (zeroing the key instead of reading it from `DeploymentConfig`)
@@ -592,7 +592,7 @@ SignatureVerificationFailed { reason: "DISASTER_ALERT token verification failed:
 Authorisation error: invalid root CA public key: invalid key size" }
 ```text
 
-## Analysis
+## Analysis (4)
 
 When `root_ca_public_key: vec![]` is passed to `SaturateModeStateMachine::new`,
 the state machine holds a zero-length CA key. The `CoreHandle::verify_disaster_alert_token`
@@ -644,7 +644,7 @@ test proves both paths; removing either caller causes at least one test to fail.
 | Adapter installed by | `CoreHandle::run_cloud_sync_cycle` at `api/mod.rs:4097` — `CloudLedgerConnection::new(&mut ledger)` wraps the handle's `cloud_ledger` mutex and implements `CloudConnection` |
 | Effect | Delta is deserialised and fed through `CrdtEngine::apply` (same pipeline as client devices — Req 16.1); on `Committed` or `AlreadyCommitted` the connection returns `Ok()` and `cloud_sync_loop` removes the entry from the queue; on `Rejected` the entry is retained for retry (Req 16.5) |
 
-### Integration Tests
+### Integration Tests (2)
 
 Two tests in `tirbase-core/src/api/mod.rs`, module `cloud_sync_wiring_tests`:
 
@@ -658,7 +658,7 @@ Two tests in `tirbase-core/src/api/mod.rs`, module `cloud_sync_wiring_tests`:
 | What it proves | Drives the production `cloud_sync_loop` through a `MockEndpointConn` that (a) counts `send_delta` calls (send path) and (b) forwards each Delta to a real `CloudLedger::receive_delta` (receive path); asserts both call count and committed-set membership |
 | Result | PASS (verified 2025-07-14) |
 
-##### Test flow
+##### Test flow (8)
 
 1. `CoreHandle::init(make_config(&path))` — wires the full production cloud sync machinery (including `spawn_cloud_sync_loop`)
 2. Write 3 rows via the production `write` path — each registers a Delta in the Durability Subsystem's cloud outbound queue
@@ -679,7 +679,7 @@ Two tests in `tirbase-core/src/api/mod.rs`, module `cloud_sync_wiring_tests`:
 | What it proves | Drives the **production background loop** (`spawn_cloud_sync_loop`) at 10 ms intervals; asserts the in-process `CloudLedger` commits every Delta without a manual cycle call |
 | Result | PASS (verified 2025-07-14) |
 
-### Wiring Mutation Check
+### Wiring Mutation Check (6)
 
 #### Remove send caller (`spawn_cloud_sync_loop` from `CoreHandle::init`)
 
@@ -723,7 +723,7 @@ production callers in the gateway init path (`CoreHandle::init`); a
 `MigrationCaSignatureInvalid`; removing either caller causes at least one test
 to fail.
 
-### Production Callers
+### Production Callers (2)
 
 Two items are wired in `CoreHandle::init`:
 
@@ -751,7 +751,7 @@ Two items are wired in `CoreHandle::init`:
 | Effect | All subsequent `SchemaMigrationEngine::prepare_migration` calls validate that `source_schema_hash == local` and `target_schema_hash == next step in path` (gate steps 5–6) |
 | Unconfigured state | `vec![]` empty path — every migration is rejected with `VersionPathMismatch` (no valid step exists) |
 
-### Integration Tests
+### Integration Tests (3)
 
 Five tests exercise the production callers and the rejection gates. The key
 test for CLAIM-G1.7 (wrong CA signature) is
@@ -767,7 +767,7 @@ test for CLAIM-G1.7 (wrong CA signature) is
 | What it proves | A `MigrationDelta` signed by a **different** (wrong) CA key is rejected with `MigrationCaSignatureInvalid` even though the registered key, version path, and transform bytes are otherwise valid — the CA signature gate operates against the real registered key, not just the zero key |
 | Result | PASS (verified 2025-07-15) |
 
-##### Test flow
+##### Test flow (9)
 
 1. Generate two distinct CA keypairs: `correct_ca` (registered in handle) and `wrong_ca` (used to sign the delta)
 2. Init `CoreHandle` with `correct_ca_public` in `DeploymentConfig.migration_ca_public_key` and a valid `[source, target]` version path — exercises both production callers
@@ -815,7 +815,7 @@ path) and the real Ed25519 signature verification in `verify_ca_signature`.
 | What it proves | A CA-signed migration delivered via `inject_inbound` → `process_inbound_messages` → engine is applied; schema hash advances; the next path step is then accepted |
 | Result | PASS (verified 2025-07-15) |
 
-### Wiring Mutation Check
+### Wiring Mutation Check (7)
 
 **Criterion (PV-1.13):** Removing either caller (`migration_ca_public_key` from
 `SchemaMigrationEngine::new` or `schema_version_path` from `SchemaMigrationEngine::new`)
@@ -877,7 +877,7 @@ production callers in `tirbase-core` production code; two real `CoreHandle`
 integration tests exercise each path; removing either caller causes at least one
 test to fail (PV-1.13 wired definition).
 
-### Production Callers
+### Production Callers (3)
 
 #### Quarantine Ledger write path
 
@@ -903,7 +903,7 @@ test to fail (PV-1.13 wired definition).
 | Effect | Write operation preserved byte-for-byte in the `sidecar_ledger` SQLite table, scoped to the corrupting migration ID, for replay against the corrected projection (Req 19.2) |
 | Feature gate | `#[cfg(feature = "native")]` on the capture block |
 
-### Integration Tests
+### Integration Tests (4)
 
 Both tests live in `tirbase-core/src/api/mod.rs`, module `quarantine_sidecar_wiring_tests`.
 
@@ -917,7 +917,7 @@ Both tests live in `tirbase-core/src/api/mod.rs`, module `quarantine_sidecar_wir
 | What it proves | Two real `CoreHandle` instances (Node A, Node B); Node A writes a Delta with a mismatched schema hash; the Delta is delivered to Node B through the full production inbound pipeline (`process_inbound_messages` → `receive_inbound` → `CrdtEngine::apply` → `MergeOutcome::Quarantined` → `migration.quarantine_incoming`); Node B's `quarantine_ledger` holds exactly one entry with the correct raw bytes, sender DID, and reason |
 | Result | PASS (verified 2025-07-14) |
 
-##### Test flow
+##### Test flow (10)
 
 1. Init two `CoreHandle` instances (Node A on schema `v1`, Node B on schema `v1`)
 2. Craft a Delta with an unknown schema hash `0xCCCC...` — this hash is not in Node B's schema registry
@@ -957,7 +957,7 @@ Call restored; test passes again (verified 2025-07-14).
 | What it proves | Two real `CoreHandle` instances (Node A, Node B); Node B receives and applies a migration that advances its schema to `T`; the migration is then revoked, opening a corruption window on schema `T`; Node B writes a row while the window is active; `CoreHandle::write` at `api/mod.rs:1668` calls `record_corrupted_window_write` which writes to the `sidecar_ledger`; the test asserts at least one sidecar entry was stored |
 | Result | PASS (verified 2025-07-14) |
 
-##### Test flow
+##### Test flow (11)
 
 1. Init two `CoreHandle` instances sharing a migration CA key and schema version path `[v1 → T]`
 2. Deliver a valid CA-signed migration delta to Node B via `inject_inbound(InboundMigrationDelta(...))` + `process_inbound_messages`
@@ -967,7 +967,7 @@ Call restored; test passes again (verified 2025-07-14).
 6. Call `handle_b.write("sidecar_wiring", "probe-row", json!({ "captured": true }))` — the production write path at `api/mod.rs:1668` detects the active corruption window and calls `record_corrupted_window_write`
 7. Assert `mig.sidecar_entries(&bad_migration_id).len >= 1` — production caller wrote to the sidecar ledger
 
-## Wiring mutation check (executed 2025-07-14)
+## Wiring mutation check (executed 2025-07-14) (2)
 
 The `record_corrupted_window_write` call in `CoreHandle::write` (`api/mod.rs:1668`) was
 replaced with `let _ = delta_bytes;`. With no production write call:
@@ -1007,7 +1007,7 @@ causes `SchemaMigrationEngine::finish_migration` (the off-lock commit gate at
 the local schema hash advances; this is verified by a two-`CoreHandle`
 integration test; removing the revocation check causes the test to fail.
 
-### Production Caller
+### Production Caller (6)
 
 | Item | Value |
 | --- | --- |
@@ -1025,7 +1025,7 @@ interrupt has been acknowledged and the revocation was recorded by
 naturally (e.g. completed just before the interrupt landed), the re-check here
 catches the race between sandbox exit and `finish_migration`.
 
-### Integration Test
+### Integration Test (5)
 
 | Item | Value |
 | --- | --- |
@@ -1035,7 +1035,7 @@ catches the race between sandbox exit and `finish_migration`.
 | What it proves | Two real `CoreHandle` instances: Node A starts an infinite-loop migration transform; Node B authors a `MigrationRevocationDelta` as RevocationManager and it is injected into Node A while the transform is genuinely executing; the production commit gate (`finish_migration` at `migration/mod.rs:400`) discards the transform result; Node A's schema hash stays at `v1` |
 | Result | PASS (verified 2025-07-20) |
 
-#### Test flow
+#### Test flow (12)
 
 1. Generate a shared CA keypair (`ca_secret`, `ca_public`) for both nodes
 2. Initialize Node A via `CoreHandle::init(make_two_node_migration_config(&path_a, ca_public, v1, v2))` — registers the CA key and `[v1 → v2]` version path in production `SchemaMigrationEngine::new`
@@ -1057,7 +1057,7 @@ travels through the full production pipeline (`inject_inbound` →
 background `tokio::spawn` job → `prepare_migration` → off-lock sandbox →
 `finish_migration`).
 
-### Wiring Mutation Check
+### Wiring Mutation Check (8)
 
 **Criterion (PV-1.13):** Removing the `is_revoked` re-check inside
 `finish_migration` at `migration/mod.rs:400` (the `CLAIM-G1.9` block) must
@@ -1070,7 +1070,7 @@ cause `migration_mid_flight_revocation_two_core_handle_instances` to fail.
 // if self.revocation_registry.is_revoked(migration_id) { … }
 ```text
 
-## Analysis
+## Analysis (5)
 
 Without the re-check, `finish_migration` falls through to the `match result`
 block regardless of whether the migration was revoked. Because the WASM transform

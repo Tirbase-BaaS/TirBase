@@ -42,7 +42,7 @@ This document complements:
 
 **Representative assets/flows:** POS orders/lines/resources (F-08), device/terminal commands, payment-adjacent actuation is **out of scope for safety claims** (no SIL), configuration and refund/void policy enforcement via policy + envelope where actuation exists.
 
-## Key threats (examples)
+## Key threats (examples) (2)
 
 - **Privilege escalation via admin/API:** unauthorized mutations to POS resources → B3 mTLS/`SO_PEERCRED` + role checks on admin/vertical API; audit logging.
 - **Replay/order duplication:** replayed signed operations → anti-replay/idempotency controls at guard and/or application layer; sequence/epoch rules per subsystem.
@@ -54,7 +54,7 @@ This document complements:
 
 **Representative assets/flows:** venue/gate resources (F-08), crowd/entry actuation commands (if any), time-sensitive mode changes.
 
-## Key threats (examples)
+## Key threats (examples) (3)
 
 - **Partitioned operation abuse:** stale or delayed commands applied unsafely after partition → `now_est`/ratchet, authenticated expiry, lockdown/degraded modes, mesh revocation propagation and recheck at merge.
 - **Mass command injection:** flood of valid-format commands → per-issuer/per-source rate limits (B1, B5), quotas, security events.

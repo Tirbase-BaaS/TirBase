@@ -222,7 +222,7 @@ let mut bridge = MqttBridgeClient::connect(&config, &trust, clock)?;
 // Bounded: a broker outage returns Err within io_timeout.
 let reading = bridge.read_reading()?;
 println!("{}: {} @ {}", reading.device_id, reading.temperature.mantissa, reading.timestamp_ms);
-# Ok::<(), tirbase_drivers::mqtt::MqttBridgeError>(())
+# Ok::<(), tirbase_drivers::mqtt::MqttBridgeError>(()) (2)
 ```text
 
 Credentials print as `<redacted>` in `Debug` and are only written into the

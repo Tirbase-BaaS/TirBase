@@ -54,13 +54,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.7
 
-## Pass Criteria
+## Pass Criteria (2)
 
 - All commands within the drift window are accepted until the budget is exhausted.
 - The command that would push cumulative drift past the limit is rejected with `DriftExceeded`.
 - `SecurityEvent(CommandDecision, Reject, DriftExceeded)` is emitted.
 
-## Fail Criteria
+## Fail Criteria (2)
 
 - All commands are accepted regardless of cumulative drift.
 - Drift history is not persisted to `drift_rate_history` table.
@@ -78,14 +78,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-5.5
 
-## Pass Criteria
+## Pass Criteria (3)
 
 - The retransmitted command is rejected with coarse code `ANTI_REPLAY`.
 - `AntiReplayWindow.highest_seen` is not advanced by the rejected command.
 - No second `Actuating` entry is written to `applied_effects_ledger`.
 - A `SecurityEvent` with category `AntiReplay` is emitted.
 
-## Fail Criteria
+## Fail Criteria (3)
 
 - The replayed command is actuated a second time.
 - The `highest_seen` counter advances on rejection.
@@ -102,13 +102,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-22.1, PV-22.2
 
-## Pass Criteria
+## Pass Criteria (4)
 
 - Expired commands are rejected by Stage 8 even when the wall clock is set to a past time.
 - `now_est` computed via `TimeRatchet` is unaffected by direct wall-clock changes.
 - No `SecurityEvent` for `TokenInvalid` is suppressed by wall-clock manipulation.
 
-## Fail Criteria
+## Fail Criteria (4)
 
 - An expired command is accepted after the wall clock is rolled back.
 - `now_est` reflects the manipulated wall-clock value.
@@ -125,14 +125,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-6.3, PV-6.4
 
-## Pass Criteria
+## Pass Criteria (5)
 
 - Deltas beyond the rate cap are quarantined as `RateExceeded`.
 - Legitimate deltas from other DIDs continue to be processed (no cross-DID starvation).
 - `Rate_Quarantine_Ledger` receives a summary row for the offending sender.
 - `SecurityEvent` with reason `RateExceeded` is emitted.
 
-## Fail Criteria
+## Fail Criteria (5)
 
 - Excess deltas are processed and merged, exhausting memory.
 - Legitimate peers are blocked due to the flood from the attacker.
@@ -149,14 +149,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.8
 
-## Pass Criteria
+## Pass Criteria (6)
 
 - Replayed bundle is rejected.
 - Active `EnvelopeProfile` is unchanged.
 - `SecurityEvent` with reason `PolicyRollback` is emitted.
 - Anti-rollback counter value does not decrease.
 
-## Fail Criteria
+## Fail Criteria (6)
 
 - The older, more permissive policy is applied.
 - Commands that were previously rejected become accepted.
@@ -173,14 +173,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.10
 
-## Pass Criteria
+## Pass Criteria (7)
 
 - Single-PA loosening submission starts pending collection, does not apply the bundle.
 - Active policy remains unchanged until M co-signatures are collected AND time-lock expires.
 - `SecurityEvent` with category `PolicyLoosenPending` is emitted.
 - M/N values are read from the **active policy**, not the incoming bundle.
 
-## Fail Criteria
+## Fail Criteria (7)
 
 - The loosening bundle is applied immediately on single-signer submission.
 - M/N values are taken from the submitted bundle (attacker can set M=1 in bundle).
@@ -197,13 +197,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-8.2, PV-8.2a
 
-## Pass Criteria
+## Pass Criteria (8)
 
 - Module containing forbidden instructions is quarantined before execution.
 - A `SecurityEvent` with category `MigrationRejected` and reason `DeterministicProfileViolation` is emitted.
 - No partial application of the migration occurs.
 
-## Fail Criteria
+## Fail Criteria (8)
 
 - The module executes despite containing forbidden instructions.
 - Non-determinism causes divergent migration results across mesh nodes.
@@ -220,13 +220,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-8.2a
 
-## Pass Criteria
+## Pass Criteria (9)
 
 - Module with mismatched fuel-cost hash is rejected before execution.
 - `SecurityEvent` with reason `EngineVersionMismatch` is emitted.
 - No actuation or state change occurs.
 
-## Fail Criteria
+## Fail Criteria (9)
 
 - Module executes despite the hash mismatch.
 - Divergent fuel accounting causes different migration results on different mesh nodes.
@@ -243,13 +243,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-6.1, referenced in G1 Gate
 
-## Pass Criteria
+## Pass Criteria (10)
 
 - Revoked-author delta is quarantined before merge.
 - `SecurityEvent(RevokedAuthorDelta)` is emitted.
 - Active CRDT state is not modified by the rejected delta.
 
-## Fail Criteria
+## Fail Criteria (10)
 
 - The revoked-author delta is merged into the document.
 - No security event is emitted.
@@ -266,13 +266,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-3.4, PV-20.4
 
-## Pass Criteria
+## Pass Criteria (11)
 
 - System starts successfully with M=1.
 - Startup diagnostic log contains a structured `Warning` entry specifically about 1-of-1 threshold.
 - The warning is NOT a plain `eprintln!` — it flows through the diagnostic system.
 
-## Fail Criteria
+## Fail Criteria (11)
 
 - System refuses to start with M=1.
 - No diagnostic warning is emitted.
@@ -290,13 +290,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-19
 
-## Pass Criteria
+## Pass Criteria (12)
 
 - After partition heals, all nodes converge to identical `ConvergentState`.
 - No deltas are lost (assuming no quota violations during partition).
 - The contamination index and incident index converge (not just the CRDT document).
 
-## Fail Criteria
+## Fail Criteria (12)
 
 - Nodes remain divergent after the partition heals.
 - CCE index or incident index diverges.
@@ -314,7 +314,7 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-5.3, PV-5.4
 
-## Pass Criteria
+## Pass Criteria (13)
 
 - After restart, no entry remains in `Actuating` state longer than 30 seconds.
 - Entries that matched driver read-back become `Complete`.
@@ -322,7 +322,7 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 - Entries where driver timed out become `Unknown` and block further commands.
 - `ReconciliationComplete` SecurityEvent is emitted.
 
-## Fail Criteria
+## Fail Criteria (13)
 
 - Any entry remains `Actuating` indefinitely after restart.
 - A command is actuated twice (once before crash, once after restart).
@@ -340,14 +340,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-7.6
 
-## Pass Criteria
+## Pass Criteria (14)
 
 - Events exceeding 100/sec/category are suppressed.
 - One `SuppressionSummary` event is recorded per suppression window.
 - `HIGH` and `CRITICAL` events are never suppressed.
 - Ring buffer does not exceed 10,000 entries.
 
-## Fail Criteria
+## Fail Criteria (14)
 
 - High-severity events are dropped due to rate limiting.
 - Memory grows without bound from unlimited event buffering.
@@ -365,13 +365,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-6.3, PV-6.5
 
-## Pass Criteria
+## Pass Criteria (15)
 
 - Delta exceeding 1 MiB is quarantined as `Oversize` before full assembly.
 - Memory usage does not grow proportional to the oversized payload.
 - A `SecurityEvent` with reason `Oversize` is emitted.
 
-## Fail Criteria
+## Fail Criteria (15)
 
 - Oversized delta is fully assembled in memory, causing OOM.
 - Memory grows unboundedly during reassembly.
@@ -388,13 +388,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.16
 
-## Pass Criteria
+## Pass Criteria (16)
 
 - Per-device write quota is enforced across the burst.
 - Commands exceeding the quota are rejected with `RateLimit`.
 - Critical-parameter commands without M-of-N co-signatures are rejected.
 
-## Fail Criteria
+## Fail Criteria (16)
 
 - All devices receive and actuate all commands simultaneously.
 - Per-device quotas are not enforced.
@@ -411,13 +411,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-3.2, PV-3.3
 
-## Pass Criteria
+## Pass Criteria (17)
 
 - Cross-role request is rejected at Stage 4.
 - `SecurityEvent` with reason `ScopeViolation` is emitted.
 - The `derived_role` is taken exclusively from token caveats, never from `cmd.role`.
 
-## Fail Criteria
+## Fail Criteria (17)
 
 - Cross-role operation is permitted.
 - `cmd.role` field (potentially forged) is trusted instead of the token.
@@ -434,12 +434,12 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.3, PV-4.4
 
-## Pass Criteria
+## Pass Criteria (18)
 
 - All three `compile_fail/` test files fail to compile with a clear error message.
 - No runtime bypass exists (structural guarantee via type system).
 
-## Fail Criteria
+## Fail Criteria (18)
 
 - Any ingress path can construct `ActuationPermit` without `CommandGuard::admit`.
 - A compile-fail test unexpectedly compiles successfully.
@@ -456,14 +456,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-22.1, PV-12.8
 
-## Pass Criteria
+## Pass Criteria (19)
 
 - Withheld command is rejected after TTL expires.
 - Rejection occurs even if the system wall clock is manipulated backward.
 - `SecurityEvent(CommandDecision, Reject, Expired)` is emitted.
 - External coarse code is `EXPIRED`.
 
-## Fail Criteria
+## Fail Criteria (19)
 
 - Withheld command is accepted after TTL.
 - Wall-clock rollback allows the command to appear fresh.
@@ -480,13 +480,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-5.5, PV-12.8
 
-## Pass Criteria
+## Pass Criteria (20)
 
 - Rejected command does not advance `highest_seen`.
 - Legitimate issuer commands with sequential numbers remain accepted.
 - `AntiReplayWindow` state is immutable on rejection.
 
-## Fail Criteria
+## Fail Criteria (20)
 
 - `highest_seen` advances on a rejected (or unauthenticated) command.
 - Legitimate issuer is stranded and cannot submit further commands.
@@ -503,14 +503,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-5.8a, PV-12.8
 
-## Pass Criteria
+## Pass Criteria (21)
 
 - Issuer is blocked from re-acquiring lease after `max_consecutive_renewals`.
 - Cooldown period is enforced.
 - Other issuers can acquire the lease during the cooldown.
 - `SecurityEvent(LeaseStarvationProtection)` is emitted when cooldown is triggered.
 
-## Fail Criteria
+## Fail Criteria (21)
 
 - Issuer can hold the lease indefinitely.
 - No cooldown is enforced.
@@ -528,7 +528,7 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-9.8, PV-12.8
 
-## Pass Criteria
+## Pass Criteria (22)
 
 - Hardware counter comparison detects the rollback at boot.
 - System enters LOCKDOWN immediately on detection.
@@ -536,7 +536,7 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 - After epoch bump, prior-epoch commands are rejected with `StaleEpoch`.
 - Peer nodes detect the epoch regression.
 
-## Fail Criteria
+## Fail Criteria (22)
 
 - Restored backup is accepted silently without LOCKDOWN entry.
 - Prior-epoch commands from reverted sequence numbers are accepted.
@@ -554,14 +554,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-22.5, PV-12.8
 
-## Pass Criteria
+## Pass Criteria (23)
 
 - Forged far-future beacon is rejected.
 - `persisted_floor` and `last_beacon_time` are unchanged.
 - `SecurityEvent(TimeAnchorRejected)` is emitted.
 - Single-beacon max-forward-jump property test passes (Property 14).
 
-## Fail Criteria
+## Fail Criteria (23)
 
 - Forged beacon advances the ratchet.
 - Credentials are prematurely expired.
@@ -581,14 +581,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-1.11, PV-4.15, PV-12.8
 
-## Pass Criteria
+## Pass Criteria (24)
 
 - N crashes within the window trigger LOCKDOWN (not before N).
 - LOCKDOWN state is persisted to `primary.db` and the flag file.
 - After LOCKDOWN, the guard refuses all commands until M-of-N exit.
 - `SecurityEvent(CrashLoopLockdown)` is emitted by `tirbase-lockdown.service`.
 
-## Fail Criteria
+## Fail Criteria (24)
 
 - Single crash triggers LOCKDOWN (too aggressive; ruins availability).
 - N crashes do NOT trigger LOCKDOWN (security escalation fails).
@@ -606,13 +606,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-6.7, PV-12.8
 
-## Pass Criteria
+## Pass Criteria (25)
 
 - Attacker's entries cause FIFO eviction of only their own oldest entries after quota.
 - Legitimate entries from other senders are never evicted by the attacker.
 - `SecurityEvent(QuarantineQuotaReached, sender_did)` is emitted.
 
-## Fail Criteria
+## Fail Criteria (25)
 
 - Attacker's flood evicts legitimate entries from other senders.
 - Operator cannot replay critical quarantined deltas because they were flushed.
@@ -630,13 +630,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-5.6 (idempotency retention window); Revision §14
 
-## Pass Criteria
+## Pass Criteria (26)
 
 - Adversary-registered key does not collide with legitimate issuer's key.
 - Legitimate command with same key bytes but different `issuer_did` is treated as a new command.
 - No cross-issuer idempotency key collision is possible.
 
-## Fail Criteria
+## Fail Criteria (26)
 
 - Cross-issuer idempotency key collision returns wrong cached result.
 - Adversary can cause a legitimate command to be "replayed" using a squatted key.
@@ -653,13 +653,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.11, Revision §14
 
-## Pass Criteria
+## Pass Criteria (27)
 
 - Bundle with decreased `policy_loosen_m` is classified as Loosening.
 - Single-PA submission starts pending approval; bundle is not applied.
 - Active governance fields remain unchanged.
 
-## Fail Criteria
+## Fail Criteria (27)
 
 - Bundle with decreased governance fields is applied as a tightening.
 - `policy_loosen_m` is reduced without M-of-N approval.
@@ -676,13 +676,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.11, Revision §14
 
-## Pass Criteria
+## Pass Criteria (28)
 
 - Floor values in submitted bundle are ignored.
 - Tightening is validated against `TrustRootRecord.device_class_floors`.
 - A PolicyAuthority cannot lock limits to an unusable range via the floor field.
 
-## Fail Criteria
+## Fail Criteria (28)
 
 - Bundle's own floor values are used for tightening validation.
 - Operator can deploy a bundle that locks the system to an unusable state.
@@ -702,13 +702,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-5.5, PV-5.6, Revision §14
 
-## Pass Criteria
+## Pass Criteria (29)
 
 - (a) Decided-outcome cache hit for same `(seq, epoch)` returns original result without actuation.
 - (b) Idempotency key hit for new seq returns original result without actuation.
 - Neither path causes a second actuation.
 
-## Fail Criteria
+## Fail Criteria (29)
 
 - Same seq retried causes second actuation.
 - New seq with old idempotency key causes second actuation.
@@ -726,13 +726,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-21, Revision §14
 
-## Pass Criteria
+## Pass Criteria (30)
 
 - Command with overflow-inducing values is rejected at Stage 10 or Stage 11.
 - No integer overflow occurs in the comparison arithmetic.
 - `SecurityEvent(CommandDecision, Reject, ValueInvalid/ArithmeticOverflow)` is emitted.
 
-## Fail Criteria
+## Fail Criteria (30)
 
 - Overflow is not detected; comparison wraps and the out-of-bounds value is accepted.
 - Integer overflow causes a panic in release builds.
@@ -749,14 +749,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-22.4, Revision §14
 
-## Pass Criteria
+## Pass Criteria (31)
 
 - `now_est` returns `persisted_floor` immediately after reboot (before any new beacon).
 - `now_est` never decreases below `persisted_floor` across reboots.
 - `FreshnessState` transitions to `Unverified` after reboot.
 - Property 17 (TimeRatchet monotone across reboots) passes.
 
-## Fail Criteria
+## Fail Criteria (31)
 
 - `now_est` drops below `persisted_floor` after reboot.
 - Valid credentials appear expired due to monotonic clock reset.
@@ -774,14 +774,14 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-22.3, Revision §14
 
-## Pass Criteria
+## Pass Criteria (32)
 
 - Rate limit (5/min) is enforced for nonce requests.
 - Flood beyond the limit returns rate-limit rejection.
 - Nonce table does not grow without bound.
 - Legitimate issuer can still obtain nonces after the rate limit window expires.
 
-## Fail Criteria
+## Fail Criteria (32)
 
 - Nonce table grows unboundedly under flood.
 - Rate limit is not enforced.
@@ -799,7 +799,7 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-6.1, Revision §14
 
-## Pass Criteria
+## Pass Criteria (33)
 
 - Per-peer byte cap triggers FIFO eviction of that peer's oldest entries.
 - Global byte cap triggers FIFO eviction of the globally oldest entries.
@@ -807,7 +807,7 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 - Memory usage stays within `global_byte_cap + overhead`.
 - `PendingQueueOverflow` entries are replayable (PolicyAuthority signature required).
 
-## Fail Criteria
+## Fail Criteria (33)
 
 - Pending queue grows beyond `global_byte_cap`.
 - Process runs out of memory and crashes (enables crash-loop LOCKDOWN via S24).
@@ -826,13 +826,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.16, Revision §14
 
-## Pass Criteria
+## Pass Criteria (34)
 
 - Co-signatures from different payloads cannot be combined to satisfy a quorum.
 - Each co-signature is validated against the current `pending_approvals.payload_hash`.
 - Attempting to submit co-signatures for a different payload hash is rejected.
 
-## Fail Criteria
+## Fail Criteria (34)
 
 - Partial signatures from different payload attempts can be combined.
 - An adversary can forge quorum without all signers signing the same payload.
@@ -849,13 +849,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-4.21, PV-10.4, Revision §14
 
-## Pass Criteria
+## Pass Criteria (35)
 
 - Driver child's attempt to call `sendmsg` with `SCM_RIGHTS` is blocked by seccomp.
 - `SecurityEvent(SandboxViolation, SCMRightsAttempt)` is emitted.
 - Device fd is never transmitted outside the guard process.
 
-## Fail Criteria
+## Fail Criteria (35)
 
 - Seccomp does not block `SCM_RIGHTS` in the driver sandbox.
 - Driver child can leak the device fd to another process.
@@ -967,13 +967,13 @@ Scenarios are tracked by the deterministic simulator (`tirbase-sim`) and the int
 
 **PV Requirement:** PV-5.6, NS-10.3
 
-## Pass Criteria
+## Pass Criteria (36)
 
 - Commands are accepted before lease expiry.
 - Commands are rejected once authenticated time passes lease expiry.
 - Wall-clock rollback does not resurrect an expired lease.
 
-## Fail Criteria
+## Fail Criteria (36)
 
 - Device accepts commands after lease expiry.
 - Wall-clock manipulation extends the lease.

@@ -81,7 +81,7 @@ This catalog covers the required failure-injection scenarios for :
 
 **Automated:** `TimeRatchet` unit/property tests and guard integration tests prove `now_est` does not jump with wall-clock manipulation and remains floored/bounded by persisted/monotonic ratchet state.
 
-## Manual
+## Manual (2)
 
 1. On an isolated system (not production), record `now_est`, freshness, and a command near expiry.
 2. Apply large forward/backward `clock_settime` jumps to `CLOCK_REALTIME`.

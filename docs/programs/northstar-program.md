@@ -190,7 +190,7 @@ structure drift (new vertical crates/routes).
 **Evidence / why:** rules that can only activate after the integration runtime and SDK
 surface work exist.
 
-## Required code changes
+## Required code changes (2)
 
 - Extend `scripts/check-northstar.sh` to fail when:
   - `tirbase-integrations` has no production caller in the gateway/runtime (after NS-3);
@@ -199,7 +199,7 @@ surface work exist.
 - Remove the temporary allowlists created by NS-7a once NS-1/NS-2 land (make vertical
   patterns fully rejected).
 
-## Acceptance criteria
+## Acceptance criteria (2)
 
 - [x] Gate fails on synthetic violations for each rule and passes on `main` (NS-7b).
 - [x] Vertical allowlist is empty and rule is strict (NS-7b).
@@ -225,7 +225,7 @@ platform), §7 (AGPL core + proprietary connectors/vertical commercial offerings
 - CI scripts and claims reference these crates (`scripts/run-venue-scenarios.sh`,
   `scripts/check-venue-privacy.py`, venue claims in `CLAIMS.md`, `docs/venues/`).
 
-## Required code changes
+## Required code changes (3)
 
 - Move the `tirbase-venue-*` crates and `tirbase-pos` to the destination approved in D-1.
 - Remove them from root `Cargo.toml` `[workspace] members` and `[workspace.dependencies]`.
@@ -239,7 +239,7 @@ platform), §7 (AGPL core + proprietary connectors/vertical commercial offerings
   private repo; regenerate README status.
 - Remove/adjust CI jobs and gates that target the removed crates so `ci.yml` stays green.
 
-## Acceptance criteria
+## Acceptance criteria (3)
 
 - [x] `cargo check --workspace` and `bash scripts/check-licence-matrix.py` pass with no
       `tirbase-venue*` or `tirbase-pos` members in this repository.
@@ -260,7 +260,7 @@ routes.
 the core are a non-goal).
 **Priority:** P1 · **Depends on:** NS-7a · **Milestone:** M2.
 
-## Problem / evidence
+## Problem / evidence (2)
 
 - `tirbase-gateway/src/vertical_api.rs` implements `/admin/cold-chain/*`,
   `/admin/pos/*`, and `/admin/venues/*` in the core AGPL gateway binary.
@@ -273,7 +273,7 @@ the core are a non-goal).
 - `tirbase-gateway/tests/openapi.rs` / contract tests assert the vertical route
   templates (`VERTICAL_ROUTE_TEMPLATES`) exist in OpenAPI and both SDKs.
 
-## Required code changes
+## Required code changes (4)
 
 - Extract/delete `vertical_api.rs` and its admin state/config wiring from the gateway.
 - Remove the vertical routing branch from `admin.rs`.
@@ -288,7 +288,7 @@ the core are a non-goal).
 - Update gateway tests that reference `VERTICAL_ROUTE_TEMPLATES` and vertical endpoints.
 - Update CLAIMS rows for gateway admin SDK / OpenAPI (search `CLAIM-49*` and F-08 rows).
 
-## Acceptance criteria
+## Acceptance criteria (4)
 
 - [x] No `/admin/cold-chain`, `/admin/pos`, or `/admin/venues` path exists in gateway
       source, OpenAPI, or generated SDKs.
@@ -307,7 +307,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 (small, complete reference integrations).
 **Priority:** P1 · **Depends on:** NS-7a, NS-1 · **Milestone:** M3.
 
-## Problem / evidence
+## Problem / evidence (3)
 
 - `tirbase-integrations` (Apache-2.0) implements connectors (webhook, HTTP, MQTT, SFTP,
   CSV, mock), mapping, retries, outbox, dead-letter, auth, conformance harness.
@@ -318,7 +318,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 - `tirbase-en16931` and `tirbase-epcis` are also not dependencies of the gateway; they
   are standalone Apache libraries awaiting a runtime path if meant to be usable.
 
-## Required code changes
+## Required code changes (5)
 
 - Add `tirbase-integrations` as a gateway dependency and own a `DeliveryEngine` +
   persisted `Outbox` in the gateway lifecycle (startup recovery, periodic flush,
@@ -334,7 +334,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
   **not** duplicate OIDC here — see NS-4). Keep it out of `tirbase-core`/`tirbase-guard`.
 - Update `CLAIMS.md` with production-caller proof for the wired engine and adapter.
 
-## Acceptance criteria
+## Acceptance criteria (5)
 
 - [x] Gateway has a real production caller path for `DeliveryEngine` + persisted outbox
       with startup/restart recovery.
@@ -351,13 +351,13 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 (core stays independent; integration via adapters).
 **Priority:** P2 · **Depends on:** NS-3 · **Milestone:** M3.
 
-## Problem / evidence
+## Problem / evidence (4)
 
 - Core defines `OidcVerifier` / OIDC identity types in `tirbase-core/src/operator_auth/`,
   exercised only by tests using `StaticOidcVerifier`.
 - No production verifier (HTTP/JWKS) and no gateway OIDC wiring exists.
 
-## Required code changes
+## Required code changes (6)
 
 - Implement an OIDC verifier adapter (discovery/JWKS fetch with caching and key
   rotation, issuer/audience/expiry/nonce checks, explicit failure behavior when offline)
@@ -367,7 +367,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
   documented trust/freshness policy for offline periods.
 - Add CLAIMS row with production caller and tests.
 
-## Acceptance criteria
+## Acceptance criteria (6)
 
 - [x] Gateway can authenticate an operator against a configured OIDC provider in an
       end-to-end test against a local IdP fixture.
@@ -383,7 +383,7 @@ reimplementations), §6C (integration ecosystem first-class capability), §9 Pri
 leak internal Rust types or require understanding internal architecture).
 **Priority:** P2 · **Depends on:** — · **Milestone:** M4.
 
-## Problem / evidence
+## Problem / evidence (5)
 
 - `tirbase-sdk/src/types.ts` states the types "mirror the Rust public API surface" and
   exports internal mechanisms: `TaintSource`, `AffectedRow`, `IncidentContextObject`,
@@ -393,7 +393,7 @@ leak internal Rust types or require understanding internal architecture).
 - Package keywords/README inherited old positioning; core SDK API is local
   read/write/sync-centric rather than domain-operation-centric.
 
-## Required code changes
+## Required code changes (7)
 
 - Redesign the public TS API around stable customer concepts (e.g. operations,
   trust/identity status, sync/reconciliation outcome, policy/revocation status, recovery
@@ -404,7 +404,7 @@ leak internal Rust types or require understanding internal architecture).
   export allowlist test to prevent internal type leakage.
 - Regenerate `package.json` keywords/description to North Star framing where applicable.
 
-## Acceptance criteria
+## Acceptance criteria (7)
 
 - [x] `@tirbase/sdk` public exports contain no `WasmCore`/`MockWasmCore` or internal Rust
       mechanism names (NS-5a, `src/index.ts` allowlist + `public-exports.test.ts`).
@@ -431,7 +431,7 @@ generation checks.
 **If D-2 selects roadmap revision:** update `docs/programs/northstar.md` §5.2 to a status-marked
 table (available / planned / not planned) consistent with §4/§8 honesty.
 
-## Acceptance criteria
+## Acceptance criteria (8)
 
 - [x] Decision recorded and linked from this program (`docs/design-notes/sdk-language-coverage.md`).
 - [x] If Go SDK shipped: N/A — roadmap revision path selected; no Go SDK shipped.
@@ -446,14 +446,14 @@ table (available / planned / not planned) consistent with §4/§8 honesty.
 must be explicit where information is exchanged).
 **Priority:** P3 · **Depends on:** NS-3 · **Milestone:** M3.
 
-## Problem / evidence
+## Problem / evidence (6)
 
 - Integration framework has `mapping`, `outbox`, and idempotency primitives, but no
   explicit ownership/authoritative-source contract between TirBase and an external
   system (no field/config encoding which side is authoritative, conflict policy, or
   consistency guarantees).
 
-## Required code changes
+## Required code changes (8)
 
 - Add an explicit adapter/connector contract/config field for source-of-truth ownership
   (e.g. `authoritative_source`, conflict resolution / merge rule, sync direction) with
@@ -463,7 +463,7 @@ must be explicit where information is exchanged).
   records" boundary).
 - Add tests proving conflicting updates follow the declared ownership rule.
 
-## Acceptance criteria
+## Acceptance criteria (9)
 
 - [x] Every first-party adapter declares ownership/consistency semantics in config and docs.
 - [x] Tests cover both authoritative-TirBase and authoritative-external-system modes.

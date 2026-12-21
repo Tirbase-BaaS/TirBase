@@ -36,13 +36,13 @@ Any external source must therefore (a) provide **authenticated** time or a verif
 
 **What it is.** Roughtime is a coarse, authenticated time protocol: clients query multiple servers and receive signed replies (typically with a Merkle-tree/chain structure proving a server endorsed a timestamp within a radius). It is designed for secure coarse time (certificate validity bootstrap) rather than high-precision synchronization.
 
-## Strengths
+## Strengths (2)
 
 - **Multi-server/cross-checking model** aligns with quorum thinking: a client can require agreement across diverse servers to bound lying servers, reducing single-server trust.
 - Responses are signed; provides evidence of server attestation at coarse granularity (seconds-scale radius), useful to detect gross skew/poisoning.
 - Can work where full NTS/NTP precision is unnecessary but authenticity matters.
 
-## Limitations / risks for TirBase
+## Limitations / risks for TirBase (2)
 
 - **Coarse accuracy/radius:** not a replacement for monotonic/precision timing; acceptable for ratchet-floor bootstrap/freshness bounds but not for tight expiry semantics without slack accounting.
 - **Specification/ecosystem maturity:** historically an Internet-Draft with evolving wire details and a smaller deployment footprint than NTS; library availability and long-term interoperability need vetting before production reliance.
@@ -55,13 +55,13 @@ Any external source must therefore (a) provide **authenticated** time or a verif
 
 **What it is.** Galileo OSNMA authenticates Galileo Open Service navigation messages (TESLA-timed keys/MACs broadcast in-band from satellites). A receiver with GNSS visibility can verify that navigation/timing data originated from the Galileo system (per OSNMA trust/PKI).
 
-## Strengths
+## Strengths (3)
 
 - **Broadcast, infrastructure-light at the edge:** does not require IP connectivity to a time server; useful for remote/off-grid sites with sky view (complements mesh/partitioned operation).
 - Provides **cryptographic authentication of GNSS timing signals**, mitigating simple GNSS spoofing that naively trusted receivers would accept.
 - Attractive for European critical-infrastructure deployments where Galileo coverage and sovereign signal trust are relevant.
 
-## Limitations / risks for TirBase
+## Limitations / risks for TirBase (3)
 
 - **Requires GNSS hardware/antenna and sky visibility;** unavailable indoors/underground/jammed environments. Availability is environmental, not guaranteed.
 - **Receiver/implementation complexity:** OSNMA verification, TESLA keychain handling, time-to-first-authenticated-fix, and receiver firmware trust are non-trivial; a buggy receiver is a risk surface.

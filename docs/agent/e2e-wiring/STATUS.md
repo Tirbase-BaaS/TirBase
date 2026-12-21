@@ -321,7 +321,7 @@ M-of-N deployment config (2-of-3) applied. No mock, no `test-hooks`, no injected
 Scope: `tirbase-core/src/durability/{quorum,spatial,receipt,mod,cloud_queue}.rs`, the
 receipt/quorum path in `src/api/mod.rs`, and the real-mesh tests. Rows INV-18/INV-40/INV-45.
 
-### What was actually unwired (found, not assumed)
+### What was actually unwired (found, not assumed) (2)
 
 | # | Defect | Fix |
 | --- | -------- | ----- |
@@ -344,7 +344,7 @@ receipt/quorum path in `src/api/mod.rs`, and the real-mesh tests. Rows INV-18/IN
 | `durability::tests::revoked_issuer_receipt_is_rejected_and_withdrawn` | unit | Revocation withdraws a counted receipt and subsequent receipts from that issuer return `AuthorisationFailed`. |
 | `durability::quorum::tests::{remove_issuer_withdraws_its_receipt_and_diversity_contribution, removing_a_pre_quorum_receipt_prevents_tier1}` | unit | Removal decrements the receipt count, drops the withdrawn issuer's tag from the diversity tallies, and a removed receipt no longer contributes to K. |
 
-### Commands and results (this machine)
+### Commands and results (this machine) (2)
 
 | Command | Result |
 | --------- | -------- |
@@ -380,7 +380,7 @@ receipt/quorum path in `src/api/mod.rs`, and the real-mesh tests. Rows INV-18/IN
 6. **`properties.rs` gap text untouched.** The Property 5 / Property 14 gap comments still say
    live K-of-N is deferred; WS8 owns that reconciliation.
 
-### Files
+### Files (2)
 
 - Core: `src/durability/quorum.rs`, `src/durability/spatial.rs` (no code change; documentation
   of the fallback clarified by the new tests), `src/durability/receipt.rs` (no code change),
@@ -397,7 +397,7 @@ Scope: `tirbase-core/src/auth/revocation.rs`, `tirbase-core/src/transport/satura
 `tirbase-core/src/api/mod.rs`, `tirbase-core/src/tests/api_parity.rs` and the
 `tirbase-core` public API manifests. Rows INV-13/INV-14.
 
-### What was actually unwired (found, not assumed)
+### What was actually unwired (found, not assumed) (3)
 
 | # | Defect | Fix |
 | --- | -------- | ----- |
@@ -425,7 +425,7 @@ fails (`0 passed; 1 failed`, the peers never isolate the device); restoring it p
 before the change because `request_saturate_termination`/`SaturateTerminationCoSignature` do not exist
 (no mesh collection path to compile against).
 
-### Commands and results (this machine)
+### Commands and results (this machine) (3)
 
 | Command | Result |
 | --------- | -------- |
@@ -435,7 +435,7 @@ before the change because `request_saturate_termination`/`SaturateTerminationCoS
 | `cargo check --workspace` | clean |
 | `cargo +nightly public-api -p tirbase-core` | approved additions appended to `public-api.txt` / `wasm-public-api.txt` (3 `CoreHandle` methods, the pending-partial-delta accessors, the canonical termination-message API and the `SaturateTerminationCoSignature` variant) |
 
-### Honest limits (do not overclaim)
+### Honest limits (do not overclaim) (2)
 
 1. **Same host, loopback TCP.** Every test runs several Swarms in one process over loopback. This is a real
    transport (genuine gossipsub publish/subscribe, fragmentation, drain loops), but it does not prove
@@ -456,7 +456,7 @@ before the change because `request_saturate_termination`/`SaturateTerminationCoS
    (1 s in production) until M is met; this is bounded but does produce periodic control traffic for a
    revocation that stays below threshold for a long time (24 h window, then it stops).
 
-### Files
+### Files (3)
 
 - Core: `src/auth/revocation.rs`, `src/transport/saturate.rs`, `src/transport/message.rs`,
   `src/transport/mod.rs` (WASM outbound-frame passthrough for the `tirbase/saturate` author),
@@ -472,7 +472,7 @@ Scope: `tirbase-core/src/contamination/*`, `migration/sidecar.rs`, `migration/qu
 `migration/shadow.rs`, the inbound/CCE/migration paths in `api/mod.rs`, and the observable
 native/WASM event surfaces. Rows INV-15/INV-16/INV-17 (and the Item 7 projection-gap annotation).
 
-### What was actually unwired (found, not assumed)
+### What was actually unwired (found, not assumed) (4)
 
 | # | Defect | Fix |
 | --- | -------- | ----- |
@@ -495,7 +495,7 @@ native/WASM event surfaces. Rows INV-15/INV-16/INV-17 (and the Item 7 projection
 | `sidecar_replay_conflict_is_observable_and_does_not_stop_other_entries` | A Side-Car entry stamped with an unregistered schema hash is quarantined during replay and flagged `CONFLICT` with the reason, while the legitimate entry still replays and its row is projected; `CoreHandle::sidecar_conflicts()` exposes the conflict. |
 | `sidecar_replay_resume_is_idempotent_without_duplicate_or_lost_writes` | The durable state a kill mid-replay leaves (first entry committed `REPLAYED`, remainder pending) is resumed: the production corrected-migration trigger replays only the remainder, every entry ends `COMPLETE`, each Delta appears exactly once in the DAG, every row is present with the captured value, and a second ledger pass re-applies **0** entries and stays `complete`. |
 
-### Commands and results (this machine)
+### Commands and results (this machine) (4)
 
 | Command | Result |
 | --------- | -------- |
@@ -524,7 +524,7 @@ the `read()` assertions (`key not found`); with the composite-extension block re
 `composite_incident_…` fails with “expected exactly one composite, got 0” for the third chain; with the
 signed-tag append removed, the human-reaction test times out on the tag assertion.
 
-### Honest limits (do not overclaim)
+### Honest limits (do not overclaim) (3)
 
 1. **Same host, loopback TCP.** Real gossipsub publish/subscribe and the production drain loops, but no
    cross-host/NAT behaviour (INV-43 stays open).
@@ -552,7 +552,7 @@ signed-tag append removed, the human-reaction test times out on the tag assertio
    `IncidentEvent`/`IncidentEventKind`) are in the manifest; the `Result<()`-vs-`Result<` drift is pre-existing and
    unfixed here.
 
-### Files
+### Files (4)
 
 - Core: `src/contamination/{mod,incident}.rs`, `src/migration/{mod,sidecar}.rs`, `src/crdt/mod.rs`,
   `src/transport/mod.rs`, `src/api/mod.rs`, `src/api/contamination_mesh_tests.rs` (new),
@@ -568,7 +568,7 @@ Scope: `tirbase-core/src/transport/{ble,fragment,session,message,mod}.rs`, the r
 Swarm polling task (`src/api/mod.rs`), `DeploymentConfig::mesh_ble_enabled`, and the new real-mesh
 suites. Rows INV-07/INV-08/INV-09/INV-10/INV-11.
 
-### What was actually unwired (found, not assumed)
+### What was actually unwired (found, not assumed) (5)
 
 | # | Defect | Fix |
 | --- | -------- | ----- |
@@ -595,7 +595,7 @@ suites. Rows INV-07/INV-08/INV-09/INV-10/INV-11.
 | `transport::fragment::tests::{incomplete_assembly_is_discarded_after_the_stale_timeout, duplicate_fragment_index_is_idempotent_and_completes}` | Deterministic-clock timeout and duplicate idempotence at the buffer level. |
 | `transport::tests::ble_hardware_scan_connect_and_write_round_trip` | **Hardware-gated** (`#[ignore]`, documented): real adapter scan/connect/subscribe/chunk write. Not run in CI. |
 
-### Commands and results (this machine)
+### Commands and results (this machine) (5)
 
 | Command | Result |
 | --------- | -------- |
@@ -606,7 +606,7 @@ suites. Rows INV-07/INV-08/INV-09/INV-10/INV-11.
 | `cargo check --workspace --all-targets` | clean |
 | `cargo +nightly public-api -p tirbase-core` | WS6 additions recorded in `public-api.txt` / `wasm-public-api.txt` |
 
-### Honest limits (do not overclaim)
+### Honest limits (do not overclaim) (4)
 
 1. **BLE is wired and tested over an emulated link; real-radio verification is hardware-gated.**
    `ble_hardware_scan_connect_and_write_round_trip` is `#[ignore]`d and was **not** run here (no
@@ -636,7 +636,7 @@ suites. Rows INV-07/INV-08/INV-09/INV-10/INV-11.
    Delta; the target verifies the Delta signature exactly as for a direct delivery. Hop/visited
    fields are routing metadata, not a trust assertion.
 
-### Files
+### Files (5)
 
 - `tirbase-core/src/transport/fragment.rs` (timeout + completed-id ring, tests)
 - `tirbase-core/src/transport/ble.rs` (`BleLink`, `run_ble_bridge`, `BleChunkAssembler`, `chunk_id_for`, adapter impl)
@@ -659,7 +659,7 @@ per-table document store), `src/store/compaction.rs`, `src/durability/cloud_queu
 the `CoreHandle` observability surface and a new real-mesh suite. Rows INV-19/INV-20/
 INV-22/INV-23/INV-24/INV-25/INV-26.
 
-### What was actually unwired (found, not assumed)
+### What was actually unwired (found, not assumed) (6)
 
 | # | Defect | Fix |
 | --- | -------- | ----- |
@@ -681,7 +681,7 @@ INV-22/INV-23/INV-24/INV-25/INV-26.
 | `…::full_scale_100k_offline_writes_fill_the_queue_without_loss` | **Gated full-scale** (`#[ignore]`, documented): 100 000 real writes fill the production queue to `MAX_QUEUE_DEPTH`, the next write is refused with `CloudQueueFull` and the depth is unchanged. Not run in CI (too slow); the constant, enforcement and no-drop behaviour are covered by the two tests above and by `durability::tests::cloud_queue_overflow_returns_queue_full`. |
 | `api::real_mesh_tests::tier1_then_compaction_refetch_and_cloud_sync_reach_tier2` (extended) | Tier-1 + compaction + re-fetch through the durability path: the writer's earlier Delta is marked `compacted` while the receipt holder's copy is **not**, and re-fetching the compacted Delta from the holder returns **byte-identical** payload to the writer's re-fetch (`refetch_delta_bytes`), on top of the existing Tier-2 ack assertions. |
 
-### Commands and results (this machine)
+### Commands and results (this machine) (6)
 
 | Command | Result |
 | --------- | -------- |
@@ -700,7 +700,7 @@ CI: a mandatory step — `WS7 e2e (DRR floors, spare capacity, LOW bound, compac
 `.github/workflows/ci.yml` does not parse as YAML (block scalars at the same indentation as `run:`)
 still applies; the new step follows the file's existing style.
 
-### Fails-before evidence
+### Fails-before evidence (2)
 
 - Before this change the scheduler exposed no counters at all, so the three DRR tests cannot compile
   on the starting tree (no `scheduler_stats`, no `deficits`, no `queued_bytes`).
@@ -713,7 +713,7 @@ still applies; the new step follows the file's existing style.
 - Before `with_capacity`, the reduced-bound test cannot express a 256-entry bound without faking the
   constant.
 
-### Honest limits (do not overclaim)
+### Honest limits (do not overclaim) (5)
 
 1. **Same host, loopback.** Every DRR scenario uses two Swarms in one process over loopback TCP with
    genuine gossipsub publish/subscribe and the production drain loops; it does not prove cross-host
@@ -737,7 +737,7 @@ still applies; the new step follows the file's existing style.
 7. **`compaction_policy_for` falls back to `None`** when no schema definition is registered for the
    current hash — unchanged behaviour, documented at the call site.
 
-### Files
+### Files (6)
 
 - `tirbase-core/src/transport/scheduler.rs` (SchedulerStats, deficits/queued_bytes, capacity-change reset)
 - `tirbase-core/src/transport/mod.rs` (scheduler observability + link-capacity control)

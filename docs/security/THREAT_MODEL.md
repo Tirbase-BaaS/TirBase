@@ -268,7 +268,7 @@ valid CommandIssuer (or even PolicyAuthority) credential and issues commands.*
 *Threat: A malicious actor with UpdateSigner or PolicyAuthority credentials pushes a harmful
 firmware update, migration module, or policy bundle.*
 
-## Mitigations
+## Mitigations (2)
 
 - **UpdateSigner credential** required for any firmware manifest or migration delta signature;
  migration revocation requires both UpdateSigner and RevocationManager co-signatures.
@@ -290,7 +290,7 @@ firmware update, migration module, or policy bundle.*
 *Threat: The cloud/SCADA vendor goes offline, a network partition isolates the node, or the
 supplier's infrastructure becomes unavailable.*
 
-## Mitigations
+## Mitigations (3)
 
 - **DEGRADED mode** — when communications are lost for longer than `degraded_timeout_secs`
  (configurable, default 60 seconds), the node autonomously maintains the last-safe local loop for
@@ -311,7 +311,7 @@ supplier's infrastructure becomes unavailable.*
 *Threat: A rapid sequence of individually valid commands causes actuators to exceed safe
 operating bounds, or cross-parameter interactions produce a dangerous combined state.*
 
-## Mitigations
+## Mitigations (4)
 
 - **EnvelopeProfile rate-of-change limits** — maximum change per second per parameter; the Guard
  evaluates the cumulative drift window against the applied-state history.
@@ -333,7 +333,7 @@ operating bounds, or cross-parameter interactions produce a dangerous combined s
 *Threat: An attacker or infrastructure failure denies network connectivity, preventing commands
 and policy updates from reaching the node.*
 
-## Mitigations
+## Mitigations (5)
 
 - **DEGRADED mode** — autonomous operation on last-safe state; see Failure Mode 3.
 - **CRDT-based state** — eventual consistency after reconnect; no central coordinator required.
