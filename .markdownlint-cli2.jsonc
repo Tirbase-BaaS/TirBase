@@ -11,10 +11,10 @@
     "MD060": {
       "style": "compact"
     },
-    "MD024": false,
     "MD055": {
       "style": "any"
     },
-    "MD056": false
+    "MD056": false,
+    "MD024": false
   }
 }
