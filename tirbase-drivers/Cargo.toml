@@ -35,4 +35,4 @@ nix = { version = "0.29", default-features = false, features = ["fs", "term"] }
 
 [dev-dependencies]
 tirbase-sim = { workspace = true }
-rcgen = "0.13"
+rcgen = "0.14"

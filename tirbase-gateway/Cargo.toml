@@ -150,5 +150,5 @@ tirbase-drivers = { workspace = true }
 rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "ring"] }
 serde_json = "1"
 wat = "1"
-rcgen = "0.13"
+rcgen = "0.14"
 tempfile = "3"
